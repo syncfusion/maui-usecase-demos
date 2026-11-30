@@ -27,7 +27,7 @@ Documents use the sample's own JSON model. Templates come from packaged assets, 
 The controls appear in XAML and dynamically constructed C# interfaces; package references alone are not treated as proof of use.
 
 - `SfDiagram` and `SymbolPalette`: editing canvas and shape stencil in `DiagramWorkspaceControl`.
-- `SfButton`, `SfPopup`, and `SfListView`: commands, flyouts/dialogs, and template selection.
+- `SfButton` and `SfPopup`: commands, category selection, and flyouts/dialogs. Standard MAUI layouts display template choices.
 - `SfComboBox`, `SfNumericEntry`, and `SfColorPicker`: options, numeric properties, and colors.
 - `SfExpander`, `SfSegmentedControl`, and `SfSwitch`: property sections, discrete choices, and toggles built by `PropertyPanelControl`.
 
