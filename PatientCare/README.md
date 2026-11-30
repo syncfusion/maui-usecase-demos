@@ -1,7 +1,5 @@
 # Patient Care: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Patient Care Demo](patient-care-demo.gif)
 
 The bundled animation illustrates the sample interface, not a record of validation on every declared platform.

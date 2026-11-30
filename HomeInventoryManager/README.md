@@ -1,7 +1,5 @@
 # Home Inventory Manager: Household Assets and Warranties with .NET MAUI
 
-## Demo GIF
-
 ![Home Inventory Manager Demo](HomeInventoryManagerDemo.gif)
 
 The bundled animation previews the interface; it does not establish platform validation.

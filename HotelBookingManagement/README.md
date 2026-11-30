@@ -1,7 +1,5 @@
 # Hotel Booking Management: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Hotel Booking Management Demo](HotelBookingManagementDemo.gif)
 
 The bundled animation illustrates the sample interface; it is not evidence of a successful build on every configured platform.

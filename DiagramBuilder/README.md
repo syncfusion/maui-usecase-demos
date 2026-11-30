@@ -1,7 +1,5 @@
 # Diagram Builder: Visual Diagram Editing with .NET MAUI
 
-## Demo GIF
-
 ![Diagram Builder Demo](Diagram-Builder-sample-demo.gif)
 
 The bundled recording illustrates the diagram workspace. It is an example of the interface, not confirmation that every operation works on every target.

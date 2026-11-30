@@ -1,7 +1,5 @@
 # Movie Booking: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Movie Booking Demo](TicketBookingDemo.gif)
 
 The bundled animation presents the booking interface. It does not establish successful deployment or rendering on every configured target.

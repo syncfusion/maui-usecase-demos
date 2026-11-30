@@ -1,7 +1,5 @@
 # Weather Forecast: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Weather Forecast Demo](WeatherForecastDemo.gif)
 
 The bundled animation illustrates the interface, not verified API availability or platform execution.

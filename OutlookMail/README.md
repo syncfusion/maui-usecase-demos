@@ -1,7 +1,5 @@
 # Fluent Mail: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Fluent Mail Demo](OutlookSampleDemo.gif)
 
 The bundled animation illustrates the interface, not platform validation.

@@ -1,7 +1,5 @@
 # Patient Companion: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Patient Companion Demo](PatientCompanion.gif)
 
 The bundled animation previews the interface. It is not evidence that every declared target has been built or exercised.

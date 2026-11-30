@@ -1,7 +1,5 @@
 # Visitor Pass Management: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Visitor Pass Management Demo](VisitorPassManagementDemo.gif)
 
 The bundled animation illustrates the sample interface; it is not evidence of a successful build on every declared platform.

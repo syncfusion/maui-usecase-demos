@@ -1,7 +1,5 @@
 # Digital Queue Management: Service Counter Workflows with .NET MAUI
 
-## Demo GIF
-
 ![Digital Queue Management Demo](DigitalQueueManagement.gif)
 
 The bundled animation previews the queue interface. It illustrates the sample experience without establishing that every interaction has been tested on every platform.

@@ -1,7 +1,5 @@
 # Stock Chart: .NET MAUI Use Case Sample
 
-## Demo GIF
-
 ![Stock Chart Demo](stock-chart-demo.gif)
 
 The bundled animation previews the sample interface. It does not establish successful deployment or runtime validation on all configured platforms.
