@@ -1,228 +1,105 @@
-# Home Inventory Manager: .NET MAUI Use Case Sample
+# Home Inventory Manager: Household Assets and Warranties with .NET MAUI
+
+## Demo GIF
 
 ![Home Inventory Manager Demo](HomeInventoryManagerDemo.gif)
 
-A cross-platform household asset and warranty-management sample built with [Syncfusion .NET MAUI controls](https://help.syncfusion.com/maui/overview). It demonstrates inventory browsing, warranty tracking, lifecycle analytics, and a simulated add-item workflow using local data.
-
----
+The bundled animation previews the interface; it does not establish platform validation.
 
 ## Overview
 
-Home Inventory Manager provides Dashboard, Inventory, Scan, and Warranty experiences. The app starts with seeded household assets and uses `MockAIService` to provide deterministic category, lifespan, health, and recommendation calculations.
+Home Inventory Manager demonstrates household asset browsing, warranty tracking, and lifecycle summaries using .NET MAUI and Syncfusion controls. Dashboard, Inventory, Scan, and Warranty pages organize the experience around seeded household items.
 
-The scan workflow accepts a camera photo or selected file and presents an editable review form. Recognition is simulated; it does not perform OCR or send files to a remote AI service.
+The application uses local in-memory data and a deterministic `MockAIService`. Its AI-themed recommendations are rule-based demonstrations, not remote model responses or appliance diagnostics. Likewise, the scan interface accepts attachments and presents an editable form, but does not recognize invoice text, product labels, or warranty documents. No external AI subscription or backend account is needed.
 
----
+## Features
 
-## Key Features
+- Review inventory counts, asset value, category breakdowns, warranty summaries, and upcoming actions on the dashboard.
+- Browse seeded items, search by name, brand, or category, and combine browsing with category filters.
+- Open item details and show an empty state when no items match.
+- Capture a photo when the device supports it, select an image, or attach an invoice PDF through the implemented picker interfaces.
+- Move through capture confirmation and review stages, with options to retake or cancel.
+- Enter product name, brand, category, purchase price, purchase date, warranty information, and an image in the review workflow.
+- Validate required fields before adding an item to the shared inventory for the current session.
+- Explore warranty and health filters, age distributions, and replacement-related visualizations based on local calculations.
 
-### Dashboard
+## Controls Used
 
-- Summarize inventory and warranty counts.
-- Show asset value and category charts.
-- Generate local household health and dashboard insight copy.
-- List upcoming warranty actions.
+The following controls are present in page XAML:
 
-### Inventory
+- `SfListView`: dashboard collections, inventory rows, and warranty collections.
+- `SfCircularChart`: dashboard category summaries and warranty visualizations.
+- `SfCartesianChart`: warranty analytics.
+- `SfChipGroup`: inventory and warranty/health filters.
+- `SfTextInputLayout`: inventory input presentation and scan form fields.
+- `SfNumericEntry` and `SfMaskedEntry`: numeric and formatted scan inputs.
+- `SfAvatarView`: profile and item visuals.
+- `SfButton`: page actions.
+- `SfShimmer`: warranty loading placeholders.
 
-- Browse seeded household items.
-- Filter by category and search by name, brand, or category.
-- Open item details and an empty state for unmatched items.
+MAUI layouts, converters, and styles arrange these controls; CommunityToolkit.Mvvm supports presentation state.
 
-### Scan and Add Item
+## Platforms
 
-- Capture or select a product image.
-- Attach a PDF or image for the demo workflow.
-- Edit product name, brand, category, purchase price, purchase date, warranty dates, and image.
-- Validate required fields and save the item to the shared in-memory inventory.
+`HomeInventoryManager.csproj` declares `net10.0-android` for every host, adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, and adds `net10.0-windows10.0.19041.0` only on Windows.
 
-### Warranty Center
+Declared minimum OS versions are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. These settings do not prove successful builds or device compatibility. Apple development requires the appropriate Apple tooling and signing configuration, regardless of the non-Linux target condition. Camera availability and picker behavior also depend on the selected device, permissions, and platform integration.
 
-- Summarize active, expiring, and expired warranty state.
-- Calculate appliance health scores.
-- Show age and replacement analytics.
-- Filter assets by warranty or health status.
+## Setup
 
----
+Prepare the .NET 10 SDK, the MAUI workloads for your target, and its platform SDKs. Use an IDE installation with MAUI tooling that supports the project's SDK and target settings. Arrange a suitable device, simulator, emulator, or desktop target; Apple targets require their corresponding Apple development environment.
 
-## Syncfusion Controls Used
+Open `HomeInventoryManager.slnx` beside this README. The application project is `HomeInventoryManager/HomeInventoryManager.csproj`. Let the IDE restore NuGet packages and inspect any restore diagnostics. Several references use wildcard versions, so resolved package versions can vary with the configured package source.
 
-| Control | Purpose |
-|---|---|
-| `SfListView` | Dashboard collections and inventory/warranty rows |
-| `SfCircularChart` | Asset category and lifecycle summaries |
-| `SfCartesianChart` | Age and lifecycle visualizations |
-| `SfChipGroup` | Category, warranty, and health filters |
-| `SfTextInputLayout` | Add-item form fields |
-| `SfNumericEntry` | Purchase price and numeric values |
-| `SfMaskedEntry` | Formatted value entry |
-| `SfAvatarView` | Profile and item visuals |
-| `SfButton` | Add, save, and navigation actions |
-| `SfShimmer` | Loading placeholders |
-
-### Additional Technologies
-
-- CommunityToolkit.Mvvm
-- .NET MAUI Shell
-- Dependency Injection
-- MVVM architecture pattern
-- `IAIService` and deterministic `MockAIService`
-- Local in-memory inventory collections
-
----
-
-## Supported Platforms
-
-| Platform | Target Framework |
-|---|---|
-| Android | `net10.0-android` |
-| iOS | `net10.0-ios` |
-| macOS (Mac Catalyst) | `net10.0-maccatalyst` |
-| Windows | `net10.0-windows10.0.19041.0` |
-
-> iOS and Mac Catalyst targets require a compatible non-Linux host. The Windows target is available on Windows hosts.
-
----
-
-## Prerequisites
-
-- .NET 10 SDK or later
-- .NET MAUI workloads
-- Visual Studio 2022 (17.14+), Visual Studio Code with the .NET MAUI extension, or JetBrains Rider
-- Camera permission for device capture, or access to a device photo/file picker
-- Syncfusion .NET MAUI NuGet packages restored from NuGet
-
----
-
-## Getting Started
-
-### Open the Solution
-
-```text
-HomeInventoryManager/HomeInventoryManager.slnx
-```
-
-### Restore Packages
-
-```bash
-dotnet restore HomeInventoryManager/HomeInventoryManager/HomeInventoryManager.csproj
-```
-
-### Build and Run
-
-Example for Android:
-
-```bash
-dotnet build HomeInventoryManager/HomeInventoryManager/HomeInventoryManager.csproj -f net10.0-android
-```
-
----
+There is no AI endpoint or database connection to configure. Review licensing and the platform camera configuration before using capture. Conceptually, select the application project and target, build in the IDE, and use its launch/debug action. Basic usage consists of browsing Inventory, checking Warranty, and using Scan to attach an image and review manually supplied details. Do not expect attachment content to fill the form automatically. Builds and device behavior have not been tested here because the .NET SDK is absent.
 
 ## Architecture
 
-### Core Layers
+Views bind to Dashboard, Inventory, Scan, and Warranty view models. `MauiProgram` configures Syncfusion Core and Toolkit and registers pages as transient objects. View-model constructors also create default `MockAIService` instances; the sample should not be understood as a fully centralized service-injection implementation.
 
-- **Views** (`Views/`) - Dashboard, Inventory, Scan, and Warranty pages plus `AppSideBar`.
-- **ViewModels** (`ViewModel/`) - Dashboard, Inventory, Scan, and Warranty presentation state.
-- **Models** (`Model/`) - inventory, warranty, scan, recommendation, analytics, and chart summary types.
-- **Services** (`Services/`) - `IAIService` and the deterministic `MockAIService`.
-- **Converters**, **Behaviors**, **Style**, and **Resources** - binding conversion, tap behavior, styles, fonts, and app assets.
+`InventoryViewModel` keeps a static shared item list and seeds it once per process. Separate view-model instances can therefore access the same session inventory. `ScanViewModel` manages capture stages, form validation, and addition through an inventory view model. After saving, it raises `ItemSaved`, allowing the page to handle navigation.
 
-### Runtime Flow
-
-1. The app starts with seeded inventory items.
-2. Dashboard and Inventory view models read the shared process-local item collection.
-3. Search and category filters create projected inventory views.
-4. The Scan page captures or selects a file and validates an editable review form.
-5. Saving adds the item to the shared inventory collection and navigates to Inventory.
-6. Dashboard, warranty, and health projections derive from the current inventory and warranty data.
-7. `MockAIService` calculates category, lifespan, risk, health, and insight values locally.
-
----
+`IAIService` defines local recommendation and analysis operations implemented by `MockAIService`. Category rules and lifespan estimates feed health calculations; dates influence warranty and age summaries. Results are deterministic for the same inputs and date, not permanently fixed values.
 
 ## Project Structure
 
-```text
-HomeInventoryManager/
-├── HomeInventoryManager.slnx
-├── HomeInventoryManager/
-│   ├── Views/
-│   ├── ViewModel/
-│   ├── Model/
-│   ├── Services/
-│   ├── Behaviors/
-│   ├── Converters/
-│   ├── Style/
-│   ├── Resources/
-│   └── Platforms/
-└── HomeInventoryManagerDemo.gif
-```
+Paths below are relative to the `HomeInventoryManager/` application directory:
 
----
+- `Views/`: Dashboard, Inventory, Scan, Warranty, and sidebar presentation.
+- `ViewModel/`: page state, seeded inventory, filtering, and scan validation.
+- `Model/`: inventory, warranty, scan, recommendation, and chart-summary types.
+- `Services/`: the AI service contract and local mock implementation.
+- `Behaviors/` and `Converters/`: tap animations and binding transformations.
+- `Style/` and `Resources/`: shared styles, images, fonts, icon, and splash assets.
+- `Platforms/`: native entry points, manifests, and platform resources.
 
-## Configuration
+`AppShell` and `MainPage` provide application navigation and hosting files. The solution and GIF remain outside the application directory.
 
-No API key, backend, database connection, or external AI endpoint is required.
+## Licensing
 
-- Initial inventory and recommendations are local seed data.
-- Camera capture and file selection are user-initiated.
-- PDF and image attachments are not processed with OCR.
-- Inventory additions remain in memory for the current app session.
+Syncfusion controls require an appropriate license under Syncfusion's terms, including applicable evaluation or Community License conditions. Consult the official registration documentation before distributing or using the components beyond your entitlement.
 
----
-
-## Syncfusion Licensing
-
-Syncfusion controls may display evaluation notices until a valid license is registered.
-
-Do not commit license keys to source control. For details, refer to [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key).
-
----
+The current `MauiProgram` configures the controls but does not register a Syncfusion license or read a license environment variable. Setting an environment variable alone therefore does not enable registration in this sample. Apply official startup registration guidance in your own licensed application configuration, keep keys private, and never commit real keys to source control.
 
 ## Limitations
 
-- New inventory items are not persisted after restart.
-- `MockAIService` provides deterministic simulated classification and health calculations.
-- Camera, photo, and PDF workflows do not upload or recognize real document content.
-- The sample does not synchronize with a household asset database.
-- `sqlite-net-pcl` is referenced by the project, but the inventory workflow currently uses in-memory collections.
+Inventory additions are not persisted across restarts. Although `sqlite-net-pcl` is referenced, the current inventory workflow uses the shared in-memory list rather than SQLite storage.
 
----
+Attachments are not processed with OCR or uploaded to an AI service. Mock health scores and replacement suggestions are demonstrations, not professional maintenance advice. The scan form exposes more information than the save mapping copies into `InventoryItem`; do not assume every entered field or attachment becomes a durable asset record. There is no household database synchronization.
 
 ## Troubleshooting
 
-### Camera Is Unavailable
+- **Camera unavailable:** Android's manifest lacks a camera permission declaration, and Apple Info.plist files lack camera usage descriptions. Capture needs platform configuration validation; consider image selection instead.
+- **No extracted details:** enter the fields manually; the scan status text describes a simulation.
+- **Save rejected:** reach the review stage and provide product name, brand, category, a positive price, and an image.
+- **Items disappear:** restarting discards session-only additions.
+- **Evaluation warning:** control configuration is not license registration; follow the official startup guidance.
+- **Restore or build errors:** inspect IDE diagnostics, platform workloads, and resolved dependency versions before investigating UI behavior.
 
-Enable camera permission or use the photo/file-selection option.
+## Documentation
 
-### Product Details Are Not Filled Automatically
-
-This is expected: the scan workflow is simulated and does not perform OCR or AI extraction.
-
-### Save Is Disabled or Validation Fails
-
-Provide the required product name, brand, category, positive purchase price, and image fields implemented by the review form.
-
-### Inventory Disappears After Restart
-
-The inventory is stored in memory only.
-
-### Syncfusion Evaluation Warning
-
-Register a valid Syncfusion license in the app startup configuration.
-
----
-
-## Related Documentation
-
-- [.NET MAUI Documentation](https://learn.microsoft.com/dotnet/maui/)
+- [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
 - [.NET MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/)
-- [.NET MAUI MVVM Guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
-- [Syncfusion .NET MAUI Controls](https://help.syncfusion.com/maui/overview)
-- [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key)
-
----
-
-## License
-
-This sample is provided for demonstration and learning purposes. Syncfusion controls used in this sample require a valid Syncfusion license for production use.
+- [MAUI MVVM guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
+- [Syncfusion MAUI controls](https://help.syncfusion.com/maui/overview)
+- [Syncfusion MAUI license registration](https://help.syncfusion.com/maui/licensing/overview)
