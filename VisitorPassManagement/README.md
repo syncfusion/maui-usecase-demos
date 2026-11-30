@@ -2,8 +2,6 @@
 
 ![Visitor Pass Management Demo](VisitorPassManagementDemo.gif)
 
-The animation illustrates the sample interface; it is not evidence of a successful build on every declared platform.
-
 ## Overview
 
 Visitor Pass Management lets you explore a receptionist workflow with .NET MAUI and Syncfusion controls. Dashboard analytics, a searchable directory, registration, and digital passes share seeded visitors in memory, without an external account, database, or server.
@@ -43,9 +41,6 @@ The XAML uses these controls:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- Android is unconditional. iOS and Mac Catalyst are added on non-Linux hosts; Windows is added only on Windows. These declarations do not remove Apple toolchain and signing requirements or prove deployment compatibility.
-- Windows uses unpackaged application configuration.
-
 ## Setup
 
 ### Requirements
@@ -58,11 +53,6 @@ The XAML uses these controls:
 - Open `VisitorPass.slnx` in the IDE and select `VisitorPass` as the startup project. Allow package restoration and inspect dependency diagnostics before building. Syncfusion references use floating versions, so the resolved package set matters when investigating compatibility.
 - Review licensing configuration through your organization's approved process without committing credentials. No external API account is required.
 - Choose an available target and device, build through the IDE, resolve workload or signing errors, and launch with its debugger.
-
-### Try the sample
-
-- **Initial use:** inspect the seeded dashboard, search the directory, and open a visitor's pass. Use dashboard registration to enter valid visitor and schedule details, then inspect the created pass.
-- Exercise only actions available for its current status. Changes are temporary and disappear when the process restarts.
 
 ## Architecture
 

@@ -2,8 +2,6 @@
 
 ![Home Inventory Manager Demo](HomeInventoryManagerDemo.gif)
 
-The animation previews the interface; it does not prove platform validation.
-
 ## Overview
 
 Home Inventory Manager lets you browse household assets, track warranties, and review lifecycle summaries with .NET MAUI and Syncfusion controls. Dashboard, Inventory, Scan, and Warranty pages use seeded household items.
@@ -37,9 +35,14 @@ MAUI layouts, converters, and styles arrange these controls; CommunityToolkit.Mv
 
 ## Platforms
 
-- `HomeInventoryManager.csproj` declares `net10.0-android` for every host, adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, and adds `net10.0-windows10.0.19041.0` only on Windows.
-- Declared minimum OS versions are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. These settings do not prove successful builds or device compatibility.
-- Apple development requires appropriate Apple tooling and signing configuration, regardless of the non-Linux target condition. Camera availability and picker behavior also depend on the selected device, permissions, and platform integration.
+`HomeInventoryManager.csproj` declares these targets and minimum operating-system values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
 ## Setup
 
@@ -53,11 +56,6 @@ MAUI layouts, converters, and styles arrange these controls; CommunityToolkit.Mv
 - Open `HomeInventoryManager.slnx` beside this README. The project is `HomeInventoryManager/HomeInventoryManager.csproj`. Let the IDE restore NuGet packages and inspect any restore diagnostics.
 - Several references use wildcard versions, so resolved package versions can vary with the configured package source.
 - No AI endpoint or database connection needs configuration. Review licensing and the platform camera configuration before using capture. Select the project and target in the IDE, build, and launch with its debugger.
-
-### Try the sample
-
-- Basic usage consists of browsing Inventory, checking Warranty, and using Scan to attach an image and review manually supplied details. Attachments do not fill the form automatically.
-- Builds and device behavior have not been tested here because the .NET SDK is absent.
 
 ## Architecture
 

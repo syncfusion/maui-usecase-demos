@@ -2,8 +2,6 @@
 
 ![Patient Care Demo](patient-care-demo.gif)
 
-The animation illustrates the sample interface, not a record of validation on every declared platform.
-
 ## Overview
 
 Patient Care is a clinician-facing .NET MAUI sample for exploring dashboards, patient profiles, appointments, and care plans. Syncfusion controls display local clinical sample data; this is not a working hospital information system.
@@ -49,9 +47,6 @@ The page XAML uses these controls:
 | iOS | `net10.0-ios` | 15.0 |
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
-
-- Android is unconditional. iOS and Mac Catalyst are appended on non-Linux hosts; Windows is appended only on Windows. These conditions describe project evaluation, not permission to build Apple applications without Apple's tooling.
-- Apple targets require an appropriate Mac toolchain and deployment configuration.
 
 ## Setup
 

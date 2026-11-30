@@ -2,8 +2,6 @@
 
 ![Fluent Mail Demo](OutlookSampleDemo.gif)
 
-The animation illustrates the interface, not platform validation.
-
 ## Overview
 
 Fluent Mail is an Outlook-style .NET MAUI sample for browsing mail, composing messages, searching, and managing calendar entries. Syncfusion controls and CommunityToolkit.Mvvm support desktop/tablet and phone layouts that share local mock collections.
@@ -39,9 +37,14 @@ These controls appear in XAML. Package references alone do not prove a displayed
 
 ## Platforms
 
-- `FluentMail.csproj` declares `net10.0-android`, adds `net10.0-windows10.0.19041.0` on Windows hosts, and adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts. This describes project configuration, not verified runtime support.
-- Minimum versions in the project are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. Apple targets need an appropriate Mac build environment and Apple tools; Windows targets need Windows tooling.
-- Layout choice is based on device idiom, not simply the operating-system target: non-phone devices use desktop/tablet behavior.
+`FluentMail.csproj` declares these targets and minimum operating-system values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
 ## Setup
 
@@ -55,11 +58,6 @@ These controls appear in XAML. Package references alone do not prove a displayed
 - Review the license registration placeholder in `FluentMail/App.xaml.cs` and arrange valid registration securely for your environment. Do not commit a real key.
 - No mail-server address, account password, or external calendar configuration is required for this mock workflow.
 - Choose target framework and deployment device in IDE tooling. Build the project, resolve platform/package errors, and launch it with the IDE.
-
-### Try the sample
-
-- Select a folder, open a message, try filters or search, and compose to a suggested contact. Inspect Sent Items after the local Send action.
-- Open the calendar, select a date, and add a titled entry to explore in-memory scheduling.
 
 ## Architecture
 

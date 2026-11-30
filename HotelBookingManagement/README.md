@@ -2,8 +2,6 @@
 
 ![Hotel Booking Management Demo](HotelBookingManagementDemo.gif)
 
-The animation illustrates the sample interface; it is not evidence of a successful build on every configured platform.
-
 ## Overview
 
 Hotel Booking Management provides a local front-office workspace with Dashboard, Rooms, and Bookings sections. Explore reservations, room inventory, and summary charts using Syncfusion .NET MAUI controls with fifteen seeded rooms and demonstration reservations.
@@ -42,7 +40,6 @@ The XAML uses these controls:
 
 - The project declares Android as `net10.0-android`, adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, and adds `net10.0-windows10.0.19041.0` on Windows hosts. These declarations describe build targets, not a tested compatibility matrix.
 - Project minimum versions are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. Apple builds require appropriate Apple toolchain and Mac build environment; Windows builds require Windows tooling.
-- Conditional target inclusion alone does not supply those prerequisites.
 
 ## Setup
 
@@ -55,10 +52,6 @@ The XAML uses these controls:
 - Open `HotelManagerSample.slnx` from this directory and select `HotelManagerSample` as the application project. Restore NuGet dependencies through the IDE and review any restore diagnostics.
 - Review Syncfusion license registration before launch. No hotel API endpoint, database connection, or payment credentials are needed for this local scenario.
 - Choose an available target framework and deployment device in the IDE. Build the application, resolve platform or package diagnostics, then start it with the IDE's run action.
-
-### Try the sample
-
-- Explore Dashboard, Rooms, and Bookings. Change floor/status filters, inspect reservations, and enter a sample booking using an available room. Compare the resulting reservation and room status without expecting persistence after restart.
 
 ## Architecture
 

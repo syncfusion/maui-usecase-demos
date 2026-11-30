@@ -2,8 +2,6 @@
 
 ![Patient Companion Demo](PatientCompanion.gif)
 
-The animation previews the interface. It is not evidence that every declared target has been built or exercised.
-
 ## Overview
 
 Patient Companion, titled MediFlow Patient Companion in project configuration, demonstrates patient-facing healthcare interfaces with .NET MAUI and Syncfusion controls. Explore Home, Visits, Health, Medications, Records, and multi-step appointment booking with fictional patient and doctor information.
@@ -49,9 +47,6 @@ These controls appear in XAML or associated code-behind:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- Android is always included; Apple targets are appended on non-Linux hosts, and Windows only on Windows hosts. Apple development still requires appropriate Mac tooling and signing configuration.
-- These declarations do not constitute a tested platform matrix.
-
 ## Setup
 
 ### Requirements
@@ -64,11 +59,6 @@ These controls appear in XAML or associated code-behind:
 - Open `PatientCompanion.slnx`, select the application project, and allow NuGet restore through the IDE. The project references CommunityToolkit.Maui 15.0.1 and CommunityToolkit.Mvvm 8.4.2; Syncfusion package references use floating versions.
 - Review Syncfusion licensing before deployment. The startup file configures Syncfusion but does not contain a license-registration call. No remote medical service configuration or map API credential is required for these demonstrations.
 - Select the intended target and deployment device, build in the IDE, and address restore or workload diagnostics before launching a debug session.
-
-### Try the sample
-
-- Explore Home and the custom navigation, then book a future appointment and inspect Visits. Try rescheduling or cancelling a fictional booking.
-- Inspect Health, Medications, and Records separately; their sample values are not a shared clinical record system.
 
 ## Architecture
 

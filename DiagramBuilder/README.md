@@ -2,8 +2,6 @@
 
 ![Diagram Builder Demo](Diagram-Builder-sample-demo.gif)
 
-The recording illustrates the diagram workspace. It does not confirm that every operation works on every target.
-
 ## Overview
 
 Diagram Builder lets you create flow charts, mind maps, and organization charts with .NET MAUI and Syncfusion controls. Choose a template, then edit with the canvas, stencil, toolbar, menus, property panel, and zoom controls.
@@ -31,9 +29,14 @@ Diagram Builder lets you create flow charts, mind maps, and organization charts 
 
 ## Platforms
 
-- The project declares `net10.0-android` unconditionally. It adds `net10.0-ios` and `net10.0-maccatalyst` when the build host is not Linux, and `net10.0-windows10.0.19041.0` only on Windows.
-- Declared minimum OS versions are Android API 21, iOS 15.0, Mac Catalyst 17.0, and Windows 10.0.17763.0. These are project settings, not evidence of device testing.
-- Apple targets still require appropriate Apple tooling and signing arrangements; the non-Linux condition does not prove that any non-Linux host can build them independently. Windows keyboard integration has a platform-specific implementation.
+`DiagramBuilder.csproj` declares these targets and minimum operating-system values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
 ## Setup
 

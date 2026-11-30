@@ -2,8 +2,6 @@
 
 ![Digital Queue Management Demo](DigitalQueueManagement.gif)
 
-The animation previews the queue interface. It does not confirm that every interaction works on every platform.
-
 ## Overview
 
 Digital Queue Management lets you explore customer-service counter operations with .NET MAUI and Syncfusion controls. Overview, Tokens, and Counters show different views of the same queue during the running session.
@@ -36,9 +34,14 @@ These controls appear in the interface:
 
 ## Platforms
 
-- The project always declares `net10.0-android`. On non-Linux build hosts it also declares `net10.0-ios` and `net10.0-maccatalyst`. The `net10.0-windows10.0.19041.0` target is added only on Windows hosts.
-- Project minimum OS settings are Android API 21, iOS 15.0, Mac Catalyst 17.0, and Windows 10.0.17763.0. These intended targets are not a tested support matrix.
-- Apple builds require the relevant Apple development tools and signing setup; simply satisfying the project's non-Linux condition is insufficient. Platform-specific resources and entry points live under `Platforms/`.
+`DigitalQueueManagement.csproj` declares these targets and minimum operating-system values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
 ## Setup
 
@@ -52,11 +55,6 @@ These controls appear in the interface:
 - Open `DigitalQueueManagement.slnx` beside this README. The project is `DigitalQueueManagement/DigitalQueueManagement.csproj`. Restore NuGet references through the IDE.
 - The project specifies individual Syncfusion package versions, so investigate package-source or version-resolution errors rather than assuming an arbitrary replacement version is equivalent.
 - No backend settings are required. Configure licensing privately as described below, select the application and target in the IDE, build, and use the IDE's launch/debug action.
-
-### Try the sample
-
-- Basic usage starts with Overview for context, Tokens for individual operations, and Counters for service assignments and availability. Existing serving tokens must be completed or skipped before another token can be called at that counter.
-- Builds and runtime interactions remain unvalidated here because the .NET SDK is absent.
 
 ## Architecture
 

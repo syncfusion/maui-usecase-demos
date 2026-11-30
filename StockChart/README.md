@@ -2,8 +2,6 @@
 
 ![Stock Chart Demo](stock-chart-demo.gif)
 
-The animation previews the sample interface. It does not prove successful deployment or runtime validation on all configured platforms.
-
 ## Overview
 
 Stock Chart lets you explore packaged stock prices with .NET MAUI and Syncfusion charts. Desktop and compact layouts offer watchlists, chart types, date ranges, trendlines, and settings without a market-data account.
@@ -49,9 +47,6 @@ The sliders package is referenced, but the page does not instantiate `SfSlider`.
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- Android is unconditional. Apple targets are added on non-Linux hosts, while Windows is added only on Windows. Apple builds and deployment still need an appropriate Mac toolchain and signing setup.
-- Target declarations are not a record of tested device support.
-
 ## Setup
 
 ### Requirements
@@ -64,10 +59,6 @@ The sliders package is referenced, but the page does not instantiate `SfSlider`.
 - Open `StockChart.slnx`, select the application project, and allow NuGet restore in the IDE. CommunityToolkit.Mvvm is referenced at 8.4.2; Syncfusion packages use floating versions, so resolved dependencies can change between restores.
 - Review the license-registration placeholder in `MauiProgram.cs` and arrange valid registration under applicable Syncfusion terms without committing a real key. No external market-data account, endpoint, or quote credential is required.
 - Select the target framework and deployment device through the IDE, build, and investigate restore or platform diagnostics before starting the application.
-
-### Try the sample
-
-- Review the disclaimer, choose a stock, compare chart types and date ranges, add a trendline, and open settings. Explore watchlist workflows and compact layout on suitable devices. Changes affect the demonstration, not a trading account.
 
 ## Architecture
 

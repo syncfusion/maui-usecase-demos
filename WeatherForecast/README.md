@@ -2,8 +2,6 @@
 
 ![Weather Forecast Demo](WeatherForecastDemo.gif)
 
-The animation illustrates the interface, not verified API availability or platform execution.
-
 ## Overview
 
 Weather Forecast is an online .NET MAUI dashboard that uses Syncfusion controls to display conditions, forecasts, and charts. Open-Meteo geocoding resolves a city before requests for current, hourly, and daily forecasts; the interface shows loading, refresh, and error states.
@@ -48,9 +46,6 @@ Dashboard XAML includes these controls:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- Android is always declared. iOS and Mac Catalyst are appended on non-Linux hosts, and Windows only on Windows hosts. Apple builds still need suitable Apple tooling and signing arrangements. Windows is configured as unpackaged.
-- These declarations are not a tested support matrix.
-
 ## Setup
 
 ### Requirements
@@ -64,10 +59,6 @@ Dashboard XAML includes these controls:
 - Syncfusion package references use floating versions; record resolved versions when investigating dependencies.
 - Review the license placeholder in MauiProgram through approved licensing processes without committing a real key. The weather service sends no API key; no forecast credential needs configuration.
 - Choose an available target and device, build through the IDE, and launch with its debugger after resolving workload or signing issues.
-
-### Try the sample
-
-- Allow London's initial request to finish, search for another city, and inspect conditions and forecasts. On mobile, explore the tabs. Pull to refresh; inspect displayed errors before retrying.
 
 ## Architecture
 

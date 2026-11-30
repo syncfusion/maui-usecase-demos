@@ -2,8 +2,6 @@
 
 ![Movie Booking Demo](TicketBookingDemo.gif)
 
-The animation presents the booking interface. It does not prove successful deployment or rendering on every configured target.
-
 ## Overview
 
 Movie Booking lets you browse fictional movies, choose a theater and showtime, select seats, and view a simulated confirmation with a barcode. It uses .NET MAUI, Syncfusion controls, and CommunityToolkit.Mvvm with local data rather than a cinema reservation system.
@@ -38,9 +36,14 @@ The XAML uses these controls:
 
 ## Platforms
 
-- `MovieBooking.csproj` targets `net10.0-android`. It adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, plus `net10.0-windows10.0.19041.0` on Windows. These are declared targets rather than a runtime validation claim.
-- The project specifies Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0 as minimum versions. Apple deployment needs a Mac build environment and Apple tooling. Windows deployment requires Windows tooling.
-- Install the prerequisites for your chosen target. One host cannot necessarily build every framework.
+`MovieBooking.csproj` declares these targets and minimum operating-system values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
 ## Setup
 
@@ -53,10 +56,6 @@ The XAML uses these controls:
 - Open `MovieBooking/MovieBooking.slnx` relative to this README. The project is `MovieBooking/MovieBooking/MovieBooking.csproj` relative to this directory. Restore NuGet packages through the IDE and review restore diagnostics.
 - Review licensing before running. Startup reads `SYNCFUSION_LICENSE_KEY` from the application's process environment when present; arrange that value securely for your deployment environment. The sample needs no remote booking, payment, or AI configuration.
 - Select the application project, target framework, and deployment device in the IDE. Build, address any package or platform errors, and launch using the IDE.
-
-### Try the sample
-
-- Browse a movie, choose its theater/date/showtime, select available seats, and inspect the simulated confirmation. Open Bookings to review the local result and the assistant to inspect catalog suggestions.
 
 ## Architecture
 
