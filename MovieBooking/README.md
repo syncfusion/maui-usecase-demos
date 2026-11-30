@@ -6,25 +6,23 @@ The animation presents the booking interface. It does not prove successful deplo
 
 ## Overview
 
-Movie Booking is a local movie-discovery and ticket-selection sample using .NET MAUI, Syncfusion controls, and CommunityToolkit.Mvvm. It demonstrates browsing fictional catalog entries, choosing a theater and showtime, selecting seats, and displaying a simulated booking confirmation with a barcode.
-
-The application is not connected to a cinema reservation system. Catalog services, showtimes, seat layouts, and booking storage are local implementations. The movie assistant also uses local data: its service returns highly rated catalog suggestions rather than contacting an AI provider. No payment account or AI credential is needed for these supplied behaviors.
+Movie Booking lets you browse fictional movies, choose a theater and showtime, select seats, and view a simulated confirmation with a barcode. It uses .NET MAUI, Syncfusion controls, and CommunityToolkit.Mvvm with local data rather than a cinema reservation system.
 
 ## Features
 
-- Browse movie collections and featured content, then continue into theater selection for a chosen movie.
-- Choose a theater, date, and generated showtime before opening the seat-selection surface.
-- Inspect a generated layout with Premium, Executive, and Normal tiers. Occupied positions and aisle entries are distinct from selectable available seats.
-- Track selected seats and calculate a subtotal plus a convenience fee through the shared booking session.
-- Simulate processing, create a booking record, and present its identifier, total, and barcode without charging a card.
-- Review bookings retained by the in-memory repository during this process.
-- Open the assistant surface for suggestions drawn from the three highest-rated local movies. Prompt-like interface wording should not be read as proof of natural-language understanding.
+- Browse movie collections and featured content, then choose a theater.
+- Choose a date and generated showtime before opening seat selection.
+- Inspect Premium, Executive, and Normal seat tiers. Occupied seats and aisle positions cannot be selected as available seats.
+- Track selected seats, subtotal, and convenience fee in a shared booking session.
+- Simulate processing and view a booking identifier, total, and barcode without charging a card.
+- Review confirmed bookings held in memory during the current process.
+- Open the assistant for suggestions from the three highest-rated local movies. Prompt-like wording does not mean it understands natural language.
 
-Booking confirmation resets the active selection session after saving the local booking. This separates an in-progress selection from the repository's confirmed records, but it does not prove a durable seat reservation with an external theater.
+Confirmation saves the local booking and resets the active selection session. It does not reserve seats with an external theater.
 
 ## Controls Used
 
-This inventory covers instantiated XAML elements, not every referenced package:
+The XAML uses these controls:
 
 | Control | Sample responsibility |
 |---|---|
@@ -35,34 +33,38 @@ This inventory covers instantiated XAML elements, not every referenced package:
 | `SfBarcodeGenerator` | Seat, confirmation, and booking ticket displays |
 | `SfButton` | Assistant, seat, and confirmation actions |
 
-- **Although packages for other components** are referenced, their presence alone does not mean those components implement the assistant or navigation.
-- **In particular, the assistant view** uses list, card, and button elements; the local suggestion service is the relevant behavior boundary.
+- Other component packages are referenced, but that does not establish their use in the assistant or navigation.
+- The assistant uses list, card, and button elements with a local suggestion service.
 
 ## Platforms
 
 - `MovieBooking.csproj` targets `net10.0-android`. It adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, plus `net10.0-windows10.0.19041.0` on Windows. These are declared targets rather than a runtime validation claim.
-
 - The project specifies Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0 as minimum versions. Apple deployment needs a Mac build environment and Apple tooling. Windows deployment requires Windows tooling.
-- Install platform-specific prerequisites for the target you intend to use not assuming every framework is buildable on one host.
+- Install the prerequisites for your chosen target. One host cannot necessarily build every framework.
 
 ## Setup
 
+### Requirements
+
 - Prepare the .NET 10 SDK, matching .NET MAUI workloads, and an IDE supporting the target frameworks and solution format. Configure the platform SDKs, deployment device or emulator, and signing requirements appropriate to your host.
+
+### Project and configuration
+
 - Open `MovieBooking/MovieBooking.slnx` relative to this README. The project is `MovieBooking/MovieBooking/MovieBooking.csproj` relative to this directory. Restore NuGet packages through the IDE and review restore diagnostics.
 - Review licensing before running. Startup reads `SYNCFUSION_LICENSE_KEY` from the application's process environment when present; arrange that value securely for your deployment environment. The sample needs no remote booking, payment, or AI configuration.
 - Select the application project, target framework, and deployment device in the IDE. Build, address any package or platform errors, and launch using the IDE.
+
+### Try the sample
+
 - Browse a movie, choose its theater/date/showtime, select available seats, and inspect the simulated confirmation. Open Bookings to review the local result and the assistant to inspect catalog suggestions.
 
 ## Architecture
 
-- **`MauiProgram.cs`** registers Syncfusion core and toolkit hosting, fonts, and dependency-injected services. Movie, theater, showtime, seat-layout, booking-repository, session, and assistant services are singletons. Views and their view models are transient.
-- Shell and view code coordinate navigation while CommunityToolkit.Mvvm supplies observable properties and commands.
-
-- `AppSeed` supplies the catalog. `BookingSession` holds the selected movie, theater, date, showtime, and seats. Its subtotal sums seat prices; a nonempty selection adds a 2.50 convenience fee.
-- `SeatLayoutFactory` generates eight rows and fourteen column positions, using column eight as an aisle.
-
-- **`PaymentConfirmationViewModel`** simulates processing with a delay, builds a booking, adds it to the repository, and resets the session. Its identifier uses a random number, not a remote ticket issuer.
-- `AiCopilotService.SuggestAsync` ranks catalog ratings and returns formatted suggestion lines; it does not implement contextual AI inference.
+1. `MauiProgram.cs` configures Syncfusion Core and Toolkit, fonts, and dependency injection. Movie, theater, showtime, seat-layout, booking-repository, session, and assistant services are singletons; views and view models are transient.
+2. Shell and view code handle navigation. CommunityToolkit.Mvvm supplies observable properties and commands, while `AppSeed` supplies fictional catalog data.
+3. `BookingSession` holds the movie, theater, date, showtime, and seats. It sums seat prices and adds a 2.50 convenience fee for a nonempty selection. `SeatLayoutFactory` generates eight rows and fourteen column positions, with column eight as an aisle.
+4. `PaymentConfirmationViewModel` delays to simulate processing, builds a booking with a random-number identifier, saves it to the repository, and resets the session.
+5. `AiCopilotService.SuggestAsync` ranks catalog ratings and returns formatted suggestions, not contextual AI responses.
 
 ## Project Structure
 
@@ -82,14 +84,21 @@ This inventory covers instantiated XAML elements, not every referenced package:
 
 ## Limitations
 
-- **Bookings** disappear when the process ends. Payments are simulated, barcodes represent local records, and generated seats do not prove shared inventory.
-- Seat generation depends on a process-derived hash seed, so identical layouts across separate launches are not guaranteed. Floating Syncfusion package references also mean restores are not pinned to one component release.
+- Catalog services, showtimes, seat layouts, and booking storage are local implementations. No payment account or AI credential is needed.
+- The assistant uses local catalog ratings, not an AI provider.
+- Bookings disappear when the process ends. Barcodes represent local records, not tickets from a remote issuer.
+- Payments are simulated and generated seats do not prove shared inventory.
+- Seat generation uses a process-derived hash seed. Layouts can differ between launches.
+- Floating Syncfusion package references mean restores are not pinned to one release.
 
 ## Troubleshooting
 
-- **Restore or deployment fails:** inspect IDE diagnostics, workload availability, and platform tooling first. Unselectable positions may be occupied seats or aisles. A new selection after confirmation is expected because the session resets.
-- Missing historical bookings after restart reflect in-memory storage. Repeated assistant suggestions reflect rating-based local behavior, not a connectivity failure.
-- **Licensing warnings:** check the environment visible to the deployed process and the applicable registration requirements.
+- **Restore or deployment fails:** check IDE diagnostics, workloads, and platform tools first.
+- **Position cannot be selected:** it may be occupied or an aisle.
+- **Selection cleared after confirmation:** saving resets the active booking session.
+- **Booking history missing:** restarting clears the in-memory repository.
+- **Assistant repeats suggestions:** results follow local ratings, not network connectivity.
+- **Licensing warnings:** check the environment visible to the deployed process and the registration requirements.
 
 ## Documentation
 
