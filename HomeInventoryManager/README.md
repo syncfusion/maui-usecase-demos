@@ -4,7 +4,7 @@
 
 ## Overview
 
-Home Inventory Manager lets you browse household assets, track warranties, and review lifecycle summaries with .NET MAUI and Syncfusion controls. Dashboard, Inventory, Scan, and Warranty pages use seeded household items.
+Use Home Inventory Manager to explore how a household can organize belongings, prices, and warranty dates. The sample provides Dashboard, Inventory, Scan, and Warranty pages with fictional starter items. It demonstrates an interface; it is not a permanent household records system.
 
 ## Features
 
@@ -44,7 +44,7 @@ MAUI layouts, converters, and styles arrange these controls; CommunityToolkit.Mv
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -53,9 +53,10 @@ MAUI layouts, converters, and styles arrange these controls; CommunityToolkit.Mv
 
 ### Project and configuration
 
-- Open `HomeInventoryManager.slnx` beside this README. The project is `HomeInventoryManager/HomeInventoryManager.csproj`. Let the IDE restore NuGet packages and inspect any restore diagnostics.
-- Several references use wildcard versions, so resolved package versions can vary with the configured package source.
-- No AI endpoint or database connection needs configuration. Review licensing and the platform camera configuration before using capture. Select the project and target in the IDE, build, and launch with its debugger.
+1. Open `HomeInventoryManager.slnx` beside this README and select `HomeInventoryManager/HomeInventoryManager.csproj`.
+2. Let your IDE restore packages. Check its diagnostics if restoration fails; some Syncfusion package versions are floating and can change between restores.
+3. Select a platform and device, then build and launch with the IDE. No AI endpoint or database connection is required.
+4. Browse the seeded items, filter the inventory, or open Scan to add an item. Camera capture needs platform permission; selecting an image is another option.
 
 ## Architecture
 
@@ -105,6 +106,7 @@ Paths below are relative to the `HomeInventoryManager/` application directory:
 
 ## Documentation
 
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
 - [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
 - [.NET MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/)
 - [MAUI MVVM guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)

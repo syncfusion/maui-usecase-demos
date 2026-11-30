@@ -4,7 +4,7 @@
 
 ## Overview
 
-Patient Care is a clinician-facing .NET MAUI sample for exploring dashboards, patient profiles, appointments, and care plans. Syncfusion controls display local clinical sample data; this is not a working hospital information system.
+Use Patient Care to explore how a care team could review patient profiles, appointments, and care tasks in one place. It demonstrates a clinical-dashboard workflow with fictional data; it is not an electronic health record or a clinical tool.
 
 ## Features
 
@@ -48,7 +48,7 @@ The page XAML uses these controls:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -63,7 +63,10 @@ The page XAML uses these controls:
 
 ### Try the sample
 
-- After launch, explore the dashboard, search and filter patients, open a profile, inspect Schedule, and select a patient in Care Plans. Compare desktop navigation with phone presentation where suitable devices are available.
+1. Start on Dashboard and review the sample summaries and notification list.
+2. Open Patients, search or choose a filter, and select a person to view the profile.
+3. Open Schedule to browse appointments, then choose a patient in Care Plans to inspect the task stages.
+4. Compare desktop and phone navigation if you have both target types available. Care Plans currently references `SfKanban` without an explicit Kanban package reference; check package resolution before expecting that page to build.
 
 ## Architecture
 
@@ -106,4 +109,4 @@ The page XAML uses these controls:
 
 ## Documentation
 
-Consult [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). This README reflects static inspection only. Restore, build, device interaction, and runtime layout validation remain pending; `dotnet` is unavailable in the audit environment.
+Consult the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Check the project and restored packages for the exact target and control versions used by your build.

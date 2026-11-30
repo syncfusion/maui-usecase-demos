@@ -4,7 +4,7 @@
 
 ## Overview
 
-Digital Queue Management lets you explore customer-service counter operations with .NET MAUI and Syncfusion controls. Overview, Tokens, and Counters show different views of the same queue during the running session.
+Digital Queue Management demonstrates how a service desk can track waiting customers and assign them to available counters. Overview, Tokens, and Counters show the same local queue, letting staff review wait order, call the next person, and manage counters. It is a workflow sample, not a live ticketing system.
 
 ## Features
 
@@ -40,10 +40,10 @@ These controls appear in the interface:
 |---|---|---|
 | Android | `net10.0-android` | 21.0 |
 | iOS | `net10.0-ios` | 15.0 |
-| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 17.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -52,9 +52,10 @@ These controls appear in the interface:
 
 ### Project and configuration
 
-- Open `DigitalQueueManagement.slnx` beside this README. The project is `DigitalQueueManagement/DigitalQueueManagement.csproj`. Restore NuGet references through the IDE.
-- The project specifies individual Syncfusion package versions, so investigate package-source or version-resolution errors rather than assuming an arbitrary replacement version is equivalent.
-- No backend settings are required. Configure licensing privately as described below, select the application and target in the IDE, build, and use the IDE's launch/debug action.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare a supported device, emulator, simulator, or desktop target.
+2. Open `DigitalQueueManagement.slnx` beside this README, select `DigitalQueueManagement/DigitalQueueManagement.csproj`, and restore packages in your IDE.
+3. Configure Syncfusion licensing securely. No backend account or service is required. Select the target and device, then build and launch from the IDE.
+4. Start on Overview, open Tokens to select a waiting token, and use Counters to call or complete service.
 
 ## Architecture
 
@@ -103,6 +104,7 @@ The solution file and demo GIF sit beside this README, outside the project direc
 
 ## Documentation
 
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
 - [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
 - [MAUI MVVM guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
 - [Syncfusion MAUI controls](https://help.syncfusion.com/maui/overview)

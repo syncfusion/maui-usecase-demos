@@ -47,7 +47,7 @@ The sliders package is referenced, but the page does not instantiate `SfSlider`.
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -56,9 +56,9 @@ The sliders package is referenced, but the page does not instantiate `SfSlider`.
 
 ### Project and configuration
 
-- Open `StockChart.slnx`, select the application project, and allow NuGet restore in the IDE. CommunityToolkit.Mvvm is referenced at 8.4.2; Syncfusion packages use floating versions, so resolved dependencies can change between restores.
-- Review the license-registration placeholder in `MauiProgram.cs` and arrange valid registration under applicable Syncfusion terms without committing a real key. No external market-data account, endpoint, or quote credential is required.
-- Select the target framework and deployment device through the IDE, build, and investigate restore or platform diagnostics before starting the application.
+1. Open `StockChart.slnx`, select the application project, and restore packages in your IDE. CommunityToolkit.Mvvm is pinned at 8.4.2; Syncfusion versions are floating.
+2. Review the license-registration placeholder in `MauiProgram.cs` and configure licensing securely. No market-data account or quote API key is required.
+3. Select a target and device, then build and launch from the IDE. Choose a stock, change its chart type, and adjust the date range to explore the sample.
 
 ## Architecture
 
@@ -102,4 +102,4 @@ The sliders package is referenced, but the page does not instantiate `SfSlider`.
 
 ## Documentation
 
-See [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion Cartesian Charts](https://help.syncfusion.com/maui/cartesian-charts/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Static inspection supports this description; package restore, builds, range interactions, popup behavior, and device rendering remain pending because `dotnet` is unavailable in the audit environment.
+See the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion Cartesian Charts](https://help.syncfusion.com/maui/cartesian-charts/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Use the project file and on-screen controls as the guide to the targets and features available in your build.

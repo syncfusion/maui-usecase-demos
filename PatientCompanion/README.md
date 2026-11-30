@@ -4,7 +4,7 @@
 
 ## Overview
 
-Patient Companion, titled MediFlow Patient Companion in project configuration, demonstrates patient-facing healthcare interfaces with .NET MAUI and Syncfusion controls. Explore Home, Visits, Health, Medications, Records, and multi-step appointment booking with fictional patient and doctor information.
+Patient Companion demonstrates a patient-side flow for reviewing appointments and sample health details, then booking a visit by specialty, doctor, date, and time. It uses fictional information and local services; it is not connected to a clinic or a source of medical advice.
 
 ## Features
 
@@ -47,7 +47,7 @@ These controls appear in XAML or associated code-behind:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -56,9 +56,10 @@ These controls appear in XAML or associated code-behind:
 
 ### Project and configuration
 
-- Open `PatientCompanion.slnx`, select the application project, and allow NuGet restore through the IDE. The project references CommunityToolkit.Maui 15.0.1 and CommunityToolkit.Mvvm 8.4.2; Syncfusion package references use floating versions.
-- Review Syncfusion licensing before deployment. The startup file configures Syncfusion but does not contain a license-registration call. No remote medical service configuration or map API credential is required for these demonstrations.
-- Select the intended target and deployment device, build in the IDE, and address restore or workload diagnostics before launching a debug session.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare the platform tools and a device, emulator, or simulator.
+2. Open `PatientCompanion.slnx`, select the app project, and restore packages in your IDE. The project pins CommunityToolkit.Maui 15.0.1 and CommunityToolkit.Mvvm 8.4.2; Syncfusion versions are floating.
+3. Review Syncfusion licensing; startup configures controls but does not register a license. No remote health service or map API key is needed.
+4. Select a target, then build and launch from the IDE. On Home, open booking, choose specialty, doctor, date and time, and review the sample appointment before confirming.
 
 ## Architecture
 
@@ -102,4 +103,4 @@ These controls appear in XAML or associated code-behind:
 
 ## Documentation
 
-See [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). This description reflects static inspection. Restore, builds, booking persistence across launches, map rendering, and device layouts remain unvalidated because `dotnet` is absent from the audit environment.
+See the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Consult the project and restored packages for the exact target and control versions used by your build.

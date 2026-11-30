@@ -41,7 +41,7 @@ The XAML uses these controls:
 - The project declares Android as `net10.0-android`, adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, and adds `net10.0-windows10.0.19041.0` on Windows hosts. These declarations describe build targets, not a tested compatibility matrix.
 - Project minimum versions are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. Apple builds require appropriate Apple toolchain and Mac build environment; Windows builds require Windows tooling.
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -49,9 +49,10 @@ The XAML uses these controls:
 
 ### Project and configuration
 
-- Open `HotelManagerSample.slnx` from this directory and select `HotelManagerSample` as the application project. Restore NuGet dependencies through the IDE and review any restore diagnostics.
-- Review Syncfusion license registration before launch. No hotel API endpoint, database connection, or payment credentials are needed for this local scenario.
-- Choose an available target framework and deployment device in the IDE. Build the application, resolve platform or package diagnostics, then start it with the IDE's run action.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare its platform tools and a device, emulator, or simulator.
+2. Open `HotelManagerSample.slnx`, select the `HotelManagerSample` application project, and restore packages through your IDE.
+3. Review Syncfusion license registration. No hotel API, database, or payment credentials are needed.
+4. Choose a target and launch from the IDE. Try the dashboard, filter rooms by floor, then enter a guest and stay to book an available room.
 
 ## Architecture
 
@@ -94,4 +95,4 @@ The XAML uses these controls:
 
 ## Documentation
 
-Consult [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). The project file, startup code, XAML pages, and store implementation remain the authoritative references for this sample's configured behavior.
+Consult the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). The project file, startup code, XAML pages, and store implementation remain the authoritative references for this sample's configured behavior.

@@ -35,10 +35,10 @@ Diagram Builder lets you create flow charts, mind maps, and organization charts 
 |---|---|---|
 | Android | `net10.0-android` | 21.0 |
 | iOS | `net10.0-ios` | 15.0 |
-| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 17.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -47,14 +47,10 @@ Diagram Builder lets you create flow charts, mind maps, and organization charts 
 
 ### Project and configuration
 
-- Open `DiagramBuilder/DiagramBuilder.slnx` relative to this README's directory. The project is `DiagramBuilder/DiagramBuilder/DiagramBuilder.csproj` from the same directory. Let the IDE restore NuGet dependencies, and review restore errors before building.
-- Several package references use wildcard versions, so the versions resolved by your package source matter.
-- No service endpoint needs configuration. Review the licensing section and the packaged templates before building. Select the project and target in the IDE, build, and launch with its debugger.
-
-### Try the sample
-
-- **Basic use:** choose a template, select an element, inspect its properties, and use Save to retain an editable document. Export creates an output artifact rather than replacing the JSON document.
-- Builds and runtime behavior have not been validated here because the .NET SDK is absent.
+1. Open `DiagramBuilder/DiagramBuilder.slnx` from this sample folder and select `DiagramBuilder/DiagramBuilder/DiagramBuilder.csproj`.
+2. Restore NuGet packages in your IDE. Some Syncfusion package versions are floating, so use the resolved versions shown in restore diagnostics when troubleshooting.
+3. Select a supported target and device, then build and launch from the IDE. No service endpoint or account is required.
+4. Choose a diagram type or template, select an element, edit its properties, and save the document. Export creates an image or PDF; it does not replace the editable JSON document.
 
 ## Architecture
 
@@ -99,6 +95,7 @@ Paths below are relative to the project directory:
 
 ## Documentation
 
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
 - [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
 - [MAUI MVVM guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
 - [Syncfusion Diagram overview](https://help.syncfusion.com/maui/diagram/overview)

@@ -4,7 +4,7 @@
 
 ## Overview
 
-Movie Booking lets you browse fictional movies, choose a theater and showtime, select seats, and view a simulated confirmation with a barcode. It uses .NET MAUI, Syncfusion controls, and CommunityToolkit.Mvvm with local data rather than a cinema reservation system.
+Movie Booking demonstrates a cinema-ticket selection journey: browse fictional movies, choose a theater and showtime, select seats, and review a confirmation with a barcode. It uses local sample data and does not reserve real seats or charge a card.
 
 ## Features
 
@@ -45,7 +45,7 @@ The XAML uses these controls:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -53,9 +53,12 @@ The XAML uses these controls:
 
 ### Project and configuration
 
-- Open `MovieBooking/MovieBooking.slnx` relative to this README. The project is `MovieBooking/MovieBooking/MovieBooking.csproj` relative to this directory. Restore NuGet packages through the IDE and review restore diagnostics.
-- Review licensing before running. Startup reads `SYNCFUSION_LICENSE_KEY` from the application's process environment when present; arrange that value securely for your deployment environment. The sample needs no remote booking, payment, or AI configuration.
-- Select the application project, target framework, and deployment device in the IDE. Build, address any package or platform errors, and launch using the IDE.
+1. Open `MovieBooking/MovieBooking.slnx` in this sample folder. Select `MovieBooking/MovieBooking/MovieBooking.csproj` as the application project.
+2. Restore packages in your IDE and check its diagnostics if restore fails. The sample uses floating Syncfusion package versions.
+3. Choose a supported platform and device, then build and launch from the IDE. No cinema, payment, or AI account is needed.
+4. To try the flow, choose a movie, theater, date, and showtime; select available seats; then confirm and open Bookings to review the in-memory result.
+
+Startup reads `SYNCFUSION_LICENSE_KEY` from the application's environment when present. Configure it securely for your target; do not put a real key in source control.
 
 ## Architecture
 
@@ -101,4 +104,4 @@ The XAML uses these controls:
 
 ## Documentation
 
-See [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Refer to the project file and local services for the exact configured implementation.
+See the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Refer to the project file and local services for the exact configured implementation.

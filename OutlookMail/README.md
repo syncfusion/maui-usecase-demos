@@ -46,7 +46,7 @@ These controls appear in XAML. Package references alone do not prove a displayed
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -54,10 +54,10 @@ These controls appear in XAML. Package references alone do not prove a displayed
 
 ### Project and configuration
 
-- Open `FluentMail.sln` in this directory and select the `FluentMail` application project. Restore NuGet dependencies through the IDE, including configured MAUI and Syncfusion packages, and inspect restore diagnostics.
-- Review the license registration placeholder in `FluentMail/App.xaml.cs` and arrange valid registration securely for your environment. Do not commit a real key.
-- No mail-server address, account password, or external calendar configuration is required for this mock workflow.
-- Choose target framework and deployment device in IDE tooling. Build the project, resolve platform/package errors, and launch it with the IDE.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare the required platform tools and a device, emulator, or simulator.
+2. Open `FluentMail.sln`, select the `FluentMail` app project, and restore packages in your IDE.
+3. Review the license-registration placeholder in `FluentMail/App.xaml.cs`; configure your license securely. No mail account, server, or calendar service is required.
+4. Choose a target and device, then build and launch from the IDE. Start in Mail, open a message, or choose Compose to try the local workflow.
 
 ## Architecture
 
@@ -104,4 +104,4 @@ These controls appear in XAML. Package references alone do not prove a displayed
 
 ## Documentation
 
-Consult [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Use project files, XAML, and view-model implementations as the final reference for sample behavior.
+Consult the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Use project files, XAML, and view-model implementations as the final reference for sample behavior.

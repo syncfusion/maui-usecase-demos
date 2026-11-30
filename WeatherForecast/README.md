@@ -4,7 +4,7 @@
 
 ## Overview
 
-Weather Forecast is an online .NET MAUI dashboard that uses Syncfusion controls to display conditions, forecasts, and charts. Open-Meteo geocoding resolves a city before requests for current, hourly, and daily forecasts; the interface shows loading, refresh, and error states.
+Use Weather Forecast to compare current conditions and short-term forecasts for a city. The .NET MAUI dashboard retrieves weather from Open-Meteo and presents it with Syncfusion controls. It is a learning sample, not a severe-weather alert or safety service.
 
 ## Features
 
@@ -16,20 +16,22 @@ Weather Forecast is an online .NET MAUI dashboard that uses Syncfusion controls 
 - Pull to refresh without a full-page overlay. Errors become view-model messages; a finally block resets the refresh indicator.
 - Use desktop pages on Windows and Mac Catalyst, mobile pages on other compiled targets. Compilation conditions, not runtime width, select the page.
 
+To try it, launch the app, search for a city or choose one of the suggestions, review the current and forecast views, then pull to refresh. The service needs internet access but no forecast API key.
+
 ## Controls Used
 
 Dashboard XAML includes these controls:
 
 | Control | Role |
 |---|---|
-| `SfAutocomplete` | City entry and seeded suggestions |
-| `SfCartesianChart` | Hourly and daily chart presentations |
-| `SfListView` | Forecast collection presentation |
-| `SfLinearProgressBar` | Temperature and metric presentation |
-| `SfPullToRefresh` | Refresh gesture and command binding |
-| `SfBadgeView` | Badge presentation |
-| `SfBusyIndicator` | Loading feedback |
-| `SfTabView`, `SfTabItem` | Mobile tabbed content |
+| `SfAutocomplete` | City input with the fifteen local suggestions |
+| `SfCartesianChart` | Hourly temperature trend and daily high/low comparison |
+| `SfListView` | Hourly forecast rows |
+| `SfLinearProgressBar` | Shows current temperature within the day's low-to-high range |
+| `SfPullToRefresh` | Re-fetches weather for the selected city |
+| `SfBadgeView` | Marks the warmest day in the forecast |
+| `SfBusyIndicator` | Shows initial and full-page loading |
+| `SfTabView`, `SfTabItem` | Separates today's and following-days content on mobile |
 
 - Chart declarations include SplineSeries, SplineAreaSeries, and ColumnSeries with category and numerical axes.
 - Native MAUI layouts, labels, and borders compose surrounding UI.
@@ -46,7 +48,7 @@ Dashboard XAML includes these controls:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -55,17 +57,17 @@ Dashboard XAML includes these controls:
 
 ### Project and configuration
 
-- Open `WeatherForecast.sln` in IDE tooling; select WeatherForecast as startup project. Allow NuGet restoration and review diagnostics.
-- Syncfusion package references use floating versions; record resolved versions when investigating dependencies.
-- Review the license placeholder in MauiProgram through approved licensing processes without committing a real key. The weather service sends no API key; no forecast credential needs configuration.
-- Choose an available target and device, build through the IDE, and launch with its debugger after resolving workload or signing issues.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare platform tools and a device, emulator, or simulator.
+2. Open `WeatherForecast.sln`, select the `WeatherForecast` app project, and restore packages in your IDE. Some Syncfusion package versions are floating.
+3. Review the license placeholder in `MauiProgram.cs`; configure licensing securely. No Open-Meteo forecast credential is needed.
+4. Select a target and launch from the IDE. Search a city, inspect the dashboard, and use pull-to-refresh to request updated data.
 
 ## Architecture
 
-1. MauiProgram configures Syncfusion Core, fonts, a typed HttpClient for WeatherService, and transient view models, pages, and AppShell. App creates a window with the injected shell; WINDOWS or MACCATALYST symbols select its desktop dashboard.
-2. Desktop and mobile pages share WeatherViewModel. Both call InitializeAsync from OnAppearing, not the view-model constructor. Initialization skips loading if data exists or another load is active.
-3. WeatherService uses a twenty-second timeout, geocodes one result, and requests seven forecast days with automatic API timezone selection. It maps JSON to WeatherResult, HourlyForecast, and DailyForecast, translating WMO codes into descriptions and icons.
-4. WeatherViewModel manually implements INotifyPropertyChanged and provides search, city-load, and refresh commands. It applies results on the main thread, replaces observable forecast collections, and exposes formatted properties. There is no database or persistent cache.
+1. `MauiProgram.cs` configures Syncfusion, fonts, the weather HTTP service, and pages. The app opens a Shell dashboard; build symbols choose the desktop page on Windows and Mac Catalyst, and the mobile page elsewhere.
+2. Both pages use `WeatherViewModel` for search, loading, errors, and refresh. The first request starts when the page appears.
+3. `WeatherService.cs` asks Open-Meteo to find one city and return current conditions plus seven forecast days. It converts the response into the app's display models.
+4. Forecasts are held in memory and replaced after a successful request. There is no database or saved forecast history.
 
 ## Project Structure
 
@@ -89,8 +91,6 @@ Dashboard XAML includes these controls:
 - Daily precipitation probability is requested but not mapped into daily presentation objects.
 - Wind is labeled m/s without an explicit API wind-unit parameter or conversion. Do not assume the displayed unit is correct.
 - Hourly filtering compares API-local timestamps with device time without explicit timezone reconciliation.
-- Runtime and deployment validation remain pending because this workspace lacks dotnet.
-
 ## Troubleshooting
 
 - **Unknown city:** check spelling or use a more distinctive name; geocoding uses only one result.
@@ -101,6 +101,7 @@ Dashboard XAML includes these controls:
 
 ## Documentation
 
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
 - [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
 - [Open-Meteo documentation](https://open-meteo.com/en/docs)
 - [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview)

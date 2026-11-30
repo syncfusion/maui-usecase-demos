@@ -41,7 +41,7 @@ The XAML uses these controls:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-## Setup
+## Quick Start and Setup
 
 ### Requirements
 
@@ -50,9 +50,10 @@ The XAML uses these controls:
 
 ### Project and configuration
 
-- Open `VisitorPass.slnx` in the IDE and select `VisitorPass` as the startup project. Allow package restoration and inspect dependency diagnostics before building. Syncfusion references use floating versions, so the resolved package set matters when investigating compatibility.
-- Review licensing configuration through your organization's approved process without committing credentials. No external API account is required.
-- Choose an available target and device, build through the IDE, resolve workload or signing errors, and launch with its debugger.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare the required platform tools and a device, emulator, or simulator.
+2. Open `VisitorPass.slnx`, select `VisitorPass`, and restore packages in your IDE. Syncfusion references use floating versions.
+3. Configure Syncfusion licensing securely; no external API account is required. Choose a target and device, then build and launch from the IDE.
+4. Try the dashboard, register a visitor, open the new pass, and use the status actions to check the visitor in or out.
 
 ## Architecture
 
@@ -83,8 +84,6 @@ The XAML uses these controls:
 - Clearance, sensor, NFC, parking, and synchronization labels do not establish hardware or external-service integration.
 - The store has RecomputeOverdue, but automatic scheduling is not established.
 - Details uses reflection to set step status, which may be sensitive to Syncfusion package changes.
-- Runtime behavior and deployment remain unvalidated because this workspace lacks dotnet.
-
 ## Troubleshooting
 
 - **Records disappeared:** restarting recreates the seed collection; changes are temporary.
@@ -96,6 +95,7 @@ The XAML uses these controls:
 
 ## Documentation
 
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
 - [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
 - [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview)
 - [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview)
