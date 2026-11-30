@@ -8,18 +8,17 @@ The animation previews the interface. It is not evidence that every declared tar
 
 ## Overview
 
-Patient Companion, titled MediFlow Patient Companion in its project configuration, demonstrates patient-facing healthcare interfaces with .NET MAUI and Syncfusion controls. Home, Visits, Health, Medications, Records, and a multi-step appointment flow use fictional patient and doctor information.
-
-The application combines reusable cards, chart surfaces, custom navigation, and locally managed appointments. It does not connect to an appointment provider or healthcare records system. Importantly, appointment records are serialized into device preferences: the sample is not entirely process-local, even though its medical content and providers are mock implementations.
+Patient Companion, titled MediFlow Patient Companion in project configuration, demonstrates patient-facing healthcare interfaces with .NET MAUI and Syncfusion controls. Explore Home, Visits, Health, Medications, Records, and multi-step appointment booking with fictional patient and doctor information.
 
 ## Features
 
-- **Home:** presents patient information, health summaries, upcoming appointment cards, quick actions, a carousel, and progress presentation.
-- **Booking:** moves through specialty, doctor selection, date/time selection, and review. The review displays doctor details, a location preview, and a fixed sample purpose of visit. Confirmation rejects a scheduled time earlier than the current time.
-- **Visits:** separates upcoming and past appointments. Upcoming visits sort chronologically; past visits sort newest first. Commands cancel appointments or reopen the booking flow for rescheduling.
-- **Medications and health:** present medication groups, status, health metrics, vital summaries, and chart data. These are demonstration values, not measurements from a connected device.
-- **Records:** presents local medical-record cards and a list. The Shell destination is labeled HELP even though its content is `RecordsPage`.
-- **Location preview:** loads packaged world-map geometry for appointment review rather than requesting a live map service.
+- Review patient information, health summaries, upcoming visits, quick actions, a carousel, and progress on Home.
+- Book through specialty, doctor, date/time, and review steps. Review includes doctor details, a location preview, and a fixed sample visit purpose.
+- Confirm an appointment; confirmation rejects a scheduled time earlier than the current time.
+- View upcoming appointments chronologically and past appointments newest first. Cancel visits or reopen booking to reschedule.
+- Inspect medication groups, status, health metrics, vitals, and charts. Values are examples, not connected-device measurements.
+- Browse local medical-record cards and a list. The Shell destination says HELP although it displays `RecordsPage`.
+- Preview appointment location using packaged world-map geometry, not a live map service.
 
 ## Controls Used
 
@@ -39,7 +38,7 @@ These controls appear in XAML or associated code-behind:
 | `SfCircularProgressBar`, `SfLinearProgressBar` | Medication and home progress |
 
 - `CircularProgressDrawable` is a custom drawing implementation, not `SfCircularChart`.
-- **Package references alone** does not prove that a particular control is rendered on a page.
+- Package references alone do not prove that a particular control is rendered on a page.
 
 ## Platforms
 
@@ -52,28 +51,33 @@ These controls appear in XAML or associated code-behind:
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- **Android** is always included; Apple targets are appended on non-Linux hosts, and Windows only on Windows hosts. Apple development still requires appropriate Mac tooling and signing configuration.
+- Android is always included; Apple targets are appended on non-Linux hosts, and Windows only on Windows hosts. Apple development still requires appropriate Mac tooling and signing configuration.
 - These declarations do not constitute a tested platform matrix.
 
 ## Setup
 
+### Requirements
+
 - Prepare an IDE that supports .NET MAUI, the .NET 10 SDK, suitable MAUI workloads, and your platform's SDK and deployment tools. Prepare a simulator, emulator, or device.
 - Check IDE support for the target framework and `.slnx` solution format without assuming a specific IDE version.
+
+### Project and configuration
+
 - Open `PatientCompanion.slnx`, select the application project, and allow NuGet restore through the IDE. The project references CommunityToolkit.Maui 15.0.1 and CommunityToolkit.Mvvm 8.4.2; Syncfusion package references use floating versions.
 - Review Syncfusion licensing before deployment. The startup file configures Syncfusion but does not contain a license-registration call. No remote medical service configuration or map API credential is required for these demonstrations.
 - Select the intended target and deployment device, build in the IDE, and address restore or workload diagnostics before launching a debug session.
+
+### Try the sample
+
 - Explore Home and the custom navigation, then book a future appointment and inspect Visits. Try rescheduling or cancelling a fictional booking.
 - Inspect Health, Medications, and Records separately; their sample values are not a shared clinical record system.
 
 ## Architecture
 
-- **`MauiProgram`** initializes the MAUI Community Toolkit, Syncfusion, and bundled fonts. Dependency injection registers singleton `MockDataService`, `AppointmentService`, and `WorldMapAssetService` instances, plus transient primary view models and pages. CommunityToolkit.Mvvm supplies observable properties and relay commands.
-
-- **`AppShell`** declares main destinations and registers the appointment route. Its code-behind hides the native tab bar because `AppPageLayout` supplies custom bottom navigation.
-- Doctor selection is an appointment view, not a separately declared Doctors page or main Shell destination.
-
-- **`AppointmentService`** maintains booking state, persists selected fields as JSON in `Preferences.Default`, and raises appointment-change notifications. Home and Visits subscribe to refresh their presentation. On initialization, defaults are added when no upcoming appointment exists.
-- `WorldMapAssetService` caches asset bytes and returns fresh readable memory streams; failed loading produces an empty location preview rather than a remote fallback.
+1. `MauiProgram` initializes the MAUI Community Toolkit, Syncfusion, and fonts. It registers singleton `MockDataService`, `AppointmentService`, and `WorldMapAssetService` instances, with transient primary view models and pages. CommunityToolkit.Mvvm provides observable properties and relay commands.
+2. `AppShell` declares main destinations and the appointment route. Code-behind hides the native tab bar; `AppPageLayout` supplies custom bottom navigation. Doctor selection is an appointment view, not a separate Doctors page or main destination.
+3. `AppointmentService` manages booking state, saves selected fields as JSON in `Preferences.Default`, and raises change notifications. Home and Visits subscribe to refresh. Initialization adds defaults when no upcoming appointment exists.
+4. `WorldMapAssetService` caches asset bytes and returns fresh readable memory streams. Loading failure leaves an empty preview, with no remote fallback.
 
 ## Project Structure
 
@@ -93,17 +97,20 @@ These controls appear in XAML or associated code-behind:
 
 ## Limitations
 
-- **Preferences persistence** is local to the application installation, not a backend, secure clinical database, or multi-device synchronization mechanism. Reinstallation or clearing application data can remove bookings.
-- Mock medical values, availability, and visit details are not authoritative. The sample provides no real provider confirmation, medical-device integration, or clinical decision support. Do not supply real patient data.
+- Reusable cards, charts, and custom navigation use mock medical data and providers. There is no appointment-provider or healthcare-records connection.
+- Appointment records persist in device preferences, so the sample is not entirely process-local. Storage belongs to the application installation, not a backend or secure clinical database.
+- There is no multi-device synchronization. Reinstallation or clearing app data can remove bookings.
+- Medical values, availability, and visit details are not authoritative. There is no real provider confirmation, medical-device integration, or clinical decision support.
+- Do not supply real patient data.
 
 ## Troubleshooting
 
-- **Bookings appear after restarting:** that is consistent with preferences persistence; it is not evidence of server synchronization.
+- **Bookings remain after restart:** device preferences retain them; this is not server synchronization.
 - **Default visits reappear:** check the initialization rule for missing upcoming appointments.
-- **Empty map:** inspect packaging of `world-map.json` and asset-loading diagnostics.
-- **Missing icons:** compare the Material Icons font filename and registered alias.
-- **Package or target errors:** review restored versions, workloads, and host tooling.
-- Evaluation warnings require appropriate Syncfusion registration.
+- **Empty map:** check `world-map.json` packaging and asset-loading diagnostics.
+- **Missing icons:** compare the Material Icons font filename with its registered alias.
+- **Package or target errors:** check restored versions, workloads, and host tooling.
+- **Evaluation warnings:** check Syncfusion license registration.
 
 ## Documentation
 
