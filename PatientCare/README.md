@@ -4,7 +4,7 @@
 
 ![Patient Care Demo](patient-care-demo.gif)
 
-The bundled animation illustrates the sample interface, not a record of validation on every declared platform.
+The animation illustrates the sample interface, not a record of validation on every declared platform.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Dashboard, Patients, Schedule, and Care Plans are Shell destinations. A splash d
 
 ## Controls Used
 
-The following names come from page XAML, not just package references:
+These names come from page XAML, not just package references:
 
 | Control | Demonstrated role |
 |---|---|
@@ -38,7 +38,9 @@ The following names come from page XAML, not just package references:
 | `SfChip`, `SfChipGroup`, `SfSegmentedControl` | Filters and schedule choices |
 | `SfButton` | Page actions |
 
-The care-plan XAML references `SfKanban`, but the project has no explicit `Syncfusion.Maui.Kanban` package reference. Treat dependency resolution as a build check, not as proven compatibility. This documentation update does not repair project dependencies.
+- The care-plan XAML references `SfKanban`, but the project has no explicit `Syncfusion.Maui.Kanban` package reference.
+- Treat dependency resolution as a build check, not as proven compatibility.
+- **This documentation update** does not repair project dependencies.
 
 ## Platforms
 
@@ -51,21 +53,25 @@ The care-plan XAML references `SfKanban`, but the project has no explicit `Syncf
 | Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
 | Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-Android is unconditional. iOS and Mac Catalyst are appended on non-Linux hosts; Windows is appended only on Windows. These conditions describe project evaluation, not permission to build Apple applications without Apple's tooling. Apple targets require an appropriate Mac toolchain and deployment configuration.
+- **Android** is unconditional. iOS and Mac Catalyst are appended on non-Linux hosts; Windows is appended only on Windows. These conditions describe project evaluation, not permission to build Apple applications without Apple's tooling.
+- **Apple targets** require an appropriate Mac toolchain and deployment configuration.
 
 ## Setup
 
-1. Use an IDE with .NET MAUI support, the .NET 10 SDK, and workloads appropriate to the selected target. Install the corresponding platform SDKs and prepare an emulator, simulator, or device. Confirm IDE compatibility with this project's framework and solution format rather than assuming a particular IDE release.
-2. Open `PatientCare.slnx` and select the `PatientCare` application project. Allow the IDE to restore NuGet dependencies. Syncfusion package versions are floating, so inspect restore results when diagnosing compatibility differences.
-3. Review licensing configuration before building. `MauiProgram.cs` initializes Syncfusion but does not register a license. No clinical backend endpoint or service credential is needed for the seeded demonstration.
-4. Choose an available target and deployment device in the IDE, build the application, and resolve workload or package errors before starting a debug session.
-5. After launch, explore the dashboard, search and filter patients, open a profile, inspect Schedule, and select a patient in Care Plans. Compare desktop navigation with phone presentation where suitable devices are available.
+- Use an IDE with .NET MAUI support, the .NET 10 SDK, and workloads appropriate to your target. Install the platform SDKs and prepare an emulator, simulator, or device.
+- Confirm IDE compatibility with this project's framework and solution format without assuming an IDE release.
+- Open `PatientCare.slnx` and select the `PatientCare` application project. Restore NuGet dependencies through the IDE. Syncfusion package versions are floating, so inspect restore results when diagnosing compatibility differences.
+- Review licensing configuration before building. `MauiProgram.cs` initializes Syncfusion but does not register a license. No clinical backend endpoint or service credential is needed for the seeded demonstration.
+- Choose an available target and deployment device in the IDE, build the application, and resolve workload or package errors before starting a debug session.
+- After launch, explore the dashboard, search and filter patients, open a profile, inspect Schedule, and select a patient in Care Plans. Compare desktop navigation with phone presentation where suitable devices are available.
 
 ## Architecture
 
-`MauiProgram.CreateMauiApp` configures Syncfusion, fonts, and singleton dashboard, notification, patient, schedule, and care-plan services. Pages receive services and establish page-specific view models; for example, `CarePlansPage` constructs its view model from injected services. Do not assume that every view model is registered independently in dependency injection.
+- `MauiProgram.CreateMauiApp` configures Syncfusion, fonts, and singleton dashboard, notification, patient, schedule, and care-plan services. Pages receive services and establish page-specific view models; for example, `CarePlansPage` constructs its view model from injected services.
+- Do not assume that every view model is registered independently in dependency injection.
 
-View models expose observable state using property-change notifications. `PatientsViewModel` updates patient appointment dates from schedule data before applying search and filters. `CarePlanDataService` derives stages and task summaries locally. Shell owns destinations, while reusable navigation views and page code-behind handle presentation interactions. Service lifetime shares sample state within the process; it does not create durable storage.
+- View models expose observable state using property-change notifications. `PatientsViewModel` updates patient appointment dates from schedule data before applying search and filters. `CarePlanDataService` derives stages and task summaries locally.
+- Shell owns destinations, while reusable navigation views and page code-behind handle presentation interactions. Service lifetime shares sample state within the process; it does not create durable storage.
 
 ## Project Structure
 
@@ -80,16 +86,23 @@ View models expose observable state using property-change notifications. `Patien
 
 ## Licensing
 
-Syncfusion components require appropriate licensing under Syncfusion's terms, including any applicable trial or community eligibility. Follow the registration guidance below and keep real keys outside committed documentation. Component licensing does not establish a separate license grant for all repository content; review applicable repository terms before redistribution.
+- **Syncfusion components** require appropriate licensing under Syncfusion's terms, including any applicable trial or community eligibility. Follow the registration guidance below and keep real keys outside committed documentation.
+- Component licensing does not prove a separate license grant for all repository content; review applicable repository terms before redistribution.
 
 ## Limitations
 
-The data is fictional and process-local. There is no durable clinical database, authenticated care-team workflow, EHR integration, push delivery, or AI inference. Do not enter real patient information or use the sample for clinical decisions. Declared targets and visible controls are source evidence, not successful deployment results.
+- **The data** is fictional and process-local. There is no durable clinical database, authenticated care-team workflow, EHR integration, push delivery, or AI inference. Do not enter real patient information or use the sample for clinical decisions.
+- Declared targets and visible controls are source evidence, not successful deployment results.
 
 ## Troubleshooting
 
-For an empty patient result, clear search and return to All Patients before investigating data loading. For reset state, remember that local providers are not persistence services. For missing icons, inspect bundled Material Icons font packaging and registration. For XAML type errors, compare the named control with restored packages, especially Kanban. For evaluation warnings, check license registration and package compatibility. Target errors require matching workloads and host tooling.
+- **Empty patient result:** clear search and return to All Patients before investigating data loading.
+- **Reset state:** remember that local providers are not persistence services.
+- **Missing icons:** inspect bundled Material Icons font packaging and registration.
+- **XAML type errors:** compare the named control with restored packages, especially Kanban.
+- **Evaluation warnings:** check license registration and package compatibility.
+- Target errors require matching workloads and host tooling.
 
 ## Documentation
 
-Consult [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). This README reflects static source inspection only. Restore, build, device interaction, and runtime layout validation remain pending; `dotnet` is unavailable in the audit environment.
+Consult [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). This README reflects static inspection only. Restore, build, device interaction, and runtime layout validation remain pending; `dotnet` is unavailable in the audit environment.
