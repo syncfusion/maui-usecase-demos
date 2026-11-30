@@ -1,237 +1,91 @@
-# Diagram Builder: .NET MAUI Use Case Sample
+# Diagram Builder: Visual Diagram Editing with .NET MAUI
+
+## Demo GIF
 
 ![Diagram Builder Demo](Diagram-Builder-sample-demo.gif)
 
-A diagram-design application built with [Syncfusion .NET MAUI controls](https://help.syncfusion.com/maui/overview) for creating flow charts, mind maps, and organization charts, editing diagram elements, and saving or exporting diagrams locally.
-
----
+The bundled recording illustrates the diagram workspace. It is an example of the interface, not confirmation that every operation works on every target.
 
 ## Overview
 
-Diagram Builder demonstrates a responsive diagram-editing workspace using Syncfusion `SfDiagram` and related controls. It includes a template picker, stencil palette, canvas, toolbar, menu commands, property editor, zoom controls, local file operations, export, and print workflows.
+Diagram Builder is a .NET MAUI sample for creating flow charts, mind maps, and organization charts with Syncfusion controls. It combines a template chooser with a canvas, stencil, toolbar, menus, property panel, and zoom controls.
 
-The sample starts from bundled templates or blank diagrams. It uses local JSON templates and local file storage; it does not require a backend or external data service.
+Documents use the sample's own JSON model. Templates come from packaged assets, and document operations use local files. There is no backend account, remote diagram repository, or collaboration service to configure. This makes the sample useful for studying how an editing surface connects to application state without introducing server infrastructure.
 
----
+## Features
 
-## Key Features
+- Create a blank diagram in one of three categories, or choose a credit-card processing, product-planning, or company-hierarchy template.
+- Load packaged JSON templates, with built-in C# templates as a fallback when loading fails.
+- Add shapes and connectors through the stencil and edit selected elements through property editors.
+- Access selection, arrangement, grouping, copy, paste, undo, redo, and zoom operations through the workspace commands.
+- Open compatible JSON documents, save the current document, or save a separate copy. New document paths receive numbered names when a filename already exists.
+- Request PNG, JPEG, PDF, or SVG export and configure print options. These are implemented workflows, not verified cross-platform output guarantees.
+- Adapt the workspace panels to narrower application widths.
 
-### Diagram Creation
+## Controls Used
 
-- Create blank Flow Chart, Mind Map, or Organization Chart diagrams.
-- Start from a credit-card processing flow, product planning mind map, or company hierarchy template.
-- The template service loads packaged JSON templates and falls back to built-in C# seed templates if a JSON asset cannot be loaded.
+The controls appear in XAML and dynamically constructed C# interfaces; package references alone are not treated as proof of use.
 
-### Diagram Editing
+- `SfDiagram` and `SymbolPalette`: editing canvas and shape stencil in `DiagramWorkspaceControl`.
+- `SfButton` and `SfPopup`: commands, category selection, and flyouts/dialogs. Standard MAUI layouts display template choices.
+- `SfComboBox`, `SfNumericEntry`, and `SfColorPicker`: options, numeric properties, and colors.
+- `SfExpander`, `SfSegmentedControl`, and `SfSwitch`: property sections, discrete choices, and toggles built by `PropertyPanelControl`.
 
-- Add nodes and connectors from the stencil.
-- Edit selected node and connector properties.
-- Use toolbar, menu, arrangement, selection, zoom, alignment, grouping, copy, paste, undo, and redo commands.
-- Switch between the workspace, stencil, toolbar, and property panel surfaces.
-- Use a compact layout when the application window is narrow.
+Standard MAUI layout elements organize these controls. CommunityToolkit.Mvvm supports observable state and commands; it is not a visual control library.
 
-### File Operations
+## Platforms
 
-- Open local `.json` diagram documents.
-- Save to the current document path or use Save As.
-- Reject JSON files that do not contain the expected diagram document structure.
-- Generate unique file names when a requested diagram name already exists.
-- Export diagram content or page-region settings to PNG, JPEG, PDF, or SVG.
-- Print diagram content or page-region settings with supported paper sizes and orientations.
+The project declares `net10.0-android` unconditionally. It adds `net10.0-ios` and `net10.0-maccatalyst` when the build host is not Linux, and `net10.0-windows10.0.19041.0` only on Windows.
 
-### Responsive Workspace
+Declared minimum OS versions are Android API 21, iOS 15.0, Mac Catalyst 17.0, and Windows 10.0.17763.0. These are project settings, not evidence of device testing. Apple targets still require the appropriate Apple tooling and signing arrangements; the non-Linux condition does not establish that any non-Linux host can build them independently. Windows keyboard integration has a platform-specific implementation.
 
-- The designer exposes menu, toolbar, stencil, canvas, zoom, and property panels.
-- The layout adapts to wider and narrower application widths.
+## Setup
 
----
+Use the .NET 10 SDK, the MAUI workloads needed for your chosen target, and an IDE whose installed MAUI tooling supports that SDK and target. Prepare the corresponding platform SDK and a suitable device, emulator, simulator, or desktop target. Confirm Apple tooling and signing requirements before selecting an Apple target.
 
-## Syncfusion Controls Used
+Open `DiagramBuilder/DiagramBuilder.slnx` relative to this README's directory. The application project is `DiagramBuilder/DiagramBuilder/DiagramBuilder.csproj` from the same directory. Let the IDE restore NuGet dependencies, and review restore errors before building. Several package references use wildcard versions, so the versions resolved by your package source matter.
 
-| Control | Purpose |
-|---|---|
-| `SfDiagram` | Diagram canvas, nodes, connectors, selection, and editing |
-| `SymbolPalette` | Shape and connector stencil |
-| `SfPopup` | Menus and Save, Export, and Print dialogs |
-| `SfButton` | Toolbar and menu actions |
-| `SfSwitch` | Toolbar and panel toggle options |
-| `SfListView` | Diagram-category and template selection |
-| `SfComboBox` | Property and dialog option selection |
-| `SfNumericEntry` | Numeric property editing |
-| `SfColorPicker` | Node and connector color selection |
-| `SfExpander` | Property-panel sections |
-| `SfSlider` | Continuous property values |
-
-### Additional Technologies
-
-- CommunityToolkit.Mvvm
-- Dependency Injection
-- MVVM architecture pattern
-- JSON serialization
-- Local file picker and app-package file access
-- `PdfExportWriter` for PDF export content
-
----
-
-## Supported Platforms
-
-| Platform | Target Framework |
-|---|---|
-| Android | `net10.0-android` |
-| iOS | `net10.0-ios` |
-| macOS (Mac Catalyst) | `net10.0-maccatalyst` |
-| Windows | `net10.0-windows10.0.19041.0` |
-
-> iOS and Mac Catalyst targets require a compatible non-Linux host. The Windows target is available on Windows hosts.
-
----
-
-## Prerequisites
-
-- .NET 10 SDK or later
-- .NET MAUI workloads
-- Visual Studio 2022 (17.14+), Visual Studio Code with the .NET MAUI extension, or JetBrains Rider
-- A platform emulator, simulator, or physical device
-- A valid Syncfusion license for production use
-
----
-
-## Getting Started
-
-### Open the Solution
-
-```text
-DiagramBuilder/DiagramBuilder.slnx
-```
-
-### Restore Packages
-
-```bash
-dotnet restore DiagramBuilder/DiagramBuilder/DiagramBuilder/DiagramBuilder.csproj
-```
-
-### Build and Run
-
-Select a supported target and run the `DiagramBuilder` project.
-
-Example for Windows:
-
-```bash
-dotnet build DiagramBuilder/DiagramBuilder/DiagramBuilder/DiagramBuilder.csproj -f net10.0-windows10.0.19041.0
-```
-
-Example for Android:
-
-```bash
-dotnet build DiagramBuilder/DiagramBuilder/DiagramBuilder/DiagramBuilder.csproj -f net10.0-android
-```
-
----
+No service endpoint configuration is needed. Review the licensing section and the packaged templates before building. Conceptually, select the application project and available target in the IDE, build, then use its launch/debug action. For basic use, choose a template, select an element, inspect its properties, and use Save to retain an editable document. Export creates an output artifact rather than replacing the JSON document. Builds and runtime behavior have not been validated here because the .NET SDK is absent.
 
 ## Architecture
 
-### Core Layers
+The sample separates views, view models, models, and services. `MauiProgram` registers singleton document, template, file, selection, page-settings, property, and dialog services alongside the main view models. Pages and dialog views are registered as transient objects.
 
-- **Views** (`Views/`) - `CreateDiagramPage` and `DiagramDesignerPage`.
-- **Controls** (`Controls/`) - diagram workspace, menu bar, toolbar, property panel, zoom indicator, color picker, and supporting controls.
-- **ViewModels** (`ViewModels/`) - template creation and document, menu, toolbar, stencil, property, zoom, arrangement, export, and print state.
-- **Models** (`Models/`) - diagram documents, items, connectors, templates, export artifacts, print settings, stencil groups, and property models.
-- **Services** (`Services/`) - template loading, file operations, diagram mapping, document state, selection, properties, page settings, dialogs, and PDF export.
-- **Behaviors** (`Behaviors/`) - keyboard and diagram surface interaction behavior.
-- **Templates** (`Templates/`) - property editor and template-card templates.
-- **Resources** (`Resources/`) - styles and bundled assets.
-
-### Runtime Flow
-
-1. `MauiProgram.CreateMauiApp()` registers diagram, template, file, selection, property, page-settings, and dialog services.
-2. `TemplateService.PreloadAsync()` loads bundled JSON templates or built-in fallback templates.
-3. `CreateDiagramViewModel` presents blank and predefined templates and creates the initial diagram document.
-4. `DiagramDesignerViewModel` coordinates document commands and the child view models for menu, toolbar, stencil, properties, zoom, arrangement, export, and print.
-5. `DiagramModelAdapter` maps sample document models to Syncfusion diagram models and maps changes back to the sample document.
-6. `DiagramFileService` validates, opens, saves, and exports local JSON and output files.
-
----
+`CreateDiagramViewModel` handles the initial choice; `DiagramDesignerViewModel` coordinates editing and its child view models. `DiagramModelAdapter` translates between sample document types and Syncfusion diagram elements. Surface behavior bridges commands to the diagram control, while `DiagramFileService` validates JSON and writes local files. This separation helps distinguish application document state from control-specific drawing objects.
 
 ## Project Structure
 
-```text
-DiagramBuilder/
-├── DiagramBuilder.slnx
-└── DiagramBuilder/
-    └── DiagramBuilder/
-        ├── Views/
-        ├── Controls/
-        ├── ViewModels/
-        ├── Models/
-        ├── Services/
-        ├── Behaviors/
-        ├── Templates/
-        ├── Resources/
-        └── Platforms/
-```
+Paths below are relative to the application project directory:
 
----
+- `Views/`: creation and designer pages, plus Save, Export, and Print dialogs.
+- `Controls/`: workspace, toolbar, menus, property panel, and zoom indicator.
+- `ViewModels/` and `Models/`: presentation state and document/settings types.
+- `Services/`: document coordination, template loading, file handling, mapping, and PDF writing.
+- `Behaviors/`, `Converters/`, and `Templates/`: interaction adapters and reusable editor presentation.
+- `Resources/Raw/Templates/`: the three bundled JSON templates.
+- `Platforms/`: platform entry points and Windows keyboard integration.
 
-## Configuration
+## Licensing
 
-No API keys or backend configuration are required.
-
-- Set `SYNCFUSION_LICENSE_KEY` to a valid license key before launching the app for licensed use.
-- The sample skips license registration when the environment variable is unset or contains the placeholder value `SYNCFUSION_LICENSE_KEY`.
-- Template JSON assets are loaded from the app package.
-- Diagram and export files are written to local storage.
-
----
-
-## Syncfusion Licensing
-
-```bash
-set SYNCFUSION_LICENSE_KEY=YOUR_LICENSE_KEY
-```
-
-Do not commit a real license key to source control. For additional information, refer to the [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key).
-
----
+Syncfusion components require an appropriate license under Syncfusion's terms, including evaluation or Community License eligibility where applicable. Startup reads `SYNCFUSION_LICENSE_KEY` from the application environment and registers a nonempty value unless it equals the placeholder variable name. Configure this privately through your development environment; do not commit a key. An unset value skips registration, not licensing obligations. Consult the official registration guidance below.
 
 ## Limitations
 
-- Open accepts only `.json` files in the implemented diagram document format.
-- Save and export operations use local storage only.
-- Windows saves to the user's Downloads folder; other platforms use an app-data Downloads folder.
-- Diagram changes are not persisted until the user saves or exports a file.
-- External diagram collaboration and cloud storage are not implemented.
+Only the implemented JSON document structure is accepted for opening. Files must contain Items and Connectors arrays and a valid Category; element enum values are also checked. Saving is explicit, with no cloud synchronization or collaborative editing.
 
----
+Windows output uses the user's Downloads directory when available; otherwise output uses an app-data Downloads directory. Other targets use that app-data location. Print availability and export rendering need target-device validation rather than being inferred from the target frameworks.
 
 ## Troubleshooting
 
-### A JSON File Cannot Be Opened
+- **JSON rejected:** use a document saved by this sample, not an unrelated JSON file or exported image.
+- **Template asset missing:** inspect asset packaging; fallback templates can conceal a loading problem.
+- **Output not found:** check the platform-dependent destination described above and file-access errors.
+- **Evaluation notice:** check environment visibility to the application and license/package compatibility.
+- **Restore or target errors:** inspect the IDE diagnostics, installed workloads, and resolved package versions. A declared target does not install its tooling.
 
-The file must use the `DiagramDocument` structure and contain valid `Items`, `Connectors`, and `Category` values.
+## Documentation
 
-### A Template Is Missing
-
-`TemplateService` uses built-in C# fallback templates if packaged JSON assets cannot be loaded.
-
-### Syncfusion Evaluation Warning
-
-Set `SYNCFUSION_LICENSE_KEY` before starting the app or register a valid license key through the documented licensing setup.
-
-### Target Platform Build Errors
-
-Install the .NET MAUI workload and the platform-specific workload for the selected target.
-
----
-
-## Related Documentation
-
-- [.NET MAUI Documentation](https://learn.microsoft.com/dotnet/maui/)
-- [.NET MAUI MVVM Guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
-- [Syncfusion .NET MAUI Diagram](https://help.syncfusion.com/maui/diagram/overview)
-- [Syncfusion MAUI Licensing](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key)
-
----
-
-## License
-
-This sample is provided for demonstration and learning purposes. Syncfusion controls used in this sample require a valid Syncfusion license for production use.
+- [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
+- [MAUI MVVM guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
+- [Syncfusion Diagram overview](https://help.syncfusion.com/maui/diagram/overview)
+- [Syncfusion MAUI license registration](https://help.syncfusion.com/maui/licensing/overview)

@@ -1,296 +1,90 @@
 # Fluent Mail: .NET MAUI Use Case Sample
 
+## Demo GIF
+
 ![Fluent Mail Demo](OutlookSampleDemo.gif)
 
-An Outlook-style mail workspace built with [Syncfusion .NET MAUI controls](https://help.syncfusion.com/maui/overview), demonstrating adaptive inbox management, message search and filtering, mail composition, calendar scheduling, and mobile mail workflows using local mock data.
-
----
+The bundled animation illustrates the interface, not platform validation.
 
 ## Overview
 
-Fluent Mail is a responsive mail productivity sample built with .NET MAUI and Syncfusion controls. It uses a shared MVVM implementation to provide different desktop and phone experiences from the same local mailbox and calendar state.
+Fluent Mail is an Outlook-style productivity interface built with .NET MAUI, Syncfusion controls, and CommunityToolkit.Mvvm. It demonstrates mailbox navigation, message operations, composition, search, and calendar entries using local mock collections. Desktop/tablet and phone presentations share application state while offering different layouts and interaction patterns.
 
-The sample demonstrates:
+The sample is not an email client connected to a provider. There is no account authentication, server synchronization, or message transmission. Sending creates an in-memory Sent Items record and a confirmation alert. The project is useful for studying adaptive mail workflows and MVVM coordination without configuring an email service or supplying account credentials.
 
-- Desktop and phone mailbox layouts.
-- Folder navigation and in-memory folder counts.
-- Message search, filters, read and flagged states, archive, and delete actions.
-- Desktop rich-text composition and phone plain-text composition.
-- Desktop and phone calendar experiences.
-- Mobile search, top-contact search, recent searches, swipe actions, and message readers.
+## Features
 
-All mail, account, contact, attachment, and calendar data is local mock data. The sample does not connect to an email provider or transmit real email.
+- Desktop/tablet layouts combine folder navigation, message lists, reading or composition surfaces, and a calendar flyout.
+- Phone layouts provide focused/other mail views, grouped messages, folder selection, custom bottom navigation, and full-screen reading/composition.
+- Mail actions include read-state changes, flagging, archiving, and deletion. Phone swipe events forward right-swipe deletion and left-swipe archiving to view-model commands.
+- Desktop search and filters operate on the selected folder; mobile search provides broader mailbox search with filters, top contacts, and recent searches.
+- Recipient suggestions support composition on both layouts. Desktop composition binds a rich-text editor, while phones use a standard MAUI `Editor`.
+- Calendar interfaces display selected-date agendas and markers. Calendar commands add events or reminders and delete entries from local shared state.
 
----
+Composition requires a resolvable To recipient. Selected contacts or a valid typed address satisfy that requirement; arbitrary text is not equivalent to an accepted recipient. Calendar entry creation similarly requires a nonblank title.
 
-## Key Features
+## Controls Used
 
-### Adaptive Mail Experience
+These controls appear in XAML. Package references alone are not treated as evidence of a displayed control.
 
-- Desktop and tablet layouts provide folder navigation, a message list, a reading pane or composer, and a desktop calendar flyout.
-- Phone layouts provide a focused/other inbox switcher, grouped mail items, a folder popup, bottom tab navigation, and full-screen message and composer views.
-- The interface switches between layouts using `DeviceInfo.Idiom`.
-
-### Folder and Message Management
-
-- Mock folders are grouped under `Favorites` and `Kerry Best`.
-- Inbox, Sent Items, Drafts, Archive, Deleted Items, and additional mock folders are created by `MockData.CreateMailbox()`.
-- Opening a message marks it as read and refreshes unread folder counts.
-- Desktop messages can be marked read or unread, flagged or unflagged, archived, or deleted.
-- Phone mail items support swipe-right delete and swipe-left archive actions.
-
-### Mobile Inbox
-
-- Inbox messages are divided into `Focused` and `Other` collections.
-- The focused view contains messages in the Inbox folder.
-- The other view contains messages from Inbox folder categories such as Personnel, Sales Reports, Clutter, and Marketing Reports.
-- Users can sort mobile messages by unread first or newest first.
-- The mobile mail tab badge shows the total unread count.
-
-### Search and Filtering
-
-- Desktop search filters the currently selected folder by sender, subject, and preview text.
-- Desktop folder filters provide All, Unread, and Flagged views.
-- Mobile search spans the Inbox, Sent Items, and Archive collections.
-- Mobile filters support text search, unread, flagged, to-me, and attachments.
-- The mobile search page includes top contacts, recent searches, and a full-screen result reader.
-
-### Compose Mail
-
-- The desktop compose view uses `SfAutocomplete` for To and Cc recipients and `SfRichTextEditor` for rich-text content.
-- The phone compose view uses `SfAutocomplete` for recipients and a plain `Editor`.
-- Sending validates that at least one recipient or typed email address is present.
-- A sent message is inserted at the top of `SentItems` and the composer resets.
-- The Send action displays a demo confirmation and does not call an email service.
-
-### Calendar Management
-
-- Desktop users open a `SfCalendar` flyout from the mailbox header.
-- The flyout shows a month calendar, agenda entries for the selected date, and add/delete actions.
-- Phone users navigate to a dedicated Calendar page with Agenda, Day, and Month modes.
-- The calendar view supports selected dates, day badges, event and reminder entries, locations, and marker icons.
-- Adding an entry requires a title and uses the selected date plus the selected time.
-
----
-
-## Syncfusion Controls Used
-
-| Control | Purpose |
+| Control | Sample responsibility |
 |---|---|
-| `SfListView` | Desktop folder/message lists, mobile grouped mail, and calendar agenda lists |
-| `SfCalendar` | Desktop calendar flyout and mobile calendar views |
-| `SfPopup` | Mobile folder-selection popup |
-| `SfAutocomplete` | Desktop and phone recipient selection |
-| `SfRichTextEditor` | Desktop rich-text composition |
-| `SfComboBox` | Desktop folder filtering and phone mailbox sorting |
-| `SfButton` | New mail, send, discard, and calendar actions |
+| `SfListView` | Folder/message collections and calendar flyout agenda |
+| `SfCalendar` | Calendar page and desktop calendar flyout |
+| `SfPopup` | Phone folder selector in the mobile header |
+| `SfAutocomplete` | To and Cc contact suggestions |
+| `SfRichTextEditor` | Desktop/tablet message composition |
+| `SfComboBox` | Workspace filtering and sorting selections |
+| `SfButton` | Workspace composition and mail actions |
 
-### Additional Technologies
+Native MAUI layout elements, input controls, and reusable application views complement these components. For example, a custom mobile tab bar provides navigation rather than the built-in Shell tab bar. Although the project references TreeView, that reference is not proof of an instantiated tree in these mail surfaces.
 
-- .NET MAUI Shell
-- CommunityToolkit.Mvvm
-- Dependency Injection
-- MVVM architecture pattern
-- `SfListView` DataSource grouping
+## Platforms
 
----
+`FluentMail.csproj` declares `net10.0-android`, adds `net10.0-windows10.0.19041.0` on Windows hosts, and adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts. This describes project configuration, not verified runtime support.
 
-## Supported Platforms
+Minimum versions in the project are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. Apple targets need the appropriate Mac build environment and Apple tools; Windows targets need Windows tooling. Layout choice is based on device idiom, not simply the operating-system target: non-phone devices use desktop/tablet behavior.
 
-| Platform | Target Framework |
-|---|---|
-| Android | `net10.0-android` |
-| iOS | `net10.0-ios` |
-| macOS (Mac Catalyst) | `net10.0-maccatalyst` |
-| Windows | `net10.0-windows10.0.19041.0` |
+## Setup
 
-> iOS and Mac Catalyst targets require a compatible non-Linux host. The Windows target is available on Windows hosts.
-
----
-
-## Prerequisites
-
-- .NET 10 SDK or later
-- .NET MAUI workloads
-- Visual Studio 2022 (17.14+), Visual Studio Code with the .NET MAUI extension, or JetBrains Rider
-- A platform emulator, simulator, or physical device
-- Syncfusion .NET MAUI NuGet packages restored from NuGet
-
-Verify the SDK and workloads:
-
-```bash
-dotnet --version
-dotnet workload list
-```
-
----
-
-## Getting Started
-
-### Open the Solution
-
-Open the following solution from the repository root:
-
-```text
-OutlookMail/FluentMail.sln
-```
-
-### Restore Packages
-
-```bash
-dotnet restore OutlookMail/FluentMail/FluentMail.csproj
-```
-
-### Build and Run
-
-Select Android, iOS, Mac Catalyst, or Windows as the target and run the `FluentMail` project.
-
-Example for Android:
-
-```bash
-dotnet build OutlookMail/FluentMail/FluentMail.csproj -f net10.0-android
-```
-
-The Android build uses the `net10.0-android` target framework.
-
----
+1. Prepare the .NET 10 SDK, matching .NET MAUI workloads, and an IDE supporting the project's target frameworks. Install the chosen platform's SDKs, deployment tools, emulator or simulator support, and signing prerequisites.
+2. Open `FluentMail.sln` in this directory and select the `FluentMail` application project. Allow the IDE to restore NuGet dependencies, including its configured MAUI and Syncfusion packages, and inspect any restore diagnostics.
+3. Review the license registration placeholder in `FluentMail/App.xaml.cs` and arrange valid registration securely for your environment. Do not commit a real key. No mail-server address, account password, or external calendar configuration is required for the supplied mock workflow.
+4. Choose the target framework and deployment device in the IDE. Build the project, resolve platform/package errors, and launch it with the IDE run action.
+5. Select a folder, open a message, try filters or search, and compose to a suggested contact. Inspect Sent Items after the local Send action. Open the calendar, select a date, and add a titled entry to explore in-memory scheduling.
 
 ## Architecture
 
-The application uses MVVM and three `.NET MAUI Shell` routes.
+`MauiProgram.cs` configures Syncfusion core/toolkit hosting, fonts, and custom entry handler mappings. Dependency injection registers the mock mailbox, alert service, and compose view model as singletons. Workspace, search, and calendar view models and pages are transient.
 
-### Core Layers
+`Mailbox` supplies shared observable collections, with count refreshes after message operations. Workspace view models build the collections used by desktop and phone layouts. Thin code-behind handlers bridge list gestures to commands and manage recipient dropdown behavior. `MailWorkspacePage.xaml.cs` binds the rich-text editor only outside the Phone idiom.
 
-- **Views** (`Views/`) - `MailWorkspacePage`, `SearchPage`, and `CalendarPage`, plus reusable controls in `Views/Controls/`.
-- **ViewModels** (`ViewModels/`) - `MailWorkspaceViewModel`, `ComposeViewModel`, `SearchViewModel`, and `CalendarViewModel`.
-- **Models** (`Models/`) - mail, folder, contact, account, agenda, calendar, top-contact, and file-item types.
-- **Data** (`Data/`) - `Mailbox`, `MockData`, and `CalendarData` contain the local mock collections.
-- **Services** (`Services/`) - `IAlertService` and `AlertService` display compose confirmation messages.
-- **Converters** (`Converters/`) - UI converters for initials, Boolean negation, date-group titles, and group ordering.
-
-### Runtime Flow
-
-1. `MauiProgram.CreateMauiApp()` registers Syncfusion controls, fonts, the mailbox, alert service, view models, and pages with dependency injection.
-2. `MockData.CreateMailbox()` creates folders, mock inbox and sent mail, drafts, archive and deleted items, and contacts.
-3. `Mailbox` holds the shared `ObservableCollection` instances and recalculates folder counts through `RefreshCounts()`.
-4. `MailWorkspaceViewModel` builds desktop message collections and phone focused/other collections from `Mailbox`.
-5. Desktop and phone UI actions add, remove, move, read, flag, and sort messages by updating those shared collections.
-6. `ComposeViewModel` adds sent messages to `Mailbox.SentItems` and resets the compose fields.
-7. `CalendarViewModel` reads and updates `CalendarData.Entries`, then refreshes agenda groups and calendar markers.
-
-### Navigation
-
-The application uses three primary Shell routes:
-
-- `MailPage`
-- `SearchPage`
-- `CalendarPage`
-
-The Shell tab bar is disabled; the phone experience provides its own `MobileTabBar` control.
-
----
+`ComposeViewModel` resolves recipients, flattens editor content to plain text for the local record, inserts a message into Sent Items, refreshes counts, resets fields, and requests an alert. Its HTML stripping is a demonstration conversion, not a production sanitizer. `CalendarViewModel` operates on shared `CalendarData.Entries`, refreshing agenda groups and markers after local changes. Shell provides MailPage, SearchPage, and CalendarPage routes while the custom phone tab bar supplies visible navigation.
 
 ## Project Structure
 
-```text
-OutlookMail/
-├── FluentMail/
-│   ├── Views/
-│   │   └── Controls/
-│   ├── ViewModels/
-│   ├── Models/
-│   ├── Data/
-│   ├── Services/
-│   ├── Converters/
-│   ├── Resources/
-│   └── Platforms/
-├── FluentMail.sln
-└── OutlookSampleDemo.gif
-```
+- `FluentMail.sln`: solution entry point.
+- `OutlookSampleDemo.gif`: bundled demonstration media.
+- `FluentMail/Views/`: workspace, search, and calendar pages.
+- `FluentMail/Views/Controls/`: reusable mail, mobile navigation, header, and calendar surfaces.
+- `FluentMail/ViewModels/`: workspace, composition, search, and calendar state/commands.
+- `FluentMail/Models/`: mail, contact, folder, account, and calendar presentation types.
+- `FluentMail/Data/`: mock mailbox content and calendar collections.
+- `FluentMail/Services/`: alert abstraction and implementation.
+- `FluentMail/Converters/`, `Resources/`, and `Platforms/`: binding helpers, assets/styles, and platform startup files.
 
----
+## Licensing
 
-## Configuration
-
-No API keys or external service configuration are required.
-
-- All mailbox, contact, calendar, and search data is mock data.
-- Mailbox and calendar changes remain in memory for the lifetime of the application process.
-- Desktop/tablet and phone layouts are selected using MAUI device idiom.
-- Sending mail only creates a local Sent Items entry and shows an alert.
-
----
-
-## Syncfusion Licensing
-
-Syncfusion controls run in evaluation mode unless a valid license key is registered.
-
-1. Obtain a license key from the [Syncfusion License Portal](https://www.syncfusion.com/account/license).
-2. Replace `"YOUR_LICENSE_KEY"` in the `App` constructor in `App.xaml.cs`:
-
-   ```csharp
-   Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("YOUR_LICENSE_KEY");
-   ```
-
-For additional information, refer to the [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key).
-
-> Do not commit license keys to source control.
-
----
+Syncfusion components require appropriate licensing under vendor terms. The existing App constructor contains placeholder registration rather than a usable license. Follow the vendor's registration guidance and keep actual license material out of committed files. This README does not assign a separate license to sample code or images; review the applicable repository and asset terms independently.
 
 ## Limitations
 
-- Mailbox and calendar data are not persisted.
-- Application changes are recreated from mock data after a restart.
-- Compose actions do not transmit email.
-- Search state and recent searches are not persisted.
-- The sample does not implement authentication, account synchronization, or external attachments.
-- Rich-text composition is available in desktop/tablet layouts; phone composition uses `Editor`.
-- Attachment names and file items are simulated data and are not backed by external file storage.
-
----
+Mailbox, calendar, and recent-search state are not durable. Restarting recreates mock content. Attachment names and file items do not establish external file storage integration. Sending never transmits email, and rich-text composition is not provided on phones. Floating Syncfusion package versions can change restore results; the project separately specifies Microsoft.Maui.Controls 10.0.110 and CommunityToolkit.Mvvm 8.4.0.
 
 ## Troubleshooting
 
-### Build Errors
+For build failures, review IDE restore diagnostics, .NET 10 workload installation, and platform SDK availability. For evaluation warnings, inspect startup registration. A missing phone rich-text toolbar is intentional. Disabled Send can indicate no selected contact or valid typed To address. Data disappearing after restart is expected. Unexpected unread counts warrant checking mailbox count refreshes and workspace collection rebuilding. Repeated recipient dropdown closing is managed by delayed code-behind cleanup when composition state changes.
 
-Verify the SDK and installed workloads:
+## Documentation
 
-```bash
-dotnet --version
-dotnet workload list
-```
-
-Install the .NET MAUI workload and the workload for the selected platform.
-
-### Syncfusion Evaluation Warning
-
-Ensure a valid Syncfusion license key is registered in `App.xaml.cs`.
-
-### Data Resets After Restart
-
-The sample recreates its mock mailbox and calendar state whenever the application launches.
-
-### Rich Text Editor Not Available on Mobile
-
-The phone compose experience uses a standard `Editor`. Rich-text composition is available in desktop/tablet layouts because `MailWorkspacePage.xaml.cs` binds `SfRichTextEditor` only outside the phone idiom.
-
-### Folder or Unread Counts Look Stale
-
-Folder counts are recalculated after mailbox actions and read-state changes. Reopening or reselecting a folder refreshes the desktop view. The phone view rebuilds mobile collections when unread state changes.
-
----
-
-## Related Documentation
-
-- [.NET MAUI Documentation](https://learn.microsoft.com/dotnet/maui/)
-- [.NET MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/)
-- [.NET MAUI MVVM Guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
-- [Syncfusion .NET MAUI Controls](https://help.syncfusion.com/maui/overview)
-- [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key)
-
----
-
-## License
-
-This sample is provided for demonstration and learning purposes. Syncfusion controls used in this sample require a valid Syncfusion license for production use.
+Consult [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Use project files, XAML, and view-model implementations as the final reference for sample behavior.

@@ -1,233 +1,94 @@
 # Visitor Pass Management: .NET MAUI Use Case Sample
 
+## Demo GIF
+
 ![Visitor Pass Management Demo](VisitorPassManagementDemo.gif)
 
-A visitor-access management application built with [Syncfusion .NET MAUI controls](https://help.syncfusion.com/maui/overview), demonstrating visitor registration, check-in/check-out, directory filtering, dashboard analytics, digital passes, and light/dark theme switching.
-
----
+The bundled animation illustrates the sample interface; it is not evidence of a successful build on every declared platform.
 
 ## Overview
 
-Visitor Pass Management provides Dashboard, Directory, and visitor-registration surfaces. It uses one singleton `IVisitorStore` instance as the source of truth for visitors, with a pass-code generator, theme service, desktop and mobile layout controls, and local pass-code simulation.
+Visitor Pass Management demonstrates a receptionist-style visitor workflow using .NET MAUI and Syncfusion controls. Dashboard analytics, a searchable directory, registration, and a digital pass share an in-memory visitor collection. Seed records make the interface useful without an external account, database, or visitor-management server.
 
-The sample does not integrate with a physical access-control system or external visitor management service.
+This is a presentation and state-management sample, not a facility security system. Labels describing clearance, sensors, NFC, parking, and synchronization are demonstration content. They do not establish communication with access-control hardware or external services.
 
----
+## Features
 
-## Key Features
+- Dashboard status totals, a status doughnut chart, and purpose columns are recalculated when the store reports changes. Today's activity is ordered by visit time and capped at eight records, while its count includes all matching visitors.
+- Directory search matches visitor name, host, or pass identifier without case sensitivity. Status selection combines with the search; resetting filters restores the complete collection.
+- Registration collects name, host, purpose, contact number, optional vehicle number, visit date, time, and duration. Validation requires ten contact digits, a date that is not in the past, and an available duration preset.
+- Successful submission creates an Expected visitor and a locally generated pass code. Selecting a visitor opens details with a barcode and a status-dependent journey display.
+- Details exposes check-in for Expected or Overdue visitors, check-out for CheckedIn visitors, and cancellation for Expected or Overdue visitors. These are view-model action guards, distinct from the store's broader cancellation rule.
+- ThemeService can apply Light, Dark, or System settings through UserAppTheme. Its singleton lifetime retains state across navigation, not across application restarts.
 
-### Dashboard
+## Controls Used
 
-- Show visitor totals and status breakdowns.
-- Display purpose and status charts.
-- Show the visitor timeline.
-- Recalculate KPIs when visitor state changes.
+The following names come from actual XAML declarations rather than package references alone:
 
-### Visitor Directory
+- `SfDataGrid` renders dashboard activity and directory tables; `SfListView` supplies collection presentations in the pages.
+- `SfCartesianChart` with `ColumnSeries` presents visit purposes; `SfCircularChart` with `DoughnutSeries` presents status distribution.
+- `SfAvatarView` and `SfBadgeView` appear through reusable visitor avatar and status controls.
+- `SfChipGroup` and `SfChip` provide directory status selection; `SfButton` supplies page actions.
+- `SfPopup` hosts registration from the dashboard. `SfTextInputLayout`, `SfDatePicker`, and `SfTimePicker` support registration fields and schedule selection.
+- `SfBarcodeGenerator` uses QRCode in the directory and Code128 in details. `SfStepProgressBar` renders the visitor journey.
 
-- Browse all visitor records.
-- Filter by status and search the directory.
-- Open visitor details.
-- Check in or check out eligible visitors.
+The custom `SfEntry` class belongs to this project. CommunityToolkit.Mvvm supplies observable properties and relay commands; it is separate from the Syncfusion MAUI Toolkit configured during startup.
 
-### Visitor Registration
+## Platforms
 
-- Use a desktop popup or phone page to register a visitor.
-- Select host and visit purpose.
-- Enter visit date/time and expected duration.
-- Generate a pass identifier and pass code.
+`VisitorPass.csproj` declares these targets and minimum operating-system versions:
 
-### Digital Pass
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- Display a generated pass identifier.
-- Show check-in/check-out actions for the selected visitor.
-- Cancel an eligible expected visit.
-- Recompute overdue statuses.
+Android is unconditional. iOS and Mac Catalyst are added on non-Linux hosts; Windows is added only on Windows. These declarations do not remove Apple toolchain and signing requirements or prove deployment compatibility. Windows uses unpackaged application configuration.
 
-### Theme Support
+## Setup
 
-- Switch between Light, Dark, and System themes.
-- Persist theme selection through `Application.Current.UserAppTheme`.
-- Reuse the singleton `ThemeService` across navigation.
+Use the .NET 10 SDK, matching MAUI workloads, and a MAUI-capable IDE that supports the declared targets and solution format. Install the selected platform's SDKs and prepare an emulator, simulator, or physical device. Apple targets require the appropriate Apple build environment and signing configuration.
 
----
+Open `VisitorPass.slnx` in the IDE and select `VisitorPass` as the startup project. Allow package restoration and inspect dependency diagnostics before building. Syncfusion references use floating versions, so the resolved package set matters when investigating compatibility.
 
-## Syncfusion Controls Used
+Review licensing configuration through your organization's approved process without committing credentials. No external API account is required. Choose an available target and device, build through the IDE, resolve workload or signing errors, and launch using its debugger.
 
-| Control | Purpose |
-|---|---|
-| `SfDataGrid` | Visitor directory tables |
-| `SfCharts` | Status and purpose analytics |
-| `SfBadgeView` | Status and count indicators |
-| `SfAvatarView` | Visitor profile presentation |
-| `SfStepProgressBar` | Registration and pass workflows |
-| `SfChips` | Filter controls |
-| `SfPopup` | Desktop registration and overlay workflows |
-| `SfTextInputLayout` | Registration form fields |
-| `SfDatePicker` | Visit date selection |
-| `SfTimePicker` | Visit time selection |
-| `SfBarcodeGenerator` | Digital-pass barcode presentation |
-
-### Additional Technologies
-
-- CommunityToolkit.Mvvm
-- Dependency Injection
-- MVVM architecture pattern
-- Singleton visitor store and pass-code generator
-- MAUI `AppThemeBinding` and `UserAppTheme`
-
----
-
-## Supported Platforms
-
-| Platform | Target Framework |
-|---|---|
-| Android | `net10.0-android` |
-| iOS | `net10.0-ios` |
-| macOS (Mac Catalyst) | `net10.0-maccatalyst` |
-| Windows | `net10.0-windows10.0.19041.0` |
-
-> iOS and Mac Catalyst targets require a compatible non-Linux host. The Windows target is available on Windows hosts.
-
----
-
-## Prerequisites
-
-- .NET 10 SDK or later
-- .NET MAUI workloads
-- Visual Studio 2022 (17.14+), Visual Studio Code with the .NET MAUI extension, or JetBrains Rider
-- A platform emulator, simulator, or physical device
-- Syncfusion .NET MAUI NuGet packages restored from NuGet
-
----
-
-## Getting Started
-
-### Open the Solution
-
-```text
-VisitorPassManagement/VisitorPass.slnx
-```
-
-### Restore Packages
-
-```bash
-dotnet restore VisitorPassManagement/VisitorPass/VisitorPass.csproj
-```
-
-### Build and Run
-
-Example for Android:
-
-```bash
-dotnet build VisitorPassManagement/VisitorPass/VisitorPass.csproj -f net10.0-android
-```
-
----
+For initial use, inspect the seeded dashboard, search the directory, and open a visitor's pass. Use dashboard registration to enter valid visitor and schedule details, then inspect the created pass. Exercise only actions available for its current status. Changes are temporary and disappear when the process restarts.
 
 ## Architecture
 
-### Core Layers
+`MauiProgram.CreateMauiApp()` configures Syncfusion Core and Toolkit, fonts, and dependency injection. `App.CreateWindow()` resolves DashboardPage inside a NavigationPage; AppShell is not the active application root.
 
-- **Views** (`Views/`) - Dashboard, Directory, Registration, and Visitor Details pages.
-- **Controls** (`Controls/`) - side/top navigation, page headers, visitor cards, and status badge controls.
-- **ViewModels** (`ViewModels/`) - dashboard, directory, registration, details, and base presentation state.
-- **Models** (`Models/`) - hosts, purposes, timeline steps, visitors, statuses, and analytics points.
-- **Services** (`Services/`) - visitor store, pass-code generation, seed data, and theme state.
+`IVisitorStore` resolves to a singleton VisitorStore, which seeds an ObservableCollection through VisitorData. Mutation methods and visitor property changes raise VisitorsChanged. Dashboard, directory, and details view models subscribe and update derived presentation state. Registration uses a transient view model and the registered PassCodeGenerator before adding a visitor to the shared store.
 
-### Runtime Flow
-
-1. `MauiProgram.CreateMauiApp()` registers `IVisitorStore`, `PassCodeGenerator`, `ThemeService`, view models, and pages.
-2. `VisitorStore` seeds visitors through `VisitorData.BuildVisitors()` and exposes an observable collection.
-3. Registration creates a visitor and assigns a pass identifier from `PassCodeGenerator`.
-4. Check-in/check-out/cancel operations update visitor status and raise `VisitorsChanged`.
-5. Dashboard and directory view models subscribe to store changes and refresh derived counts, charts, and lists.
-6. `ThemeService` applies and observes the Light/Dark/System theme choice.
-
----
+Dashboard registration explicitly creates RegisterVisitorView inside an SfPopup and navigates to details after submission. A RegisterVisitorPage wrapper also exists, but its presence does not demonstrate a wired phone-only registration route. Details loads the selected pass in OnAppearing. ThemeService applies application theme state without persistent preference storage.
 
 ## Project Structure
 
-```text
-VisitorPassManagement/
-├── VisitorPass.slnx
-├── VisitorPassManagementDemo.gif
-└── VisitorPass/
-    ├── Views/
-    ├── Controls/
-    ├── ViewModels/
-    ├── Models/
-    ├── Services/
-    ├── Converters/
-    ├── Resources/
-    └── Platforms/
-```
+- `VisitorPass.slnx`: solution entry point beside this README and the GIF.
+- `VisitorPass/Views/`: dashboard, directory, details, registration view, and registration page wrapper.
+- `VisitorPass/ViewModels/`: observable page state, registration validation, filtering, and commands.
+- `VisitorPass/Models/`: visitors, statuses, hosts, purposes, and analytics data.
+- `VisitorPass/Services/`: store interface, seed records, pass generation, and theme state.
+- `VisitorPass/Controls/` and `Converters/`: reusable presentation components and binding transformations.
+- `VisitorPass/Resources/` and `Platforms/`: styles, fonts, images, and native platform configuration.
 
----
+## Licensing
 
-## Configuration
-
-No external account or API configuration is required.
-
-- Visitor records and pass codes are generated locally.
-- The seed list is fixed at store construction.
-- The visitor store is singleton-scoped for the application process.
-- Theme selection follows System unless changed through `ThemeService`.
-
----
-
-## Syncfusion Licensing
-
-Register a valid Syncfusion license for licensed use.
-
-Do not commit license keys to source control. For details, refer to [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key).
-
----
+Syncfusion controls require appropriate licensing. No license registration call appears in this project's MauiProgram. Arrange valid registration according to the official guidance and your entitlement; never commit real keys. This README does not grant redistribution rights or replace applicable repository and vendor terms.
 
 ## Limitations
 
-- Visitor records reset when the app restarts.
-- Pass codes and pass identifiers are local demonstration values.
-- The sample does not integrate with physical access-control devices.
-- Registration and status changes are not persisted.
-- Theme selection is an app-level preference and is not backed by a database.
-
----
+Records and theme choices are not persisted. Pass identifiers are local demonstration values, not secure credentials. RecomputeOverdue exists in the store, but no automatic scheduling should be assumed. Details uses reflection to set step status, which may be sensitive to Syncfusion package changes. Runtime behavior and platform deployment remain unvalidated here because the workspace lacks dotnet.
 
 ## Troubleshooting
 
-### Visitor Changes Disappear After Restart
+If records disappear, remember that restarting recreates seed data. If search looks empty, clear both text and status filters. If check-in is unavailable, inspect the visitor's status rather than assuming only Expected visitors qualify. For missing journey steps or XAML errors, inspect resolved package versions and startup handler configuration. For evaluation warnings, review license registration. For build failures, check target availability, workloads, and signing in the IDE first.
 
-`VisitorStore` is an in-memory singleton and recreates the seed data.
+## Documentation
 
-### A Visitor Cannot Be Checked In
-
-Only an Expected visitor can be checked in. Checked-in, checked-out, and cancelled visitors follow separate status rules.
-
-### A Visitor Cannot Be Cancelled
-
-Checked-out and already cancelled visitors cannot be cancelled.
-
-### Theme Does Not Change
-
-Verify that `ThemeService.SetTheme()` or `Toggle()` is being called and that `Application.Current.UserAppTheme` is supported on the selected target.
-
-### Syncfusion Evaluation Warning
-
-Register a valid Syncfusion license.
-
----
-
-## Related Documentation
-
-- [.NET MAUI Documentation](https://learn.microsoft.com/dotnet/maui/)
-- [.NET MAUI MVVM Guidance](https://learn.microsoft.com/dotnet/architecture/maui/mvvm)
-- [.NET MAUI App Themes](https://learn.microsoft.com/dotnet/maui/user-interface/system-theme-changes)
-- [Syncfusion .NET MAUI Controls](https://help.syncfusion.com/maui/overview)
-- [Syncfusion Licensing Documentation](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key)
-
----
-
-## License
-
-This sample is provided for demonstration and learning purposes. Syncfusion controls used in this sample require a valid Syncfusion license for production use.
+- [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
+- [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview)
+- [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview)
