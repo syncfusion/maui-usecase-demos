@@ -1,83 +1,107 @@
-# Fluent Mail
+# Fluent Mail: .NET MAUI Use Case Sample
 
-A Syncfusion .NET MAUI mail workspace sample that demonstrates an Outlook-style inbox, search, compose, calendar, and folder management experience with local mock data.
+![Fluent Mail Demo](OutlookSampleDemo.gif)
 
 ## Overview
 
-Fluent Mail shows how to build a polished mail-style application in .NET MAUI using Syncfusion controls and MVVM.
+Fluent Mail is an Outlook-style .NET MAUI sample for browsing mail, composing messages, searching, and managing calendar entries. Syncfusion controls and CommunityToolkit.Mvvm support desktop/tablet and phone layouts that share local mock collections.
 
-- **What the sample does:** presents a mailbox with folders, message lists, search, calendar, compose, archive, and deleted mail flows.
-- **Who it is for:** MAUI developers who want to see how Syncfusion controls can be combined into a real-world productivity UI.
-- **What outcome the user gets:** a fully self-contained mail showcase that demonstrates common mail app interactions without any backend or account setup.
+## Features
 
-## Key Features
+- Browse folders, messages, reading or composition views, and a calendar flyout on desktop/tablet.
+- Use focused/other mail views, grouped messages, folder selection, custom bottom navigation, and full-screen reading/composition on phones.
+- Mark messages read or unread, flag, archive, or delete them. Phone right-swipes delete; left-swipes archive through view-model commands.
+- Search and filter the selected folder on desktop. Mobile search spans the mailbox and includes filters, top contacts, and recent searches.
+- Choose suggested recipients. Desktop composition uses a rich-text editor; phones use a standard MAUI `Editor`.
+- View selected-date agendas and calendar markers. Add events or reminders, or delete entries from shared local state.
 
-- Folder navigation with favorites, hover actions, and message counts
-- Search with top contacts, recent searches, and tappable message results
-- Compose mail with recipient autocomplete and rich text editing
-- Mobile mail list with swipe actions, folder popup, and message reader
+Sending requires a selected To contact or valid typed address, not arbitrary text. Calendar entries require a nonblank title.
 
 ## Controls Used
 
-- **SfListView** — displays folders, mail lists, mobile swipe lists, and agenda items.
-- **SfCalendar** — shows the calendar experience and date selection UI.
-- **SfPopup** — provides the mobile folder picker popup.
-- **SfAutocomplete** — powers recipient lookup in the compose experience.
-- **SfRichTextEditor** — supports composing and editing formatted message content.
-- **SfComboBox** — provides folder and sort selection in the workspace UI.
-- **SfButton** — used for primary actions such as Send and Discard.
-- **BorderlessEntry** - plain `Entry` subclass (not a Syncfusion control) that removes native input chrome.
+These controls appear in XAML. Package references alone do not prove a displayed control.
+
+| Control | Sample responsibility |
+|---|---|
+| `SfListView` | Folder/message collections and calendar flyout agenda |
+| `SfCalendar` | Calendar page and desktop calendar flyout |
+| `SfPopup` | Phone folder selector in the mobile header |
+| `SfAutocomplete` | To and Cc contact suggestions |
+| `SfRichTextEditor` | Desktop/tablet message composition |
+| `SfComboBox` | Workspace filtering and sorting selections |
+| `SfButton` | Workspace composition and mail actions |
+
+- Native MAUI layout elements, input controls, and reusable application views complement these components.
+- A custom mobile tab bar provides navigation instead of the built-in Shell tab bar.
+- The TreeView package reference does not prove an instantiated tree in these mail surfaces.
+
+## Platforms
+
+`FluentMail.csproj` declares these targets and minimum operating-system values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
+
+## Quick Start and Setup
+
+### Requirements
+
+- Prepare the .NET 10 SDK, matching .NET MAUI workloads, and an IDE supporting the project's target frameworks. Install your platform's SDKs, deployment tools, emulator or simulator support, and signing prerequisites.
+
+### Project and configuration
+
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare the required platform tools and a device, emulator, or simulator.
+2. Open `FluentMail.sln`, select the `FluentMail` app project, and restore packages in your IDE.
+3. Review the license-registration placeholder in `FluentMail/App.xaml.cs`; configure your license securely. No mail account, server, or calendar service is required.
+4. Choose a target and device, then build and launch from the IDE. Start in Mail, open a message, or choose Compose to try the local workflow.
 
 ## Architecture
 
-- **View / Page** — `MailWorkspacePage`, `SearchPage`, and `CalendarPage` host the sample UI.
-- **ViewModel** — `MailWorkspaceViewModel`, `SearchViewModel`, and `CalendarViewModel` manage state and commands.
-- **Models** — mail, folder, contact, calendar, and search result models represent the sample data.
-- **Supporting UI components** — `MobileHeader`, `MobileTabBar`, `CalendarFlyout`, `StateView`, and `BorderlessEntry` provide reusable layout pieces.
-- **Data layer** — `MockData` and `Mailbox` keep the sample local and self-contained.
-
-## Prerequisites
-
-- .NET 10 SDK
-- .NET MAUI workload
-- Visual Studio 2022 17.12 or later with the .NET MAUI workload (the .NET 10 SDK is installed separately; use the latest Visual Studio 2022 or Visual Studio 2026 for full .NET 10 tooling support), or VS Code with the .NET MAUI extension
-- Syncfusion MAUI packages referenced in the project file
-- A Syncfusion license key if your environment requires one
-
-## Design Notes
-
-This is a demo, so some choices favour readability over production structure:
-
-- Dependencies (`Mailbox`, `IAlertService`, child view models) are registered in `MauiProgram` and injected, but `Mailbox` is still backed by the static `MockData` and the view models are not covered by unit tests.
-- `MailWorkspacePage.xaml.cs` keeps a few UI-only handlers (swipe/tap forwarding from `SfListView` and closing `SfAutocomplete` drop-downs).
-- `ComposeViewModel` strips HTML from the editor with a regex to build a preview. This is fine for mock data; do not reuse it to sanitise HTML in production.
-- The sender identity and folder names live in `CurrentUser` and `FolderNames`.
-
-## Run
-
-```bash
-dotnet build FluentMail.sln -c Debug
-```
-
-If you want to target a specific platform, use the matching MAUI target framework from the project file.
-
-## Output
-
-Visual summary: an Outlook-style mail workspace with a folder column, message list, calendar view, and a compose experience.
-
-![.NET MAUI Outlook Sample demo.](OutlookSampleDemo.gif)
+1. `MauiProgram.cs` configures Syncfusion Core and Toolkit, fonts, and custom entry handlers. The mock mailbox, alert service, and compose view model are singletons. Workspace, search, and calendar view models and pages are transient.
+2. `Mailbox` supplies shared observable collections. Mail operations refresh counts; workspace view models build desktop and phone collections. Code-behind forwards gestures to commands and manages recipient dropdowns. `MailWorkspacePage.xaml.cs` binds rich text only outside the Phone idiom.
+3. `ComposeViewModel` resolves recipients, converts editor content to plain text, adds a Sent Items record, refreshes counts, resets fields, and requests an alert. Its HTML stripping is not a production sanitizer.
+4. `CalendarViewModel` updates shared `CalendarData.Entries`, then refreshes agenda groups and markers. Shell provides MailPage, SearchPage, and CalendarPage routes; the custom phone tab bar provides visible navigation.
 
 ## Project Structure
 
-- `Views/` — UI pages and layouts
-- `ViewModels/` — presentation logic and commands
-- `Models/` — data structures
-- `Data/` — local mock mailbox and calendar data
-- `Converters/` — UI value converters
-- `Resources/` — styles, images, fonts, and other assets
+- `FluentMail.sln`: solution entry point.
+- `OutlookSampleDemo.gif`: bundled demonstration media.
+- `FluentMail/Views/`: workspace, search, and calendar pages.
+- `FluentMail/Views/Controls/`: reusable mail, mobile navigation, header, and calendar surfaces.
+- `FluentMail/ViewModels/`: workspace, composition, search, and calendar state/commands.
+- `FluentMail/Models/`: mail, contact, folder, account, and calendar presentation types.
+- `FluentMail/Data/`: mock mailbox content and calendar collections.
+- `FluentMail/Services/`: alert abstraction and implementation.
+- `FluentMail/Converters/`, `Resources/`, and `Platforms/`: binding helpers, assets/styles, and platform startup files.
+
+## Licensing
+
+- Syncfusion components require appropriate licensing under vendor terms. The App constructor contains placeholder registration rather than a usable license. Follow the vendor's registration guidance and keep actual license material out of committed files.
+- This README does not assign a separate license to sample code or images; review repository and asset terms independently.
+
+## Limitations
+
+- This is not a provider-connected email client. There is no account authentication, server synchronization, or message transmission; no email service credentials are needed.
+- Sending creates only an in-memory Sent Items record and confirmation alert.
+- Mailbox, calendar, and recent searches are not durable. Restarting recreates mock content.
+- Attachment names and file items do not establish external file storage integration.
+- Phones do not offer rich-text composition.
+- Syncfusion versions float. Microsoft.Maui.Controls is specified at 10.0.110 and CommunityToolkit.Mvvm at 8.4.0.
 
 ## Troubleshooting
 
-### Path too long exception
+- **Build failures:** check IDE restore diagnostics, .NET 10 workloads, and platform SDKs.
+- **Evaluation warnings:** check startup license registration.
+- **No phone rich-text toolbar:** phones intentionally use the standard editor.
+- **Send disabled:** select a contact or enter a valid To address.
+- **Data disappeared:** restart restores mock content.
+- **Unexpected unread counts:** check mailbox count refreshes and workspace collection rebuilding.
+- **Recipient dropdown closes repeatedly:** check the delayed code-behind cleanup triggered by composition-state changes.
 
-If you encounter a "Path Too Long" exception while building the project, close Visual Studio, rename the repository folder to a shorter name, and rebuild the project.
+## Documentation
+
+Consult the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Use project files, XAML, and view-model implementations as the final reference for sample behavior.
