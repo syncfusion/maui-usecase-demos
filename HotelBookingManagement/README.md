@@ -1,143 +1,98 @@
 # Hotel Booking Management: .NET MAUI Use Case Sample
 
-A cross-platform front-office application for a 15-room hotel. This .NET MAUI sample demonstrates reservation management, room and housekeeping status, operational dashboards, and adaptive mobile/desktop layouts using Syncfusion controls.
+![Hotel Booking Management Demo](HotelBookingManagementDemo.gif)
 
 ## Overview
 
-The application has three main destinations:
+Hotel Booking Management provides a local front-office workspace with Dashboard, Rooms, and Bookings sections. Explore reservations, room inventory, and summary charts using Syncfusion .NET MAUI controls with fifteen seeded rooms and demonstration reservations.
 
-- **Dashboard**: arrivals and in-house KPIs, folio totals, room inventory breakdown, revenue chart, and a searchable/paged list of recent reservations.
-- **Rooms**: housekeeping board with floor and status filters, room cards, and a table presentation on desktop.
-- **Bookings**: searchable reservation list, booking KPIs, pagination, Add Booking, and a selected-booking detail strip.
+## Features
 
-Phones and iOS/Android devices use the mobile `SfTabView` shell. Other device idioms use the desktop sidebar and `NavigationPage`.
+- Review dashboard summaries, room-status charts, and reservation lists. Desktop revenue charts offer reporting-range choices.
+- Filter rooms by floor and status, then inspect room details in the layout's inventory view.
+- Search and inspect bookings. Desktop reservation tables use paging.
+- Enter bookings in a desktop popup or a mobile page with expandable form sections.
+- Enter guest and stay details, then choose an available room on the selected floor. A floor with no available rooms shows a warning.
+- Add a reservation and mark its room Reserved. Shared-store notifications refresh related pages.
 
-## Key Features
-
-- A 15-room inventory arranged across three floors, with room type, nightly rate, and operational status.
-- Dashboard visualizations for room status and revenue with selectable 7-day, 1-month, and 3-month ranges.
-- Reservation filtering, paging, row selection, and a booking-detail summary.
-- Validated Add Booking flow with guest and stay information, date selection, floor selection, and available-room selection.
-- Responsive booking entry: desktop `SfPopup` form and mobile modal page with expandable Guest and Stay sections.
-- Shared state: a booking added in one surface updates the store and refreshes related room and dashboard summaries.
-
-## Data Flow
-
-1. On startup, `HotelStore` seeds 15 rooms and 24 demo bookings (9 named records plus 15 generated records).
-2. The Dashboard, Rooms, and Bookings view models project data from the same DI-registered `IHotelStore` singleton.
-3. The user searches or filters reservations/rooms, inspects dashboard metrics, or opens Add Booking.
-4. The form validates the stay and room selection. A successful booking is appended to the shared store and the assigned room becomes Reserved.
-5. Store events notify the view models, which refresh lists, chart summaries, pagers, and KPI values.
-
-The seed is deterministic and anchored to **September 10, 2026** (`HotelConfig.ReferenceToday`) so date-dependent content remains stable. Data is in memory only: restarting restores the seed. The sample has no database, login, network service, or payment processing.
+These interactions do not provide complete check-in, billing, housekeeping dispatch, or payment workflows. Room status is not a live availability feed.
 
 ## Controls Used
 
-- `SfDataGrid` / `SfDataPager`: desktop dashboard and booking tables, plus the Rooms table view.
-- `SfListView`: room cards and mobile lists.
-- `SfCartesianChart` / `SfCircularChart`: revenue and room-status summaries.
-- `SfChipGroup`: room, floor, and reservation filters.
-- `SfPopup`, `SfCalendar`, `SfComboBox`, and `SfTextInputLayout`: desktop Add Booking form.
-- `SfTabView` and `SfExpander`: mobile navigation and booking form sections.
-- `SfButton` and `SfBusyIndicator`: mobile actions and busy feedback.
+The XAML uses these controls:
+
+| Control | Sample responsibility |
+|---|---|
+| `SfDataGrid`, `SfDataPager` | Desktop reservation tables, room table, and reservation paging |
+| `SfListView` | Room cards and dashboard/mobile collections |
+| `SfCartesianChart`, `SfCircularChart` | Desktop revenue and room-status visualization |
+| `SfChipGroup`, `SfChip` | Floor, status, and booking filter choices |
+| `SfPopup` | Desktop booking-entry overlay |
+| `SfCalendar`, `SfComboBox` | Desktop stay selection and booking choices |
+| `SfTextInputLayout`, `SfExpander` | Mobile booking fields and collapsible sections |
+| `SfTabView`, `SfTabItem` | Mobile section navigation |
+| `SfButton`, `SfBusyIndicator` | Mobile actions and busy overlay |
+
+- `Controls/SfEntry.cs` is the application's own entry component, not a separate Syncfusion control.
+- The project references both Syncfusion core-suite packages and the MAUI Toolkit.
+
+## Platforms
+
+- The project declares Android as `net10.0-android`, adds `net10.0-ios` and `net10.0-maccatalyst` on non-Linux hosts, and adds `net10.0-windows10.0.19041.0` on Windows hosts. These declarations describe build targets, not a tested compatibility matrix.
+- Project minimum versions are Android API 21, iOS 15.0, Mac Catalyst 15.0, and Windows 10.0.17763.0. Apple builds require appropriate Apple toolchain and Mac build environment; Windows builds require Windows tooling.
+
+## Quick Start and Setup
+
+### Requirements
+
+- Use the .NET 10 SDK with matching .NET MAUI workloads and an IDE supporting this project's target frameworks and solution format. Install your platform's SDKs, emulator or simulator support, and required signing tools.
+
+### Project and configuration
+
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare its platform tools and a device, emulator, or simulator.
+2. Open `HotelManagerSample.slnx`, select the `HotelManagerSample` application project, and restore packages through your IDE.
+3. Review Syncfusion license registration. No hotel API, database, or payment credentials are needed.
+4. Choose a target and launch from the IDE. Try the dashboard, filter rooms by floor, then enter a guest and stay to book an available room.
 
 ## Architecture
 
-The sample uses page-specific view models backed by a shared in-memory store:
-
-- **Models** (`HotelManagerSample/Models/`): room and booking types, hotel configuration, seed data, and `IHotelStore`/`HotelStore`.
-- **View models** (`HotelManagerSample/ViewModels/`): Dashboard, Rooms, Bookings, and desktop Add Booking logic.
-- **Desktop views** (`HotelManagerSample/Views/DesktopUI/`): Dashboard, Rooms, and Bookings.
-- **Mobile views** (`HotelManagerSample/Views/MobileUI/`): three-tab shell, dashboard, rooms, bookings, and new-booking form.
-- **Controls** (`HotelManagerSample/Controls/`): sidebar, booking popup content, and supporting entry control.
-- **Converters and resources**: presentation converters, platform themes, fonts, and images.
-
-`MauiProgram.cs` registers the store as a singleton and registers desktop/mobile view models and pages. The app chooses its root surface at runtime using platform and device idiom.
-
-## Prerequisites
-
-- .NET 10 SDK and the .NET MAUI workload.
-- A platform workload/device for Android, iOS, Mac Catalyst, or Windows.
-- Visual Studio with MAUI support or VS Code with the .NET MAUI extension.
-- Syncfusion MAUI packages restored from NuGet. A valid Syncfusion license may be needed to remove evaluation watermarks.
-
-## Configuration
-
-No runtime configuration is required. Seed data, hotel settings, and the reference date are defined in the project.
-
-### Default Behavior
-
-- All room and reservation data is generated locally at startup.
-- The sample uses one shared in-memory store for both mobile and desktop surfaces.
-- The reference date stays fixed at September 10, 2026; it is not the device's current date.
-
-### Environment Variables / Secrets
-
-None required. The sample does not connect to a hotel system, payment provider, or remote API.
-
-### Notes
-
-- Change `HotelConfig.ReferenceToday` in `HotelManagerSample/Models/HotelModels.cs` to move the sample's date-dependent data.
-- Changes to rooms and bookings are not persisted; a restart restores the seed.
-- Booking totals and payment/status labels are for demonstration only. No card data is collected or payment is charged.
-- Register a Syncfusion license through the documented licensing setup if required; do not commit the key. See [Syncfusion MAUI licensing](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key).
-
-## Run
-
-From the repository root, build for a platform workload installed on your machine:
-
-```bash
-dotnet build HotelBookingManagement/HotelManagerSample/HotelManagerSample.csproj -f net10.0-android
-```
-
-Other supported target frameworks are `net10.0-ios`, `net10.0-maccatalyst`, and `net10.0-windows10.0.19041.0`. You can also open [`HotelManagerSample.slnx`](HotelManagerSample.slnx) in Visual Studio or VS Code and deploy to a device or emulator.
-
-## Output
-
-![Hotel Booking Management Demo](HotelBookingManagementDemo.gif)
+1. `MauiProgram.cs` configures Syncfusion hosting, fonts, Windows lifecycle customization, and dependency injection. Singleton `IHotelStore`, implemented by `HotelStore`, shares observable room and reservation collections with dashboard, room, and booking view models. New-booking view models are transient.
+2. `App.IsMobileRuntime()` selects mobile presentation for any Phone idiom and for all Android or iOS devices. Other cases open a `NavigationPage` rooted at the desktop dashboard. Android and iOS tablets therefore do not automatically use the desktop sidebar.
+3. Page models derive filtered collections and indicators from the store. `HotelStore.AddBooking` appends a reservation, changes room status, and raises notifications. This coordinates in-process state, not a database transaction.
+4. XAML bindings, converters, and code-behind connect state to the interface and handle control events.
 
 ## Project Structure
 
-- `HotelManagerSample.slnx`: solution file.
-- `HotelManagerSample/`: MAUI app project.
-- `HotelManagerSample/Models/`: hotel configuration, seeded data, store, rooms, and bookings.
-- `HotelManagerSample/ViewModels/`: shared and surface-specific page view models.
-- `HotelManagerSample/Views/DesktopUI/`: desktop Dashboard, Rooms, and Bookings pages.
-- `HotelManagerSample/Views/MobileUI/`: mobile shell and tab pages, including new booking.
-- `HotelManagerSample/Controls/`, `Converters/`, and `Resources/`: reusable UI, binding converters, themes, and assets.
+- `HotelManagerSample.slnx`: solution entry point.
+- `HotelManagerSample/Models/`: hotel models, seed configuration, navigation types, and shared store.
+- `HotelManagerSample/ViewModels/`: desktop dashboard, rooms, bookings, and booking-entry state.
+- `HotelManagerSample/Views/DesktopUI/`: desktop pages.
+- `HotelManagerSample/Views/MobileUI/`: mobile shell, pages, page models, and busy overlay.
+- `HotelManagerSample/Controls/`: sidebar, popup content, entry, and interaction helpers.
+- `HotelManagerSample/Converters/`, `Resources/`, and `Platforms/`: presentation conversion, assets/styles, and platform startup files.
+
+## Licensing
+
+- Syncfusion components require appropriate licensing under Syncfusion's terms. Configure valid registration through the documented application startup mechanism for your deployment. Keep license material outside committed documentation and source changes.
+- This README does not grant a separate license for sample code or bundled assets; consult applicable repository and vendor terms.
+
+## Limitations
+
+- Desktop and mobile pages share an injected store but keep their own page state. Restarting recreates seed data; changes belong only to the running process.
+- There is no persistent database, authentication, payment integration, or network property-management service.
+- Seed analytics use `HotelConfig.ReferenceToday`: September 10, 2026. Booking defaults also use the device date, so date-dependent behavior does not follow one clock.
+- Floating Syncfusion package versions can change restore results.
 
 ## Troubleshooting
 
-**The app opens with the wrong layout**
+- **Missing targets or build failures:** check the host, .NET 10 workloads, platform SDKs, and IDE restore diagnostics.
+- **Unexpected layout:** check the platform and device-idiom rule in Architecture.
+- **Dashboard dates differ from today:** seed analytics use a fixed reference date.
+- **No available room:** check whether the selected floor has any Available rooms.
+- **Changes disappeared:** restart restores seed data, not saved reservations.
+- **Stale page state:** check shared-store registration and notification subscriptions.
+- **License warnings:** check registration and package compatibility.
 
-The app selects mobile for Android/iOS and phone idioms; other idioms use the desktop surface. Check the selected target and device idiom.
+## Documentation
 
-**Dashboard dates do not match today's date**
-
-The demo is intentionally anchored to September 10, 2026. Update `HotelConfig.ReferenceToday` if a different sample date is needed.
-
-**A booking or room change disappears after restart**
-
-The store is in memory only. The seeded room and booking data is restored on launch.
-
-**Changes do not update across pages**
-
-The pages must resolve the shared `IHotelStore` registered in `MauiProgram.cs`; avoid creating separate store instances.
-
-**Syncfusion evaluation watermark appears**
-
-Register a valid Syncfusion license; see Configuration → Notes.
-
-## Security and Privacy Notes
-
-- Guest names, reservation details, and payment labels are fictional demo data.
-- The app has no authentication, backend, data persistence, or payment integration.
-- Do not enter real guest or payment information.
-- Keep any Syncfusion license key out of source control.
-
-## Supported Platforms
-
-- Android
-- iOS
-- Windows
-- macOS (Mac Catalyst)
+Consult the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). The project file, startup code, XAML pages, and store implementation remain the authoritative references for this sample's configured behavior.

@@ -1,141 +1,101 @@
 # Visitor Pass Management: .NET MAUI Use Case Sample
 
-A cross-platform facility-operations sample for registering visitors and managing their visit lifecycle. The app combines a dashboard, visitor directory, digital pass, and guided registration flow using .NET MAUI and Syncfusion controls.
+![Visitor Pass Management Demo](VisitorPassManagementDemo.gif)
 
 ## Overview
 
-The sample is designed around the front-desk workflow:
+Visitor Pass Management lets you explore a receptionist workflow with .NET MAUI and Syncfusion controls. Dashboard analytics, a searchable directory, registration, and digital passes share seeded visitors in memory, without an external account, database, or server.
 
-- **Dashboard**: expected, checked-in, checked-out, and overdue KPIs; visitor-status and visit-purpose charts; today's visitor list.
-- **Directory**: visitor search and status filtering, responsive list/table presentation, and an active visitor preview.
-- **Digital Visitor Pass**: visitor and host details, pass barcode, visit-progress timeline, and Check In, Check Out, or Cancel actions.
-- **Registration**: a three-step wizard for visitor identity, visit scheduling, and pass generation.
-- **Theme**: a light/dark appearance toggle.
+## Features
 
-## Key Features
-
-- Search visitors and filter by visit status.
-- Open a visitor record from the Dashboard or Directory.
-- Generate barcode-based passes with a visit timeline.
-- Check in, check out, or cancel a visit; shared-store changes update related screens.
-- Validate visitor and schedule details before generating a new pass.
-- Adapt the registration surface to device idiom: `SfPopup` on desktop/tablet and modal page on phones.
-
-## Data Flow
-
-1. At startup, the DI-registered `VisitorStore` creates fictional seed visitors and assigns pass IDs.
-2. The Dashboard derives KPIs and chart collections from the store; the Directory applies its search and status filters to the same visitor set.
-3. Selecting a visitor opens the Digital Pass with identity, host, schedule, barcode, and journey status.
-4. Check In, Check Out, and Cancel update the visitor in the shared store. Store events trigger dashboard and pass view models to refresh.
-5. Registration validates identity and visit schedule, adds a new Expected visitor, and displays the generated pass.
-
-Visitor data and theme state are held in the running app only. There is no backend, identity provider, or persistence layer; restarting restores the seed and discards changes.
+- Review status totals, a status doughnut chart, and purpose columns that refresh after store changes.
+- Inspect today's activity in visit-time order. The list shows up to eight records; its count includes all matching visitors.
+- Search names, hosts, or pass identifiers without case sensitivity. Combine search with status selection or reset filters.
+- Register name, host, purpose, contact number, optional vehicle number, visit date, time, and duration.
+- Validate ten contact digits, a date that is not past, and an available duration preset.
+- Create an Expected visitor with a local pass code. Open details for its barcode and status-based journey.
+- Check in Expected or Overdue visitors, check out CheckedIn visitors, or cancel Expected or Overdue visits. These view-model guards differ from the store's broader cancellation rule.
+- Apply Light, Dark, or System through ThemeService and UserAppTheme. Theme state lasts across navigation, not restarts.
 
 ## Controls Used
 
-- `SfDataGrid`: desktop visitor tables on the Dashboard and Directory.
-- `SfListView`: mobile visitor lists and visit-journey details.
-- `SfCircularChart` / `SfCartesianChart`: visitor-status and visit-purpose summaries.
-- `SfBarcodeGenerator`: digital pass barcode.
-- `SfStepProgressBar`: visit journey progress on the Digital Visitor Pass.
-- `SfPopup`, `SfChipGroup`, `SfTextInputLayout`, `SfDatePicker`, and `SfTimePicker`: registration and filtering.
-- `SfBadgeView`, `SfAvatarView`, and `SfButton`: status presentation, visitor identity, and actions.
+The XAML uses these controls:
 
-### Notes
+- `SfDataGrid` renders dashboard activity and directory tables; `SfListView` supplies collection presentations in the pages.
+- `SfCartesianChart` with `ColumnSeries` presents visit purposes; `SfCircularChart` with `DoughnutSeries` presents status distribution.
+- `SfAvatarView` and `SfBadgeView` appear through reusable visitor avatar and status controls.
+- `SfChipGroup` and `SfChip` provide directory status selection; `SfButton` supplies page actions.
+- `SfPopup` hosts registration from the dashboard. `SfTextInputLayout`, `SfDatePicker`, and `SfTimePicker` support registration fields and schedule selection.
+- `SfBarcodeGenerator` uses QRCode in the directory and Code128 in details. `SfStepProgressBar` renders the visitor journey.
+- The custom `SfEntry` class belongs to this project.
+- CommunityToolkit.Mvvm supplies observable properties and relay commands; it is separate from the Syncfusion MAUI Toolkit configured during startup.
 
-The app uses CommunityToolkit.Mvvm and dependency injection:
+## Platforms
 
-- **Application root** (`App.xaml.cs`): creates a `NavigationPage`; page navigation uses `Navigation.PushAsync`, not Shell routing.
-- **Views** (`VisitorPass/Views/`): Dashboard, Directory, Visitor Details, and registration surfaces.
-- **View models** (`VisitorPass/ViewModels/`): dashboard aggregates, directory filters, visitor details, and registration validation.
-- **Models** (`VisitorPass/Models/`): visitor, host, status, purpose, timeline, and chart data types.
-- **Services** (`VisitorPass/Services/`): seed data, singleton `VisitorStore`, pass-code generation, and theme state.
-- **Controls and converters** (`VisitorPass/Controls/`, `VisitorPass/Converters/`): navigation, avatar/status presentation, and binding helpers.
+`VisitorPass.csproj` declares these targets and minimum operating-system versions:
 
-## Prerequisites
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
 
-- .NET 10 SDK and the .NET MAUI workload.
-- A platform workload/device for Android, iOS, Mac Catalyst, or Windows.
-- Visual Studio with MAUI support or VS Code with the .NET MAUI extension.
-- Syncfusion MAUI packages restored from NuGet. A valid Syncfusion license may be needed to remove evaluation watermarks.
+## Quick Start and Setup
 
-## Configuration
+### Requirements
 
-No application configuration is required. Visitor records and pass codes are generated locally.
+- Use the .NET 10 SDK, matching MAUI workloads, and a MAUI-capable IDE that supports the declared targets and solution format. Install your platform's SDKs and prepare an emulator, simulator, or physical device.
+- Apple targets require an appropriate Apple build environment and signing configuration.
 
-### Default Behavior
+### Project and configuration
 
-- The visitor store seeds fictional sample records at startup.
-- Pass IDs are generated locally; no barcode/pass service is called.
-- Register and lifecycle actions update only the in-memory store.
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare the required platform tools and a device, emulator, or simulator.
+2. Open `VisitorPass.slnx`, select `VisitorPass`, and restore packages in your IDE. Syncfusion references use floating versions.
+3. Configure Syncfusion licensing securely; no external API account is required. Choose a target and device, then build and launch from the IDE.
+4. Try the dashboard, register a visitor, open the new pass, and use the status actions to check the visitor in or out.
 
-### Environment Variables / Secrets
+## Architecture
 
-None required. The sample does not call an external service or require credentials.
-
-### Notes
-
-- Visitor data and theme changes are not persisted after restart.
-- The registration flow creates a sample facility pass; it is not an access-control integration.
-- Register a Syncfusion license through the documented licensing setup if required; do not commit the key. See [Syncfusion MAUI licensing](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key).
-
-## Run
-
-From the repository root, build for a platform workload installed on your machine:
-
-```bash
-dotnet build VisitorPassManagement/VisitorPass/VisitorPass.csproj -f net10.0-android
-```
-
-Other supported target frameworks are `net10.0-ios`, `net10.0-maccatalyst`, and `net10.0-windows10.0.19041.0`. You can also open [`VisitorPass.slnx`](VisitorPass.slnx) in Visual Studio or VS Code, choose a target, and deploy to a device or emulator.
-
-## Output
-
-![Visitor Pass Management Demo](VisitorPassManagementDemo.gif)
+1. `MauiProgram.CreateMauiApp()` configures Syncfusion Core and Toolkit, fonts, and dependency injection. `App.CreateWindow()` resolves DashboardPage within a NavigationPage; AppShell is not the active root.
+2. Singleton `IVisitorStore` resolves to VisitorStore. VisitorData seeds its ObservableCollection. Mutations and visitor property changes raise VisitorsChanged, refreshing subscribed dashboard, directory, and details view models.
+3. Dashboard registration creates RegisterVisitorView in an SfPopup. A transient registration view model validates input and uses PassCodeGenerator before adding to the store, then navigation opens details. RegisterVisitorPage is a wrapper, not evidence of a wired phone-only route.
+4. Details loads the selected pass in OnAppearing. ThemeService applies app theme state without saving preferences.
 
 ## Project Structure
 
-- `VisitorPass.slnx`: solution file.
-- `VisitorPass/`: MAUI app project.
-- `VisitorPass/Controls/`: reusable navigation, visitor identity, and status controls.
-- `VisitorPass/Converters/`: XAML value converters.
-- `VisitorPass/Models/`: visitor, host, status, purpose, timeline, and chart models.
-- `VisitorPass/Services/`: visitor seed, store, pass-code generator, and theme service.
-- `VisitorPass/ViewModels/`: Dashboard, Directory, Visitor Details, and registration view models.
-- `VisitorPass/Views/`: Dashboard, Directory, Visitor Details, and registration pages/views.
+- `VisitorPass.slnx`: solution entry point beside this README and the GIF.
+- `VisitorPass/Views/`: dashboard, directory, details, registration view, and registration page wrapper.
+- `VisitorPass/ViewModels/`: observable page state, registration validation, filtering, and commands.
+- `VisitorPass/Models/`: visitors, statuses, hosts, purposes, and analytics data.
+- `VisitorPass/Services/`: store interface, seed records, pass generation, and theme state.
+- `VisitorPass/Controls/` and `Converters/`: reusable presentation components and binding transformations.
+- `VisitorPass/Resources/` and `Platforms/`: styles, fonts, images, and native platform configuration.
 
+## Licensing
+
+- Syncfusion controls require appropriate licensing. No license registration call appears in this project's MauiProgram. Arrange valid registration according to the official guidance and your entitlement; never commit real keys.
+- This README does not grant redistribution rights or replace applicable repository and vendor terms.
+
+## Limitations
+
+- Records and theme choices are not persisted. Restarting recreates seed data.
+- This is a presentation and state-management sample, not a facility security system. Pass identifiers are local demonstration values, not secure credentials.
+- Clearance, sensor, NFC, parking, and synchronization labels do not establish hardware or external-service integration.
+- The store has RecomputeOverdue, but automatic scheduling is not established.
+- Details uses reflection to set step status, which may be sensitive to Syncfusion package changes.
 ## Troubleshooting
 
-**A registered visitor disappears after restarting**
+- **Records disappeared:** restarting recreates the seed collection; changes are temporary.
+- **Search looks empty:** clear both search text and status filters.
+- **Check-in unavailable:** inspect the visitor's status; both Expected and Overdue visitors can qualify.
+- **Missing journey steps or XAML errors:** check resolved package versions and startup handler configuration.
+- **Evaluation warnings:** check license registration.
+- **Build failures:** check target availability, workloads, and signing in the IDE.
 
-This is expected; visitor records are stored in memory only.
+## Documentation
 
-**Check In, Check Out, or Cancel is unavailable**
-
-The available actions depend on the visitor's current status. For example, Check Out is available only after Check In.
-
-**Registration does not advance**
-
-Complete the required identity and schedule fields; validation messages are shown in the form.
-
-**Registration appears as a popup or modal page**
-
-This is intentional. The app chooses the registration host based on phone versus desktop/tablet idiom.
-
-**Syncfusion evaluation watermark appears**
-
-Register a valid Syncfusion license; see Configuration → Notes.
-
-## Security and Privacy Notes
-
-- Visitor names, contact details, host names, and visits are fictional sample data.
-- The app has no backend, identity provider, or persistence.
-- Do not use the sample for real facility access or enter real visitor information.
-- Keep any Syncfusion license key out of source control.
-
-## Supported Platforms
-
-- Android
-- iOS
-- Windows
-- macOS (Mac Catalyst)
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
+- [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
+- [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview)
+- [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview)

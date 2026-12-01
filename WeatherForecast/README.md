@@ -1,130 +1,108 @@
 # Weather Forecast: .NET MAUI Use Case Sample
 
-A cross-platform weather dashboard that looks up a city and displays current conditions, hourly details, and a seven-day forecast. It uses Syncfusion controls for charts, city autocomplete, refresh gestures, and responsive presentation.
+![Weather Forecast Demo](WeatherForecastDemo.gif)
 
 ## Overview
 
-The app searches for a city using Open-Meteo and displays its current weather and forecast:
+Use Weather Forecast to compare current conditions and short-term forecasts for a city. The .NET MAUI dashboard retrieves weather from Open-Meteo and presents it with Syncfusion controls. It is a learning sample, not a severe-weather alert or safety service.
 
-- Current temperature, feels-like temperature, today's high/low, humidity, and wind.
-- Up to eight upcoming hourly forecast entries.
-- Daily high/low conditions over a seven-day forecast.
-- City search with popular-city suggestions and pull-to-refresh.
-- A desktop page on Windows/Mac Catalyst and a mobile page on Android/iOS; mobile separates Today and Next 6 Days into tabs.
+## Features
 
-## Key Features
+- Start with London or choose from fifteen locally seeded city suggestions. Suggestions are not live geocoding autocomplete results.
+- Search using the first geocoding match, displaying its country code when available. Selecting a suggestion triggers search.
+- Review temperature, apparent temperature, humidity, wind speed, description, and an icon-derived emoji. Daily arrays supply today's high and low when available.
+- View up to eight hourly entries at or after device time. If none qualify, mapping falls back to the first eight parseable entries, so results are not always upcoming.
+- Compare daily dates, highs, lows, averages, descriptions, and emoji. The highest daily maximum is marked.
+- Pull to refresh without a full-page overlay. Errors become view-model messages; a finally block resets the refresh indicator.
+- Use desktop pages on Windows and Mac Catalyst, mobile pages on other compiled targets. Compilation conditions, not runtime width, select the page.
 
-- London is loaded the first time the dashboard appears.
-- City names are resolved to coordinates using Open-Meteo's geocoding API.
-- Current, hourly, and daily weather data are mapped from WMO condition codes to display descriptions and icons.
-- Loading state, pull-to-refresh state, invalid-city responses, network errors, and timeouts are surfaced in the UI.
-- Platform-specific layouts share the same `WeatherViewModel` and service.
-
-## Data Flow
-
-1. The dashboard calls `WeatherViewModel.InitializeAsync()` on first appearance.
-2. `WeatherService` sends the selected city name to Open-Meteo's geocoding endpoint and reads the first result.
-3. The service requests current, hourly, and daily forecast data for the returned coordinates, with the API's automatic timezone and seven forecast days.
-4. The response is mapped to current conditions, up to eight upcoming hourly entries, and daily forecast entries; WMO codes become readable conditions and icons.
-5. The view model updates its bound properties and forecast collections. Search selection or pull-to-refresh starts another request.
-
-The app needs an internet connection and has no offline forecast cache or local weather seed.
+To try it, launch the app, search for a city or choose one of the suggestions, review the current and forecast views, then pull to refresh. The service needs internet access but no forecast API key.
 
 ## Controls Used
 
-- `SfAutocomplete`: city entry and suggestions.
-- `SfCartesianChart`: hourly temperature trend and daily high/low chart.
-- `SfListView`: hourly and daily forecast collections.
-- `SfTabView`: Today and Next 6 Days tabs on mobile.
-- `SfPullToRefresh`: refresh gesture.
-- `SfLinearProgressBar`, `SfBadgeView`, and `SfBusyIndicator`: temperature range, hottest-day badge, and loading state.
+Dashboard XAML includes these controls:
+
+| Control | Role |
+|---|---|
+| `SfAutocomplete` | City input with the fifteen local suggestions |
+| `SfCartesianChart` | Hourly temperature trend and daily high/low comparison |
+| `SfListView` | Hourly forecast rows |
+| `SfLinearProgressBar` | Shows current temperature within the day's low-to-high range |
+| `SfPullToRefresh` | Re-fetches weather for the selected city |
+| `SfBadgeView` | Marks the warmest day in the forecast |
+| `SfBusyIndicator` | Shows initial and full-page loading |
+| `SfTabView`, `SfTabItem` | Separates today's and following-days content on mobile |
+
+- Chart declarations include SplineSeries, SplineAreaSeries, and ColumnSeries with category and numerical axes.
+- Native MAUI layouts, labels, and borders compose surrounding UI.
+- Cards and Gauges packages are referenced, but these dashboards do not instantiate SfCardView or a gauge. A package reference alone does not establish control use.
+
+## Platforms
+
+`WeatherForecast.csproj` specifies these frameworks and minimum OS versions:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
+
+## Quick Start and Setup
+
+### Requirements
+
+- Prepare the .NET 10 SDK, matching MAUI workloads, and a MAUI-capable IDE supporting your target. Install the platform SDKs and configure an emulator, simulator, or physical device.
+- Apple targets require an appropriate Apple build environment and signing configuration. Internet access is necessary for dependency restoration and weather retrieval.
+
+### Project and configuration
+
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare platform tools and a device, emulator, or simulator.
+2. Open `WeatherForecast.sln`, select the `WeatherForecast` app project, and restore packages in your IDE. Some Syncfusion package versions are floating.
+3. Review the license placeholder in `MauiProgram.cs`; configure licensing securely. No Open-Meteo forecast credential is needed.
+4. Select a target and launch from the IDE. Search a city, inspect the dashboard, and use pull-to-refresh to request updated data.
 
 ## Architecture
 
-- **Views** (`WeatherForecast/Views/`): `WeatherDashboardPageMobile` and `WeatherDashboardPageDesktop`.
-- **View model** (`WeatherForecast/ViewModels/WeatherViewModel.cs`): selected city, loading/error state, commands, and presentation-ready weather collections.
-- **Service** (`WeatherForecast/Services/WeatherService.cs`): typed `HttpClient`, Open-Meteo geocoding and forecast requests, response mapping, and WMO condition descriptions.
-- **Models** (`WeatherForecast/Models/`): API response, current result, hourly forecast, and daily forecast data.
-- **Converter** (`WeatherForecast/Converters/`): temperature-progress visualization converter.
-- **Startup** (`WeatherForecast/MauiProgram.cs`): HTTP client and transient view model/page registration.
-
-## Prerequisites
-
-- .NET 10 SDK and the .NET MAUI workload.
-- A platform workload/device for Android, iOS, Mac Catalyst, or Windows.
-- An internet connection at runtime.
-- Visual Studio with MAUI support or VS Code with the .NET MAUI extension.
-- Syncfusion MAUI packages restored from NuGet. A valid Syncfusion license may be needed to remove evaluation watermarks.
-
-## Configuration
-
-The sample does not require an Open-Meteo API key, account, or user configuration. Weather lookup does require network access.
-
-### Default Behavior
-
-- The initial city is London.
-- Temperatures are displayed in Celsius and wind speed in meters per second using the service's default units.
-- Weather data is requested from Open-Meteo when the page loads and when the user searches or refreshes.
-
-### Environment Variables / Secrets
-
-None required. The app does not read an Open-Meteo API key or other runtime secret.
-
-### Notes
-
-- The project currently contains a placeholder Syncfusion license registration string in `MauiProgram.cs`. Replace it locally with a valid key if required; do not commit the key.
-- Network and city-lookup failures are shown in the dashboard; no cached response is substituted.
-- Review Open-Meteo's terms and attribution requirements before redistributing or extending the sample with production use.
-- Open-Meteo documentation: [Geocoding API](https://open-meteo.com/en/docs/geocoding-api) and [Forecast API](https://open-meteo.com/en/docs).
-
-## Run
-
-From the repository root, build for a platform workload installed on your machine:
-
-```bash
-dotnet build WeatherForecast/WeatherForecast/WeatherForecast.csproj -f net10.0-android
-```
-
-Other supported target frameworks are `net10.0-ios`, `net10.0-maccatalyst`, and `net10.0-windows10.0.19041.0`. You can also open [`WeatherForecast.sln`](WeatherForecast.sln) in Visual Studio or VS Code, choose a target, and deploy to a device or emulator.
-
-## Output
-
-![Weather Forecast Demo](WeatherForecastDemo.gif)
+1. `MauiProgram.cs` configures Syncfusion, fonts, the weather HTTP service, and pages. The app opens a Shell dashboard; build symbols choose the desktop page on Windows and Mac Catalyst, and the mobile page elsewhere.
+2. Both pages use `WeatherViewModel` for search, loading, errors, and refresh. The first request starts when the page appears.
+3. `WeatherService.cs` asks Open-Meteo to find one city and return current conditions plus seven forecast days. It converts the response into the app's display models.
+4. Forecasts are held in memory and replaced after a successful request. There is no database or saved forecast history.
 
 ## Project Structure
 
-- `WeatherForecast.sln`: solution file.
-- `WeatherForecast/`: MAUI app project.
-- `WeatherForecast/Views/`: mobile and desktop dashboard XAML/code-behind.
-- `WeatherForecast/ViewModels/`: city search, weather state, and forecast presentation.
-- `WeatherForecast/Services/`: Open-Meteo HTTP integration and response mapping.
-- `WeatherForecast/Models/`: API response and display models.
-- `WeatherForecast/Resources/`: app icon, images, fonts, and styles.
+- `WeatherForecast.sln`: solution beside this README and the demo GIF.
+- `WeatherForecast/Views/`: desktop and mobile dashboard XAML with lifecycle and selection handlers.
+- `WeatherForecast/ViewModels/WeatherViewModel.cs`: commands, loading flags, errors, and display state.
+- `WeatherForecast/Services/WeatherService.cs`: geocoding, forecast requests, mapping, and condition helpers.
+- `WeatherForecast/Models/`: API response and presentation result types.
+- `WeatherForecast/Converters/`: PercentToRectConverter for presentation binding.
+- `WeatherForecast/Resources/` and `Platforms/`: styles, fonts, assets, and native configuration.
 
+## Licensing
+
+- MauiProgram contains a placeholder Syncfusion registration call inside a broad exception handler. That handler does not prove licensing success. Obtain appropriate entitlement and follow official registration guidance without exposing keys.
+- Open-Meteo usage remains subject to its applicable service terms; this README does not grant vendor or sample redistribution rights.
+
+## Limitations
+
+- Weather retrieval needs a network connection. This is not an offline product or severe-weather warning system.
+- There is no persistent forecast cache, offline fallback, or location-disambiguation picker.
+- Daily precipitation probability is requested but not mapped into daily presentation objects.
+- Wind is labeled m/s without an explicit API wind-unit parameter or conversion. Do not assume the displayed unit is correct.
+- Hourly filtering compares API-local timestamps with device time without explicit timezone reconciliation.
 ## Troubleshooting
 
-**The forecast does not load**  
-Check the device's internet connection and retry. The service needs network access to both Open-Meteo geocoding and forecast endpoints.
+- **Unknown city:** check spelling or use a more distinctive name; geocoding uses only one result.
+- **Request failures:** check connectivity, service availability, and the displayed error before retrying.
+- **Initial loading stalls:** check OnAppearing initialization and main-thread dispatch rather than adding constructor network calls.
+- **Evaluation warnings:** check license registration.
+- **XAML or build errors:** check restored package versions, platform workloads, and IDE diagnostics.
 
-**The city cannot be found**  
-Check the spelling or choose a city from the autocomplete suggestions. The service displays a not-found error when geocoding returns no result.
+## Documentation
 
-**The dashboard shows a timeout or network error**  
-Retry when the connection is stable. Requests use a 20-second HTTP timeout, and the dashboard displays service errors rather than using offline data.
-
-**Syncfusion evaluation watermark appears**  
-Replace the placeholder license registration value with a valid Syncfusion key; see Configuration → Notes.
-
-## Security and Privacy Notes
-
-- The app sends the searched city name to Open-Meteo's geocoding endpoint and requests weather for the returned coordinates.
-- No account, API key, or personally identifying information is required by the sample.
-- Avoid entering personal information into the city search field.
-- Keep any Syncfusion license key out of source control.
-
-## Supported Platforms
-
-- Android
-- iOS
-- Windows
-- macOS (Mac Catalyst)
+- [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation)
+- [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
+- [Open-Meteo documentation](https://open-meteo.com/en/docs)
+- [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview)
+- [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview)

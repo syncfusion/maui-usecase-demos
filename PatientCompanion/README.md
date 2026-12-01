@@ -1,165 +1,106 @@
 # Patient Companion: .NET MAUI Use Case Sample
 
-A healthcare companion app built with **Syncfusion .NET MAUI controls**, demonstrating a patient dashboard, appointment management, medication tracking, health trends, medical records, and a guided appointment booking workflow using local sample data.
+![Patient Companion Demo](PatientCompanion.gif)
 
 ## Overview
 
-MediFlow Patient Companion presents a mock patient-care experience in one cross-platform app:
+Patient Companion demonstrates a patient-side flow for reviewing appointments and sample health details, then booking a visit by specialty, doctor, date, and time. It uses fictional information and local services; it is not connected to a clinic or a source of medical advice.
 
-- **What the sample does**: Shows the patient's next appointments, care-plan progress, recent vitals, and quick actions; lists upcoming and past visits; displays blood pressure, heart-rate, and SpO2 trends; organizes medications; lists medical records; and provides a four-step appointment booking flow.
-- **Who it is for**: Developers building healthcare dashboards, patient portals, scheduling workflows, or MVVM applications with .NET MAUI.
-- **What it demonstrates**: Shell navigation, custom bottom navigation, dependency injection, `CommunityToolkit.Mvvm`, and Syncfusion cards, charts, carousel, buttons, chips, avatars, progress bars, list view, and maps.
-- **What outcome the user gets**: A self-contained demo that runs with bundled data and stores demo appointments on the device.
+## Features
 
-## Key Features
-
-- **Home dashboard**: Greeting and patient ID, next-appointment cards, care-plan progress, today's medication summary, a recent-vitals carousel, and quick-action cards.
-- **Visit management**: Upcoming and past visit lists with doctor, specialization, date, time, status, and visit type. Upcoming confirmed visits support rescheduling and cancellation.
-- **Appointment booking**: A four-step flow for selecting a specialty, selecting a doctor, choosing a clinic/video visit and date/time, and reviewing and confirming the appointment.
-- **Rescheduling**: Reopens an existing appointment at the date-and-time step with the selected doctor, visit type, date, and time preloaded.
-- **Medication tracking**: Next-dose summary, a fixed 92% weekly-adherence indicator, Today/Upcoming/All filters, period grouping, and mark-taken/skip actions.
-- **Health trends**: Blood pressure, heart-rate, and SpO2 metric cards with 7D, 30D, and 90D chart ranges. Chart data is generated locally.
-- **Medical records**: Mock laboratory, prescription, and immunization records presented in a list.
-- **Offline location preview**: The review step shows the selected hospital location on a map built from the bundled `world-map.json` asset.
-
-## Data Flow
-
-1. The app starts from `AppShell`, which defines the Home, Visits, Health, Medications, and Records tabs.
-2. `MauiProgram.CreateMauiApp()` registers the mock data, appointment, and map-asset services, plus the main pages and ViewModels.
-3. `MockDataService` supplies mock patient and doctor data. Medication and health ViewModels create their demo data locally.
-4. `HomeViewModel` and `VisitsViewModel` obtain appointments from `AppointmentService` and reload when `OnAppointmentsChanged` is raised.
-5. The booking page keeps the current selection in `AppointmentViewModel` and `AppointmentBooking`; each step updates the shared state.
-6. Confirming the booking calls `AppointmentService.AddAppointment()`, persisting the appointment and navigating to the Visits tab.
-7. `AppointmentService` loads and saves demo appointments through MAUI `Preferences`. The map review view loads the bundled world-map JSON through `WorldMapAssetService`.
+- Review patient information, health summaries, upcoming visits, quick actions, a carousel, and progress on Home.
+- Book through specialty, doctor, date/time, and review steps. Review includes doctor details, a location preview, and a fixed sample visit purpose.
+- Confirm an appointment; confirmation rejects a scheduled time earlier than the current time.
+- View upcoming appointments chronologically and past appointments newest first. Cancel visits or reopen booking to reschedule.
+- Inspect medication groups, status, health metrics, vitals, and charts. Values are examples, not connected-device measurements.
+- Browse local medical-record cards and a list. The Shell destination says HELP although it displays `RecordsPage`.
+- Preview appointment location using packaged world-map geometry, not a live map service.
 
 ## Controls Used
 
-- `SfCardView` (Cards): Appointment, doctor, medication, health, vital, quick-action, visit, and booking-review cards.
-- `SfCartesianChart` (Charts): Blood pressure, heart-rate, and SpO2 line charts.
-- `SfSegmentedControl` (Buttons): 7D, 30D, and 90D health chart ranges.
-- `SfButton` (Buttons): Booking, doctor selection, medication, confirmation, and cancel actions.
-- `SfChipGroup` (Core): Medication filters and appointment time-slot selection.
-- `SfAvatarView` (Core): Patient and doctor avatars.
-- `SfCarousel` (Carousel): Recent-vitals strip on the Home page.
-- `SfLinearProgressBar` / `SfCircularProgressBar` (ProgressBar): Care-plan progress and weekly medication adherence.
-- `SfListView` (ListView): Medical-record list.
-- `SfMaps` (Maps): Offline world map and selected-doctor location marker.
-- .NET MAUI `CollectionView`, `ScrollView`, `Picker`, `Border`, `Label`, and `TapGestureRecognizer`: Lists, scrolling, month selection, cards, text, and interactions.
+These controls appear in XAML or associated code-behind:
+
+| Control | Demonstrated role |
+|---|---|
+| `SfCardView` | Appointment, doctor, medication, metric, visit, and record cards |
+| `SfAvatarView` | Patient or doctor identity presentation |
+| `SfButton` | Booking and card actions |
+| `SfCarousel` | Home carousel |
+| `SfCartesianChart` | Reusable health chart card |
+| `SfSegmentedControl` | Health chart choices |
+| `SfChipGroup` | Booking choices and medication filters |
+| `SfListView` | Records collection |
+| `SfMaps` | Appointment-review location preview |
+| `SfCircularProgressBar`, `SfLinearProgressBar` | Medication and home progress |
+
+- `CircularProgressDrawable` is a custom drawing implementation, not `SfCircularChart`.
+- Package references alone do not prove that a particular control is rendered on a page.
+
+## Platforms
+
+`PatientCompanion.csproj` declares these framework and minimum OS values:
+
+| Platform | Target framework | Minimum OS |
+|---|---|---|
+| Android | `net10.0-android` | 21.0 |
+| iOS | `net10.0-ios` | 15.0 |
+| Mac Catalyst | `net10.0-maccatalyst` | 15.0 |
+| Windows | `net10.0-windows10.0.19041.0` | 10.0.17763.0 |
+
+## Quick Start and Setup
+
+### Requirements
+
+- Prepare an IDE that supports .NET MAUI, the .NET 10 SDK, suitable MAUI workloads, and your platform's SDK and deployment tools. Prepare a simulator, emulator, or device.
+- Check IDE support for the target framework and `.slnx` solution format without assuming a specific IDE version.
+
+### Project and configuration
+
+1. Install the .NET 10 SDK and the MAUI workload for your target. Prepare the platform tools and a device, emulator, or simulator.
+2. Open `PatientCompanion.slnx`, select the app project, and restore packages in your IDE. The project pins CommunityToolkit.Maui 15.0.1 and CommunityToolkit.Mvvm 8.4.2; Syncfusion versions are floating.
+3. Review Syncfusion licensing; startup configures controls but does not register a license. No remote health service or map API key is needed.
+4. Select a target, then build and launch from the IDE. On Home, open booking, choose specialty, doctor, date and time, and review the sample appointment before confirming.
 
 ## Architecture
 
-The sample follows MVVM with a Shell-based tab structure:
-
-- **Views** (`Views/`): Home, Visits, Health, Medications, and Records pages, plus the appointment booking page and its specialty, doctor, date/time, and review views.
-- **ViewModels** (`ViewModels/`): Presentation state and commands for the dashboard, visits, health, medications, records, and booking workflow.
-- **Models** (`Models/`): Patient, doctor, appointment, booking, specialty, health, medication, vital, record, and quick-action data structures.
-- **Services** (`Services/`): Mock patient/doctor data, appointment state with local persistence, and bundled map-asset loading.
-- **Controls** (`Controls/`): Reusable appointment, doctor, medication, health, vital, quick-action, visit, page-layout, and bottom-navigation controls.
-- **Converters** (`Converters/`): XAML value conversion helpers.
-- **Application shell** (`AppShell.xaml`, `AppShell.xaml.cs`): Tab routes and the hidden Shell tab bar used with the custom bottom navigation.
-- **Platform and resources** (`Platforms/`, `Resources/`): Platform entry points, styles, images, fonts, app icon, splash asset, and the raw world-map JSON.
-
-`MauiProgram.cs` registers `MockDataService`, `AppointmentService`, and `WorldMapAssetService` as singleton services. Main pages and selected ViewModels are registered transiently.
-
-## Prerequisites
-
-- .NET 10 SDK
-- .NET MAUI workload, plus the platform workload for Android, iOS, Mac Catalyst, or Windows
-- Visual Studio 2022 (17.14+) or VS Code with the MAUI extension
-- A configured emulator/simulator or connected target device
-- Syncfusion .NET MAUI packages: restored automatically from NuGet
-
-## Configuration
-
-No configuration is required. The app uses mock data and bundled assets.
-
-### Default Behavior
-
-- **Local/offline logic**: The sample uses local mock data and the bundled `world-map.json`; it does not call a healthcare or map API.
-- **On-device appointments**: Confirmed and rescheduled appointments are stored through MAUI `Preferences` under `mediflow.appointments`.
-- **Medication and health data**: Medication status and health chart values are demo values generated in the app.
-
-### Environment Variables / Secrets
-
-None required. The sample does not use API keys, accounts, environment variables, or external credentials.
-
-### Notes
-
-- Syncfusion controls run in evaluation mode unless a valid license key is registered. To register one:
-  1. Obtain a license key from <https://www.syncfusion.com/account/license>.
-  2. Add the registration call at the top of `MauiProgram.cs` in `CreateMauiApp()`:
-
-     ```csharp
-     Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("YOUR_LICENSE_KEY");
-     ```
-
-  See [Syncfusion licensing](https://help.syncfusion.com/common/licensing/how-to-register-maui-license-key) for details.
-
-## Run
-
-```bash
-dotnet build PatientCompanion/PatientCompanion/PatientCompanion.csproj -t:Run -f net10.0-android
-```
-
-Other supported platforms:
-
-```bash
-dotnet build PatientCompanion/PatientCompanion/PatientCompanion.csproj -t:Run -f net10.0-ios
-dotnet build PatientCompanion/PatientCompanion/PatientCompanion.csproj -t:Run -f net10.0-maccatalyst
-dotnet build PatientCompanion/PatientCompanion/PatientCompanion.csproj -t:Run -f net10.0-windows10.0.19041.0
-```
-
-Or open `PatientCompanion/PatientCompanion.slnx` in Visual Studio or VS Code, restore packages, and deploy to your target platform.
-
-The iOS and Mac Catalyst targets are included on non-Linux hosts, and the Windows target is included on Windows hosts.
-
-## Output
-
-![Patient Companion demo](PatientCompanion.gif)
+1. `MauiProgram` initializes the MAUI Community Toolkit, Syncfusion, and fonts. It registers singleton `MockDataService`, `AppointmentService`, and `WorldMapAssetService` instances, with transient primary view models and pages. CommunityToolkit.Mvvm provides observable properties and relay commands.
+2. `AppShell` declares main destinations and the appointment route. Code-behind hides the native tab bar; `AppPageLayout` supplies custom bottom navigation. Doctor selection is an appointment view, not a separate Doctors page or main destination.
+3. `AppointmentService` manages booking state, saves selected fields as JSON in `Preferences.Default`, and raises change notifications. Home and Visits subscribe to refresh. Initialization adds defaults when no upcoming appointment exists.
+4. `WorldMapAssetService` caches asset bytes and returns fresh readable memory streams. Loading failure leaves an empty preview, with no remote fallback.
 
 ## Project Structure
 
-- `Views/`: Main tab pages and the appointment booking wizard views
-- `ViewModels/`: Presentation state and commands for the app screens
-- `Models/`: Patient, doctor, appointment, medication, health, record, and UI data models
-- `Services/`: Mock data, appointment storage, and bundled map-asset services
-- `Controls/`: Reusable card and navigation controls
-- `Converters/`: XAML value converters
-- `Resources/`: Images, styles, fonts, app icon, splash asset, and raw map data
-- `Platforms/`: Android, iOS, Mac Catalyst, and Windows entry points
+- `PatientCompanion.slnx`: solution beside this README and the preserved GIF.
+- `PatientCompanion/Views/`: main pages and appointment-step views.
+- `PatientCompanion/Controls/`: shared page layout, navigation, reusable cards, and custom progress drawing.
+- `PatientCompanion/ViewModels/`: primary page state, doctor selection, and appointment-step logic.
+- `PatientCompanion/Models/`: bookings, doctors, medications, records, metrics, and chart points.
+- `PatientCompanion/Services/`: mock data, appointment preferences, and map asset loading.
+- `PatientCompanion/Resources/`: styles, fonts, portraits, and `Raw/world-map.json`.
+- `PatientCompanion/Platforms/` and `Converters/`: native configuration and binding transformations.
+
+## Licensing
+
+- Use Syncfusion components under applicable Syncfusion license terms, checking trial or community eligibility where appropriate. Follow the registration documentation rather than placing real keys in shared files.
+- Component licensing does not independently establish licensing for the entire repository; review applicable repository terms before redistribution.
+
+## Limitations
+
+- Reusable cards, charts, and custom navigation use mock medical data and providers. There is no appointment-provider or healthcare-records connection.
+- Appointment records persist in device preferences, so the sample is not entirely process-local. Storage belongs to the application installation, not a backend or secure clinical database.
+- There is no multi-device synchronization. Reinstallation or clearing app data can remove bookings.
+- Medical values, availability, and visit details are not authoritative. There is no real provider confirmation, medical-device integration, or clinical decision support.
+- Do not supply real patient data.
 
 ## Troubleshooting
 
-**Issue 1: No doctors appear after selecting a specialty**
-Cause: Doctor choices are filtered by exact specialization name.
-Fix: Select a mock specialty with doctors: Cardiology, Dermatology, Pediatrics, Neurology, or Ophthalmology.
+- **Bookings remain after restart:** device preferences retain them; this is not server synchronization.
+- **Default visits reappear:** check the initialization rule for missing upcoming appointments.
+- **Empty map:** check `world-map.json` packaging and asset-loading diagnostics.
+- **Missing icons:** compare the Material Icons font filename with its registered alias.
+- **Package or target errors:** check restored versions, workloads, and host tooling.
+- **Evaluation warnings:** check Syncfusion license registration.
 
-**Issue 2: The map location preview is empty**
-Cause: `world-map.json` could not be loaded from the app package.
-Fix: Confirm `Resources/Raw/world-map.json` is included as a MAUI asset and wait for the review view's asynchronous load.
+## Documentation
 
-**Issue 3: A stored booking does not appear**
-Cause: Stored records are rebuilt only for doctor IDs that exist in `MockDataService`.
-Fix: Clear the app data or uninstall and reinstall to reset the demo appointments.
-
-**Issue 4: Build or workload errors**
-Cause: The .NET 10 SDK or required MAUI/platform workload is missing.
-Fix: Verify `dotnet --version` and install the needed MAUI workloads for the selected target.
-
-**Issue 5: Trial/evaluation banner shown**
-Cause: No Syncfusion license key is registered.
-Fix: Register a valid license key in `MauiProgram.cs` as shown in the Notes section.
-
-## Security and Privacy Notes
-
-- All patient, appointment, doctor, medication, and medical-record data is fictional sample data.
-- No API keys or credentials are needed, and no external healthcare or map service is called.
-- Demo appointments are stored locally through MAUI `Preferences`.
-- This app is for demonstration and is not medical advice. Real patient data would require secure storage and appropriate privacy controls.
-
-## Supported Platforms
-
-- Android
-- iOS
-- Windows
-- macOS (Mac Catalyst)
+See the [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation), [Microsoft .NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/), [Syncfusion MAUI documentation](https://help.syncfusion.com/maui/overview), and [Syncfusion license registration](https://help.syncfusion.com/maui/licensing/overview). Consult the project and restored packages for the exact target and control versions used by your build.
