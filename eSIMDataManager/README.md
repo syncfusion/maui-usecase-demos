@@ -15,7 +15,6 @@ eSIM Data Manager walks through a travel eSIM lifecycle with .NET MAUI and Syncf
 - Show the activation QR code in a popup.
 - "Export Roaming Log" shows a local alert only. No file is written.
 - Android and iOS use a phone layout (`MobileHostPage` and `MobilePage`, built in C#). Windows and Mac Catalyst use a `Shell` with three pages.
-- A `DEMO ONLY` notice appears on the Dashboard and Store pages.
 
 ## Controls Used
 
