@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DepositConnect.Views.Controls.LabelValue"
+             x:Name="Root">
+    <VerticalStackLayout Spacing="4">
+        <Label Text="{Binding Label, Source={x:Reference Root}}"
+               Style="{StaticResource CaptionText}" />
+        <Label Text="{Binding Value, Source={x:Reference Root}}"
+               Style="{StaticResource BodyText}"
+               FontFamily="{StaticResource FontSemiBold}" />
+    </VerticalStackLayout>
+</ContentView>

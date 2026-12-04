@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Title="Profile"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
+              ColumnSpacing="{StaticResource SpaceMD}">
+            <Button Text="{x:Static ico:Icons.ArrowBack}"
+                    Command="{Binding BackCommand}"
+                    Style="{StaticResource IconButton}"
+                    SemanticProperties.Description="Back" />
+            <Label Grid.Column="1"
+                   Text="Profile"
+                   FontFamily="{StaticResource FontSemiBold}"
+                   FontSize="{StaticResource FontSizeTitleLg}"
+                   TextColor="{DynamicResource OnPrimary}"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{StaticResource SpaceLG}"
+                                 Spacing="{StaticResource SpaceXL}"
+                                 MaximumWidthRequest="{StaticResource MaxContentWidth}"
+                                 HorizontalOptions="Center">
+
+                <HorizontalStackLayout Spacing="{StaticResource SpaceMD}">
+                    <Border WidthRequest="64" HeightRequest="64" StrokeShape="RoundRectangle 32"
+                            BackgroundColor="{DynamicResource Primary}" Stroke="Transparent">
+                        <Label Text="{Binding Initials}"
+                               FontFamily="{StaticResource FontSemiBold}"
+                               FontSize="{StaticResource FontSizeTitleLg}"
+                               TextColor="{DynamicResource OnPrimary}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                        <Label Text="{Binding Name}"
+                               FontFamily="{StaticResource FontSemiBold}"
+                               FontSize="{StaticResource FontSizeHeadlineLg}"
+                               TextColor="{DynamicResource TextPrimary}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="{Binding Reference}" Style="{StaticResource CaptionText}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Preferred Currency" Style="{StaticResource BodyText}" />
+                            <Label Grid.Column="1" Text="{Binding Currency}" Style="{StaticResource FinancialValue}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Region" Style="{StaticResource BodyText}" />
+                            <Label Grid.Column="1" Text="{Binding Region}" Style="{StaticResource FinancialValue}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Label Text="Deposits" Style="{StaticResource SectionHeading}" />
+                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Savings" Style="{StaticResource BodyText}" />
+                                <Label Grid.Column="1" Text="{Binding SavingsCount}" Style="{StaticResource FinancialValue}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Fixed Deposit" Style="{StaticResource BodyText}" />
+                                <Label Grid.Column="1" Text="{Binding FixedCount}" Style="{StaticResource FinancialValue}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Recurring Deposit" Style="{StaticResource BodyText}" />
+                                <Label Grid.Column="1" Text="{Binding RecurringCount}" Style="{StaticResource FinancialValue}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

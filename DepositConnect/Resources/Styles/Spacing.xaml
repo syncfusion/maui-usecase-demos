@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- Spacing (dp) -->
+    <x:Double x:Key="SpaceXS">4</x:Double>
+    <x:Double x:Key="SpaceSM">8</x:Double>
+    <x:Double x:Key="SpaceMDSM">12</x:Double>
+    <x:Double x:Key="SpaceMD">16</x:Double>
+    <x:Double x:Key="SpaceLG">24</x:Double>
+    <x:Double x:Key="SpaceXL">32</x:Double>
+    <x:Double x:Key="SpaceXXL">40</x:Double>
+    <x:Double x:Key="SpaceMAX">48</x:Double>
+
+    <!-- Corner radius (dp) -->
+    <x:Double x:Key="RadiusSmall">6</x:Double>
+    <x:Double x:Key="RadiusStandard">10</x:Double>
+    <x:Double x:Key="RadiusLarge">14</x:Double>
+    <x:Double x:Key="RadiusPopup">16</x:Double>
+
+    <!-- Sizes -->
+    <x:Double x:Key="HitTarget">44</x:Double>
+    <x:Double x:Key="InputHeight">48</x:Double>
+    <x:Double x:Key="FocusRingWidth">2</x:Double>
+    <x:Double x:Key="CategoryEdgeWidth">4</x:Double>
+    <x:Double x:Key="MaxContentWidth">1280</x:Double>
+    <x:Double x:Key="DesktopBreakpoint">768</x:Double>
+
+    <!-- Motion (ms) -->
+    <x:Int32 x:Key="MotionTabMs">180</x:Int32>
+    <x:Int32 x:Key="MotionDepositExpandMs">220</x:Int32>
+    <x:Int32 x:Key="MotionProductExpandMs">200</x:Int32>
+    <x:Int32 x:Key="MotionPopupMs">200</x:Int32>
+    <x:Int32 x:Key="MotionSuccessMs">250</x:Int32>
+</ResourceDictionary>

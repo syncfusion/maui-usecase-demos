@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DepositConnect.Views.Controls.StatusBadge"
+             x:Name="Root">
+    <Border BackgroundColor="{DynamicResource SurfaceSelected}"
+            Stroke="Transparent"
+            StrokeShape="RoundRectangle 6"
+            Padding="8,4"
+            HorizontalOptions="Start">
+        <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
+            <Label Text="{Binding Icon, Source={x:Reference Root}}"
+                   FontFamily="{StaticResource FontIcons}"
+                   FontSize="14"
+                   TextColor="{Binding BadgeColor, Source={x:Reference Root}}"
+                   VerticalOptions="Center" />
+            <Label Text="{Binding Text, Source={x:Reference Root}}"
+                   FontFamily="{StaticResource FontMedium}"
+                   FontSize="{StaticResource FontSizeLabelSm}"
+                   TextColor="{Binding BadgeColor, Source={x:Reference Root}}"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Border>
+</ContentView>
