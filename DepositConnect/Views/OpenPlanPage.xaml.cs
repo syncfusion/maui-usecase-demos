@@ -13,6 +13,19 @@ public partial class OpenPlanPage : ContentPage
         InitializeComponent();
         _viewModel = viewModel;
         BindingContext = viewModel;
+
+        // SfBottomSheet content is not part of the page's binding tree, so give each body its view model explicitly.
+        StartDateSheetContent.BindingContext = viewModel;
+        ReviewSheetContent.BindingContext = viewModel;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (Width > 0)
+        {
+            _viewModel.SetLayout(Width >= DesktopBreakpoint);
+        }
     }
 
     protected override bool OnBackButtonPressed() =>

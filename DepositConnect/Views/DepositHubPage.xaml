@@ -335,7 +335,7 @@
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
-                <modals:ActivityModalContent />
+                <modals:ActivityModalContent x:Name="ActivitySheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
@@ -356,7 +356,7 @@
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
-                <modals:ComparisonModalContent />
+                <modals:ComparisonModalContent x:Name="ComparisonSheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
@@ -377,7 +377,7 @@
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
-                <modals:RenameModalContent />
+                <modals:RenameModalContent x:Name="RenameSheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
@@ -398,7 +398,7 @@
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
-                <modals:ClosureModalContent />
+                <modals:ClosureModalContent x:Name="ClosureSheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
     </Grid>

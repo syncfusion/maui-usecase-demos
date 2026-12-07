@@ -210,7 +210,7 @@
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
-                <modals:StartDateModalContent />
+                <modals:StartDateModalContent x:Name="StartDateSheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
@@ -231,7 +231,7 @@
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
-                <modals:ReviewModalContent />
+                <modals:ReviewModalContent x:Name="ReviewSheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
     </Grid>
