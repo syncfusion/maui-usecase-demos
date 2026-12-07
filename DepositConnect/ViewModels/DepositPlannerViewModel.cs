@@ -262,6 +262,42 @@ public sealed partial class DepositPlannerViewModel(
 
     partial void OnPendingStartDateChanged(DateOnly value) => OnPropertyChanged(nameof(PendingStartDateValue));
 
+    [ObservableProperty]
+    private bool _isDesktop = true;
+
+    public bool IsMobile => !IsDesktop;
+
+    public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
+
+    partial void OnIsDesktopChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsMobile));
+        RaisePresentation();
+    }
+
+    partial void OnIsReviewOpenChanged(bool value) => RaisePresentation();
+
+    partial void OnIsDatePickerOpenChanged(bool value) => RaisePresentation();
+
+    /// <summary>
+    /// Review and the start date picker are popups on desktop and bottom sheets on mobile.
+    /// </summary>
+    public bool IsReviewDesktopOpen => IsReviewOpen && IsDesktop;
+
+    public bool IsReviewSheetOpen => IsReviewOpen && IsMobile;
+
+    public bool IsDatePickerDesktopOpen => IsDatePickerOpen && IsDesktop;
+
+    public bool IsDatePickerSheetOpen => IsDatePickerOpen && IsMobile;
+
+    private void RaisePresentation()
+    {
+        OnPropertyChanged(nameof(IsReviewDesktopOpen));
+        OnPropertyChanged(nameof(IsReviewSheetOpen));
+        OnPropertyChanged(nameof(IsDatePickerDesktopOpen));
+        OnPropertyChanged(nameof(IsDatePickerSheetOpen));
+    }
+
     [RelayCommand]
     private void OpenDatePicker()
     {

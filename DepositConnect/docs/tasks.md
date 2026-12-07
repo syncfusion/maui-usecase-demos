@@ -47,7 +47,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Missing: stacked bands, the Deposit Details page, mobile floating action wiring check
   - _Requirements: R9.3, R3.2_
 - [ ] 15. Modal host (popup and bottom sheet)
-  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Missing: `SfBottomSheet` on mobile, focus move and return, Esc, re-present on resize across 768 dp
+  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Mobile: `SfBottomSheet` (Toolkit) for activity, comparison, rename, closure, review and start date below 768 dp; the same body views are shared with the desktop popups. Swiping and overlay taps are off so dismissal always goes through the view model. Missing: focus move and return, Esc, device check of the sheet height
   - _Requirements: R10.4, R9.4, R11.2_
 - [x] 16. Activity modal
   - Date-range and type selectors relative to DemoToday, status column, empty-filter message, disabled Download Statement. Known gap: uses `Picker`, not `SfComboBox`
@@ -62,7 +62,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Missing: mobile stacked bands, sticky mobile action bar, product details sheet, Compare Products action (see step 20)
   - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7, R5.11, R12.4_
 - [ ] 20. Product comparison
-  - Partly done: Compare Products action (2–3 same-type products) opens a popup with `SfDataGrid`, frozen Feature column, and the spec's rows per type. Missing: bottom sheet on mobile (`SfBottomSheet` API not verified in this sandbox), header tap selects a product, mobile two-column pager, and a product action from the comparison
+  - Partly done: Compare Products action (2–3 same-type products) opens a popup with `SfDataGrid`, frozen Feature column, and the spec's rows per type. Bottom sheet on mobile done (see step 15). Missing: header tap selects a product, mobile two-column pager, and a product action from the comparison
   - _Requirements: R5.8, R5.9, R5.10_
 - [ ] 21. Open New Deposit step 1
   - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
@@ -71,13 +71,13 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Not done as specified: the planner uses individual controls, not `SfDataForm`. Required: `SfDataForm` groups (Product, Funding, Deposit Setup), custom editors, field-level messages
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [ ] 23. Amount, slider and date picker
-  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Missing: mobile full-width sheet, the calendar icon on the date field, slider labels per spec, tooltip
+  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Missing: the calendar icon on the date field, slider labels per spec, tooltip
   - _Requirements: R6.7, R6.8, R6.10_
 - [ ] 24. Planner preview and layouts
   - Done: preview with live values, desktop two columns. Missing: last-valid retention check, mobile single column with collapsible preview bar and sticky footer
   - _Requirements: R6.5, R6.11, R6.12, R9.2_
 - [ ] 25. Review & Create
-  - Done: popup with summary, funding block, Calculation Details expander (rows from the planner's last valid result), close icon that returns to the planner, confirmation checkbox, Create rule. Missing: mobile bottom sheet
+  - Done: popup with summary, funding block, Calculation Details expander (rows from the planner's last valid result), close icon that returns to the planner, confirmation checkbox, Create rule. Mobile bottom sheet done (shared body view, see step 15)
   - _Requirements: R7.1, R7.2, R7.3, R7.4, R7.8_
 - [x] 26. Create and Deposit Created
   - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit

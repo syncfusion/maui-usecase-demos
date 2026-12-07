@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ActivityModalContent"
+             x:DataType="vm:DepositHubViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
+        <Label Text="{Binding ActivityDepositTitle}" Style="{StaticResource SectionHeading}" />
+        <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+            <Picker Title="Date Range" ItemsSource="{Binding DateRangeLabels}" SelectedIndex="{Binding ActivityRangeIndex, Mode=TwoWay}" />
+            <Picker Grid.Column="1" Title="Activity Type" ItemsSource="{Binding ActivityTypes}" SelectedIndex="{Binding ActivityTypeIndex, Mode=TwoWay}" />
+        </Grid>
+        <Label Text="No activity for the selected filters."
+               IsVisible="{Binding HasActivityRows, Converter={StaticResource InverseBool}}"
+               Style="{StaticResource CaptionText}" />
+        <CollectionView ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Padding="{StaticResource Inset_0_10}" ColumnSpacing="{StaticResource SpaceMD}">
+                        <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                        <Label Grid.Column="1" Text="{Binding Date}" Style="{StaticResource CaptionText}" />
+                        <Label Grid.Column="2" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}" />
+                        <Label Grid.Column="3" Text="{Binding Status}" Style="{StaticResource CaptionText}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource SecondaryButton}" Margin="{StaticResource Inset_0_0_16_0}" />
+            <buttons:SfButton Text="Close" Style="{StaticResource PrimaryButton}" Command="{Binding CloseModalCommand}" />
+        </FlexLayout>
+    </VerticalStackLayout>
+</ContentView>

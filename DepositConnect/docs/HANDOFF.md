@@ -61,7 +61,7 @@ These are recorded so the next agent does not rediscover them.
 | G4 | Date picker | Popup (desktop) / bottom sheet (mobile) with Cancel and Apply Date | Inline `SfDatePicker` | Wrap in `SfPopup`/`SfBottomSheet` with footer buttons; apply value only on Apply |
 | G5 | Radio list | `SfRadioButton` per product with one group | `SfRadioButton` + `SfRadioGroupKey` (`Views/OpenChoosePage.xaml`); view model reacts to `IsSelected` | Verify the group and the Selected state in the build |
 | G6 | Comparison | `SfDataGrid` in popup (desktop) and bottom sheet (mobile) | Not built | Build with the datagrid skill; frozen Feature column; header tap selects |
-| G7 | Mobile bottom sheets | `SfBottomSheet` for details, review, comparison, rename, closure, activity | Only `SfPopup` on every width | Add `SfBottomSheet` for width < 768 dp (Toolkit doc); re-present on resize |
+| G7 | Mobile bottom sheets | `SfBottomSheet` for details, review, comparison, rename, closure, activity | Done for the hub modals, comparison, planner review and start date: `SfBottomSheet` (Toolkit, `Syncfusion.Maui.Toolkit.BottomSheet`) below 768 dp, popups at 768 dp and wider. Bodies are shared views in `Views/Modals` |
 | G8 | Mobile deposit details page | Full page with header, values, sections, actions | Not built | Build as a page or sheet from the mobile screen spec |
 | G9 | Five-column desktop ledger | Grid per Screen specifications | Header shows name, value and rate | Implement the five-column band grid |
 | G10 | Activity and rename inputs | Syncfusion controls where they improve the scenario | `Picker` and `Entry` | Replace with `SfComboBox` / a text input; keep the 40-character limit and counter |

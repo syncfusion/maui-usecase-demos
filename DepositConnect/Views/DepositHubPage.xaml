@@ -11,6 +11,8 @@
              xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
              xmlns:lv="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
              xmlns:dg="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
+             xmlns:bottomSheet="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:modals="clr-namespace:DepositConnect.Views.Modals"
              xmlns:sb="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:models="clr-namespace:DepositConnect.Models"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
@@ -267,125 +269,89 @@
                 Command="{Binding OpenNewDepositCommand}"
                 SemanticProperties.Description="Open New Deposit" />
 
-        <!-- Activity modal -->
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsActivityOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <!-- Modals: popup on desktop, bottom sheet on mobile. Bodies are shared views in Views/Modals. -->
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsActivityDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="640" BackgroundColor="{DynamicResource Surface}">
-                        <Label Text="{Binding ActivityDepositTitle}" Style="{StaticResource SectionHeading}" />
-                        <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
-                            <Picker Title="Date Range" ItemsSource="{Binding DateRangeLabels}" SelectedIndex="{Binding ActivityRangeIndex, Mode=TwoWay}" />
-                            <Picker Grid.Column="1" Title="Activity Type" ItemsSource="{Binding ActivityTypes}" SelectedIndex="{Binding ActivityTypeIndex, Mode=TwoWay}" />
-                        </Grid>
-                        <Label Text="No activity for the selected filters."
-                               IsVisible="{Binding HasActivityRows, Converter={StaticResource InverseBool}}"
-                               Style="{StaticResource CaptionText}" />
-                        <CollectionView ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="vm:ActivityRowViewModel">
-                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Padding="{StaticResource Inset_0_10}" ColumnSpacing="{StaticResource SpaceMD}">
-                                        <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
-                                        <Label Grid.Column="1" Text="{Binding Date}" Style="{StaticResource CaptionText}" />
-                                        <Label Grid.Column="2" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}" />
-                                        <Label Grid.Column="3" Text="{Binding Status}" Style="{StaticResource CaptionText}" />
-                                    </Grid>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource SecondaryButton}" Margin="{StaticResource Inset_0_0_16_0}" />
-                            <buttons:SfButton Text="Close" Style="{StaticResource PrimaryButton}" Command="{Binding CloseModalCommand}" />
-                        </FlexLayout>
-                    </VerticalStackLayout>
+                    <modals:ActivityModalContent WidthRequest="640" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   IsOpen="{Binding IsActivitySheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:ActivityModalContent />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
 
-        <!-- Rename modal -->
-        <!-- Comparison: desktop popup; frozen Feature column -->
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding Explore.IsComparisonOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
-            <popup:SfPopup.ContentTemplate>
-                <DataTemplate x:DataType="vm:ExploreProductsViewModel">
-                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="720" BackgroundColor="{DynamicResource Surface}">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Compare Products" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
-                            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                                              Style="{StaticResource IconButton}"
-                                              TextColor="{DynamicResource TextPrimary}"
-                                              Command="{Binding CloseComparisonCommand}"
-                                              SemanticProperties.Description="Close comparison" />
-                        </Grid>
-                        <dg:SfDataGrid ItemsSource="{Binding ComparisonRows}"
-                                       FrozenColumnCount="1"
-                                       HeightRequest="420">
-                            <dg:SfDataGrid.Columns>
-                                <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
-                                <dg:DataGridTextColumn MappingName="First" HeaderText="Product 1" />
-                                <dg:DataGridTextColumn MappingName="Second" HeaderText="Product 2" />
-                                <dg:DataGridTextColumn MappingName="Third" HeaderText="Product 3" />
-                            </dg:SfDataGrid.Columns>
-                        </dg:SfDataGrid>
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Command="{Binding CloseComparisonCommand}" />
-                        </FlexLayout>
-                    </VerticalStackLayout>
-                </DataTemplate>
-            </popup:SfPopup.ContentTemplate>
-        </popup:SfPopup>
-
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsRenameOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsComparisonDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="560" BackgroundColor="{DynamicResource Surface}">
-                        <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" />
-                        <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
-                        <Entry Text="{Binding RenameText, Mode=TwoWay}" MaxLength="40" ClearButtonVisibility="WhileEditing" />
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="{Binding RenameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
-                            <Label Grid.Column="1" Text="{Binding RenameCounter}" Style="{StaticResource CaptionText}" />
-                        </Grid>
-                        <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
-                            <buttons:SfButton Text="Save Name" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSaveRename}" Command="{Binding SaveRenameCommand}" />
-                        </FlexLayout>
-                    </VerticalStackLayout>
+                    <modals:ComparisonModalContent WidthRequest="720" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   IsOpen="{Binding IsComparisonSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:ComparisonModalContent />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
 
-        <!-- Closure modal -->
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsClosureOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsRenameDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="560" BackgroundColor="{DynamicResource Surface}">
-                        <Label Text="{Binding ClosureTitle}" Style="{StaticResource SectionHeading}" />
-                        <CollectionView ItemsSource="{Binding ClosureRows}">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="vm:SummaryRow">
-                                    <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}">
-                                        <Label Text="{Binding Label}" Style="{StaticResource CaptionText}" />
-                                        <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource BodyText}" />
-                                    </Grid>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_8}">
-                            <Label Text="Estimated Settlement Amount" Style="{StaticResource CardTitle}" />
-                            <Label Grid.Column="1" Text="{Binding ClosureSettlementText}" Style="{StaticResource FinancialValue}" />
-                        </Grid>
-                        <Label Text="Closing this deposit before maturity changes the expected return and applies the displayed adjustment. Simulated in this sample."
-                               Style="{StaticResource CaptionText}" />
-                        <buttons:SfCheckBox IsChecked="{Binding IsClosureAcknowledged, Mode=TwoWay}" CheckedColor="{DynamicResource Primary}" />
-                        <Label Text="I understand the effect of this request." Style="{StaticResource BodyText}" />
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
-                            <buttons:SfButton Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
-                        </FlexLayout>
-                    </VerticalStackLayout>
+                    <modals:RenameModalContent WidthRequest="560" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   IsOpen="{Binding IsRenameSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:RenameModalContent />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
+
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsClosureDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:DepositHubViewModel">
+                    <modals:ClosureModalContent WidthRequest="560" />
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   IsOpen="{Binding IsClosureSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:ClosureModalContent />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
     </Grid>
 </ContentPage>

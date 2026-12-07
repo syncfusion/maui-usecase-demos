@@ -137,6 +137,8 @@ public sealed partial class DepositHubViewModel(
     {
         session.Changed -= OnSessionChanged;
         session.Changed += OnSessionChanged;
+        explore.PropertyChanged -= OnExplorePropertyChanged;
+        explore.PropertyChanged += OnExplorePropertyChanged;
         await LoadAsync();
     }
 
@@ -156,7 +158,50 @@ public sealed partial class DepositHubViewModel(
 
     partial void OnIsEmptyChanged(bool value) => OnPropertyChanged(nameof(IsLoaded));
 
-    partial void OnIsDesktopChanged(bool value) => OnPropertyChanged(nameof(IsMobile));
+    partial void OnIsDesktopChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsMobile));
+        RaiseModalPresentation();
+    }
+
+    /// <summary>
+    /// Each modal is shown as a popup on desktop and as a bottom sheet on mobile. Only one of the two is open at a time.
+    /// </summary>
+    public bool IsActivityDesktopOpen => IsActivityOpen && IsDesktop;
+
+    public bool IsActivitySheetOpen => IsActivityOpen && IsMobile;
+
+    public bool IsRenameDesktopOpen => IsRenameOpen && IsDesktop;
+
+    public bool IsRenameSheetOpen => IsRenameOpen && IsMobile;
+
+    public bool IsClosureDesktopOpen => IsClosureOpen && IsDesktop;
+
+    public bool IsClosureSheetOpen => IsClosureOpen && IsMobile;
+
+    public bool IsComparisonDesktopOpen => Explore.IsComparisonOpen && IsDesktop;
+
+    public bool IsComparisonSheetOpen => Explore.IsComparisonOpen && IsMobile;
+
+    private void RaiseModalPresentation()
+    {
+        OnPropertyChanged(nameof(IsActivityDesktopOpen));
+        OnPropertyChanged(nameof(IsActivitySheetOpen));
+        OnPropertyChanged(nameof(IsRenameDesktopOpen));
+        OnPropertyChanged(nameof(IsRenameSheetOpen));
+        OnPropertyChanged(nameof(IsClosureDesktopOpen));
+        OnPropertyChanged(nameof(IsClosureSheetOpen));
+        OnPropertyChanged(nameof(IsComparisonDesktopOpen));
+        OnPropertyChanged(nameof(IsComparisonSheetOpen));
+    }
+
+    private void OnExplorePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ExploreProductsViewModel.IsComparisonOpen))
+        {
+            RaiseModalPresentation();
+        }
+    }
 
     partial void OnIsDarkThemeChanged(bool value) => OnPropertyChanged(nameof(ThemeIcon));
 
@@ -201,6 +246,7 @@ public sealed partial class DepositHubViewModel(
         OnPropertyChanged(nameof(IsActivityOpen));
         OnPropertyChanged(nameof(IsRenameOpen));
         OnPropertyChanged(nameof(IsClosureOpen));
+        RaiseModalPresentation();
     }
 
     public bool IsActivityOpen => Modal == ActiveModal.Activity;

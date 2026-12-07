@@ -10,13 +10,16 @@
              xmlns:pk="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
              xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
              xmlns:exp="clr-namespace:Syncfusion.Maui.Toolkit.Expander;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:bottomSheet="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:modals="clr-namespace:DepositConnect.Views.Modals"
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.OpenPlanPage"
              x:DataType="vm:DepositPlannerViewModel"
              Title="Deposit Planner"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{DynamicResource Background}">
+             BackgroundColor="{DynamicResource Background}"
+             SizeChanged="OnPageSizeChanged">
 
     <Grid RowDefinitions="Auto,*">
         <Grid Grid.Row="0"
@@ -152,70 +155,47 @@
             </Grid>
         </ScrollView>
 
-        <!-- Start date picker -->
-        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsDatePickerOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
+        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsDatePickerDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
-                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="360" BackgroundColor="{DynamicResource Surface}">
-                        <Label Text="Select Start Date" Style="{StaticResource SectionHeading}" />
-                        <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
-                        <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
-                                         MinimumDate="{Binding MinStartDate}"
-                                         MaximumDate="{Binding MaxStartDate}" />
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
-                            <buttons:SfButton Text="Apply Date" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyDateCommand}" />
-                        </FlexLayout>
-                    </VerticalStackLayout>
+                    <modals:StartDateModalContent WidthRequest="360" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="2"
+                                   IsOpen="{Binding IsDatePickerSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:StartDateModalContent />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
 
-        <!-- Review & Create -->
-        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsReviewOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsReviewDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
-                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="672" BackgroundColor="{DynamicResource Surface}">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Review &amp; Create" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
-                            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                                              Style="{StaticResource IconButton}"
-                                              TextColor="{DynamicResource TextPrimary}"
-                                              Command="{Binding CloseReviewCommand}"
-                                              SemanticProperties.Description="Back to Planner" />
-                        </Grid>
-                        <Label Text="Review the terms before creating this synthetic deposit." Style="{StaticResource CaptionText}" />
-                        <ctrl:LabelValue Label="Funding Account" Value="{Binding SelectedAccount.DisplayName}" />
-                        <ctrl:LabelValue Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
-                        <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
-                        <ctrl:LabelValue Label="Maturity Date" Value="{Binding MaturityDateText}" />
-                        <ctrl:LabelValue Label="Projected Maturity Value" Value="{Binding MaturityValueText}" />
-                        <ctrl:LabelValue Label="Funding Balance After" Value="{Binding RemainingAfterText}" />
-                        <exp:SfExpander>
-                            <exp:SfExpander.Header>
-                                <Label Text="Calculation Details" Style="{StaticResource CardTitle}" Padding="{StaticResource SpaceSM}" />
-                            </exp:SfExpander.Header>
-                            <exp:SfExpander.Content>
-                                <CollectionView ItemsSource="{Binding CalculationRows}">
-                                    <CollectionView.ItemTemplate>
-                                        <DataTemplate x:DataType="vm:SummaryRow">
-                                            <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
-                                        </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
-                            </exp:SfExpander.Content>
-                        </exp:SfExpander>
-                        <HorizontalStackLayout Spacing="{StaticResource SpaceSM}">
-                            <buttons:SfCheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" CheckedColor="{DynamicResource Primary}" />
-                            <Label Text="I confirm the deposit details above." Style="{StaticResource BodyText}" VerticalOptions="Center" />
-                        </HorizontalStackLayout>
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
-                            <buttons:SfButton Text="Create Deposit" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
-                        </FlexLayout>
-                    </VerticalStackLayout>
+                    <modals:ReviewModalContent WidthRequest="672" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="2"
+                                   IsOpen="{Binding IsReviewSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:ReviewModalContent />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
     </Grid>
 </ContentPage>
