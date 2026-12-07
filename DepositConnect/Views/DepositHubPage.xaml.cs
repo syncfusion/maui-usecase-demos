@@ -25,6 +25,9 @@ public partial class DepositHubPage : ContentPage
         }
     }
 
+    protected override bool OnBackButtonPressed() =>
+        _viewModel.HandleBackPressed() || base.OnBackButtonPressed();
+
     private void OnPageSizeChanged(object? sender, EventArgs e)
     {
         _viewModel.SetLayout(Width >= DesktopBreakpoint);

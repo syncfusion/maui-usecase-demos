@@ -69,9 +69,9 @@ These are recorded so the next agent does not rediscover them.
 | G12 | Shimmer | `SfShimmer` band placeholders | `SfShimmer` used in the hub; band-shaped placeholders not matched | Match the five-band shape |
 | G13 | Syncfusion primary override | Syncfusion theme with overridden primary color | `SyncfusionThemeResourceDictionary` with `VisualTheme` only | Set the primary colour override per the theming skill |
 | G14 | OS reduce motion | Read at launch and on resume (Android `AnimatorDurationScale`, Windows `UISettings`, iOS/Mac `UIAccessibility`) | Only the Settings switch is read | Implement the platform reads in a service behind an interface |
-| G15 | Android back | Modal first, then previous page; Review ignored while busy | Not implemented | Handle `Shell` back and `SfPopup`/sheet close order |
+| G15 | Android back | Modal first, then previous page; Review ignored while busy | Done for the hub and planner pages (`OnBackButtonPressed`); Esc and focus return still open | Handle `Shell` back and `SfPopup`/sheet close order |
 | G16 | Avatar menu | Small `SfPopup` anchored below the avatar, Profile and Settings | Popup flag `IsAvatarMenuOpen` in the command bar; the popup is not wired to anchor | Confirm the popup renders and dismisses on Esc and outside tap |
-| G17 | Validation location | Review and closure enable rules in `DepositValidationService` | Rules in view models (`IsValid` in the planner, `CanSubmitClosure`) | Move the rule functions into the service and call them from view models |
+| G17 | Validation location | Review and closure enable rules in `DepositValidationService` | Done: `CanCreateDeposit` and `CanSubmitClosure` live in the service; the view models call them | Move the rule functions into the service and call them from view models |
 | G18 | Screenshots | README Screenshots section | Not present | Add screenshots from a device run; the sandbox cannot produce them |
 | G19 | Design validation | `design/design-validation.md` per screen, light and dark, desktop and mobile | Status file exists but is incomplete | Redo after the views are finished (step 32) |
 | G20 | Tab icons | Tab icon and text (`account_balance`, `explore`) | Text only | Add icons per the spec |

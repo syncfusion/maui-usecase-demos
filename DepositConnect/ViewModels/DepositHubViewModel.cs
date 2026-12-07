@@ -396,7 +396,27 @@ public sealed partial class DepositHubViewModel(
 
     private void UpdateClosureSubmit()
     {
-        CanSubmitClosure = IsClosureAcknowledged && ModalDeposit is not null;
+        CanSubmitClosure = ModalDeposit is not null && validation.CanSubmitClosure(IsClosureAcknowledged);
+    }
+
+    /// <summary>
+    /// Android back: closes the open modal or the avatar menu first. Returns false when the page should handle back.
+    /// </summary>
+    public bool HandleBackPressed()
+    {
+        if (IsAvatarMenuOpen)
+        {
+            IsAvatarMenuOpen = false;
+            return true;
+        }
+
+        if (Modal != ActiveModal.None)
+        {
+            CloseModal();
+            return true;
+        }
+
+        return false;
     }
 
     private static bool IsPaidOut(ExistingDeposit deposit) =>

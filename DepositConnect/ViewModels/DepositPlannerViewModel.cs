@@ -138,7 +138,32 @@ public sealed partial class DepositPlannerViewModel(
 
     public DateTime MaxStartDate => Today.AddDays(DepositValidationService.MaxStartDaysAhead).ToDateTime(TimeOnly.MinValue);
 
-    public bool CanCreate => IsValid && IsTermsAccepted && !IsBusy;
+    public bool CanCreate => validation.CanCreateDeposit(IsValid, IsTermsAccepted, IsBusy);
+
+    /// <summary>
+    /// Android back: closes the date picker or review first. Back is ignored while a deposit is being created.
+    /// Returns false when the page should handle back.
+    /// </summary>
+    public bool HandleBackPressed()
+    {
+        if (IsDatePickerOpen)
+        {
+            IsDatePickerOpen = false;
+            return true;
+        }
+
+        if (IsReviewOpen)
+        {
+            if (!IsBusy)
+            {
+                CloseReview();
+            }
+
+            return true;
+        }
+
+        return false;
+    }
 
     public string CheckIcon => Icons.CheckCircle;
 

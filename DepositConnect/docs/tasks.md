@@ -47,7 +47,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Missing: stacked bands, the Deposit Details page, mobile floating action wiring check
   - _Requirements: R9.3, R3.2_
 - [ ] 15. Modal host (popup and bottom sheet)
-  - Done: `SfPopup` for activity, rename, closure and review. Missing: `SfBottomSheet` on mobile, focus move and return, Esc and Android back, re-present on resize across 768 dp
+  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Missing: `SfBottomSheet` on mobile, focus move and return, Esc, re-present on resize across 768 dp
   - _Requirements: R10.4, R9.4, R11.2_
 - [x] 16. Activity modal
   - Date-range and type selectors relative to DemoToday, status column, empty-filter message, disabled Download Statement. Known gap: uses `Picker`, not `SfComboBox`
