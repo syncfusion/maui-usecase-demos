@@ -10,7 +10,7 @@ using DepositConnect.Services;
 namespace DepositConnect.ViewModels;
 
 public sealed partial class OpenDepositViewModel(
-    IDepositDataService dataService,
+    ExploreProductsViewModel explore,
     DepositPlannerViewModel planner,
     INavigationService navigation) : ObservableObject
 {
@@ -45,16 +45,23 @@ public sealed partial class OpenDepositViewModel(
 
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
 
-    public async Task InitializeAsync()
+    public Task InitializeAsync()
     {
-        var result = await dataService.LoadAsync();
-        if (result.Value is null)
+        _allProducts = explore.AllProducts;
+        var preselectedId = explore.TakePendingProductId();
+        TypeIndex = explore.CategoryIndex;
+        RebuildList();
+
+        if (preselectedId is not null)
         {
-            return;
+            var row = Products.FirstOrDefault(p => p.Product.Id == preselectedId);
+            if (row is not null)
+            {
+                SelectProduct(row);
+            }
         }
 
-        _allProducts = result.Value.Products;
-        RebuildList();
+        return Task.CompletedTask;
     }
 
     private void OnRowPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

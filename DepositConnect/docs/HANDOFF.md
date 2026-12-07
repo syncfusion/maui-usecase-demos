@@ -10,6 +10,7 @@ Everything needed to finish is in this repository. Do not ask for the original t
 - Hub (My Deposits and Explore Products tabs), activity, rename, closure modals, Open New Deposit steps 1 and 2, review popup, Deposit Created, Settings and Profile pages exist as first versions.
 - Ticked in `docs/tasks.md`: steps 1–8, 10, 16–18, 26. Several of these have documented gaps (section 4).
 - Not started or incomplete: steps 9, 11–15, 19–25, 27–34 (see `docs/tasks.md`).
+- Sandbox build attempt (later session): the .NET 10 SDK could not be installed in the Linux sandbox. `dotnet-install.sh` download was truncated, `builds.dotnet.microsoft.com` is unreachable, and the Microsoft apt index for amd64 was repeatedly ignored (`dotnet-sdk-10.0` not available). NuGet (`api.nuget.org`) is reachable. Changes made in that session were not compiled; build them first on a host with the SDK.
 - The code has **never compiled cleanly**. Windows builds were run by the customer and each reported batch of errors was fixed. The last reported Windows build had XAML parse errors fixed, and the C# and XAML compile was not confirmed clean. The Android device launch crashed with `Android.Runtime.JavaProxyThrowable` (inner exception not yet captured).
 - Pull request: draft #186 in `syncfusion/maui-usecase-demos` on branch `bc/48478577-implement-task-0003`.
 

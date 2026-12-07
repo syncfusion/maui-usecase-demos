@@ -59,7 +59,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Summaries, acknowledgment (`SfCheckBox`), status change, disabled closure button, dismissible banner
   - _Requirements: R4.10, R4.11, R4.12_
 - [ ] 19. Explore Products list
-  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit, expansion, status line, open action. Missing: the Rate Range and detail rows per spec, mobile stacked bands, sticky mobile action bar, product details sheet
+  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Missing: mobile stacked bands, sticky mobile action bar, product details sheet, Compare Products action (see step 20)
   - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7, R5.11, R12.4_
 - [ ] 20. Product comparison
   - Not built. Use `SfDataGrid` (popup on desktop, bottom sheet on mobile), frozen Feature column, header tap selects a product, mobile two-column pager

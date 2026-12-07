@@ -213,12 +213,18 @@
                                                 </Grid>
                                             </exp:SfExpander.Header>
                                             <exp:SfExpander.Content>
-                                                <Grid Padding="{StaticResource SpaceLG}" ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}"
-                                                      BackgroundColor="{DynamicResource SurfaceSelected}">
-                                                    <ctrl:LabelValue Grid.Column="0" Label="Rate Range" Value="{Binding RateText}" />
-                                                    <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureText}" />
-                                                    <ctrl:LabelValue Grid.Column="2" Label="Minimum" Value="{Binding MinAmountText}" />
-                                                </Grid>
+                                                <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}"
+                                                                     BackgroundColor="{DynamicResource SurfaceSelected}">
+                                                    <ctrl:LabelValue Label="Tenure" Value="{Binding TenureText}" />
+                                                    <ctrl:LabelValue Label="Minimum" Value="{Binding MinAmountText}" />
+                                                    <CollectionView ItemsSource="{Binding DetailRows}">
+                                                        <CollectionView.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:SummaryRow">
+                                                                <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
+                                                            </DataTemplate>
+                                                        </CollectionView.ItemTemplate>
+                                                    </CollectionView>
+                                                </VerticalStackLayout>
                                             </exp:SfExpander.Content>
                                         </exp:SfExpander>
                                     </DataTemplate>

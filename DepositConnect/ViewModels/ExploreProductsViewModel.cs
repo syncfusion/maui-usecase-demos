@@ -14,6 +14,8 @@ public sealed partial class ExploreProductsViewModel(
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
 
     private IReadOnlyList<DepositProduct> _allProducts = [];
+    private bool _revertingSelection;
+    private string? _pendingProductId;
 
     [ObservableProperty]
     private int _categoryIndex;
@@ -41,10 +43,22 @@ public sealed partial class ExploreProductsViewModel(
     public IReadOnlyList<DepositProduct> SelectedProducts =>
         Products.Where(p => p.IsSelected).Select(p => p.Product).ToList();
 
+    public IReadOnlyList<DepositProduct> AllProducts => _allProducts;
+
     public void Load(IReadOnlyList<DepositProduct> products)
     {
         _allProducts = products;
         RebuildList();
+    }
+
+    /// <summary>
+    /// Returns the product chosen by Open or Continue actions once, so the Open Deposit flow starts with it preselected.
+    /// </summary>
+    public string? TakePendingProductId()
+    {
+        var id = _pendingProductId;
+        _pendingProductId = null;
+        return id;
     }
 
     partial void OnCategoryIndexChanged(int value)
@@ -72,10 +86,17 @@ public sealed partial class ExploreProductsViewModel(
             return;
         }
 
+        if (_revertingSelection)
+        {
+            return;
+        }
+
         if (row.IsSelected && Products.Count(p => p.IsSelected) > 3)
         {
+            _revertingSelection = true;
             row.IsSelected = false;
-            SelectionMessage = "You can compare up to 3 products.";
+            _revertingSelection = false;
+            ShowSelectionMessage("You can compare up to 3 products.");
             return;
         }
 
@@ -83,9 +104,27 @@ public sealed partial class ExploreProductsViewModel(
         UpdateSelectionState();
     }
 
+    private async void ShowSelectionMessage(string message)
+    {
+        SelectionMessage = message;
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        if (SelectionMessage == message)
+        {
+            SelectionMessage = null;
+        }
+    }
+
     [RelayCommand]
-    private Task OpenSelectedAsync() =>
-        CanOpen ? navigation.GoToAsync(Routes.OpenChoose) : Task.CompletedTask;
+    private Task OpenSelectedAsync()
+    {
+        if (!CanOpen)
+        {
+            return Task.CompletedTask;
+        }
+
+        _pendingProductId = SelectedProducts[0].Id;
+        return navigation.GoToAsync(Routes.OpenChoose);
+    }
 
     private void RebuildList()
     {
@@ -135,4 +174,37 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
     public string Liquidity => Product.Liquidity;
     public string InterestPayout => Product.InterestPayout;
     public string EarlyClosureText => $"{(Product.EarlyClosureReduction * 100m):0.00}% p.a.";
+
+    public string RateRangeText => Product.RateMin == Product.RateMax
+        ? $"{(Product.RateMin * 100m):0.00}% p.a."
+        : $"{(Product.RateMin * 100m):0.00}% – {(Product.RateMax * 100m):0.00}% p.a.";
+
+    public IReadOnlyList<SummaryRow> DetailRows
+    {
+        get
+        {
+            if (Product.Type == DepositType.Fixed)
+            {
+                return new List<SummaryRow>
+                {
+                    new("Rate Range", RateRangeText),
+                    new("Contribution Method", Product.ContributionMethod),
+                    new("Liquidity", Product.Liquidity),
+                    new("Interest Payout", Product.InterestPayout),
+                    new("Early-Closure Adjustment", EarlyClosureText),
+                    new("Automatic Renewal", Product.AutomaticRenewal),
+                };
+            }
+
+            return new List<SummaryRow>
+            {
+                new("Rate Range", RateRangeText),
+                new("Contribution Frequency", Product.ContributionFrequency),
+                new("Contribution Flexibility", Product.ContributionFlexibility),
+                new("Liquidity", Product.Liquidity),
+                new("Early-Closure Adjustment", EarlyClosureText),
+                new("Auto-Debit", Product.AutoDebit),
+            };
+        }
+    }
 }

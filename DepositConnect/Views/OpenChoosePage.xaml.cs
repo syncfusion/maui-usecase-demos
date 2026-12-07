@@ -16,9 +16,6 @@ public partial class OpenChoosePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        if (_viewModel.Products.Count == 0)
-        {
-            await _viewModel.InitializeAsync();
-        }
+        await _viewModel.InitializeAsync();
     }
 }
