@@ -1,4 +1,5 @@
 using Syncfusion.Maui.Toolkit.Themes;
+using DepositConnect.Resources.Themes;
 
 namespace DepositConnect.Services;
 
@@ -12,9 +13,6 @@ public interface IThemeService
 /// </summary>
 public sealed class ThemeService : IThemeService
 {
-    private const string LightSource = "Resources/Themes/LightTheme.xaml";
-    private const string DarkSource = "Resources/Themes/DarkTheme.xaml";
-
     public void Apply(AppThemeChoice choice)
     {
         var app = Application.Current ?? throw new InvalidOperationException("Application is not running.");
@@ -27,19 +25,20 @@ public sealed class ThemeService : IThemeService
         };
 
         var merged = app.Resources.MergedDictionaries;
-        var current = merged.FirstOrDefault(d => d.Source?.OriginalString is LightSource or DarkSource);
         var useDark = choice == AppThemeChoice.Dark
             || (choice == AppThemeChoice.System && app.RequestedTheme == AppTheme.Dark);
-        var wanted = useDark ? DarkSource : LightSource;
 
-        if (current?.Source?.OriginalString != wanted)
+        var current = merged.FirstOrDefault(d => d is LightTheme or DarkTheme);
+        var wantedIsDark = useDark;
+        var currentIsDark = current is DarkTheme;
+        if (current is null || currentIsDark != wantedIsDark)
         {
             if (current is not null)
             {
                 merged.Remove(current);
             }
 
-            merged.Add(new ResourceDictionary { Source = new Uri(wanted, UriKind.Relative) });
+            merged.Add(wantedIsDark ? new DarkTheme() : new LightTheme());
         }
 
         var sfTheme = merged.OfType<SyncfusionThemeResourceDictionary>().FirstOrDefault();
