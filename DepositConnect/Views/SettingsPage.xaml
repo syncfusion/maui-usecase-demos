@@ -49,10 +49,10 @@
                                    Style="{StaticResource CaptionText}" />
                             <seg:SfSegmentedControl SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
                                                     SemanticProperties.Description="Theme">
-                                <seg:SfSegmentItem Text="System" />
-                                <seg:SfSegmentItem Text="Light" />
-                                <seg:SfSegmentItem Text="Dark" />
-                            </seg:SfSegmentedControl>
+    <seg:SfSegmentedControl.ItemsSource>
+        <x:Array Type="{x:Type x:String}"><x:String>System</x:String><x:String>Light</x:String><x:String>Dark</x:String></x:Array>
+    </seg:SfSegmentedControl.ItemsSource>
+</seg:SfSegmentedControl>
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>

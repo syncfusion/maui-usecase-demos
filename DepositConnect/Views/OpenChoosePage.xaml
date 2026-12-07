@@ -47,9 +47,10 @@
                 </VerticalStackLayout>
 
                 <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}" HeightRequest="40">
-                    <seg:SfSegmentItem Text="Fixed Deposit" />
-                    <seg:SfSegmentItem Text="Recurring Deposit" />
-                </seg:SfSegmentedControl>
+    <seg:SfSegmentedControl.ItemsSource>
+        <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
+    </seg:SfSegmentedControl.ItemsSource>
+</seg:SfSegmentedControl>
 
                 <Border Style="{StaticResource LedgerContainer}">
                     <CollectionView ItemsSource="{Binding Products}" SelectionMode="None">

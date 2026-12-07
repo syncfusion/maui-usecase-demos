@@ -1,6 +1,7 @@
 using DepositConnect.Services;
+using DepositConnect.Views;
 
-namespace DepositConnect.Views;
+namespace DepositConnect;
 
 public partial class AppShell : Shell
 {

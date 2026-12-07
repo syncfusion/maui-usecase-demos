@@ -179,9 +179,10 @@
                 <tab:SfTabItem.Content>
                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_SpaceMD}">
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
-                            <seg:SfSegmentItem Text="Fixed Deposit" />
-                            <seg:SfSegmentItem Text="Recurring Deposit" />
-                        </seg:SfSegmentedControl>
+    <seg:SfSegmentedControl.ItemsSource>
+        <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
+    </seg:SfSegmentedControl.ItemsSource>
+</seg:SfSegmentedControl>
 
                         <Label Text="{Binding Explore.SelectionStatus}" Style="{StaticResource CaptionText}" />
                         <Label Text="{Binding Explore.SelectionMessage}"
@@ -200,7 +201,6 @@
                                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource SpaceMD}">
                                                     <sb:SfCheckBox Grid.Column="0"
                                                                    IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                                   CommandParameter="{Binding .}"
                                                                    CheckedColor="{DynamicResource Primary}" />
                                                     <VerticalStackLayout Grid.Column="1" Spacing="4">
                                                         <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
@@ -258,7 +258,7 @@
         <!-- Activity modal -->
         <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsActivityOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="640" BackgroundColor="{DynamicResource Surface}">
                         <Label Text="{Binding ActivityDepositTitle}" Style="{StaticResource SectionHeading}" />
                         <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
@@ -293,7 +293,7 @@
         <!-- Rename modal -->
         <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsRenameOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="560" BackgroundColor="{DynamicResource Surface}">
                         <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" />
                         <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
@@ -315,7 +315,7 @@
         <!-- Closure modal -->
         <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsClosureOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="560" BackgroundColor="{DynamicResource Surface}">
                         <Label Text="{Binding ClosureTitle}" Style="{StaticResource SectionHeading}" />
                         <CollectionView ItemsSource="{Binding ClosureRows}">
