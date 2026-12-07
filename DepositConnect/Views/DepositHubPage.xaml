@@ -115,7 +115,7 @@
                                                             </VerticalStackLayout>
                                                             <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
                                                                 <Label Text="Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Rate}" Style="{StaticResource FinancialValue}" TextCheckedColor="{DynamicResource Primary}" Text="Accept Terms and Conditions" />
+                                                                <Label Text="{Binding Rate}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
                                                             </VerticalStackLayout>
                                                         </Grid>
                                                     </Grid>
@@ -200,14 +200,14 @@
                                                     <sb:SfCheckBox Grid.Column="0"
                                                                    IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                                                    CommandParameter="{Binding .}"
-                                                                   CheckedColor="{DynamicResource Primary}" Text="Accept Terms and Conditions" />
+                                                                   CheckedColor="{DynamicResource Primary}" />
                                                     <VerticalStackLayout Grid.Column="1" Spacing="4">
                                                         <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
                                                         <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
                                                     </VerticalStackLayout>
                                                     <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
                                                         <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                        <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}" TextCheckedColor="{DynamicResource Primary}" Text="Accept Terms and Conditions" />
+                                                        <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
                                                     </VerticalStackLayout>
                                                 </Grid>
                                             </exp:SfExpander.Header>

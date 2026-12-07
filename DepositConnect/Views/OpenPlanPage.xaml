@@ -9,6 +9,7 @@
              xmlns:sl="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
              xmlns:pk="clr-namespace:Syncfusion.Maui.Toolkit.Picker;assembly=Syncfusion.Maui.Toolkit"
              xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.OpenPlanPage"
              x:DataType="vm:DepositPlannerViewModel"

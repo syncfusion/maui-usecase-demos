@@ -57,7 +57,7 @@
                 <Label Text="{x:Static ico:Icons.AccountBalance}"
                        FontFamily="{StaticResource FontIcons}"
                        FontSize="20"
-                       TextCheckedColor="{DynamicResource Primary}" Text="Accept Terms and Conditions" />
+                       TextColor="{DynamicResource Primary}" />
                 <Label Text="Deposit Connect"
                        FontFamily="{StaticResource FontSemiBold}"
                        FontSize="18"
