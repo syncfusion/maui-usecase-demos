@@ -20,6 +20,10 @@ public interface IDepositValidationService
     string? RequiredName(string? name);
 
     string? Comparison(IReadOnlyList<DepositProduct> products);
+
+    bool CanCreateDeposit(bool planIsValid, bool termsAccepted, bool isBusy);
+
+    bool CanSubmitClosure(bool acknowledged);
 }
 
 public sealed class DepositValidationService : IDepositValidationService
@@ -108,4 +112,9 @@ public sealed class DepositValidationService : IDepositValidationService
             ? "Compare products within one deposit type."
             : null;
     }
+
+    public bool CanCreateDeposit(bool planIsValid, bool termsAccepted, bool isBusy) =>
+        planIsValid && termsAccepted && !isBusy;
+
+    public bool CanSubmitClosure(bool acknowledged) => acknowledged;
 }

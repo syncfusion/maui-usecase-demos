@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:pk="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.StartDateModalContent"
+             x:DataType="vm:DepositPlannerViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
+        <Label Text="Select Start Date" Style="{StaticResource SectionHeading}" />
+        <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
+        <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
+                         MinimumDate="{Binding MinStartDate}"
+                         MaximumDate="{Binding MaxStartDate}" />
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+            <buttons:SfButton Text="Apply Date" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyDateCommand}" />
+        </FlexLayout>
+    </VerticalStackLayout>
+</ContentView>

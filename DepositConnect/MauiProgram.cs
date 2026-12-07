@@ -50,6 +50,7 @@ public static class MauiProgram
         builder.Services.AddTransient<OpenDepositViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<ProfileViewModel>();
+        builder.Services.AddTransient<DepositDetailsViewModel>();
 
         builder.Services.AddTransient<DepositHubPage>();
         builder.Services.AddTransient<OpenChoosePage>();
@@ -57,6 +58,7 @@ public static class MauiProgram
         builder.Services.AddTransient<OpenCreatedPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<ProfilePage>();
+        builder.Services.AddTransient<DepositDetailsPage>();
 
         return builder.Build();
     }

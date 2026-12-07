@@ -70,6 +70,8 @@ public sealed partial class DepositPlannerViewModel(
 
     public ObservableCollection<FundingAccount> Accounts { get; } = [];
 
+    public ObservableCollection<SummaryRow> CalculationRows { get; } = [];
+
     public DateOnly Today => DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
 
     [ObservableProperty]
@@ -83,15 +85,21 @@ public sealed partial class DepositPlannerViewModel(
     [ObservableProperty]
     private ExistingDeposit? _createdDeposit;
 
-    public DateTime StartDateValue
+    [ObservableProperty]
+    private bool _isDatePickerOpen;
+
+    [ObservableProperty]
+    private DateOnly _pendingStartDate;
+
+    public DateTime PendingStartDateValue
     {
-        get => StartDate.ToDateTime(TimeOnly.MinValue);
-        set
-        {
-            StartDate = DateOnly.FromDateTime(value);
-            OnPropertyChanged();
-        }
+        get => PendingStartDate.ToDateTime(TimeOnly.MinValue);
+        set => PendingStartDate = DateOnly.FromDateTime(value);
     }
+
+    public string StartDateText => StartDate.ToString("dd MMM yyyy", Us);
+
+    public string MinStartDateText => $"Minimum date: {Today:dd MMM yyyy}";
 
     public double AmountSlider
     {
@@ -130,7 +138,32 @@ public sealed partial class DepositPlannerViewModel(
 
     public DateTime MaxStartDate => Today.AddDays(DepositValidationService.MaxStartDaysAhead).ToDateTime(TimeOnly.MinValue);
 
-    public bool CanCreate => IsValid && IsTermsAccepted && !IsBusy;
+    public bool CanCreate => validation.CanCreateDeposit(IsValid, IsTermsAccepted, IsBusy);
+
+    /// <summary>
+    /// Android back: closes the date picker or review first. Back is ignored while a deposit is being created.
+    /// Returns false when the page should handle back.
+    /// </summary>
+    public bool HandleBackPressed()
+    {
+        if (IsDatePickerOpen)
+        {
+            IsDatePickerOpen = false;
+            return true;
+        }
+
+        if (IsReviewOpen)
+        {
+            if (!IsBusy)
+            {
+                CloseReview();
+            }
+
+            return true;
+        }
+
+        return false;
+    }
 
     public string CheckIcon => Icons.CheckCircle;
 
@@ -222,8 +255,64 @@ public sealed partial class DepositPlannerViewModel(
     partial void OnStartDateChanged(DateOnly value)
     {
         _hasEdited = true;
-        OnPropertyChanged(nameof(StartDateValue));
+        OnPropertyChanged(nameof(StartDateText));
+        OnPropertyChanged(nameof(DefaultDepositNamePlaceholder));
         Recompute();
+    }
+
+    partial void OnPendingStartDateChanged(DateOnly value) => OnPropertyChanged(nameof(PendingStartDateValue));
+
+    [ObservableProperty]
+    private bool _isDesktop = true;
+
+    public bool IsMobile => !IsDesktop;
+
+    public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
+
+    partial void OnIsDesktopChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsMobile));
+        RaisePresentation();
+    }
+
+    partial void OnIsReviewOpenChanged(bool value) => RaisePresentation();
+
+    partial void OnIsDatePickerOpenChanged(bool value) => RaisePresentation();
+
+    /// <summary>
+    /// Review and the start date picker are popups on desktop and bottom sheets on mobile.
+    /// </summary>
+    public bool IsReviewDesktopOpen => IsReviewOpen && IsDesktop;
+
+    public bool IsReviewSheetOpen => IsReviewOpen && IsMobile;
+
+    public bool IsDatePickerDesktopOpen => IsDatePickerOpen && IsDesktop;
+
+    public bool IsDatePickerSheetOpen => IsDatePickerOpen && IsMobile;
+
+    private void RaisePresentation()
+    {
+        OnPropertyChanged(nameof(IsReviewDesktopOpen));
+        OnPropertyChanged(nameof(IsReviewSheetOpen));
+        OnPropertyChanged(nameof(IsDatePickerDesktopOpen));
+        OnPropertyChanged(nameof(IsDatePickerSheetOpen));
+    }
+
+    [RelayCommand]
+    private void OpenDatePicker()
+    {
+        PendingStartDate = StartDate;
+        IsDatePickerOpen = true;
+    }
+
+    [RelayCommand]
+    private void CancelDatePicker() => IsDatePickerOpen = false;
+
+    [RelayCommand]
+    private void ApplyDate()
+    {
+        StartDate = PendingStartDate;
+        IsDatePickerOpen = false;
     }
 
     partial void OnDepositNameChanged(string value)
@@ -264,6 +353,7 @@ public sealed partial class DepositPlannerViewModel(
         IsReviewOpen = false;
         IsTermsAccepted = false;
     }
+
 
     [RelayCommand]
     private async Task CreateDepositAsync()
@@ -326,5 +416,15 @@ public sealed partial class DepositPlannerViewModel(
         EstimatedInterestText = result.Interest.ToString("$#,##0.00", Us);
         MaturityDateText = StartDate.AddMonths(TenureMonths).ToString("dd MMM yyyy", Us);
         RemainingAfterText = (SelectedAccount.Balance - Amount).ToString("$#,##0.00", Us);
+
+        CalculationRows.Clear();
+        var isFixed = _product.Type == DepositType.Fixed;
+        CalculationRows.Add(new SummaryRow(isFixed ? "Principal" : "Total Principal", result.TotalPrincipal.ToString("$#,##0.00", Us)));
+        CalculationRows.Add(new SummaryRow("Interest Earned", result.Interest.ToString("$#,##0.00", Us)));
+        CalculationRows.Add(new SummaryRow("Tenure", $"{TenureMonths} months"));
+        CalculationRows.Add(new SummaryRow("Compounding", "Quarterly, nominal annual rate"));
+        CalculationRows.Add(new SummaryRow("Formula", isFixed
+            ? "P × (1 + r/4)^(4 × months / 12)"
+            : "R × ((1 + r/4)^n − 1) / (1 − (1 + r/4)^(−1/3)), n = months / 3"));
     }
 }

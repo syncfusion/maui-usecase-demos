@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ClosureModalContent"
+             x:DataType="vm:DepositHubViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
+        <Label Text="{Binding ClosureTitle}" Style="{StaticResource SectionHeading}" />
+        <CollectionView ItemsSource="{Binding ClosureRows}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SummaryRow">
+                    <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}">
+                        <Label Text="{Binding Label}" Style="{StaticResource CaptionText}" />
+                        <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource BodyText}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_8}">
+            <Label Text="Estimated Settlement Amount" Style="{StaticResource CardTitle}" />
+            <Label Grid.Column="1" Text="{Binding ClosureSettlementText}" Style="{StaticResource FinancialValue}" />
+        </Grid>
+        <Label Text="Closing this deposit before maturity changes the expected return and applies the displayed adjustment. Simulated in this sample."
+               Style="{StaticResource CaptionText}" />
+        <buttons:SfCheckBox IsChecked="{Binding IsClosureAcknowledged, Mode=TwoWay}" CheckedColor="{DynamicResource Primary}" />
+        <Label Text="I understand the effect of this request." Style="{StaticResource BodyText}" />
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+            <buttons:SfButton Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
+        </FlexLayout>
+    </VerticalStackLayout>
+</ContentView>

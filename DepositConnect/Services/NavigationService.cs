@@ -8,6 +8,7 @@ public static class Routes
     public const string OpenCreated = "open/created";
     public const string Settings = "settings";
     public const string Profile = "profile";
+    public const string Details = "details";
 }
 
 public interface INavigationService

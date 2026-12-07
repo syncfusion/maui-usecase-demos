@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:dg="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ComparisonModalContent"
+             x:DataType="vm:DepositHubViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
+        <Grid ColumnDefinitions="*,Auto">
+            <Label Text="Compare Products" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource IconButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding Explore.CloseComparisonCommand}"
+                              SemanticProperties.Description="Close comparison" />
+        </Grid>
+        <dg:SfDataGrid ItemsSource="{Binding Explore.ComparisonRows}"
+                       FrozenColumnCount="1"
+                       HeightRequest="420">
+            <dg:SfDataGrid.Columns>
+                <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
+                <dg:DataGridTextColumn MappingName="First" HeaderText="Product 1" />
+                <dg:DataGridTextColumn MappingName="Second" HeaderText="Product 2" />
+                <dg:DataGridTextColumn MappingName="Third" HeaderText="Product 3" />
+            </dg:SfDataGrid.Columns>
+        </dg:SfDataGrid>
+    </VerticalStackLayout>
+</ContentView>

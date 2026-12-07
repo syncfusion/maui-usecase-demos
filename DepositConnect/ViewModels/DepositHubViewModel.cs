@@ -3,6 +3,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DepositConnect.Controls;
+using Microsoft.Maui.Graphics;
 using DepositConnect.Models;
 using DepositConnect.Services;
 
@@ -137,6 +138,8 @@ public sealed partial class DepositHubViewModel(
     {
         session.Changed -= OnSessionChanged;
         session.Changed += OnSessionChanged;
+        explore.PropertyChanged -= OnExplorePropertyChanged;
+        explore.PropertyChanged += OnExplorePropertyChanged;
         await LoadAsync();
     }
 
@@ -156,7 +159,50 @@ public sealed partial class DepositHubViewModel(
 
     partial void OnIsEmptyChanged(bool value) => OnPropertyChanged(nameof(IsLoaded));
 
-    partial void OnIsDesktopChanged(bool value) => OnPropertyChanged(nameof(IsMobile));
+    partial void OnIsDesktopChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsMobile));
+        RaiseModalPresentation();
+    }
+
+    /// <summary>
+    /// Each modal is shown as a popup on desktop and as a bottom sheet on mobile. Only one of the two is open at a time.
+    /// </summary>
+    public bool IsActivityDesktopOpen => IsActivityOpen && IsDesktop;
+
+    public bool IsActivitySheetOpen => IsActivityOpen && IsMobile;
+
+    public bool IsRenameDesktopOpen => IsRenameOpen && IsDesktop;
+
+    public bool IsRenameSheetOpen => IsRenameOpen && IsMobile;
+
+    public bool IsClosureDesktopOpen => IsClosureOpen && IsDesktop;
+
+    public bool IsClosureSheetOpen => IsClosureOpen && IsMobile;
+
+    public bool IsComparisonDesktopOpen => Explore.IsComparisonOpen && IsDesktop;
+
+    public bool IsComparisonSheetOpen => Explore.IsComparisonOpen && IsMobile;
+
+    private void RaiseModalPresentation()
+    {
+        OnPropertyChanged(nameof(IsActivityDesktopOpen));
+        OnPropertyChanged(nameof(IsActivitySheetOpen));
+        OnPropertyChanged(nameof(IsRenameDesktopOpen));
+        OnPropertyChanged(nameof(IsRenameSheetOpen));
+        OnPropertyChanged(nameof(IsClosureDesktopOpen));
+        OnPropertyChanged(nameof(IsClosureSheetOpen));
+        OnPropertyChanged(nameof(IsComparisonDesktopOpen));
+        OnPropertyChanged(nameof(IsComparisonSheetOpen));
+    }
+
+    private void OnExplorePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ExploreProductsViewModel.IsComparisonOpen))
+        {
+            RaiseModalPresentation();
+        }
+    }
 
     partial void OnIsDarkThemeChanged(bool value) => OnPropertyChanged(nameof(ThemeIcon));
 
@@ -201,6 +247,7 @@ public sealed partial class DepositHubViewModel(
         OnPropertyChanged(nameof(IsActivityOpen));
         OnPropertyChanged(nameof(IsRenameOpen));
         OnPropertyChanged(nameof(IsClosureOpen));
+        RaiseModalPresentation();
     }
 
     public bool IsActivityOpen => Modal == ActiveModal.Activity;
@@ -249,9 +296,36 @@ public sealed partial class DepositHubViewModel(
     public string ThemeIcon => IsDarkTheme ? Icons.LightMode : Icons.DarkMode;
 
     [RelayCommand]
-    private void ToggleDeposit(string? depositId)
+    private Task ToggleDepositAsync(string? depositId)
     {
+        if (IsMobile)
+        {
+            return navigation.GoToAsync($"{Routes.Details}?id={Uri.EscapeDataString(depositId ?? string.Empty)}");
+        }
+
         ExpandedDepositId = ExpandedDepositId == depositId ? null : depositId;
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Opens a modal requested from the deposit details page (rename or closure) when the hub is shown.
+    /// </summary>
+    public void OpenFromRoute(string? action, string? depositId)
+    {
+        if (string.IsNullOrEmpty(depositId))
+        {
+            return;
+        }
+
+        switch (action)
+        {
+            case "rename":
+                OpenRename(depositId);
+                break;
+            case "closure":
+                OpenClosure(depositId);
+                break;
+        }
     }
 
     [RelayCommand]
@@ -396,7 +470,27 @@ public sealed partial class DepositHubViewModel(
 
     private void UpdateClosureSubmit()
     {
-        CanSubmitClosure = IsClosureAcknowledged && ModalDeposit is not null;
+        CanSubmitClosure = ModalDeposit is not null && validation.CanSubmitClosure(IsClosureAcknowledged);
+    }
+
+    /// <summary>
+    /// Android back: closes the open modal or the avatar menu first. Returns false when the page should handle back.
+    /// </summary>
+    public bool HandleBackPressed()
+    {
+        if (IsAvatarMenuOpen)
+        {
+            IsAvatarMenuOpen = false;
+            return true;
+        }
+
+        if (Modal != ActiveModal.None)
+        {
+            CloseModal();
+            return true;
+        }
+
+        return false;
     }
 
     private static bool IsPaidOut(ExistingDeposit deposit) =>
@@ -525,6 +619,14 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
     public string DateLabel => Deposit.DateLabel;
 
     public string Date => Deposit.Date.ToString("dd MMM yyyy", Us);
+
+    /// <summary>Category edge colour from the spec: Savings #2B6CB0, Fixed #087F6D, Recurring #6B5B95.</summary>
+    public Color CategoryColor => Deposit.Type switch
+    {
+        DepositType.Savings => Color.FromArgb("#2B6CB0"),
+        DepositType.Fixed => Color.FromArgb("#087F6D"),
+        _ => Color.FromArgb("#6B5B95"),
+    };
 
     public string CategoryColorKey => Deposit.Type switch
     {
