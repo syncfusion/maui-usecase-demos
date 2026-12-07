@@ -38,7 +38,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - `SfTabView` exists with two tabs. Missing: icons on tabs, 180 ms indicator, swipe rules per platform, tab state persistence check
   - _Requirements: R4.1_
 - [ ] 12. My Deposits ledger (desktop)
-  - Done: `SfListView` bands, shimmer, empty and error states. Missing: the five-column desktop grid (the header shows name, value and rate only), category edge marker at 4 px, status icons per spec
+  - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type (it was hard-coded to Fixed). Missing: expanded-band tint and edge, the 200 dp status colour variants per status, mobile details page (step 14)
   - _Requirements: R4.2, R4.13, R12.4, R9.2_
 - [ ] 13. Deposit expansion and details
   - Done: `SfExpander` bands with single expansion and the three action buttons. Missing: 220 ms animation setting, selected edge and tint, Savings details fields as specified, Recent Activity fixed to three rows per type

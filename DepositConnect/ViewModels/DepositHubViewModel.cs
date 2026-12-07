@@ -3,6 +3,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DepositConnect.Controls;
+using Microsoft.Maui.Graphics;
 using DepositConnect.Models;
 using DepositConnect.Services;
 
@@ -591,6 +592,14 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
     public string DateLabel => Deposit.DateLabel;
 
     public string Date => Deposit.Date.ToString("dd MMM yyyy", Us);
+
+    /// <summary>Category edge colour from the spec: Savings #2B6CB0, Fixed #087F6D, Recurring #6B5B95.</summary>
+    public Color CategoryColor => Deposit.Type switch
+    {
+        DepositType.Savings => Color.FromArgb("#2B6CB0"),
+        DepositType.Fixed => Color.FromArgb("#087F6D"),
+        _ => Color.FromArgb("#6B5B95"),
+    };
 
     public string CategoryColorKey => Deposit.Type switch
     {

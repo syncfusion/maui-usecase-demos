@@ -98,29 +98,77 @@
                                                             BackgroundColor="{DynamicResource Surface}">
                                                 <exp:SfExpander.Header>
                                                     <Grid ColumnDefinitions="4,*"
-                                                          ColumnSpacing="{StaticResource SpaceMD}"
-                                                          Padding="{StaticResource SpaceMD}">
+                                                          ColumnSpacing="{StaticResource SpaceMD}">
                                                         <Grid.GestureRecognizers>
                                                             <TapGestureRecognizer
                                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleDepositCommand}"
                                                                 CommandParameter="{Binding Deposit.Id}" />
                                                         </Grid.GestureRecognizers>
-                                                        <BoxView Grid.Column="0" Color="{DynamicResource CategoryFixed}" />
+                                                        <BoxView Grid.Column="0" Color="{Binding CategoryColor}" />
 
-                                                        <Grid Grid.Column="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{StaticResource SpaceLG}">
-                                                            <VerticalStackLayout Grid.Column="0" Spacing="4">
-                                                                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
-                                                                <Label Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" />
-                                                                <Label Text="{Binding Status}" Style="{StaticResource CaptionText}" />
-                                                            </VerticalStackLayout>
-                                                            <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="End">
+                                                        <!-- Desktop: five columns (identity, value, rate, date, chevron). Value, rate and date are right aligned. -->
+                                                        <Grid Grid.Column="1"
+                                                              IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsDesktop}"
+                                                              ColumnDefinitions="1.4*,1*,0.7*,0.9*,Auto"
+                                                              ColumnSpacing="{StaticResource SpaceLG}"
+                                                              Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                                                              VerticalOptions="Center">
+                                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceMD}" VerticalOptions="Center">
+                                                                <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" Padding="0"
+                                                                        BackgroundColor="{DynamicResource SurfaceSecondary}"
+                                                                        StrokeThickness="0" StrokeShape="RoundRectangle 6" VerticalOptions="Start">
+                                                                    <Label Text="{Binding Icon}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                                                                           TextColor="{Binding CategoryColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                                </Border>
+                                                                <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}">
+                                                                    <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
+                                                                    <HorizontalStackLayout Spacing="{StaticResource SpaceXS}">
+                                                                        <Label Text="{Binding StatusIcon}" FontFamily="{StaticResource FontIcons}" FontSize="14"
+                                                                               TextColor="{DynamicResource Success}" VerticalOptions="Center" />
+                                                                        <Label Text="{Binding Status}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                                                                    </HorizontalStackLayout>
+                                                                    <Label Text="{Binding MaskedReference}" Style="{StaticResource BodyText}" TextColor="{DynamicResource TextSecondary}" />
+                                                                </VerticalStackLayout>
+                                                            </Grid>
+                                                            <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
                                                                 <Label Text="{Binding ValueLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Value}" Style="{StaticResource FinancialValue}" />
+                                                                <Label Text="{Binding Value}" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeHeadlineLg}"
+                                                                       TextColor="{DynamicResource TextPrimary}" HorizontalTextAlignment="End" />
                                                             </VerticalStackLayout>
-                                                            <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
-                                                                <Label Text="Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Rate}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
+                                                            <VerticalStackLayout Grid.Column="2" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
+                                                                <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                                                <Label Text="{Binding Rate}" Style="{StaticResource CardTitle}" TextColor="{DynamicResource Primary}" HorizontalTextAlignment="End" />
                                                             </VerticalStackLayout>
+                                                            <VerticalStackLayout Grid.Column="3" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
+                                                                <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                                                <Label Text="{Binding Date}" Style="{StaticResource BodyText}" HorizontalTextAlignment="End" />
+                                                            </VerticalStackLayout>
+                                                            <Label Grid.Column="4" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
+                                                                   FontFamily="{StaticResource FontIcons}" FontSize="28" VerticalOptions="Center"
+                                                                   TextColor="{DynamicResource TextMuted}" />
+                                                        </Grid>
+
+                                                        <!-- Mobile: stacked rows. Name and chevron, type and status, then value and date. -->
+                                                        <Grid Grid.Column="1"
+                                                              IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsMobile}"
+                                                              ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto"
+                                                              RowSpacing="{StaticResource SpaceXS}"
+                                                              Padding="{StaticResource SpaceMD}">
+                                                            <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
+                                                            <Label Grid.Column="1" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
+                                                                   FontFamily="{StaticResource FontIcons}" FontSize="24"
+                                                                   TextColor="{DynamicResource TextMuted}" />
+                                                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" />
+                                                            <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Margin="{StaticResource Inset_0_8_0_0}">
+                                                                <VerticalStackLayout>
+                                                                    <Label Text="{Binding ValueLabel}" Style="{StaticResource CaptionText}" />
+                                                                    <Label Text="{Binding Value}" Style="{StaticResource FinancialValue}" HorizontalTextAlignment="Start" />
+                                                                </VerticalStackLayout>
+                                                                <VerticalStackLayout Grid.Column="1">
+                                                                    <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                                                    <Label Text="{Binding Date}" Style="{StaticResource FinancialValue}" />
+                                                                </VerticalStackLayout>
+                                                            </Grid>
                                                         </Grid>
                                                     </Grid>
                                                 </exp:SfExpander.Header>
