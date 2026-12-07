@@ -1,0 +1,108 @@
+# Tasks (status at handoff)
+
+Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticked = not done. Work them in order; each is small enough to verify on its own.
+
+- [x] 1. Project scaffold
+  - `DepositConnect/` at the repository root: `DepositConnect.slnx`, `DepositConnect.csproj` (four target frameworks with host conditions, Syncfusion packages `Version="*"`, CommunityToolkit.Mvvm 8.4.0, `ConfigureSyncfusionToolkit()`), `MauiProgram.cs` (license from `SYNCFUSION_LICENSE_KEY`), `Platforms/` (Android, iOS, MacCatalyst, Windows)
+  - _Requirements: R11.1, R12.1, R12.5_
+- [x] 2. Fonts and icons
+  - Inter Regular, Medium, SemiBold bundled. Icon font is Material Icons (`MaterialIconsOutlined-Regular.otf`), not Material Symbols: accepted by the customer. Glyph constants in `Controls/Icons.cs`, verified against the font file.
+  - _Requirements: R2.4, R1.4_
+- [x] 3. Themes and shared styles
+  - `Resources/Themes/LightTheme.xaml`, `DarkTheme.xaml` (identical key sets), `Resources/Styles/Spacing.xaml`, `Typography.xaml`, `Controls.xaml`
+  - Known gap: no Text button style for every state; no focus-ring style; disabled style only on the primary button (see HANDOFF.md)
+  - _Requirements: R2.1, R2.5, R2.6, R2.7_
+- [x] 4. Runtime theme switching
+  - `Services/ThemeService.cs` swaps the theme dictionary, sets `Application.UserAppTheme`, sets the Syncfusion `VisualTheme`
+  - Known gap: the Syncfusion primary-colour override is not applied (see HANDOFF.md)
+  - _Requirements: R2.2, R2.3_
+- [x] 5. Models and seed data
+  - `Models/Models.cs`, `Data/Deposits.json`, `Data/Products.json`, `Data/Activities.json`, `Data/Accounts.json` (checked against the spec's Data tables), `DemoTimeProvider` (fixed 2026-12-01), `DepositDataService` (600 ms, failed-load result)
+  - _Requirements: R4.13, R11.3_
+- [x] 6. Calculation service
+  - `Services/DepositCalculationService.cs`. All worked examples in the spec were checked with a console harness (10,473.17; 11,012.18; 17,589.12; 789.12; 2,512.73; 25,932.93; 8,518.17; 4,862.22; 17,820.00; 12 completed months)
+  - _Requirements: R4.10, R4.11, R6.12, R11.4_
+- [x] 7. Validation service
+  - `Services/DepositValidationService.cs`. Known gap: review and closure enable rules are in view models, not the service (see HANDOFF.md)
+  - _Requirements: R5.5, R5.6, R6.13, R10.6, R10.7_
+- [x] 8. Session, settings and navigation services
+  - `DepositSessionService`, `SettingsService` (Preferences keys), `ThemeService`, `NavigationService` (routes). Known gaps: OS reduce-motion detection is not read from the platform; Android-back rules are not implemented (see HANDOFF.md)
+  - _Requirements: R3.4, R4.12, R4.14, R7.5, R8.2, R8.4_
+- [ ] 9. Shared controls
+  - Done: `CommandBar`, `LabelValue`, `StatusBadge`. Missing: `DepositBand`, `ProductBand`, `MoneyLabel` (balance masking), the mobile top-bar variant and the back-arrow variant as separate controls
+  - _Requirements: R2.5, R2.6, R8.3_
+- [x] 10. Responsive shell and navigation
+  - `Views/AppShell.xaml(.cs)` with routes, `CommandBar` desktop and mobile variants, avatar menu state (`IsAvatarMenuOpen`), mobile "+" action on the hub, flow header text "Deposit Setup in Progress". Known gap: the avatar menu is not a `SfPopup` yet; the desktop 768 dp switch is driven by `SetLayout`, which the page calls from `SizeChanged`
+  - _Requirements: R3.1, R3.2, R3.3, R3.5, R9.1, R9.4_
+- [ ] 11. Deposit Hub tabs
+  - `SfTabView` exists with two tabs. Missing: icons on tabs, 180 ms indicator, swipe rules per platform, tab state persistence check
+  - _Requirements: R4.1_
+- [ ] 12. My Deposits ledger (desktop)
+  - Done: `SfListView` bands, shimmer, empty and error states. Missing: the five-column desktop grid (the header shows name, value and rate only), category edge marker at 4 px, status icons per spec
+  - _Requirements: R4.2, R4.13, R12.4, R9.2_
+- [ ] 13. Deposit expansion and details
+  - Done: `SfExpander` bands with single expansion and the three action buttons. Missing: 220 ms animation setting, selected edge and tint, Savings details fields as specified, Recent Activity fixed to three rows per type
+  - _Requirements: R4.3, R4.4, R4.5, R4.6_
+- [ ] 14. My Deposits on mobile
+  - Missing: stacked bands, the Deposit Details page, mobile floating action wiring check
+  - _Requirements: R9.3, R3.2_
+- [ ] 15. Modal host (popup and bottom sheet)
+  - Done: `SfPopup` for activity, rename, closure and review. Missing: `SfBottomSheet` on mobile, focus move and return, Esc and Android back, re-present on resize across 768 dp
+  - _Requirements: R10.4, R9.4, R11.2_
+- [x] 16. Activity modal
+  - Date-range and type selectors relative to DemoToday, status column, empty-filter message, disabled Download Statement. Known gap: uses `Picker`, not `SfComboBox`
+  - _Requirements: R4.7_
+- [x] 17. Rename modal
+  - 40-character `Entry`, counter, required message, Save Name rule, list update. Known gap: uses `Entry`, not a Syncfusion text input
+  - _Requirements: R4.8, R4.9, R4.14_
+- [x] 18. Closure modals and closed states
+  - Summaries, acknowledgment (`SfCheckBox`), status change, disabled closure button, dismissible banner
+  - _Requirements: R4.10, R4.11, R4.12_
+- [ ] 19. Explore Products list
+  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit, expansion, status line, open action. Missing: the Rate Range and detail rows per spec, mobile stacked bands, sticky mobile action bar, product details sheet
+  - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7, R5.11, R12.4_
+- [ ] 20. Product comparison
+  - Not built. Use `SfDataGrid` (popup on desktop, bottom sheet on mobile), frozen Feature column, header tap selects a product, mobile two-column pager
+  - _Requirements: R5.8, R5.9, R5.10_
+- [ ] 21. Open New Deposit step 1
+  - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
+  - _Requirements: R3.3, R6.1, R6.2, R6.3, R6.4_
+- [ ] 22. Planner form
+  - Not done as specified: the planner uses individual controls, not `SfDataForm`. Required: `SfDataForm` groups (Product, Funding, Deposit Setup), custom editors, field-level messages
+  - _Requirements: R6.6, R6.9, R6.13, R10.6_
+- [ ] 23. Amount, slider and date picker
+  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`). Missing: Cancel/Apply Date footer (inline picker used), popup or sheet presentation, slider labels per spec, tooltip
+  - _Requirements: R6.7, R6.8, R6.10_
+- [ ] 24. Planner preview and layouts
+  - Done: preview with live values, desktop two columns. Missing: last-valid retention check, mobile single column with collapsible preview bar and sticky footer
+  - _Requirements: R6.5, R6.11, R6.12, R9.2_
+- [ ] 25. Review & Create
+  - Done: popup with summary, funding block, confirmation checkbox, Create rule. Missing: Calculation Details expander, mobile bottom sheet, Back to Planner close icon
+  - _Requirements: R7.1, R7.2, R7.3, R7.4, R7.8_
+- [x] 26. Create and Deposit Created
+  - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit
+  - _Requirements: R7.5, R7.6, R7.7, R4.14_
+- [ ] 27. Settings
+  - Done: `SfSegmentedControl` theme, `SfSwitch` mask and reduce motion, persistence. Missing: reduce-motion applied to every duration, masking applied per scope check
+  - _Requirements: R8.1, R8.2, R8.3, R8.4, R2.3_
+- [ ] 28. Profile
+  - Done: page with name, initials, reference, currency, region, deposit counts. Missing: visual match to the Settings frame, the back action check
+  - _Requirements: R8.5, R8.6_
+- [ ] 29. Responsive and edge-case pass
+  - Resize across 768 dp keeps state, text scale up to 200%, long names, all edge cases in the spec
+  - _Requirements: R9.1, R9.4, R9.5_
+- [ ] 30. Accessibility pass
+  - Semantic properties, 44 dp targets, focus ring and order, keyboard support, focus return, announcements, contrast check in both themes
+  - _Requirements: R10.1, R10.2, R10.3, R10.5, R10.8_
+- [ ] 31. Code-behind audit
+  - Search all `*.xaml.cs` for logic; move any to view models or behaviors
+  - _Requirements: R11.1, R11.2_
+- [ ] 32. Design validation
+  - Check every screen in the inventory at 1280 dp and 390 dp in light and dark; write `design/design-validation.md` with results, accepted deviations and what remains for a device reviewer. Reference images: `design/reference/Digital-Deposit-Hub.zip`
+  - _Requirements: R1.1, R1.2, R1.3, R1.4, R1.5, R12.3_
+- [ ] 33. README and repository index
+  - Sample README exists (Overview, Features, AI Workflow, Getting Started, Requirements). Missing: Screenshots section. Root README list: not added (no root README exists; the customer said no repository README is needed)
+  - _Requirements: R12.2_
+- [ ] 34. Final build check
+  - Not confirmed. Last Windows build log fixed through the XAML parse stage; the C# and XAML compile was not clean at the last report. Build `dotnet build -f net10.0-android` and every host-available target; report what could not be built
+  - _Requirements: R12.1_
