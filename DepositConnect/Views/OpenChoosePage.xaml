@@ -22,7 +22,7 @@
         <Grid Grid.Row="0"
               ColumnDefinitions="Auto,*,Auto"
               BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
               ColumnSpacing="{StaticResource SpaceMD}">
             <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
                               Command="{Binding BackToHubCommand}"
@@ -97,7 +97,7 @@
 
                 <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
                     <buttons:SfButton Text="Back to Deposit Hub" Style="{StaticResource TextButton}"
-                                      Command="{Binding BackToHubCommand}" Margin="0,0,16,0" />
+                                      Command="{Binding BackToHubCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
                     <buttons:SfButton Text="Continue to Deposit Planner" Style="{StaticResource PrimaryButton}"
                                       IsEnabled="{Binding CanContinue}" Command="{Binding ContinueToPlannerCommand}" />
                 </FlexLayout>

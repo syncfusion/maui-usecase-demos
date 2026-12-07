@@ -31,4 +31,21 @@
     <x:Int32 x:Key="MotionProductExpandMs">200</x:Int32>
     <x:Int32 x:Key="MotionPopupMs">200</x:Int32>
     <x:Int32 x:Key="MotionSuccessMs">250</x:Int32>
+    <!-- Composite insets used by views -->
+    <Thickness x:Key="Inset_0_0_0_8">0,0,0,8</Thickness>
+    <Thickness x:Key="Inset_0_0_16_0">0,0,16,0</Thickness>
+    <Thickness x:Key="Inset_0_0_16_8">0,0,16,8</Thickness>
+    <Thickness x:Key="Inset_0_10">0,10</Thickness>
+    <Thickness x:Key="Inset_0_6">0,6</Thickness>
+    <Thickness x:Key="Inset_0_8">0,8</Thickness>
+    <Thickness x:Key="Inset_0_8_0_0">0,8,0,0</Thickness>
+    <Thickness x:Key="Inset_0_SpaceMD">0,16</Thickness>
+    <Thickness x:Key="Inset_8_4">8,4</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_0">24,0</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_SpaceMD">24,16</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_SpaceMD_SpaceLG_0">24,16,24,0</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_SpaceSM">24,8</Thickness>
+    <Thickness x:Key="Inset_SpaceMD_SpaceMDSM">16,12</Thickness>
+    <Thickness x:Key="Inset_SpaceMD_SpaceSM">16,8</Thickness>
+    <Thickness x:Key="Inset_SpaceXL_SpaceMDSM">32,12</Thickness>
 </ResourceDictionary>

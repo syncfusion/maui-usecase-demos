@@ -14,7 +14,7 @@
         <Grid Grid.Row="0"
               ColumnDefinitions="Auto,*"
               BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
               ColumnSpacing="{StaticResource SpaceMD}">
             <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
                     Command="{Binding BackCommand}"

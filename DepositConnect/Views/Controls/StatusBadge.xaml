@@ -6,7 +6,7 @@
     <Border BackgroundColor="{DynamicResource SurfaceSelected}"
             Stroke="Transparent"
             StrokeShape="RoundRectangle 6"
-            Padding="8,4"
+            Padding="{StaticResource Inset_8_4}"
             HorizontalOptions="Start">
         <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
             <Label Text="{Binding Icon, Source={x:Reference Root}}"

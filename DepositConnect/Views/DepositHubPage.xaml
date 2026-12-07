@@ -11,6 +11,7 @@
              xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
              xmlns:lv="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
              xmlns:sb="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:models="clr-namespace:DepositConnect.Models"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.DepositHubPage"
              x:DataType="vm:DepositHubViewModel"
@@ -29,8 +30,8 @@
                 Stroke="{DynamicResource Primary}"
                 StrokeThickness="1"
                 StrokeShape="RoundRectangle 10"
-                Margin="{StaticResource SpaceLG},{StaticResource SpaceMD},{StaticResource SpaceLG},0"
-                Padding="{StaticResource SpaceMD},{StaticResource SpaceSM}">
+                Margin="{StaticResource Inset_SpaceLG_SpaceMD_SpaceLG_0}"
+                Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
             <Grid ColumnDefinitions="*,Auto">
                 <Label Text="{Binding BannerText}"
                        Style="{StaticResource BodyText}"
@@ -45,7 +46,7 @@
         <!-- Hub workspaces -->
         <tab:SfTabView Grid.Row="2"
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
-                       Margin="{StaticResource SpaceLG},{StaticResource SpaceMD}">
+                       Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
 
             <!-- My Deposits -->
             <tab:SfTabItem Header="My Deposits">
@@ -54,7 +55,7 @@
                         <Label Grid.Row="0"
                                Text="Your deposits"
                                Style="{StaticResource SectionHeading}"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource Inset_0_0_0_8}" />
 
                         <Grid Grid.Row="1">
                             <!-- Loading -->
@@ -133,8 +134,8 @@
                                                         <Label Text="Recent Activity" Style="{StaticResource SectionHeading}" />
                                                         <CollectionView ItemsSource="{Binding RecentActivity}">
                                                             <CollectionView.ItemTemplate>
-                                                                <DataTemplate x:DataType="models:DepositActivity" xmlns:models="clr-namespace:DepositConnect.Models">
-                                                                    <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,6" ColumnSpacing="{StaticResource SpaceMD}">
+                                                                <DataTemplate x:DataType="models:DepositActivity">
+                                                                    <Grid ColumnDefinitions="*,Auto,Auto" Padding="{StaticResource Inset_0_6}" ColumnSpacing="{StaticResource SpaceMD}">
                                                                         <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
                                                                         <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" Style="{StaticResource CaptionText}" />
                                                                         <Label Grid.Column="2" Text="{Binding Amount, StringFormat='+{0:$#,##0.00}'}" FontFamily="{StaticResource FontSemiBold}" TextColor="{DynamicResource PrimaryPressed}" />
@@ -148,18 +149,18 @@
                                                                     Style="{StaticResource SecondaryButton}"
                                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenActivityCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}"
-                                                                    Margin="0,0,16,8" />
+                                                                    Margin="{StaticResource Inset_0_0_16_8}" />
                                                             <buttons:SfButton Text="Rename Deposit"
                                                                     Style="{StaticResource SecondaryButton}"
                                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenRenameCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}"
-                                                                    Margin="0,0,16,8" />
+                                                                    Margin="{StaticResource Inset_0_0_16_8}" />
                                                             <buttons:SfButton Text="{Binding CloseActionLabel}"
                                                                     Style="{StaticResource SecondaryButton}"
                                                                     IsEnabled="{Binding CanClose}"
                                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenClosureCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}"
-                                                                    Margin="0,0,16,8" />
+                                                                    Margin="{StaticResource Inset_0_0_16_8}" />
                                                         </FlexLayout>
                                                     </VerticalStackLayout>
                                                 </exp:SfExpander.Content>
@@ -176,7 +177,7 @@
             <!-- Explore Products -->
             <tab:SfTabItem Header="Explore Products">
                 <tab:SfTabItem.Content>
-                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="0,{StaticResource SpaceMD}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_SpaceMD}">
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
                             <seg:SfSegmentItem Text="Fixed Deposit" />
                             <seg:SfSegmentItem Text="Recurring Deposit" />
@@ -271,7 +272,7 @@
                         <CollectionView ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="vm:ActivityRowViewModel">
-                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Padding="0,10" ColumnSpacing="{StaticResource SpaceMD}">
+                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Padding="{StaticResource Inset_0_10}" ColumnSpacing="{StaticResource SpaceMD}">
                                         <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
                                         <Label Grid.Column="1" Text="{Binding Date}" Style="{StaticResource CaptionText}" />
                                         <Label Grid.Column="2" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}" />
@@ -281,7 +282,7 @@
                             </CollectionView.ItemTemplate>
                         </CollectionView>
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource SecondaryButton}" Margin="0,0,16,0" />
+                            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource SecondaryButton}" Margin="{StaticResource Inset_0_0_16_0}" />
                             <buttons:SfButton Text="Close" Style="{StaticResource PrimaryButton}" Command="{Binding CloseModalCommand}" />
                         </FlexLayout>
                     </VerticalStackLayout>
@@ -303,7 +304,7 @@
                         </Grid>
                         <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="0,0,16,0" />
+                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
                             <buttons:SfButton Text="Save Name" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSaveRename}" Command="{Binding SaveRenameCommand}" />
                         </FlexLayout>
                     </VerticalStackLayout>
@@ -320,14 +321,14 @@
                         <CollectionView ItemsSource="{Binding ClosureRows}">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="vm:SummaryRow">
-                                    <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                                    <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}">
                                         <Label Text="{Binding Label}" Style="{StaticResource CaptionText}" />
                                         <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource BodyText}" />
                                     </Grid>
                                 </DataTemplate>
                             </CollectionView.ItemTemplate>
                         </CollectionView>
-                        <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_8}">
                             <Label Text="Estimated Settlement Amount" Style="{StaticResource CardTitle}" />
                             <Label Grid.Column="1" Text="{Binding ClosureSettlementText}" Style="{StaticResource FinancialValue}" />
                         </Grid>
@@ -336,7 +337,7 @@
                         <buttons:SfCheckBox IsChecked="{Binding IsClosureAcknowledged, Mode=TwoWay}" CheckedColor="{DynamicResource Primary}" />
                         <Label Text="I understand the effect of this request." Style="{StaticResource BodyText}" />
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="0,0,16,0" />
+                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
                             <buttons:SfButton Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
                         </FlexLayout>
                     </VerticalStackLayout>

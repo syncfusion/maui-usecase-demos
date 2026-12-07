@@ -15,7 +15,7 @@
     <Grid RowDefinitions="Auto,*">
         <Grid Grid.Row="0"
               BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}">
+              Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}">
             <Label Text="Deposit Setup Complete"
                    FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
                    TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
@@ -47,7 +47,7 @@
 
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
                             <buttons:SfButton Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding OpenAnotherCommand}" Margin="0,0,16,0" />
+                                    Command="{Binding OpenAnotherCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
                             <buttons:SfButton Text="View My Deposits" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding ViewDepositsCommand}" />
                         </FlexLayout>

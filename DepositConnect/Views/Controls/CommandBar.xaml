@@ -10,7 +10,7 @@
         <Grid ColumnDefinitions="*,Auto"
               IsVisible="{Binding IsDesktop}"
               BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource SpaceXL},{StaticResource SpaceMDSM}"
+              Padding="{StaticResource Inset_SpaceXL_SpaceMDSM}"
               ColumnSpacing="{StaticResource SpaceMD}">
             <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
                 <Label Text="{x:Static ico:Icons.AccountBalance}"
@@ -50,7 +50,7 @@
         <Grid ColumnDefinitions="*,Auto"
               IsVisible="{Binding IsDesktop, Converter={StaticResource InverseBool}}"
               BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource SpaceMD},{StaticResource SpaceSM}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
               ColumnSpacing="{StaticResource SpaceSM}"
               HeightRequest="56">
             <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
