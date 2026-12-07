@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:inp="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             xmlns:ne="clr-namespace:Syncfusion.Maui.Toolkit.NumericEntry;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:sl="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
+             xmlns:pk="clr-namespace:Syncfusion.Maui.Toolkit.Picker;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.OpenPlanPage"
+             x:DataType="vm:DepositPlannerViewModel"
+             Title="Deposit Planner"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
+              ColumnSpacing="{StaticResource SpaceMD}">
+            <Button Text="{x:Static ico:Icons.ArrowBack}"
+                    Command="{Binding BackToChooseCommand}"
+                    Style="{StaticResource IconButton}"
+                    SemanticProperties.Description="Back to Choose Product" />
+            <Label Grid.Column="1" Text="Deposit Setup in Progress"
+                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
+                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <Grid Padding="{StaticResource SpaceLG}" RowSpacing="{StaticResource SpaceLG}"
+                  MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ctrl:StepHeader Current="2" />
+
+                <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}">
+                    <!-- Form -->
+                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceLG}">
+                            <Label Text="Deposit Instruction" Style="{StaticResource SectionHeading}" />
+
+                            <!-- Product -->
+                            <Label Text="PRODUCT" Style="{StaticResource CaptionText}" />
+                            <Border Style="{StaticResource InputBorder}" MinimumHeightRequest="0" Padding="{StaticResource SpaceMD}">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
+                                        <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Change Product" Style="{StaticResource TextButton}"
+                                            Command="{Binding ChangeProductCommand}" />
+                                    <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*,*" Margin="0,8,0,0">
+                                        <ctrl:LabelValue Label="Rate" Value="{Binding ProductRateText}" />
+                                        <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureMonths, StringFormat='{0} months'}" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <!-- Name -->
+                            <Label Text="DEPOSIT NAME" Style="{StaticResource CaptionText}" />
+                            <Entry Text="{Binding DepositName, Mode=TwoWay}" MaxLength="40"
+                                   Placeholder="{Binding DefaultDepositNamePlaceholder}" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding NameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+                                <Label Grid.Column="1" Text="{Binding DepositName.Length, StringFormat='{0} / 40'}" Style="{StaticResource CaptionText}" />
+                            </Grid>
+
+                            <!-- Funding -->
+                            <Label Text="FUNDING" Style="{StaticResource CaptionText}" />
+                            <inp:SfComboBox ItemsSource="{Binding Accounts}"
+                                            SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
+                                            DisplayMemberPath="DisplayName"
+                                            Placeholder="Select a funding account"
+                                            HeightRequest="48" />
+                            <Label Text="{Binding AvailableBalanceText}" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding AccountError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+
+                            <!-- Deposit setup -->
+                            <Label Text="DEPOSIT SETUP" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding AmountLabel}" Style="{StaticResource BodyText}" />
+                            <ne:SfNumericEntry Value="{Binding AmountSlider, Mode=TwoWay}"
+                                               Minimum="{Binding SliderMinimum}"
+                                               Maximum="{Binding SliderMaximum}"
+                                               HeightRequest="48" />
+                            <sl:SfSlider Minimum="{Binding SliderMinimum}"
+                                         Maximum="{Binding SliderMaximum}"
+                                         Value="{Binding AmountSlider, Mode=TwoWay}"
+                                         StepFrequency="{Binding SliderStep}"
+                                         ShowLabels="True"
+                                         ShowTooltip="True" />
+                            <Label Text="{Binding AmountError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                                <VerticalStackLayout>
+                                    <Label Text="TENURE" Style="{StaticResource CaptionText}" />
+                                    <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
+                                                    ItemsSource="{Binding TenureOptions}"
+                                                    SelectedItem="{Binding TenureMonths, Mode=TwoWay}"
+                                                    HeightRequest="48" />
+                                    <Label Text="Fixed" IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
+                                           Style="{StaticResource BodyText}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="START DATE" Style="{StaticResource CaptionText}" />
+                                    <pk:SfDatePicker Date="{Binding StartDateValue, Mode=TwoWay}"
+                                                     MinimumDate="{Binding MinStartDate}"
+                                                     MaximumDate="{Binding MaxStartDate}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Label Text="{Binding DateError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Preview -->
+                    <Border Grid.Column="1" Style="{StaticResource LedgerContainer}" VerticalOptions="Start">
+                        <VerticalStackLayout>
+                            <Label Text="Deposit Certificate Preview" Style="{StaticResource CardTitle}" Padding="{StaticResource SpaceLG},{StaticResource SpaceMD}" />
+                            <ctrl:LabelValue Margin="{StaticResource SpaceLG},0" Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
+                            <ctrl:LabelValue Margin="{StaticResource SpaceLG},{StaticResource SpaceSM}" Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
+                            <ctrl:LabelValue Margin="{StaticResource SpaceLG},0" Label="Maturity Date" Value="{Binding MaturityDateText}" />
+                            <ctrl:LabelValue Margin="{StaticResource SpaceLG},{StaticResource SpaceSM}" Label="Estimated Interest" Value="{Binding EstimatedInterestText}" />
+                            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="4">
+                                <Label Text="Projected Maturity Value" Style="{StaticResource CaptionText}" />
+                                <Label Text="{Binding MaturityValueText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource WarmGold}" />
+                            </VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource SpaceLG},{StaticResource SpaceMD}">
+                                <Label Text="Remaining After Opening" Style="{StaticResource CardTitle}" />
+                                <Label Grid.Column="1" Text="{Binding RemainingAfterText}" Style="{StaticResource FinancialValue}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <FlexLayout Grid.Row="2" JustifyContent="End" Wrap="Wrap" Direction="Row">
+                    <Button Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding BackToChooseCommand}" Margin="0,0,16,0" />
+                    <Button Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
+                            IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
+                </FlexLayout>
+            </Grid>
+        </ScrollView>
+
+        <!-- Review & Create -->
+        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsReviewOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="672" BackgroundColor="{DynamicResource Surface}">
+                        <Label Text="Review &amp; Create" Style="{StaticResource SectionHeading}" />
+                        <Label Text="Review the terms before creating this synthetic deposit." Style="{StaticResource CaptionText}" />
+                        <ctrl:LabelValue Label="Funding Account" Value="{Binding SelectedAccount.DisplayName}" />
+                        <ctrl:LabelValue Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
+                        <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
+                        <ctrl:LabelValue Label="Maturity Date" Value="{Binding MaturityDateText}" />
+                        <ctrl:LabelValue Label="Projected Maturity Value" Value="{Binding MaturityValueText}" />
+                        <ctrl:LabelValue Label="Funding Balance After" Value="{Binding RemainingAfterText}" />
+                        <HorizontalStackLayout Spacing="{StaticResource SpaceSM}">
+                            <CheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" Color="{DynamicResource Primary}" />
+                            <Label Text="I confirm the deposit details above." Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <Button Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" Margin="0,0,16,0" />
+                            <Button Text="Create Deposit" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+    </Grid>
+</ContentPage>

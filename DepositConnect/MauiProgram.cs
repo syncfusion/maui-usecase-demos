@@ -44,11 +44,17 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDepositValidationService, DepositValidationService>();
         builder.Services.AddSingleton<IDepositSessionService, DepositSessionService>();
 
+        builder.Services.AddSingleton<ExploreProductsViewModel>();
         builder.Services.AddSingleton<DepositHubViewModel>();
+        builder.Services.AddSingleton<DepositPlannerViewModel>();
+        builder.Services.AddTransient<OpenDepositViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<ProfileViewModel>();
 
         builder.Services.AddTransient<DepositHubPage>();
+        builder.Services.AddTransient<OpenChoosePage>();
+        builder.Services.AddTransient<OpenPlanPage>();
+        builder.Services.AddTransient<OpenCreatedPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<ProfilePage>();
 

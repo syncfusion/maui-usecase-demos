@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.OpenCreatedPage"
+             x:DataType="vm:DepositPlannerViewModel"
+             Title="Deposit Created"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}">
+            <Label Text="Deposit Setup Complete"
+                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
+                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
+                                 MaximumWidthRequest="672" HorizontalOptions="Center">
+                <ctrl:StepHeader Current="4" />
+
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceXL}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceLG}">
+                        <Label Text="{Binding CheckIcon}" FontFamily="{StaticResource FontIcons}" FontSize="56"
+                               TextColor="{DynamicResource Success}" HorizontalOptions="Center" SemanticProperties.Description="Created" />
+                        <Label Text="{Binding CreatedTitle}" Style="{StaticResource PageTitle}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                        <Label Text="The synthetic deposit was created and added to My Deposits."
+                               Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" RowSpacing="{StaticResource SpaceMD}" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                            <ctrl:LabelValue Label="Deposit Name" Value="{Binding CreatedDeposit.Name}" />
+                            <ctrl:LabelValue Grid.Column="1" Label="Generated Deposit ID" Value="{Binding CreatedDeposit.MaskedReference}" />
+                            <ctrl:LabelValue Grid.Row="1" Label="Deposit Type" Value="{Binding CreatedTypeText}" />
+                            <ctrl:LabelValue Grid.Row="1" Grid.Column="1" Label="Status" Value="{Binding CreatedDeposit.Status}" />
+                            <ctrl:LabelValue Grid.Row="2" Label="Principal" Value="{Binding CreatedDeposit.Principal, StringFormat='{0:$#,##0.00}'}" />
+                            <ctrl:LabelValue Grid.Row="2" Grid.Column="1" Label="Annual Interest Rate" Value="{Binding CreatedRateText}" />
+                            <ctrl:LabelValue Grid.Row="3" Label="Start Date" Value="{Binding CreatedDeposit.OpeningDate, StringFormat='{0:dd MMM yyyy}'}" />
+                            <ctrl:LabelValue Grid.Row="3" Grid.Column="1" Label="Maturity Date" Value="{Binding CreatedDeposit.Date, StringFormat='{0:dd MMM yyyy}'}" />
+                        </Grid>
+
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <Button Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding OpenAnotherCommand}" Margin="0,0,16,0" />
+                            <Button Text="View My Deposits" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding ViewDepositsCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.OpenChoosePage"
+             x:DataType="vm:OpenDepositViewModel"
+             Title="Choose Your Deposit"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Flow header: back arrow and status instead of Open New Deposit -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
+              ColumnSpacing="{StaticResource SpaceMD}">
+            <Button Text="{x:Static ico:Icons.ArrowBack}"
+                    Command="{Binding BackToHubCommand}"
+                    Style="{StaticResource IconButton}"
+                    SemanticProperties.Description="Back to Deposit Hub" />
+            <Label Grid.Column="1" Text="Deposit Setup in Progress"
+                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
+                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
+                                 MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
+
+                <ctrl:StepHeader Current="1" />
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Choose Your Deposit" Style="{StaticResource PageTitle}" />
+                    <Label Text="Choose a product to configure." Style="{StaticResource CaptionText}" />
+                </VerticalStackLayout>
+
+                <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}" HeightRequest="40">
+                    <seg:SfSegmentItem Text="Fixed Deposit" />
+                    <seg:SfSegmentItem Text="Recurring Deposit" />
+                </seg:SfSegmentedControl>
+
+                <Border Style="{StaticResource LedgerContainer}">
+                    <CollectionView ItemsSource="{Binding Products}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ProductRowViewModel">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                      ColumnSpacing="{StaticResource SpaceMD}"
+                                      Padding="{StaticResource SpaceMD}"
+                                      MinimumHeightRequest="56">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectProductCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                    <Label Text="{Binding IsSelected, Converter={StaticResource RadioIcon}}"
+                                           FontFamily="{StaticResource FontIcons}" FontSize="20"
+                                           TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                        <Label Text="{Binding TenureText}" Style="{StaticResource CaptionText}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="{Binding RateText}" Style="{StaticResource FinancialValue}"
+                                           TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
+                                    <Label Grid.Column="3" Text="{Binding MinAmountText}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <!-- Selected product panel -->
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}" IsVisible="{Binding CanContinue}">
+                    <Grid RowDefinitions="Auto,Auto" RowSpacing="{StaticResource SpaceMD}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Selected Product" Style="{StaticResource CaptionText}" />
+                                <Label Text="{Binding SelectedProductName}" Style="{StaticResource CardTitle}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="Selected" Style="{StaticResource CaptionText}"
+                                   TextColor="{DynamicResource Success}" VerticalOptions="Center" />
+                        </Grid>
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding SelectedProductRate}" />
+                            <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding SelectedProductTenure}" />
+                            <ctrl:LabelValue Grid.Column="2" Label="Minimum" Value="{Binding SelectedProductMinimum}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                    <Button Text="Back to Deposit Hub" Style="{StaticResource TextButton}"
+                            Command="{Binding BackToHubCommand}" Margin="0,0,16,0" />
+                    <Button Text="Continue to Deposit Planner" Style="{StaticResource PrimaryButton}"
+                            IsEnabled="{Binding CanContinue}" Command="{Binding ContinueToPlannerCommand}" />
+                </FlexLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

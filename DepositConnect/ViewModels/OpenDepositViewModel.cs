@@ -9,6 +9,7 @@ namespace DepositConnect.ViewModels;
 
 public sealed partial class OpenDepositViewModel(
     IDepositDataService dataService,
+    DepositPlannerViewModel planner,
     INavigationService navigation) : ObservableObject
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
@@ -80,8 +81,16 @@ public sealed partial class OpenDepositViewModel(
     private Task BackToHubAsync() => navigation.GoToAsync($"//{Routes.Hub}");
 
     [RelayCommand]
-    private Task ContinueToPlannerAsync() =>
-        CanContinue ? navigation.GoToAsync(Routes.OpenPlan) : Task.CompletedTask;
+    private Task ContinueToPlannerAsync()
+    {
+        if (!CanContinue || SelectedProduct is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        planner.SetProduct(SelectedProduct);
+        return navigation.GoToAsync(Routes.OpenPlan);
+    }
 
     private void RebuildList()
     {

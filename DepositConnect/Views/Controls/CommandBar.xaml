@@ -2,46 +2,89 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
              x:Class="DepositConnect.Views.Controls.CommandBar">
-    <Grid ColumnDefinitions="*,Auto"
-          BackgroundColor="{DynamicResource DeepNavy}"
-          Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
-          ColumnSpacing="{StaticResource SpaceMD}">
-        <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
-            <Label Text="{x:Static ico:Icons.AccountBalance}"
-                   FontFamily="{StaticResource FontIcons}"
-                   FontSize="20"
-                   TextColor="{DynamicResource Primary}"
-                   SemanticProperties.Description="Deposit Connect" />
-            <Label Text="Deposit Connect"
-                   FontFamily="{StaticResource FontSemiBold}"
-                   FontSize="20"
-                   TextColor="{DynamicResource OnPrimary}" />
-        </HorizontalStackLayout>
+    <Grid>
+        <!-- Desktop command bar (width 768 dp and above) -->
+        <Grid ColumnDefinitions="*,Auto"
+              IsVisible="{Binding IsDesktop}"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource SpaceXL},{StaticResource SpaceMDSM}"
+              ColumnSpacing="{StaticResource SpaceMD}">
+            <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <Label Text="{x:Static ico:Icons.AccountBalance}"
+                       FontFamily="{StaticResource FontIcons}"
+                       FontSize="20"
+                       TextColor="{DynamicResource Primary}"
+                       SemanticProperties.Description="Deposit Connect" />
+                <Label Text="Deposit Connect"
+                       FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="20"
+                       TextColor="{DynamicResource OnPrimary}" />
+            </HorizontalStackLayout>
 
-        <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
-            <Button Text="Open New Deposit"
-                    Command="{Binding OpenNewDepositCommand}"
-                    Style="{StaticResource PrimaryButton}"
-                    SemanticProperties.Hint="Starts a new deposit" />
-            <Button Text="{x:Static ico:Icons.Visibility}"
-                    FontFamily="{StaticResource FontIcons}"
-                    Command="{Binding ToggleBalancesCommand}"
-                    Style="{StaticResource IconButton}"
-                    SemanticProperties.Description="Show or hide balances" />
-            <Button Text="{x:Static ico:Icons.DarkMode}"
-                    FontFamily="{StaticResource FontIcons}"
-                    Command="{Binding ToggleThemeCommand}"
-                    Style="{StaticResource IconButton}"
-                    SemanticProperties.Description="Toggle light and dark theme" />
-            <Button Text="AR"
-                    Command="{Binding OpenProfileCommand}"
-                    Style="{StaticResource IconButton}"
-                    SemanticProperties.Description="Profile" />
-            <Button Text="Settings"
-                    Command="{Binding OpenSettingsCommand}"
-                    Style="{StaticResource IconButton}"
-                    SemanticProperties.Description="Settings" />
-        </HorizontalStackLayout>
+            <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <Button Text="+ Open New Deposit"
+                        Command="{Binding OpenNewDepositCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        SemanticProperties.Hint="Starts a new deposit" />
+                <Button Text="{Binding MaskIcon}"
+                        FontFamily="{StaticResource FontIcons}"
+                        Command="{Binding ToggleBalancesCommand}"
+                        Style="{StaticResource IconButton}"
+                        SemanticProperties.Description="Show or hide balances" />
+                <Button Text="{Binding ThemeIcon}"
+                        FontFamily="{StaticResource FontIcons}"
+                        Command="{Binding ToggleThemeCommand}"
+                        Style="{StaticResource IconButton}"
+                        SemanticProperties.Description="Toggle light and dark theme" />
+                <Button Text="AR"
+                        Command="{Binding ToggleAvatarMenuCommand}"
+                        Style="{StaticResource IconButton}"
+                        SemanticProperties.Description="Account menu" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Mobile top bar (below 768 dp) -->
+        <Grid ColumnDefinitions="*,Auto"
+              IsVisible="{Binding IsDesktop, Converter={StaticResource InverseBool}}"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource SpaceMD},{StaticResource SpaceSM}"
+              ColumnSpacing="{StaticResource SpaceSM}"
+              HeightRequest="56">
+            <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <Label Text="{x:Static ico:Icons.AccountBalance}"
+                       FontFamily="{StaticResource FontIcons}"
+                       FontSize="20"
+                       TextColor="{DynamicResource Primary}" />
+                <Label Text="Deposit Connect"
+                       FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="18"
+                       TextColor="{DynamicResource OnPrimary}" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" VerticalOptions="Center">
+                <Button Text="{Binding ThemeIcon}"
+                        FontFamily="{StaticResource FontIcons}"
+                        Command="{Binding ToggleThemeCommand}"
+                        Style="{StaticResource IconButton}"
+                        SemanticProperties.Description="Toggle light and dark theme" />
+                <Button Text="AR"
+                        Command="{Binding ToggleAvatarMenuCommand}"
+                        Style="{StaticResource IconButton}"
+                        SemanticProperties.Description="Account menu" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Avatar menu: Profile and Settings -->
+        <popup:SfPopup IsOpen="{Binding IsAvatarMenuOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="{StaticResource SpaceSM}" Spacing="4" WidthRequest="200" BackgroundColor="{DynamicResource Surface}">
+                        <Button Text="Profile" Style="{StaticResource TextButton}" Command="{Binding OpenProfileCommand}" HorizontalOptions="Fill" />
+                        <Button Text="Settings" Style="{StaticResource TextButton}" Command="{Binding OpenSettingsCommand}" HorizontalOptions="Fill" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
     </Grid>
 </ContentView>

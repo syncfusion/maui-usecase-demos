@@ -2,21 +2,44 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DepositConnect.Controls;
 using DepositConnect.Models;
 using DepositConnect.Services;
 
 namespace DepositConnect.ViewModels;
 
+public enum ActiveModal
+{
+    None,
+    Activity,
+    Rename,
+    Closure
+}
+
 public sealed partial class DepositHubViewModel(
     IDepositDataService dataService,
     IDepositSessionService session,
+    IDepositCalculationService calc,
+    IDepositValidationService validation,
     INavigationService navigation,
     ISettingsService settings,
-    IThemeService themeService) : ObservableObject
+    IThemeService themeService,
+    TimeProvider timeProvider,
+    ExploreProductsViewModel explore) : ObservableObject
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
+    private static readonly string[] RangeLabels = ["Last 30 Days", "Last 90 Days", "Year to Date", "All Time"];
+    private static readonly DateOnly[] RangeStarts =
+    [
+        new(2026, 11, 2),
+        new(2026, 9, 2),
+        new(2026, 1, 1),
+        DateOnly.MinValue
+    ];
 
     private DepositData? _data;
+    private bool _banner;
+    private decimal _closureSettlement;
 
     [ObservableProperty]
     public partial bool IsLoading { get; set; }
@@ -31,19 +54,84 @@ public sealed partial class DepositHubViewModel(
     public partial int SelectedTabIndex { get; set; }
 
     [ObservableProperty]
+    public partial string? ExpandedDepositId { get; set; }
+
+    [ObservableProperty]
     public partial bool MaskBalances { get; set; }
 
     [ObservableProperty]
     public partial bool IsDarkTheme { get; set; }
 
     [ObservableProperty]
-    public partial string? ExpandedDepositId { get; set; }
+    public partial bool IsDesktop { get; set; } = true;
+
+    [ObservableProperty]
+    public partial ActiveModal Modal { get; set; }
+
+    [ObservableProperty]
+    public partial string? BannerText { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsAvatarMenuOpen { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsBannerVisible { get; set; }
+
+    [ObservableProperty]
+    public partial string? ActivityDepositTitle { get; set; }
+
+    [ObservableProperty]
+    public partial string? ActivityDepositSubtitle { get; set; }
+
+    [ObservableProperty]
+    public partial int ActivityRangeIndex { get; set; }
+
+    [ObservableProperty]
+    public partial int ActivityTypeIndex { get; set; }
+
+    [ObservableProperty]
+    public partial bool HasActivityRows { get; set; }
+
+    [ObservableProperty]
+    public partial string? RenameText { get; set; }
+
+    [ObservableProperty]
+    public partial string? RenameError { get; set; }
+
+    [ObservableProperty]
+    public partial string? ClosureTitle { get; set; }
+
+    [ObservableProperty]
+    public partial string? ClosureActionLabel { get; set; }
+
+    [ObservableProperty]
+    public partial string? ClosureSettlementText { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsClosureAcknowledged { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanSubmitClosure { get; set; }
+
+    public ExistingDeposit? ModalDeposit { get; private set; }
 
     public ObservableCollection<DepositRowViewModel> Deposits { get; } = [];
 
     public ObservableCollection<ShimmerRow> ShimmerRows { get; } = [new(), new(), new(), new(), new()];
 
-    public DepositData? Data => _data;
+    public ObservableCollection<string> ActivityTypes { get; } = [];
+
+    public ObservableCollection<ActivityRowViewModel> ActivityRows { get; } = [];
+
+    public ObservableCollection<SummaryRow> ClosureRows { get; } = [];
+
+    public ExploreProductsViewModel Explore => explore;
+
+    public bool IsLoaded => !IsLoading && !HasError && !IsEmpty;
+
+    public string[] DateRangeLabels => RangeLabels;
+
+    public bool IsModalOpen => Modal != ActiveModal.None;
 
     public async Task InitializeAsync()
     {
@@ -52,48 +140,30 @@ public sealed partial class DepositHubViewModel(
         await LoadAsync();
     }
 
-    [RelayCommand]
-    private async Task RetryAsync() => await LoadAsync();
-
     public void LoadPreferences()
     {
         MaskBalances = settings.MaskBalances;
         IsDarkTheme = settings.Theme == AppThemeChoice.Dark;
     }
 
-    [RelayCommand]
-    private Task OpenNewDepositAsync() => navigation.GoToAsync(Routes.OpenChoose);
+    public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
 
-    [RelayCommand]
-    private void ToggleBalances()
-    {
-        MaskBalances = !MaskBalances;
-        settings.MaskBalances = MaskBalances;
-    }
+    public bool IsMobile => !IsDesktop;
 
-    [RelayCommand]
-    private void ToggleTheme()
-    {
-        IsDarkTheme = !IsDarkTheme;
-        var choice = IsDarkTheme ? AppThemeChoice.Dark : AppThemeChoice.Light;
-        settings.Theme = choice;
-        themeService.Apply(choice);
-    }
+    partial void OnIsLoadingChanged(bool value) => OnPropertyChanged(nameof(IsLoaded));
 
-    [RelayCommand]
-    private Task OpenProfileAsync() => navigation.GoToAsync(Routes.Profile);
+    partial void OnHasErrorChanged(bool value) => OnPropertyChanged(nameof(IsLoaded));
 
-    [RelayCommand]
-    private Task OpenSettingsAsync() => navigation.GoToAsync(Routes.Settings);
+    partial void OnIsEmptyChanged(bool value) => OnPropertyChanged(nameof(IsLoaded));
 
-    [RelayCommand]
-    private void ToggleDeposit(string? depositId)
-    {
-        ExpandedDepositId = ExpandedDepositId == depositId ? null : depositId;
-    }
+    partial void OnIsDesktopChanged(bool value) => OnPropertyChanged(nameof(IsMobile));
+
+    partial void OnIsDarkThemeChanged(bool value) => OnPropertyChanged(nameof(ThemeIcon));
 
     partial void OnMaskBalancesChanged(bool value)
     {
+        OnPropertyChanged(nameof(MaskIcon));
+        settings.MaskBalances = value;
         foreach (var row in Deposits)
         {
             row.MaskValues = value;
@@ -106,6 +176,267 @@ public sealed partial class DepositHubViewModel(
         {
             row.IsExpanded = row.Deposit.Id == value;
         }
+    }
+
+    partial void OnActivityRangeIndexChanged(int value) => RebuildActivityRows();
+
+    partial void OnActivityTypeIndexChanged(int value) => RebuildActivityRows();
+
+    partial void OnRenameTextChanged(string? value)
+    {
+        RenameError = validation.RequiredName(value);
+        OnPropertyChanged(nameof(RenameCounter));
+        OnPropertyChanged(nameof(CanSaveRename));
+    }
+
+    public string RenameCounter => $"{RenameText?.Length ?? 0} / {DepositValidationService.MaxNameLength}";
+
+    public bool CanSaveRename => validation.RequiredName(RenameText) is null;
+
+    partial void OnIsClosureAcknowledgedChanged(bool value) => UpdateClosureSubmit();
+
+    partial void OnModalChanged(ActiveModal value)
+    {
+        OnPropertyChanged(nameof(IsModalOpen));
+        OnPropertyChanged(nameof(IsActivityOpen));
+        OnPropertyChanged(nameof(IsRenameOpen));
+        OnPropertyChanged(nameof(IsClosureOpen));
+    }
+
+    public bool IsActivityOpen => Modal == ActiveModal.Activity;
+
+    public bool IsRenameOpen => Modal == ActiveModal.Rename;
+
+    public bool IsClosureOpen => Modal == ActiveModal.Closure;
+
+    [RelayCommand]
+    private async Task RetryAsync() => await LoadAsync();
+
+    [RelayCommand]
+    private Task OpenNewDepositAsync() => navigation.GoToAsync(Routes.OpenChoose);
+
+    [RelayCommand]
+    private void ToggleBalances() => MaskBalances = !MaskBalances;
+
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        IsDarkTheme = !IsDarkTheme;
+        var choice = IsDarkTheme ? AppThemeChoice.Dark : AppThemeChoice.Light;
+        settings.Theme = choice;
+        themeService.Apply(choice);
+    }
+
+    [RelayCommand]
+    private void ToggleAvatarMenu() => IsAvatarMenuOpen = !IsAvatarMenuOpen;
+
+    [RelayCommand]
+    private Task OpenProfileAsync()
+    {
+        IsAvatarMenuOpen = false;
+        return navigation.GoToAsync(Routes.Profile);
+    }
+
+    [RelayCommand]
+    private Task OpenSettingsAsync()
+    {
+        IsAvatarMenuOpen = false;
+        return navigation.GoToAsync(Routes.Settings);
+    }
+
+    public string MaskIcon => MaskBalances ? Icons.VisibilityOff : Icons.Visibility;
+
+    public string ThemeIcon => IsDarkTheme ? Icons.LightMode : Icons.DarkMode;
+
+    [RelayCommand]
+    private void ToggleDeposit(string? depositId)
+    {
+        ExpandedDepositId = ExpandedDepositId == depositId ? null : depositId;
+    }
+
+    [RelayCommand]
+    private void OpenActivity(string? depositId)
+    {
+        var deposit = FindDeposit(depositId);
+        if (deposit is null)
+        {
+            return;
+        }
+
+        ModalDeposit = deposit;
+        ActivityDepositTitle = deposit.Name;
+        ActivityDepositSubtitle = $"{DepositTypeName(deposit.Type)} · {deposit.MaskedReference}";
+        ActivityTypes.Clear();
+        ActivityTypes.Add("All Activity");
+        foreach (var type in session.ActivitiesFor(deposit.Id).Select(a => a.Description).Distinct())
+        {
+            ActivityTypes.Add(type);
+        }
+
+        ActivityRangeIndex = 0;
+        ActivityTypeIndex = 0;
+        Modal = ActiveModal.Activity;
+        RebuildActivityRows();
+    }
+
+    [RelayCommand]
+    private void OpenRename(string? depositId)
+    {
+        var deposit = FindDeposit(depositId);
+        if (deposit is null)
+        {
+            return;
+        }
+
+        ModalDeposit = deposit;
+        RenameText = deposit.Name;
+        RenameError = null;
+        Modal = ActiveModal.Rename;
+    }
+
+    [RelayCommand]
+    private void SaveRename()
+    {
+        if (ModalDeposit is null || !CanSaveRename)
+        {
+            return;
+        }
+
+        session.Rename(ModalDeposit, RenameText!.Trim());
+        CloseModal();
+    }
+
+    [RelayCommand]
+    private void OpenClosure(string? depositId)
+    {
+        var deposit = FindDeposit(depositId);
+        if (deposit is null || deposit.IsClosed || deposit.IsClosureRequested)
+        {
+            return;
+        }
+
+        ModalDeposit = deposit;
+        IsClosureAcknowledged = false;
+        ClosureRows.Clear();
+
+        var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
+        if (deposit.Type == DepositType.Savings)
+        {
+            ClosureTitle = "Close Savings Account";
+            ClosureActionLabel = "Close Account";
+            _closureSettlement = deposit.Principal + deposit.PendingInterest;
+            ClosureRows.Add(new SummaryRow("Available Balance", deposit.Principal.ToString("$#,##0.00", Us)));
+            ClosureRows.Add(new SummaryRow("Pending Interest", deposit.PendingInterest.ToString("$#,##0.00", Us)));
+            ClosureRows.Add(new SummaryRow("Settlement Account", deposit.SettlementAccount));
+            ClosureSettlementText = _closureSettlement.ToString("$#,##0.00", Us);
+        }
+        else
+        {
+            ClosureTitle = "Request Early Closure";
+            ClosureActionLabel = "Request Early Closure";
+            var estimate = deposit.Type == DepositType.Fixed
+                ? calc.FixedClosure(deposit.Principal, deposit.Rate, deposit.EarlyClosureReduction, deposit.TenureMonths,
+                    calc.CompletedMonths(deposit.OpeningDate, today), IsPaidOut(deposit))
+                : calc.RecurringClosure(deposit.MonthlyContribution, deposit.Rate, deposit.EarlyClosureReduction,
+                    deposit.TenureMonths, deposit.InstallmentsPaid);
+            ClosureRows.Add(new SummaryRow(deposit.Type == DepositType.Fixed ? "Principal" : "Principal Paid",
+                estimate.Principal.ToString("$#,##0.00", Us)));
+            ClosureRows.Add(new SummaryRow("Accrued Interest", estimate.AccruedInterest.ToString("$#,##0.00", Us)));
+            ClosureRows.Add(new SummaryRow("Early Closure Adjustment", estimate.Adjustment.ToString("$#,##0.00", Us)));
+            _closureSettlement = estimate.Settlement;
+            ClosureSettlementText = _closureSettlement.ToString("$#,##0.00", Us);
+        }
+
+        Modal = ActiveModal.Closure;
+        UpdateClosureSubmit();
+    }
+
+    [RelayCommand]
+    private async Task SubmitClosureAsync()
+    {
+        if (ModalDeposit is null || !CanSubmitClosure)
+        {
+            return;
+        }
+
+        var deposit = ModalDeposit;
+        session.RequestClosure(deposit, _closureSettlement);
+        BannerText = deposit.Type == DepositType.Savings
+            ? $"{deposit.Name} was closed. Simulated in this sample."
+            : $"Early closure requested for {deposit.Name}. Simulated in this sample.";
+        CloseModal();
+        await ShowBannerAsync();
+    }
+
+    [RelayCommand]
+    private void CloseModal()
+    {
+        Modal = ActiveModal.None;
+        ModalDeposit = null;
+        IsClosureAcknowledged = false;
+    }
+
+    [RelayCommand]
+    private void DismissBanner()
+    {
+        _banner = false;
+        IsBannerVisible = false;
+    }
+
+    private async Task ShowBannerAsync()
+    {
+        _banner = true;
+        IsBannerVisible = true;
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        if (_banner)
+        {
+            DismissBanner();
+        }
+    }
+
+    private void UpdateClosureSubmit()
+    {
+        CanSubmitClosure = IsClosureAcknowledged && ModalDeposit is not null;
+    }
+
+    private static bool IsPaidOut(ExistingDeposit deposit) =>
+        !string.IsNullOrEmpty(deposit.InterestPayout) && deposit.InterestPayout != "At Maturity";
+
+    private ExistingDeposit? FindDeposit(string? id) =>
+        session.Deposits.FirstOrDefault(d => d.Id == id);
+
+    private void RebuildActivityRows()
+    {
+        ActivityRows.Clear();
+        if (ModalDeposit is null)
+        {
+            HasActivityRows = false;
+            return;
+        }
+
+        var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
+        var start = RangeStarts[Math.Clamp(ActivityRangeIndex, 0, RangeStarts.Length - 1)];
+
+        var typeName = ActivityTypeIndex > 0 && ActivityTypeIndex < ActivityTypes.Count
+            ? ActivityTypes[ActivityTypeIndex]
+            : null;
+
+        foreach (var activity in session.ActivitiesFor(ModalDeposit.Id))
+        {
+            if (activity.Date < start || activity.Date > today)
+            {
+                continue;
+            }
+
+            if (typeName is not null && activity.Description != typeName)
+            {
+                continue;
+            }
+
+            ActivityRows.Add(new ActivityRowViewModel(activity));
+        }
+
+        HasActivityRows = ActivityRows.Count > 0;
     }
 
     private async Task LoadAsync()
@@ -123,7 +454,8 @@ public sealed partial class DepositHubViewModel(
         }
 
         _data = result.Value;
-        session.Load(_data.Deposits);
+        session.Load(_data.Deposits, _data.Activities, _data.Accounts.FundingAccounts);
+        explore.Load(_data.Products);
         RebuildRows();
     }
 
@@ -134,19 +466,28 @@ public sealed partial class DepositHubViewModel(
         Deposits.Clear();
         foreach (var deposit in session.Deposits)
         {
-            Deposits.Add(new DepositRowViewModel(deposit, ActivitiesFor(deposit)) { MaskValues = MaskBalances });
+            Deposits.Add(new DepositRowViewModel(deposit, session.ActivitiesFor(deposit.Id).Take(3).ToList())
+            {
+                MaskValues = MaskBalances,
+                IsExpanded = deposit.Id == ExpandedDepositId,
+            });
         }
 
         IsEmpty = Deposits.Count == 0 && _data is not null;
     }
 
-    private IReadOnlyList<DepositActivity> ActivitiesFor(ExistingDeposit deposit) =>
-        _data?.Activities.Where(a => a.DepositId == deposit.Id).OrderByDescending(a => a.Date).Take(3).ToList()
-        ?? [];
+    private static string DepositTypeName(DepositType type) => type switch
+    {
+        DepositType.Savings => "Savings Account",
+        DepositType.Fixed => "Fixed Deposit",
+        _ => "Recurring Deposit",
+    };
 }
 
 public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOnlyList<DepositActivity> recent) : ObservableObject
 {
+    private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
+
     public ExistingDeposit Deposit { get; } = deposit;
 
     public IReadOnlyList<DepositActivity> RecentActivity { get; } = recent;
@@ -154,26 +495,69 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
     [ObservableProperty]
     public partial bool IsExpanded { get; set; }
 
+    [ObservableProperty]
+    public partial bool MaskValues { get; set; }
+
     public string Name => Deposit.Name;
 
     public string MaskedReference => $"{Deposit.Type} {Deposit.MaskedReference}";
 
     public string Status => Deposit.Status;
 
+    public bool CanClose => !Deposit.IsClosed && !Deposit.IsClosureRequested;
+
+    public string CloseActionLabel => Deposit.Type == DepositType.Savings
+        ? (Deposit.IsClosed ? "Closed" : "Close Account")
+        : (Deposit.IsClosureRequested ? "Closure Requested" : "Request Early Closure");
+
+    public string StatusIcon => Deposit.IsClosed || Deposit.IsClosureRequested
+        ? Icons.Schedule
+        : Deposit.Type == DepositType.Savings ? Icons.CheckCircle : Icons.Lock;
+
+    public bool IsClosedOrRequested => Deposit.IsClosed || Deposit.IsClosureRequested;
+
     public string ValueLabel => Deposit.ValueLabel;
 
-    [ObservableProperty]
-    public partial bool MaskValues { get; set; }
+    public string Value => MaskValues ? "$••••••" : Deposit.Principal.ToString("$#,##0.00", Us);
 
-    partial void OnMaskValuesChanged(bool value) => OnPropertyChanged(nameof(Value));
-
-    public string Value => MaskValues ? "$••••••" : Deposit.Principal.ToString("$#,##0.00", CultureInfo.GetCultureInfo("en-US"));
-
-    public string Rate => Deposit.Rate.ToString("0.00%", CultureInfo.GetCultureInfo("en-US")) + " p.a.";
+    public string Rate => Deposit.Rate.ToString("0.00%", Us) + " p.a.";
 
     public string DateLabel => Deposit.DateLabel;
 
-    public string Date => Deposit.Date.ToString("dd MMM yyyy", CultureInfo.GetCultureInfo("en-US"));
+    public string Date => Deposit.Date.ToString("dd MMM yyyy", Us);
+
+    public string CategoryColorKey => Deposit.Type switch
+    {
+        DepositType.Savings => "CategorySavings",
+        DepositType.Fixed => "CategoryFixed",
+        _ => "CategoryRecurring",
+    };
+
+    public string Icon => Deposit.Type switch
+    {
+        DepositType.Savings => Icons.Savings,
+        DepositType.Fixed => Icons.LockClock,
+        _ => Icons.Autorenew,
+    };
+
+    partial void OnMaskValuesChanged(bool value) => OnPropertyChanged(nameof(Value));
 }
+
+public sealed class ActivityRowViewModel(DepositActivity activity)
+{
+    private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
+
+    public string Description => activity.Description;
+
+    public string Date => activity.Date.ToString("dd MMM yyyy", Us);
+
+    public string Amount => activity.Amount >= 0
+        ? "+" + activity.Amount.ToString("$#,##0.00", Us)
+        : "−" + Math.Abs(activity.Amount).ToString("$#,##0.00", Us);
+
+    public string Status => "Completed";
+}
+
+public sealed record SummaryRow(string Label, string Value);
 
 public sealed class ShimmerRow { }

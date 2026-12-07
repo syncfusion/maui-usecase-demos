@@ -59,6 +59,7 @@ public sealed class ExistingDeposit
 
     public bool IsClosureRequested { get; set; }
     public bool IsClosed { get; set; }
+    public decimal? SettlementAmount { get; set; }
 }
 
 public sealed class DepositActivity

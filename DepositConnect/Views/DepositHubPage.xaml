@@ -6,19 +6,47 @@
              xmlns:tab="clr-namespace:Syncfusion.Maui.Toolkit.TabView;assembly=Syncfusion.Maui.Toolkit"
              xmlns:exp="clr-namespace:Syncfusion.Maui.Toolkit.Expander;assembly=Syncfusion.Maui.Toolkit"
              xmlns:shim="clr-namespace:Syncfusion.Maui.Toolkit.Shimmer;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
              xmlns:lv="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             xmlns:sb="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.DepositHubPage"
              x:DataType="vm:DepositHubViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{DynamicResource Background}">
+             BackgroundColor="{DynamicResource Background}"
+             SizeChanged="OnPageSizeChanged">
 
-    <Grid RowDefinitions="Auto,*">
+    <Grid RowDefinitions="Auto,Auto,*">
 
         <ctrl:CommandBar Grid.Row="0" />
 
+        <!-- Confirmation banner (dismissible) -->
+        <Border Grid.Row="1"
+                IsVisible="{Binding IsBannerVisible}"
+                BackgroundColor="{DynamicResource SurfaceSelected}"
+                Stroke="{DynamicResource Primary}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Margin="{StaticResource SpaceLG},{StaticResource SpaceMD},{StaticResource SpaceLG},0"
+                Padding="{StaticResource SpaceMD},{StaticResource SpaceSM}">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding BannerText}"
+                       Style="{StaticResource BodyText}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Close"
+                        Style="{StaticResource TextButton}"
+                        Command="{Binding DismissBannerCommand}" />
+            </Grid>
+        </Border>
+
         <!-- Hub workspaces -->
-        <tab:SfTabView Grid.Row="1" Margin="{StaticResource SpaceLG},{StaticResource SpaceMD}">
+        <tab:SfTabView Grid.Row="2"
+                       SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                       Margin="{StaticResource SpaceLG},{StaticResource SpaceMD}">
+
+            <!-- My Deposits -->
             <tab:SfTabItem Header="My Deposits">
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
@@ -27,32 +55,34 @@
                                Style="{StaticResource SectionHeading}"
                                Margin="0,0,0,8" />
 
-                        <Border Grid.Row="1" Style="{StaticResource LedgerContainer}">
-                            <Grid>
-                                <!-- Shimmer while loading -->
-                                <shim:SfShimmer IsActive="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+                        <Grid Grid.Row="1">
+                            <!-- Loading -->
+                            <shim:SfShimmer IsActive="{Binding IsLoading}"
+                                            IsVisible="{Binding IsLoading}" />
 
+                            <!-- Error -->
+                            <VerticalStackLayout IsVisible="{Binding HasError}" Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
                                 <Label Text="Deposits could not be loaded."
-                                       IsVisible="{Binding HasError}"
-                                       Style="{StaticResource BodyText}"
-                                       Margin="24" />
+                                       Style="{StaticResource BodyText}" />
                                 <Button Text="Retry"
-                                        IsVisible="{Binding HasError}"
                                         Command="{Binding RetryCommand}"
                                         Style="{StaticResource SecondaryButton}"
-                                        Margin="24,0,24,24"
-                                        VerticalOptions="End" />
+                                        HorizontalOptions="Start" />
+                            </VerticalStackLayout>
 
-                                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Padding="24" Spacing="16">
-                                    <Label Text="You have no deposits yet"
-                                           Style="{StaticResource SectionHeading}" />
-                                    <Button Text="Open New Deposit"
-                                            Command="{Binding OpenNewDepositCommand}"
-                                            Style="{StaticResource PrimaryButton}" />
-                                </VerticalStackLayout>
+                            <!-- Empty -->
+                            <VerticalStackLayout IsVisible="{Binding IsEmpty}" Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
+                                <Label Text="You have no deposits yet" Style="{StaticResource SectionHeading}" />
+                                <Button Text="Open New Deposit"
+                                        Command="{Binding OpenNewDepositCommand}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        HorizontalOptions="Start" />
+                            </VerticalStackLayout>
 
+                            <!-- Ledger -->
+                            <Border Style="{StaticResource LedgerContainer}"
+                                    IsVisible="{Binding IsLoaded}">
                                 <lv:SfListView x:Name="DepositList"
-                                               IsVisible="{Binding IsEmpty, Converter={StaticResource InverseBool}}"
                                                ItemsSource="{Binding Deposits}"
                                                SelectionMode="None"
                                                AutoFitMode="DynamicHeight"
@@ -62,13 +92,19 @@
                                             <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
                                                             BackgroundColor="{DynamicResource Surface}">
                                                 <exp:SfExpander.Header>
-                                                    <Grid ColumnDefinitions="4,*,Auto"
+                                                    <Grid ColumnDefinitions="4,*"
                                                           ColumnSpacing="{StaticResource SpaceMD}"
                                                           Padding="{StaticResource SpaceMD}">
+                                                        <Grid.GestureRecognizers>
+                                                            <TapGestureRecognizer
+                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleDepositCommand}"
+                                                                CommandParameter="{Binding Deposit.Id}" />
+                                                        </Grid.GestureRecognizers>
                                                         <BoxView Grid.Column="0" Color="{DynamicResource CategoryFixed}" />
+
                                                         <Grid Grid.Column="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{StaticResource SpaceLG}">
                                                             <VerticalStackLayout Grid.Column="0" Spacing="4">
-                                                                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                                                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
                                                                 <Label Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" />
                                                                 <Label Text="{Binding Status}" Style="{StaticResource CaptionText}" />
                                                             </VerticalStackLayout>
@@ -77,55 +113,235 @@
                                                                 <Label Text="{Binding Value}" Style="{StaticResource FinancialValue}" />
                                                             </VerticalStackLayout>
                                                             <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
-                                                                <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Date}" Style="{StaticResource BodyText}" HorizontalTextAlignment="End" />
+                                                                <Label Text="Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                                                <Label Text="{Binding Rate}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
                                                             </VerticalStackLayout>
                                                         </Grid>
-                                                        <Label Grid.Column="2"
-                                                               Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
-                                                               FontFamily="MaterialIcons"
-                                                               FontSize="28"
-                                                               TextColor="{DynamicResource TextMuted}"
-                                                               VerticalOptions="Center" />
-                                                        <Grid.GestureRecognizers>
-                                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleDepositCommand}"
-                                                                                  CommandParameter="{Binding Deposit.Id}" />
-                                                        </Grid.GestureRecognizers>
                                                     </Grid>
                                                 </exp:SfExpander.Header>
+
                                                 <exp:SfExpander.Content>
-                                                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}">
-                                                        <Label Text="Recent Activity" Style="{StaticResource CardTitle}" />
+                                                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
+                                                                         BackgroundColor="{DynamicResource SurfaceSelected}">
+                                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}" RowSpacing="{StaticResource SpaceMD}">
+                                                            <ctrl:LabelValue Grid.Column="0" Label="{Binding ValueLabel}" Value="{Binding Value}" />
+                                                            <ctrl:LabelValue Grid.Column="1" Label="Rate" Value="{Binding Rate}" />
+                                                            <ctrl:LabelValue Grid.Column="2" Label="{Binding DateLabel}" Value="{Binding Date}" />
+                                                        </Grid>
+
+                                                        <Label Text="Recent Activity" Style="{StaticResource SectionHeading}" />
                                                         <CollectionView ItemsSource="{Binding RecentActivity}">
                                                             <CollectionView.ItemTemplate>
                                                                 <DataTemplate x:DataType="models:DepositActivity" xmlns:models="clr-namespace:DepositConnect.Models">
-                                                                    <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,8">
+                                                                    <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,6" ColumnSpacing="{StaticResource SpaceMD}">
                                                                         <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
-                                                                        <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" Style="{StaticResource CaptionText}" Margin="0,0,24,0" />
-                                                                        <Label Grid.Column="2" Text="{Binding Amount, StringFormat='{0:$#,##0.00}'}" Style="{StaticResource FinancialValue}" />
+                                                                        <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" Style="{StaticResource CaptionText}" />
+                                                                        <Label Grid.Column="2" Text="{Binding Amount, StringFormat='+{0:$#,##0.00}'}" FontFamily="{StaticResource FontSemiBold}" TextColor="{DynamicResource PrimaryPressed}" />
                                                                     </Grid>
                                                                 </DataTemplate>
                                                             </CollectionView.ItemTemplate>
                                                         </CollectionView>
+
+                                                        <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center">
+                                                            <Button Text="View Activity"
+                                                                    Style="{StaticResource SecondaryButton}"
+                                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenActivityCommand}"
+                                                                    CommandParameter="{Binding Deposit.Id}"
+                                                                    Margin="0,0,16,8" />
+                                                            <Button Text="Rename Deposit"
+                                                                    Style="{StaticResource SecondaryButton}"
+                                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenRenameCommand}"
+                                                                    CommandParameter="{Binding Deposit.Id}"
+                                                                    Margin="0,0,16,8" />
+                                                            <Button Text="{Binding CloseActionLabel}"
+                                                                    Style="{StaticResource SecondaryButton}"
+                                                                    IsEnabled="{Binding CanClose}"
+                                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenClosureCommand}"
+                                                                    CommandParameter="{Binding Deposit.Id}"
+                                                                    Margin="0,0,16,8" />
+                                                        </FlexLayout>
                                                     </VerticalStackLayout>
                                                 </exp:SfExpander.Content>
                                             </exp:SfExpander>
                                         </DataTemplate>
                                     </lv:SfListView.ItemTemplate>
                                 </lv:SfListView>
-                            </Grid>
-                        </Border>
+                            </Border>
+                        </Grid>
                     </Grid>
                 </tab:SfTabItem.Content>
             </tab:SfTabItem>
 
+            <!-- Explore Products -->
             <tab:SfTabItem Header="Explore Products">
                 <tab:SfTabItem.Content>
-                    <Label Text="Explore Products is built in a later step."
-                           Style="{StaticResource BodyText}"
-                           Margin="0,24" />
+                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="0,{StaticResource SpaceMD}">
+                        <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
+                            <seg:SfSegmentItem Text="Fixed Deposit" />
+                            <seg:SfSegmentItem Text="Recurring Deposit" />
+                        </seg:SfSegmentedControl>
+
+                        <Label Text="{Binding Explore.SelectionStatus}" Style="{StaticResource CaptionText}" />
+                        <Label Text="{Binding Explore.SelectionMessage}"
+                               TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+
+                        <Border Style="{StaticResource LedgerContainer}">
+                            <lv:SfListView ItemsSource="{Binding Explore.Products}"
+                                           SelectionMode="None"
+                                           AutoFitMode="DynamicHeight"
+                                           BackgroundColor="Transparent">
+                                <lv:SfListView.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ProductRowViewModel">
+                                        <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
+                                                        BackgroundColor="{DynamicResource Surface}">
+                                            <exp:SfExpander.Header>
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource SpaceMD}">
+                                                    <sb:SfCheckBox Grid.Column="0"
+                                                                   IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.ToggleSelectCommand}"
+                                                                   CommandParameter="{Binding .}"
+                                                                   Color="{DynamicResource Primary}" />
+                                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                                        <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
+                                                        <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                                        <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                            </exp:SfExpander.Header>
+                                            <exp:SfExpander.Content>
+                                                <Grid Padding="{StaticResource SpaceLG}" ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}"
+                                                      BackgroundColor="{DynamicResource SurfaceSelected}">
+                                                    <ctrl:LabelValue Grid.Column="0" Label="Rate Range" Value="{Binding RateText}" />
+                                                    <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureText}" />
+                                                    <ctrl:LabelValue Grid.Column="2" Label="Minimum" Value="{Binding MinAmountText}" />
+                                                </Grid>
+                                            </exp:SfExpander.Content>
+                                        </exp:SfExpander>
+                                    </DataTemplate>
+                                </lv:SfListView.ItemTemplate>
+                            </lv:SfListView>
+                        </Border>
+
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <Button Text="{Binding Explore.OpenActionLabel}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    IsEnabled="{Binding Explore.CanOpen}"
+                                    Command="{Binding Explore.OpenSelectedCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
                 </tab:SfTabItem.Content>
             </tab:SfTabItem>
         </tab:SfTabView>
+
+        <!-- Mobile floating action: Open New Deposit -->
+        <Button Grid.Row="2"
+                Text="{x:Static ico:Icons.Add}"
+                FontFamily="{StaticResource FontIcons}"
+                FontSize="24"
+                WidthRequest="56"
+                HeightRequest="56"
+                CornerRadius="28"
+                Padding="0"
+                Margin="{StaticResource SpaceMD}"
+                BackgroundColor="{DynamicResource Primary}"
+                TextColor="{DynamicResource OnPrimary}"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                IsVisible="{Binding IsMobile}"
+                Command="{Binding OpenNewDepositCommand}"
+                SemanticProperties.Description="Open New Deposit" />
+
+        <!-- Activity modal -->
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsActivityOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="640" BackgroundColor="{DynamicResource Surface}">
+                        <Label Text="{Binding ActivityDepositTitle}" Style="{StaticResource SectionHeading}" />
+                        <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <Picker Title="Date Range" ItemsSource="{Binding DateRangeLabels}" SelectedIndex="{Binding ActivityRangeIndex, Mode=TwoWay}" />
+                            <Picker Grid.Column="1" Title="Activity Type" ItemsSource="{Binding ActivityTypes}" SelectedIndex="{Binding ActivityTypeIndex, Mode=TwoWay}" />
+                        </Grid>
+                        <Label Text="No activity for the selected filters."
+                               IsVisible="{Binding HasActivityRows, Converter={StaticResource InverseBool}}"
+                               Style="{StaticResource CaptionText}" />
+                        <CollectionView ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Padding="0,10" ColumnSpacing="{StaticResource SpaceMD}">
+                                        <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                                        <Label Grid.Column="1" Text="{Binding Date}" Style="{StaticResource CaptionText}" />
+                                        <Label Grid.Column="2" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}" />
+                                        <Label Grid.Column="3" Text="{Binding Status}" Style="{StaticResource CaptionText}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <Button Text="Download Statement" IsEnabled="False" Style="{StaticResource SecondaryButton}" Margin="0,0,16,0" />
+                            <Button Text="Close" Style="{StaticResource PrimaryButton}" Command="{Binding CloseModalCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
+        <!-- Rename modal -->
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsRenameOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="560" BackgroundColor="{DynamicResource Surface}">
+                        <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" />
+                        <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
+                        <Entry Text="{Binding RenameText, Mode=TwoWay}" MaxLength="40" ClearButtonVisibility="WhileEditing" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding RenameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+                            <Label Grid.Column="1" Text="{Binding RenameCounter}" Style="{StaticResource CaptionText}" />
+                        </Grid>
+                        <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <Button Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="0,0,16,0" />
+                            <Button Text="Save Name" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSaveRename}" Command="{Binding SaveRenameCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
+        <!-- Closure modal -->
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsClosureOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="560" BackgroundColor="{DynamicResource Surface}">
+                        <Label Text="{Binding ClosureTitle}" Style="{StaticResource SectionHeading}" />
+                        <CollectionView ItemsSource="{Binding ClosureRows}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SummaryRow">
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                                        <Label Text="{Binding Label}" Style="{StaticResource CaptionText}" />
+                                        <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource BodyText}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                            <Label Text="Estimated Settlement Amount" Style="{StaticResource CardTitle}" />
+                            <Label Grid.Column="1" Text="{Binding ClosureSettlementText}" Style="{StaticResource FinancialValue}" />
+                        </Grid>
+                        <Label Text="Closing this deposit before maturity changes the expected return and applies the displayed adjustment. Simulated in this sample."
+                               Style="{StaticResource CaptionText}" />
+                        <CheckBox IsChecked="{Binding IsClosureAcknowledged, Mode=TwoWay}" Color="{DynamicResource Primary}" />
+                        <Label Text="I understand the effect of this request." Style="{StaticResource BodyText}" />
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <Button Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="0,0,16,0" />
+                            <Button Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
     </Grid>
 </ContentPage>

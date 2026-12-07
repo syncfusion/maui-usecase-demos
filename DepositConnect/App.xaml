@@ -8,6 +8,7 @@
         <ResourceDictionary>
             <converters:InverseBoolConverter x:Key="InverseBool" />
             <converters:ExpandIconConverter x:Key="ExpandIcon" />
+            <converters:RadioIconConverter x:Key="RadioIcon" />
             <ResourceDictionary.MergedDictionaries>
                 <toolkitTheme:SyncfusionThemeResourceDictionary VisualTheme="MaterialLight" />
                 <ResourceDictionary Source="Resources/Styles/Spacing.xaml" />
