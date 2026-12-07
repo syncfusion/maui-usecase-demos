@@ -37,11 +37,22 @@ public partial class DepositHubPage : ContentPage
         InitializeComponent();
         _viewModel = viewModel;
         BindingContext = viewModel;
+
+        // SfBottomSheet content is not part of the page's binding tree, so give each body its view model explicitly.
+        ActivitySheetContent.BindingContext = viewModel;
+        ComparisonSheetContent.BindingContext = viewModel;
+        RenameSheetContent.BindingContext = viewModel;
+        ClosureSheetContent.BindingContext = viewModel;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        if (Width > 0)
+        {
+            _viewModel.SetLayout(Width >= DesktopBreakpoint);
+        }
+
         _viewModel.LoadPreferences();
         if (!_viewModel.Deposits.Any() && !_viewModel.IsLoading)
         {
