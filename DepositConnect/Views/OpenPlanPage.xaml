@@ -111,9 +111,11 @@
                                 </VerticalStackLayout>
                                 <VerticalStackLayout Grid.Column="1">
                                     <Label Text="START DATE" Style="{StaticResource CaptionText}" />
-                                    <pk:SfDatePicker SelectedDate="{Binding StartDateValue, Mode=TwoWay}"
-                                                     MinimumDate="{Binding MinStartDate}"
-                                                     MaximumDate="{Binding MaxStartDate}" />
+                                    <buttons:SfButton Text="{Binding StartDateText}"
+                                                      Style="{StaticResource SecondaryButton}"
+                                                      HorizontalOptions="Fill"
+                                                      Command="{Binding OpenDatePickerCommand}"
+                                                      SemanticProperties.Description="Start date, opens date picker" />
                                 </VerticalStackLayout>
                             </Grid>
                             <Label Text="{Binding DateError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
@@ -148,6 +150,25 @@
                 </FlexLayout>
             </Grid>
         </ScrollView>
+
+        <!-- Start date picker -->
+        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsDatePickerOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:DepositPlannerViewModel">
+                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="360" BackgroundColor="{DynamicResource Surface}">
+                        <Label Text="Select Start Date" Style="{StaticResource SectionHeading}" />
+                        <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
+                        <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
+                                         MinimumDate="{Binding MinStartDate}"
+                                         MaximumDate="{Binding MaxStartDate}" />
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+                            <buttons:SfButton Text="Apply Date" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyDateCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
 
         <!-- Review & Create -->
         <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsReviewOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">

@@ -71,7 +71,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Not done as specified: the planner uses individual controls, not `SfDataForm`. Required: `SfDataForm` groups (Product, Funding, Deposit Setup), custom editors, field-level messages
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [ ] 23. Amount, slider and date picker
-  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`). Missing: Cancel/Apply Date footer (inline picker used), popup or sheet presentation, slider labels per spec, tooltip
+  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Missing: mobile full-width sheet, the calendar icon on the date field, slider labels per spec, tooltip
   - _Requirements: R6.7, R6.8, R6.10_
 - [ ] 24. Planner preview and layouts
   - Done: preview with live values, desktop two columns. Missing: last-valid retention check, mobile single column with collapsible preview bar and sticky footer

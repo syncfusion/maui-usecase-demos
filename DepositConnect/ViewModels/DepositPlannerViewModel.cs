@@ -83,15 +83,21 @@ public sealed partial class DepositPlannerViewModel(
     [ObservableProperty]
     private ExistingDeposit? _createdDeposit;
 
-    public DateTime StartDateValue
+    [ObservableProperty]
+    private bool _isDatePickerOpen;
+
+    [ObservableProperty]
+    private DateOnly _pendingStartDate;
+
+    public DateTime PendingStartDateValue
     {
-        get => StartDate.ToDateTime(TimeOnly.MinValue);
-        set
-        {
-            StartDate = DateOnly.FromDateTime(value);
-            OnPropertyChanged();
-        }
+        get => PendingStartDate.ToDateTime(TimeOnly.MinValue);
+        set => PendingStartDate = DateOnly.FromDateTime(value);
     }
+
+    public string StartDateText => StartDate.ToString("dd MMM yyyy", Us);
+
+    public string MinStartDateText => $"Minimum date: {Today:dd MMM yyyy}";
 
     public double AmountSlider
     {
@@ -222,8 +228,28 @@ public sealed partial class DepositPlannerViewModel(
     partial void OnStartDateChanged(DateOnly value)
     {
         _hasEdited = true;
-        OnPropertyChanged(nameof(StartDateValue));
+        OnPropertyChanged(nameof(StartDateText));
+        OnPropertyChanged(nameof(DefaultDepositNamePlaceholder));
         Recompute();
+    }
+
+    partial void OnPendingStartDateChanged(DateOnly value) => OnPropertyChanged(nameof(PendingStartDateValue));
+
+    [RelayCommand]
+    private void OpenDatePicker()
+    {
+        PendingStartDate = StartDate;
+        IsDatePickerOpen = true;
+    }
+
+    [RelayCommand]
+    private void CancelDatePicker() => IsDatePickerOpen = false;
+
+    [RelayCommand]
+    private void ApplyDate()
+    {
+        StartDate = PendingStartDate;
+        IsDatePickerOpen = false;
     }
 
     partial void OnDepositNameChanged(string value)
