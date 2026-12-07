@@ -68,7 +68,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
   - _Requirements: R3.3, R6.1, R6.2, R6.3, R6.4_
 - [ ] 22. Planner form
-  - Not done as specified: the planner uses individual controls, not `SfDataForm`. Required: `SfDataForm` groups (Product, Funding, Deposit Setup), custom editors, field-level messages
+  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [ ] 23. Amount, slider and date picker
   - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Missing: the calendar icon on the date field, slider labels per spec, tooltip
