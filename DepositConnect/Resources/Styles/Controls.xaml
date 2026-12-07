@@ -3,8 +3,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <!-- Buttons: Primary (emerald teal), Secondary (outlined), Icon (command bar) -->
-    <Style x:Key="PrimaryButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+    <Style x:Key="PrimaryButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="{DynamicResource Primary}" />
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
         <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
@@ -17,12 +17,12 @@
                     <VisualState x:Name="Normal" />
                     <VisualState x:Name="Pressed">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource PrimaryPressed}" />
+                            <Setter Property="Background" Value="{DynamicResource PrimaryPressed}" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Border}" />
+                            <Setter Property="Background" Value="{DynamicResource Border}" />
                             <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
                         </VisualState.Setters>
                     </VisualState>
@@ -31,15 +31,15 @@
         </Setter>
     </Style>
 
-    <Style x:Key="SecondaryButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+    <Style x:Key="SecondaryButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="{DynamicResource Surface}" />
         <Setter Property="TextColor" Value="{DynamicResource DeepNavy}" />
         <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
         <Setter Property="CornerRadius" Value="{StaticResource RadiusStandard}" />
-        <Setter Property="BorderWidth" Value="1" />
-        <Setter Property="BorderColor" Value="{DynamicResource DeepNavy}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{DynamicResource DeepNavy}" />
         <Setter Property="Padding" Value="24,8" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -47,8 +47,8 @@
                     <VisualState x:Name="Normal" />
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Border}" />
-                            <Setter Property="BorderColor" Value="{DynamicResource Border}" />
+                            <Setter Property="Background" Value="{DynamicResource Border}" />
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
                             <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
                         </VisualState.Setters>
                     </VisualState>
@@ -57,8 +57,8 @@
         </Setter>
     </Style>
 
-    <Style x:Key="TextButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="Transparent" />
+    <Style x:Key="TextButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="TextColor" Value="{DynamicResource Primary}" />
         <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
@@ -66,22 +66,22 @@
         <Setter Property="Padding" Value="12,8" />
     </Style>
 
-    <Style x:Key="IconButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="Transparent" />
+    <Style x:Key="IconButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
         <Setter Property="FontFamily" Value="MaterialIcons" />
         <Setter Property="FontSize" Value="20" />
         <Setter Property="MinimumWidthRequest" Value="{StaticResource HitTarget}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
         <Setter Property="CornerRadius" Value="{StaticResource RadiusStandard}" />
-        <Setter Property="BorderWidth" Value="1" />
-        <Setter Property="BorderColor" Value="#33FFFFFF" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="#33FFFFFF" />
         <Setter Property="Padding" Value="8,0" />
     </Style>
 
     <!-- Ledger container: one connected surface with 1 px border -->
     <Style x:Key="LedgerContainer" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Background" Value="{DynamicResource Surface}" />
         <Setter Property="Stroke" Value="{DynamicResource Border}" />
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="StrokeShape" Value="RoundRectangle 10" />
@@ -89,7 +89,7 @@
     </Style>
 
     <Style x:Key="InputBorder" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Background" Value="{DynamicResource Surface}" />
         <Setter Property="Stroke" Value="{DynamicResource Border}" />
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="StrokeShape" Value="RoundRectangle 10" />

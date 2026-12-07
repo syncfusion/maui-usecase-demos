@@ -65,21 +65,20 @@ public sealed partial class ExploreProductsViewModel(
         }
     }
 
-    [RelayCommand]
-    private void ToggleSelect(ProductRowViewModel? row)
+    private void OnRowPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (row is null)
+        if (e.PropertyName != nameof(ProductRowViewModel.IsSelected) || sender is not ProductRowViewModel row)
         {
             return;
         }
 
-        if (!row.IsSelected && Products.Count(p => p.IsSelected) >= 3)
+        if (row.IsSelected && Products.Count(p => p.IsSelected) > 3)
         {
+            row.IsSelected = false;
             SelectionMessage = "You can compare up to 3 products.";
             return;
         }
 
-        row.IsSelected = !row.IsSelected;
         SelectionMessage = null;
         UpdateSelectionState();
     }
@@ -94,7 +93,9 @@ public sealed partial class ExploreProductsViewModel(
         Products.Clear();
         foreach (var product in _allProducts.Where(p => p.Type == type))
         {
-            Products.Add(new ProductRowViewModel(product, Us));
+            var row = new ProductRowViewModel(product, Us);
+            row.PropertyChanged += OnRowPropertyChanged;
+            Products.Add(row);
         }
         UpdateSelectionState();
     }

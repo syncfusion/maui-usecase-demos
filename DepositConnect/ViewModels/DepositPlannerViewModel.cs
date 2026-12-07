@@ -76,6 +76,11 @@ public sealed partial class DepositPlannerViewModel(
     public partial bool IsReviewOpen { get; set; }
 
     [ObservableProperty]
+    public partial int ActiveStep { get; set; } = 1;
+
+    public ObservableCollection<Syncfusion.Maui.ProgressBar.StepProgressBarItem> StepItems { get; } = Controls.FlowSteps.Create();
+
+    [ObservableProperty]
     public partial ExistingDeposit? CreatedDeposit { get; set; }
 
     public DateTime StartDateValue
@@ -192,6 +197,7 @@ public sealed partial class DepositPlannerViewModel(
             ? Math.Max(product.MinAmount, Math.Min(10000m, SelectedAccount?.Balance ?? 10000m))
             : Math.Clamp(700m, product.MinAmount, 5000m);
         _hasEdited = false;
+        ActiveStep = 1;
         Recompute();
         OnPropertyChanged(string.Empty);
     }

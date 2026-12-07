@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
-             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:stepBar="clr-namespace:Syncfusion.Maui.ProgressBar;assembly=Syncfusion.Maui.ProgressBar"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.OpenCreatedPage"
              x:DataType="vm:DepositPlannerViewModel"
@@ -22,7 +23,7 @@
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
                                  MaximumWidthRequest="672" HorizontalOptions="Center">
-                <ctrl:StepHeader Current="4" />
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}" HeightRequest="88" />
 
                 <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceXL}">
                     <VerticalStackLayout Spacing="{StaticResource SpaceLG}">
@@ -44,9 +45,9 @@
                         </Grid>
 
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <Button Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
+                            <buttons:SfButton Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenAnotherCommand}" Margin="0,0,16,0" />
-                            <Button Text="View My Deposits" Style="{StaticResource PrimaryButton}"
+                            <buttons:SfButton Text="View My Deposits" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding ViewDepositsCommand}" />
                         </FlexLayout>
                     </VerticalStackLayout>

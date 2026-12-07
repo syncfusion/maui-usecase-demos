@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
              xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
              x:Class="DepositConnect.Views.Controls.CommandBar">
@@ -24,21 +25,21 @@
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
-                <Button Text="+ Open New Deposit"
+                <buttons:SfButton Text="+ Open New Deposit"
                         Command="{Binding OpenNewDepositCommand}"
                         Style="{StaticResource PrimaryButton}"
                         SemanticProperties.Hint="Starts a new deposit" />
-                <Button Text="{Binding MaskIcon}"
+                <buttons:SfButton Text="{Binding MaskIcon}"
                         FontFamily="{StaticResource FontIcons}"
                         Command="{Binding ToggleBalancesCommand}"
                         Style="{StaticResource IconButton}"
                         SemanticProperties.Description="Show or hide balances" />
-                <Button Text="{Binding ThemeIcon}"
+                <buttons:SfButton Text="{Binding ThemeIcon}"
                         FontFamily="{StaticResource FontIcons}"
                         Command="{Binding ToggleThemeCommand}"
                         Style="{StaticResource IconButton}"
                         SemanticProperties.Description="Toggle light and dark theme" />
-                <Button Text="AR"
+                <buttons:SfButton Text="AR"
                         Command="{Binding ToggleAvatarMenuCommand}"
                         Style="{StaticResource IconButton}"
                         SemanticProperties.Description="Account menu" />
@@ -56,19 +57,19 @@
                 <Label Text="{x:Static ico:Icons.AccountBalance}"
                        FontFamily="{StaticResource FontIcons}"
                        FontSize="20"
-                       TextColor="{DynamicResource Primary}" />
+                       TextCheckedColor="{DynamicResource Primary}" Text="Accept Terms and Conditions" />
                 <Label Text="Deposit Connect"
                        FontFamily="{StaticResource FontSemiBold}"
                        FontSize="18"
                        TextColor="{DynamicResource OnPrimary}" />
             </HorizontalStackLayout>
             <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" VerticalOptions="Center">
-                <Button Text="{Binding ThemeIcon}"
+                <buttons:SfButton Text="{Binding ThemeIcon}"
                         FontFamily="{StaticResource FontIcons}"
                         Command="{Binding ToggleThemeCommand}"
                         Style="{StaticResource IconButton}"
                         SemanticProperties.Description="Toggle light and dark theme" />
-                <Button Text="AR"
+                <buttons:SfButton Text="AR"
                         Command="{Binding ToggleAvatarMenuCommand}"
                         Style="{StaticResource IconButton}"
                         SemanticProperties.Description="Account menu" />
@@ -80,8 +81,8 @@
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate>
                     <VerticalStackLayout Padding="{StaticResource SpaceSM}" Spacing="4" WidthRequest="200" BackgroundColor="{DynamicResource Surface}">
-                        <Button Text="Profile" Style="{StaticResource TextButton}" Command="{Binding OpenProfileCommand}" HorizontalOptions="Fill" />
-                        <Button Text="Settings" Style="{StaticResource TextButton}" Command="{Binding OpenSettingsCommand}" HorizontalOptions="Fill" />
+                        <buttons:SfButton Text="Profile" Style="{StaticResource TextButton}" Command="{Binding OpenProfileCommand}" HorizontalOptions="Fill" />
+                        <buttons:SfButton Text="Settings" Style="{StaticResource TextButton}" Command="{Binding OpenSettingsCommand}" HorizontalOptions="Fill" />
                     </VerticalStackLayout>
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>

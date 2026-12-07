@@ -1,7 +1,9 @@
 using System.Collections.ObjectModel;
+using Syncfusion.Maui.ProgressBar;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DepositConnect.Controls;
 using DepositConnect.Models;
 using DepositConnect.Services;
 
@@ -17,6 +19,11 @@ public sealed partial class OpenDepositViewModel(
 
     [ObservableProperty]
     public partial int TypeIndex { get; set; }
+
+    [ObservableProperty]
+    public partial int ActiveStep { get; set; }
+
+    public ObservableCollection<StepProgressBarItem> StepItems { get; } = FlowSteps.Create();
 
     [ObservableProperty]
     public partial DepositProduct? SelectedProduct { get; set; }
@@ -48,6 +55,14 @@ public sealed partial class OpenDepositViewModel(
 
         _allProducts = result.Value.Products;
         RebuildList();
+    }
+
+    private void OnRowPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ProductRowViewModel.IsSelected) && sender is ProductRowViewModel { IsSelected: true } row)
+        {
+            SelectProduct(row);
+        }
     }
 
     partial void OnTypeIndexChanged(int value)
@@ -98,7 +113,9 @@ public sealed partial class OpenDepositViewModel(
         Products.Clear();
         foreach (var product in _allProducts.Where(p => p.Type == type))
         {
-            Products.Add(new ProductRowViewModel(product, Us));
+            var row = new ProductRowViewModel(product, Us);
+            row.PropertyChanged += OnRowPropertyChanged;
+            Products.Add(row);
         }
 
         CanContinue = false;

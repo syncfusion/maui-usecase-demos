@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
-             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:stepBar="clr-namespace:Syncfusion.Maui.ProgressBar;assembly=Syncfusion.Maui.ProgressBar"
              xmlns:inp="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              xmlns:ne="clr-namespace:Syncfusion.Maui.Toolkit.NumericEntry;assembly=Syncfusion.Maui.Toolkit"
              xmlns:sl="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
@@ -21,7 +22,7 @@
               BackgroundColor="{DynamicResource DeepNavy}"
               Padding="{StaticResource SpaceMD},{StaticResource SpaceMDSM}"
               ColumnSpacing="{StaticResource SpaceMD}">
-            <Button Text="{x:Static ico:Icons.ArrowBack}"
+            <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
                     Command="{Binding BackToChooseCommand}"
                     Style="{StaticResource IconButton}"
                     SemanticProperties.Description="Back to Choose Product" />
@@ -39,7 +40,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <ctrl:StepHeader Current="2" />
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}" HeightRequest="88" />
 
                 <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}">
                     <!-- Form -->
@@ -55,7 +56,7 @@
                                         <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
                                         <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
                                     </VerticalStackLayout>
-                                    <Button Grid.Column="1" Text="Change Product" Style="{StaticResource TextButton}"
+                                    <buttons:SfButton Grid.Column="1" Text="Change Product" Style="{StaticResource TextButton}"
                                             Command="{Binding ChangeProductCommand}" />
                                     <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*,*" Margin="0,8,0,0">
                                         <ctrl:LabelValue Label="Rate" Value="{Binding ProductRateText}" />
@@ -140,9 +141,9 @@
                 </Grid>
 
                 <FlexLayout Grid.Row="2" JustifyContent="End" Wrap="Wrap" Direction="Row">
-                    <Button Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
+                    <buttons:SfButton Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
                             Command="{Binding BackToChooseCommand}" Margin="0,0,16,0" />
-                    <Button Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
+                    <buttons:SfButton Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
                             IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
                 </FlexLayout>
             </Grid>
@@ -162,12 +163,12 @@
                         <ctrl:LabelValue Label="Projected Maturity Value" Value="{Binding MaturityValueText}" />
                         <ctrl:LabelValue Label="Funding Balance After" Value="{Binding RemainingAfterText}" />
                         <HorizontalStackLayout Spacing="{StaticResource SpaceSM}">
-                            <CheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" Color="{DynamicResource Primary}" />
+                            <buttons:SfCheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" CheckedColor="{DynamicResource Primary}" />
                             <Label Text="I confirm the deposit details above." Style="{StaticResource BodyText}" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
-                            <Button Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" Margin="0,0,16,0" />
-                            <Button Text="Create Deposit" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
+                            <buttons:SfButton Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" Margin="0,0,16,0" />
+                            <buttons:SfButton Text="Create Deposit" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
                         </FlexLayout>
                     </VerticalStackLayout>
                 </DataTemplate>
