@@ -2,20 +2,35 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.Modals.RenameModalContent"
              x:DataType="vm:DepositHubViewModel"
              BackgroundColor="{DynamicResource Surface}">
-    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
-        <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" />
-        <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
-        <Entry Text="{Binding RenameText, Mode=TwoWay}" MaxLength="40" ClearButtonVisibility="WhileEditing" />
-        <Grid ColumnDefinitions="*,Auto">
-            <Label Text="{Binding RenameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
-            <Label Grid.Column="1" Text="{Binding RenameCounter}" Style="{StaticResource CaptionText}" />
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource IconButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding CloseModalCommand}"
+                              SemanticProperties.Description="Close" />
         </Grid>
-        <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />
-        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+
+        <!-- Body -->
+        <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceMD}">
+            <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
+            <Entry x:Name="RenameEntry" Text="{Binding RenameText, Mode=TwoWay}" MaxLength="40" ClearButtonVisibility="WhileEditing" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding RenameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+                <Label Grid.Column="1" Text="{Binding RenameCounter}" Style="{StaticResource CaptionText}" />
+            </Grid>
+            <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />
+        </VerticalStackLayout>
+
+        <!-- Footer actions -->
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
             <buttons:SfButton Text="Save Name" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSaveRename}" Command="{Binding SaveRenameCommand}" />
         </FlexLayout>

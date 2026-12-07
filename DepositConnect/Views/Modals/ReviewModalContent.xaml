@@ -9,41 +9,55 @@
              x:Class="DepositConnect.Views.Modals.ReviewModalContent"
              x:DataType="vm:DepositPlannerViewModel"
              BackgroundColor="{DynamicResource Surface}">
-    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
-        <Grid ColumnDefinitions="*,Auto">
-            <Label Text="Review &amp; Create" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="Review &amp; Create" Style="{StaticResource SectionHeading}" />
+                <Label Text="Review the terms before creating this synthetic deposit." Style="{StaticResource CaptionText}" />
+            </VerticalStackLayout>
             <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
                               Style="{StaticResource IconButton}"
                               TextColor="{DynamicResource TextPrimary}"
                               Command="{Binding CloseReviewCommand}"
                               SemanticProperties.Description="Back to Planner" />
         </Grid>
-        <Label Text="Review the terms before creating this synthetic deposit." Style="{StaticResource CaptionText}" />
-        <ctrl:LabelValue Label="Funding Account" Value="{Binding SelectedAccount.DisplayName}" />
-        <ctrl:LabelValue Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
-        <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
-        <ctrl:LabelValue Label="Maturity Date" Value="{Binding MaturityDateText}" />
-        <ctrl:LabelValue Label="Projected Maturity Value" Value="{Binding MaturityValueText}" />
-        <ctrl:LabelValue Label="Funding Balance After" Value="{Binding RemainingAfterText}" />
-        <exp:SfExpander>
-            <exp:SfExpander.Header>
-                <Label Text="Calculation Details" Style="{StaticResource CardTitle}" Padding="{StaticResource SpaceSM}" />
-            </exp:SfExpander.Header>
-            <exp:SfExpander.Content>
-                <CollectionView ItemsSource="{Binding CalculationRows}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="vm:SummaryRow">
-                            <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </exp:SfExpander.Content>
-        </exp:SfExpander>
-        <HorizontalStackLayout Spacing="{StaticResource SpaceSM}">
-            <buttons:SfCheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" CheckedColor="{DynamicResource Primary}" />
-            <Label Text="I confirm the deposit details above." Style="{StaticResource BodyText}" VerticalOptions="Center" />
-        </HorizontalStackLayout>
-        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+
+        <!-- Body -->
+        <ScrollView MaximumHeightRequest="480" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                <ctrl:LabelValue Label="Funding Account" Value="{Binding SelectedAccount.DisplayName}" />
+                <ctrl:LabelValue Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
+                <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
+                <ctrl:LabelValue Label="Maturity Date" Value="{Binding MaturityDateText}" />
+                <ctrl:LabelValue Label="Projected Maturity Value" Value="{Binding MaturityValueText}" />
+                <ctrl:LabelValue Label="Funding Balance After" Value="{Binding RemainingAfterText}" />
+                <exp:SfExpander>
+                    <exp:SfExpander.Header>
+                        <Label Text="Calculation Details" Style="{StaticResource CardTitle}" Padding="{StaticResource SpaceSM}" />
+                    </exp:SfExpander.Header>
+                    <exp:SfExpander.Content>
+                        <CollectionView ItemsSource="{Binding CalculationRows}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SummaryRow">
+                                    <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </exp:SfExpander.Content>
+                </exp:SfExpander>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}">
+                    <buttons:SfCheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}"
+                                        CheckedColor="{DynamicResource Primary}"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="I confirm the deposit details above" />
+                    <Label Grid.Column="1" Text="I confirm the deposit details above." Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer actions -->
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
             <buttons:SfButton Text="Create Deposit" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
         </FlexLayout>
