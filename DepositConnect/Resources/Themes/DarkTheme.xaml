@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="DepositConnect.Resources.Themes.DarkTheme">
     <Color x:Key="Primary">#35B9A1</Color>
     <Color x:Key="PrimaryHover">#4CC9B3</Color>
     <Color x:Key="PrimaryPressed">#2A9C87</Color>
