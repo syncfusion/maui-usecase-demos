@@ -3,17 +3,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:pk="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.Modals.StartDateModalContent"
              x:DataType="vm:DepositPlannerViewModel"
              BackgroundColor="{DynamicResource Surface}">
-    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
-        <Label Text="Select Start Date" Style="{StaticResource SectionHeading}" />
-        <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
-        <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
-                         MinimumDate="{Binding MinStartDate}"
-                         MaximumDate="{Binding MaxStartDate}" />
-        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <Label Text="Select Start Date" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource IconButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding CancelDatePickerCommand}"
+                              SemanticProperties.Description="Close date picker" />
+        </Grid>
+
+        <!-- Body -->
+        <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceMD}">
+            <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
+            <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
+                             MinimumDate="{Binding MinStartDate}"
+                             MaximumDate="{Binding MaxStartDate}" />
+        </VerticalStackLayout>
+
+        <!-- Footer actions -->
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
             <buttons:SfButton Text="Apply Date" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyDateCommand}" />
         </FlexLayout>

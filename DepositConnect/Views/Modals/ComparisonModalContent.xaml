@@ -8,18 +8,25 @@
              x:Class="DepositConnect.Views.Modals.ComparisonModalContent"
              x:DataType="vm:DepositHubViewModel"
              BackgroundColor="{DynamicResource Surface}">
-    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}">
-        <Grid ColumnDefinitions="*,Auto">
-            <Label Text="Compare Products" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="Compare Products" Style="{StaticResource SectionHeading}" />
+                <Label Text="Review key differences and select one product to continue." Style="{StaticResource CaptionText}" />
+            </VerticalStackLayout>
             <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
                               Style="{StaticResource IconButton}"
                               TextColor="{DynamicResource TextPrimary}"
                               Command="{Binding Explore.CloseComparisonCommand}"
                               SemanticProperties.Description="Close comparison" />
         </Grid>
+
+        <!-- Body: the Feature column is frozen -->
         <dg:SfDataGrid ItemsSource="{Binding Explore.ComparisonRows}"
                        FrozenColumnCount="1"
-                       HeightRequest="420">
+                       HeightRequest="420"
+                       Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
             <dg:SfDataGrid.Columns>
                 <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
                 <dg:DataGridTextColumn MappingName="First" HeaderText="Product 1" />
@@ -27,5 +34,10 @@
                 <dg:DataGridTextColumn MappingName="Third" HeaderText="Product 3" />
             </dg:SfDataGrid.Columns>
         </dg:SfDataGrid>
+
+        <!-- Footer -->
+        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Command="{Binding Explore.CloseComparisonCommand}" />
+        </FlexLayout>
     </VerticalStackLayout>
 </ContentView>
