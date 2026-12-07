@@ -296,9 +296,36 @@ public sealed partial class DepositHubViewModel(
     public string ThemeIcon => IsDarkTheme ? Icons.LightMode : Icons.DarkMode;
 
     [RelayCommand]
-    private void ToggleDeposit(string? depositId)
+    private Task ToggleDepositAsync(string? depositId)
     {
+        if (IsMobile)
+        {
+            return navigation.GoToAsync($"{Routes.Details}?id={Uri.EscapeDataString(depositId ?? string.Empty)}");
+        }
+
         ExpandedDepositId = ExpandedDepositId == depositId ? null : depositId;
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Opens a modal requested from the deposit details page (rename or closure) when the hub is shown.
+    /// </summary>
+    public void OpenFromRoute(string? action, string? depositId)
+    {
+        if (string.IsNullOrEmpty(depositId))
+        {
+            return;
+        }
+
+        switch (action)
+        {
+            case "rename":
+                OpenRename(depositId);
+                break;
+            case "closure":
+                OpenClosure(depositId);
+                break;
+        }
     }
 
     [RelayCommand]

@@ -44,7 +44,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Done: `SfExpander` bands with single expansion and the three action buttons. Missing: 220 ms animation setting, selected edge and tint, Savings details fields as specified, Recent Activity fixed to three rows per type
   - _Requirements: R4.3, R4.4, R4.5, R4.6_
 - [ ] 14. My Deposits on mobile
-  - Missing: stacked bands, the Deposit Details page, mobile floating action wiring check
+  - Done: stacked mobile bands; a tap below 768 dp opens the Deposit Details page (`details?id=`), which shows the header, key values, account details, three recent activities, and Rename Deposit and Close Account/Request Early Closure. Both actions return to the hub and open the modal. Missing: device check of the page layout and the floating action wiring check
   - _Requirements: R9.3, R3.2_
 - [ ] 15. Modal host (popup and bottom sheet)
   - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Mobile: `SfBottomSheet` (Toolkit) for activity, comparison, rename, closure, review and start date below 768 dp; the same body views are shared with the desktop popups. Swiping and overlay taps are off so dismissal always goes through the view model. Missing: focus move and return, Esc, device check of the sheet height

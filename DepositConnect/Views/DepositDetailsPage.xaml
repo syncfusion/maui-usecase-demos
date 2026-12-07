@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.DepositDetailsPage"
+             x:DataType="vm:DepositDetailsViewModel"
+             Title="Deposit Details"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top bar: back arrow and page title (mobile) -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+              ColumnSpacing="{StaticResource SpaceMD}"
+              HeightRequest="56">
+            <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
+                              Command="{Binding BackCommand}"
+                              Style="{StaticResource IconButton}"
+                              SemanticProperties.Description="Back to My Deposits" />
+            <Label Grid.Column="1" Text="Deposit Details"
+                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
+                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1" IsVisible="{Binding HasRow}">
+            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}">
+                <!-- Header: icon tile, name, reference, status -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceMD}">
+                    <Border Grid.Column="0" WidthRequest="40" HeightRequest="40"
+                            BackgroundColor="{DynamicResource SurfaceSecondary}"
+                            Stroke="Transparent" StrokeShape="RoundRectangle 6" VerticalOptions="Start">
+                        <Label Text="{Binding Row.Icon}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="{Binding Row.Name}" Style="{StaticResource SectionHeading}" />
+                        <Label Text="{Binding Row.MaskedReference}" Style="{StaticResource CaptionText}" />
+                        <Label Text="{Binding Row.Status}" Style="{StaticResource CaptionText}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Key values -->
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                        <Label Text="{Binding Row.ValueLabel}" Style="{StaticResource CaptionText}" />
+                        <Label Text="{Binding Row.Value}" FontFamily="{StaticResource FontSemiBold}"
+                               FontSize="{StaticResource FontSizeDisplay}" TextColor="{DynamicResource TextPrimary}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding Row.Rate}" />
+                            <ctrl:LabelValue Grid.Column="1" Label="{Binding Row.DateLabel}" Value="{Binding Row.Date}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Account details -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Label Text="Account Details" Style="{StaticResource CardTitle}" />
+                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
+                        <CollectionView ItemsSource="{Binding AccountDetails}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SummaryRow">
+                                    <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Recent activity: three rows -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}" IsVisible="{Binding HasActivities}">
+                    <Label Text="Recent Activity" Style="{StaticResource CardTitle}" />
+                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
+                        <CollectionView ItemsSource="{Binding Activities}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                                    <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}" ColumnSpacing="{StaticResource SpaceMD}">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                                            <Label Text="{Binding Date}" Style="{StaticResource CaptionText}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}"
+                                               TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Full-width actions -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                    <buttons:SfButton Text="Rename Deposit" Style="{StaticResource SecondaryButton}"
+                                      HorizontalOptions="Fill" Command="{Binding RenameCommand}" />
+                    <buttons:SfButton Text="{Binding CloseActionLabel}" Style="{StaticResource SecondaryButton}"
+                                      HorizontalOptions="Fill" IsEnabled="{Binding CanClose}"
+                                      Command="{Binding CloseAccountCommand}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Label Grid.Row="1" Text="This deposit could not be found."
+               IsVisible="{Binding HasRow, Converter={StaticResource InverseBool}}"
+               Style="{StaticResource BodyText}" Padding="{StaticResource SpaceLG}" />
+    </Grid>
+</ContentPage>

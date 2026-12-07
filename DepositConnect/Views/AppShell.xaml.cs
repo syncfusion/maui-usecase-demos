@@ -11,5 +11,6 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.OpenChoose, typeof(OpenChoosePage));
         Routing.RegisterRoute(Routes.OpenPlan, typeof(OpenPlanPage));
         Routing.RegisterRoute(Routes.OpenCreated, typeof(OpenCreatedPage));
+        Routing.RegisterRoute(Routes.Details, typeof(DepositDetailsPage));
     }
 }
