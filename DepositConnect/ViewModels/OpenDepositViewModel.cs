@@ -18,30 +18,30 @@ public sealed partial class OpenDepositViewModel(
     private IReadOnlyList<DepositProduct> _allProducts = [];
 
     [ObservableProperty]
-    public partial int TypeIndex { get; set; }
+    private int _typeIndex;
 
     [ObservableProperty]
-    public partial int ActiveStep { get; set; }
+    private int _activeStep;
 
     public ObservableCollection<StepProgressBarItem> StepItems { get; } = FlowSteps.Create();
 
     [ObservableProperty]
-    public partial DepositProduct? SelectedProduct { get; set; }
+    private DepositProduct? _selectedProduct;
 
     [ObservableProperty]
-    public partial string? SelectedProductName { get; set; }
+    private string? _selectedProductName;
 
     [ObservableProperty]
-    public partial string? SelectedProductRate { get; set; }
+    private string? _selectedProductRate;
 
     [ObservableProperty]
-    public partial string? SelectedProductTenure { get; set; }
+    private string? _selectedProductTenure;
 
     [ObservableProperty]
-    public partial string? SelectedProductMinimum { get; set; }
+    private string? _selectedProductMinimum;
 
     [ObservableProperty]
-    public partial bool CanContinue { get; set; }
+    private bool _canContinue;
 
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
 

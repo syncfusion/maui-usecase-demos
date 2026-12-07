@@ -42,76 +42,76 @@ public sealed partial class DepositHubViewModel(
     private decimal _closureSettlement;
 
     [ObservableProperty]
-    public partial bool IsLoading { get; set; }
+    private bool _isLoading;
 
     [ObservableProperty]
-    public partial bool HasError { get; set; }
+    private bool _hasError;
 
     [ObservableProperty]
-    public partial bool IsEmpty { get; set; }
+    private bool _isEmpty;
 
     [ObservableProperty]
-    public partial int SelectedTabIndex { get; set; }
+    private int _selectedTabIndex;
 
     [ObservableProperty]
-    public partial string? ExpandedDepositId { get; set; }
+    private string? _expandedDepositId;
 
     [ObservableProperty]
-    public partial bool MaskBalances { get; set; }
+    private bool _maskBalances;
 
     [ObservableProperty]
-    public partial bool IsDarkTheme { get; set; }
+    private bool _isDarkTheme;
 
     [ObservableProperty]
-    public partial bool IsDesktop { get; set; } = true;
+    private bool _isDesktop = true;
 
     [ObservableProperty]
-    public partial ActiveModal Modal { get; set; }
+    private ActiveModal _modal;
 
     [ObservableProperty]
-    public partial string? BannerText { get; set; }
+    private string? _bannerText;
 
     [ObservableProperty]
-    public partial bool IsAvatarMenuOpen { get; set; }
+    private bool _isAvatarMenuOpen;
 
     [ObservableProperty]
-    public partial bool IsBannerVisible { get; set; }
+    private bool _isBannerVisible;
 
     [ObservableProperty]
-    public partial string? ActivityDepositTitle { get; set; }
+    private string? _activityDepositTitle;
 
     [ObservableProperty]
-    public partial string? ActivityDepositSubtitle { get; set; }
+    private string? _activityDepositSubtitle;
 
     [ObservableProperty]
-    public partial int ActivityRangeIndex { get; set; }
+    private int _activityRangeIndex;
 
     [ObservableProperty]
-    public partial int ActivityTypeIndex { get; set; }
+    private int _activityTypeIndex;
 
     [ObservableProperty]
-    public partial bool HasActivityRows { get; set; }
+    private bool _hasActivityRows;
 
     [ObservableProperty]
-    public partial string? RenameText { get; set; }
+    private string? _renameText;
 
     [ObservableProperty]
-    public partial string? RenameError { get; set; }
+    private string? _renameError;
 
     [ObservableProperty]
-    public partial string? ClosureTitle { get; set; }
+    private string? _closureTitle;
 
     [ObservableProperty]
-    public partial string? ClosureActionLabel { get; set; }
+    private string? _closureActionLabel;
 
     [ObservableProperty]
-    public partial string? ClosureSettlementText { get; set; }
+    private string? _closureSettlementText;
 
     [ObservableProperty]
-    public partial bool IsClosureAcknowledged { get; set; }
+    private bool _isClosureAcknowledged;
 
     [ObservableProperty]
-    public partial bool CanSubmitClosure { get; set; }
+    private bool _canSubmitClosure;
 
     public ExistingDeposit? ModalDeposit { get; private set; }
 
@@ -493,10 +493,10 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
     public IReadOnlyList<DepositActivity> RecentActivity { get; } = recent;
 
     [ObservableProperty]
-    public partial bool IsExpanded { get; set; }
+    private bool _isExpanded;
 
     [ObservableProperty]
-    public partial bool MaskValues { get; set; }
+    private bool _maskValues;
 
     public string Name => Deposit.Name;
 

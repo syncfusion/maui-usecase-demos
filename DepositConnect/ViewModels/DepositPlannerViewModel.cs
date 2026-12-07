@@ -21,67 +21,67 @@ public sealed partial class DepositPlannerViewModel(
     private bool _hasEdited;
 
     [ObservableProperty]
-    public partial FundingAccount? SelectedAccount { get; set; }
+    private FundingAccount? _selectedAccount;
 
     [ObservableProperty]
-    public partial decimal Amount { get; set; }
+    private decimal _amount;
 
     [ObservableProperty]
-    public partial int TenureMonths { get; set; }
+    private int _tenureMonths;
 
     [ObservableProperty]
-    public partial DateOnly StartDate { get; set; }
+    private DateOnly _startDate;
 
     [ObservableProperty]
-    public partial string DepositName { get; set; } = "";
+    private string _depositName = "";
 
     [ObservableProperty]
-    public partial string? AmountError { get; set; }
+    private string? _amountError;
 
     [ObservableProperty]
-    public partial string? AccountError { get; set; }
+    private string? _accountError;
 
     [ObservableProperty]
-    public partial string? DateError { get; set; }
+    private string? _dateError;
 
     [ObservableProperty]
-    public partial string? NameError { get; set; }
+    private string? _nameError;
 
     [ObservableProperty]
-    public partial bool IsValid { get; set; }
+    private bool _isValid;
 
     [ObservableProperty]
-    public partial bool IsTermsAccepted { get; set; }
+    private bool _isTermsAccepted;
 
     [ObservableProperty]
-    public partial bool IsBusy { get; set; }
+    private bool _isBusy;
 
     [ObservableProperty]
-    public partial string MaturityValueText { get; set; } = "$0.00";
+    private string _maturityValueText = "$0.00";
 
     [ObservableProperty]
-    public partial string EstimatedInterestText { get; set; } = "$0.00";
+    private string _estimatedInterestText = "$0.00";
 
     [ObservableProperty]
-    public partial string MaturityDateText { get; set; } = "";
+    private string _maturityDateText = "";
 
     [ObservableProperty]
-    public partial string RemainingAfterText { get; set; } = "$0.00";
+    private string _remainingAfterText = "$0.00";
 
     public ObservableCollection<FundingAccount> Accounts { get; } = [];
 
     public DateOnly Today => DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
 
     [ObservableProperty]
-    public partial bool IsReviewOpen { get; set; }
+    private bool _isReviewOpen;
 
     [ObservableProperty]
-    public partial int ActiveStep { get; set; } = 1;
+    private int _activeStep = 1;
 
     public ObservableCollection<Syncfusion.Maui.ProgressBar.StepProgressBarItem> StepItems { get; } = Controls.FlowSteps.Create();
 
     [ObservableProperty]
-    public partial ExistingDeposit? CreatedDeposit { get; set; }
+    private ExistingDeposit? _createdDeposit;
 
     public DateTime StartDateValue
     {

@@ -10,13 +10,13 @@ public sealed partial class SettingsViewModel(
     INavigationService navigation) : ObservableObject
 {
     [ObservableProperty]
-    public partial int ThemeIndex { get; set; }
+    private int _themeIndex;
 
     [ObservableProperty]
-    public partial bool MaskBalances { get; set; }
+    private bool _maskBalances;
 
     [ObservableProperty]
-    public partial bool ReduceMotion { get; set; }
+    private bool _reduceMotion;
 
     public void Load()
     {

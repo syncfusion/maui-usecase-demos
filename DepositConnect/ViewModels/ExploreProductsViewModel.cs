@@ -16,25 +16,25 @@ public sealed partial class ExploreProductsViewModel(
     private IReadOnlyList<DepositProduct> _allProducts = [];
 
     [ObservableProperty]
-    public partial int CategoryIndex { get; set; }
+    private int _categoryIndex;
 
     [ObservableProperty]
-    public partial string? ExpandedProductId { get; set; }
+    private string? _expandedProductId;
 
     [ObservableProperty]
-    public partial string? SelectionMessage { get; set; }
+    private string? _selectionMessage;
 
     [ObservableProperty]
-    public partial string SelectionStatus { get; set; } = "Select a product to open, or select 2–3 products to compare.";
+    private string _selectionStatus = "Select a product to open, or select 2–3 products to compare.";
 
     [ObservableProperty]
-    public partial bool CanCompare { get; set; }
+    private bool _canCompare;
 
     [ObservableProperty]
-    public partial bool CanOpen { get; set; }
+    private bool _canOpen;
 
     [ObservableProperty]
-    public partial string OpenActionLabel { get; set; } = "Open Fixed Deposit";
+    private string _openActionLabel = "Open Fixed Deposit";
 
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
 
@@ -120,10 +120,10 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
     public DepositProduct Product { get; } = product;
 
     [ObservableProperty]
-    public partial bool IsSelected { get; set; }
+    private bool _isSelected;
 
     [ObservableProperty]
-    public partial bool IsExpanded { get; set; }
+    private bool _isExpanded;
 
     public string Name => Product.Name;
     public string Purpose => Product.Purpose;
