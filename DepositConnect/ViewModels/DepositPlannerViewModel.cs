@@ -70,6 +70,8 @@ public sealed partial class DepositPlannerViewModel(
 
     public ObservableCollection<FundingAccount> Accounts { get; } = [];
 
+    public ObservableCollection<SummaryRow> CalculationRows { get; } = [];
+
     public DateOnly Today => DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
 
     [ObservableProperty]
@@ -291,6 +293,7 @@ public sealed partial class DepositPlannerViewModel(
         IsTermsAccepted = false;
     }
 
+
     [RelayCommand]
     private async Task CreateDepositAsync()
     {
@@ -352,5 +355,15 @@ public sealed partial class DepositPlannerViewModel(
         EstimatedInterestText = result.Interest.ToString("$#,##0.00", Us);
         MaturityDateText = StartDate.AddMonths(TenureMonths).ToString("dd MMM yyyy", Us);
         RemainingAfterText = (SelectedAccount.Balance - Amount).ToString("$#,##0.00", Us);
+
+        CalculationRows.Clear();
+        var isFixed = _product.Type == DepositType.Fixed;
+        CalculationRows.Add(new SummaryRow(isFixed ? "Principal" : "Total Principal", result.TotalPrincipal.ToString("$#,##0.00", Us)));
+        CalculationRows.Add(new SummaryRow("Interest Earned", result.Interest.ToString("$#,##0.00", Us)));
+        CalculationRows.Add(new SummaryRow("Tenure", $"{TenureMonths} months"));
+        CalculationRows.Add(new SummaryRow("Compounding", "Quarterly, nominal annual rate"));
+        CalculationRows.Add(new SummaryRow("Formula", isFixed
+            ? "P × (1 + r/4)^(4 × months / 12)"
+            : "R × ((1 + r/4)^n − 1) / (1 − (1 + r/4)^(−1/3)), n = months / 3"));
     }
 }

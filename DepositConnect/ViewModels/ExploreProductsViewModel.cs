@@ -38,7 +38,12 @@ public sealed partial class ExploreProductsViewModel(
     [ObservableProperty]
     private string _openActionLabel = "Open Fixed Deposit";
 
+    [ObservableProperty]
+    private bool _isComparisonOpen;
+
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
+
+    public ObservableCollection<ComparisonRow> ComparisonRows { get; } = [];
 
     public IReadOnlyList<DepositProduct> SelectedProducts =>
         Products.Where(p => p.IsSelected).Select(p => p.Product).ToList();
@@ -67,6 +72,72 @@ public sealed partial class ExploreProductsViewModel(
         SelectionMessage = null;
         OpenActionLabel = value == 0 ? "Open Fixed Deposit" : "Start Recurring Deposit";
         RebuildList();
+    }
+
+    [RelayCommand]
+    private void Compare()
+    {
+        var selected = SelectedProducts;
+        if (validation.Comparison(selected) is not null)
+        {
+            return;
+        }
+
+        var rows = selected.Select(p => new ProductRowViewModel(p, Us)).ToList();
+        ComparisonRows.Clear();
+        ComparisonRows.Add(new ComparisonRow(
+            "Product",
+            Cell(rows, 0, r => r.Name),
+            Cell(rows, 1, r => r.Name),
+            Cell(rows, 2, r => r.Name)));
+
+        foreach (var (label, pick) in ComparisonFields(selected[0].Type))
+        {
+            ComparisonRows.Add(new ComparisonRow(
+                label,
+                Cell(rows, 0, pick),
+                Cell(rows, 1, pick),
+                Cell(rows, 2, pick)));
+        }
+
+        IsComparisonOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseComparison() => IsComparisonOpen = false;
+
+    private static string Cell(IReadOnlyList<ProductRowViewModel> rows, int index, Func<ProductRowViewModel, string> pick) =>
+        index < rows.Count ? pick(rows[index]) : "—";
+
+    private static IReadOnlyList<(string Label, Func<ProductRowViewModel, string> Pick)> ComparisonFields(DepositType type)
+    {
+        if (type == DepositType.Fixed)
+        {
+            return
+            [
+                ("Annual Interest Rate", r => r.RateRangeText),
+                ("Tenure", r => r.TenureText),
+                ("Minimum Opening Amount", r => r.MinAmountText),
+                ("Contribution Method", r => r.Product.ContributionMethod),
+                ("Liquidity", r => r.Liquidity),
+                ("Interest Payout", r => r.InterestPayout),
+                ("Early-Closure Adjustment", r => r.EarlyClosureText),
+                ("Automatic Renewal", r => r.Product.AutomaticRenewal),
+            ];
+        }
+
+        return
+        [
+            ("Annual Interest Rate", r => r.RateRangeText),
+            ("Tenure", r => r.TenureText),
+            ("Minimum Monthly Contribution", r => r.MinAmountText),
+            ("Maximum Monthly Contribution", _ => "$5,000"),
+            ("Contribution Frequency", r => r.Product.ContributionFrequency),
+            ("Contribution Flexibility", r => r.Product.ContributionFlexibility),
+            ("Liquidity", r => r.Liquidity),
+            ("Early-Closure Adjustment", r => r.EarlyClosureText),
+            ("Auto-Debit", r => r.Product.AutoDebit),
+        ];
     }
 
     [RelayCommand]
@@ -153,6 +224,8 @@ public sealed partial class ExploreProductsViewModel(
         };
     }
 }
+
+public sealed record ComparisonRow(string Feature, string First, string Second, string Third);
 
 public sealed partial class ProductRowViewModel(DepositProduct product, CultureInfo culture) : ObservableObject
 {

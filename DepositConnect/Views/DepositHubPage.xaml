@@ -10,6 +10,7 @@
              xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
              xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
              xmlns:lv="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             xmlns:dg="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
              xmlns:sb="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:models="clr-namespace:DepositConnect.Models"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
@@ -233,6 +234,11 @@
                         </Border>
 
                         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <buttons:SfButton Text="Compare Products"
+                                    Style="{StaticResource SecondaryButton}"
+                                    IsEnabled="{Binding Explore.CanCompare}"
+                                    Command="{Binding Explore.CompareCommand}"
+                                    Margin="{StaticResource Inset_0_0_16_0}" />
                             <buttons:SfButton Text="{Binding Explore.OpenActionLabel}"
                                     Style="{StaticResource PrimaryButton}"
                                     IsEnabled="{Binding Explore.CanOpen}"
@@ -297,6 +303,37 @@
         </popup:SfPopup>
 
         <!-- Rename modal -->
+        <!-- Comparison: desktop popup; frozen Feature column -->
+        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding Explore.IsComparisonOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:ExploreProductsViewModel">
+                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}" WidthRequest="720" BackgroundColor="{DynamicResource Surface}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Compare Products" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+                            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                                              Style="{StaticResource IconButton}"
+                                              TextColor="{DynamicResource TextPrimary}"
+                                              Command="{Binding CloseComparisonCommand}"
+                                              SemanticProperties.Description="Close comparison" />
+                        </Grid>
+                        <dg:SfDataGrid ItemsSource="{Binding ComparisonRows}"
+                                       FrozenColumnCount="1"
+                                       HeightRequest="420">
+                            <dg:SfDataGrid.Columns>
+                                <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
+                                <dg:DataGridTextColumn MappingName="First" HeaderText="Product 1" />
+                                <dg:DataGridTextColumn MappingName="Second" HeaderText="Product 2" />
+                                <dg:DataGridTextColumn MappingName="Third" HeaderText="Product 3" />
+                            </dg:SfDataGrid.Columns>
+                        </dg:SfDataGrid>
+                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Command="{Binding CloseComparisonCommand}" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
         <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsRenameOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">

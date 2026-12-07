@@ -62,7 +62,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Missing: mobile stacked bands, sticky mobile action bar, product details sheet, Compare Products action (see step 20)
   - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7, R5.11, R12.4_
 - [ ] 20. Product comparison
-  - Not built. Use `SfDataGrid` (popup on desktop, bottom sheet on mobile), frozen Feature column, header tap selects a product, mobile two-column pager
+  - Partly done: Compare Products action (2–3 same-type products) opens a popup with `SfDataGrid`, frozen Feature column, and the spec's rows per type. Missing: bottom sheet on mobile (`SfBottomSheet` API not verified in this sandbox), header tap selects a product, mobile two-column pager, and a product action from the comparison
   - _Requirements: R5.8, R5.9, R5.10_
 - [ ] 21. Open New Deposit step 1
   - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
@@ -77,7 +77,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Done: preview with live values, desktop two columns. Missing: last-valid retention check, mobile single column with collapsible preview bar and sticky footer
   - _Requirements: R6.5, R6.11, R6.12, R9.2_
 - [ ] 25. Review & Create
-  - Done: popup with summary, funding block, confirmation checkbox, Create rule. Missing: Calculation Details expander, mobile bottom sheet, Back to Planner close icon
+  - Done: popup with summary, funding block, Calculation Details expander (rows from the planner's last valid result), close icon that returns to the planner, confirmation checkbox, Create rule. Missing: mobile bottom sheet
   - _Requirements: R7.1, R7.2, R7.3, R7.4, R7.8_
 - [x] 26. Create and Deposit Created
   - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit
