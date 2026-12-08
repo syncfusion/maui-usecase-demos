@@ -2,7 +2,6 @@ namespace DepositConnect.Services;
 
 public enum AppThemeChoice
 {
-    System,
     Light,
     Dark
 }
@@ -34,9 +33,10 @@ public sealed class SettingsService : ISettingsService
 
     public AppThemeChoice Theme
     {
-        get => Enum.TryParse<AppThemeChoice>(Preferences.Default.Get(ThemeKey, nameof(AppThemeChoice.System)), out var theme)
+        // A value saved by an earlier build (for example "System") is not a choice any more, so it reads as Light.
+        get => Enum.TryParse<AppThemeChoice>(Preferences.Default.Get(ThemeKey, nameof(AppThemeChoice.Light)), out var theme)
             ? theme
-            : AppThemeChoice.System;
+            : AppThemeChoice.Light;
         set => Preferences.Default.Set(ThemeKey, value.ToString());
     }
 

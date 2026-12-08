@@ -23,6 +23,7 @@ Status: **in progress**. No screen has been checked against the reference screen
 
 ## Accepted deviations (so far)
 
+- Settings theme has Light and Dark only. The reference Settings screen also shows System, which the sample no longer offers (customer decision: no device-following theme; Light is the default).
 - Icons use the Material Icons font bundled with the sample, not Material Symbols.
 - Inter is bundled from the Uno.Fonts.Inter NuGet package (OFL).
 - Calculated values follow the Indian-standard method in the specification, so they differ from the reference screens by design.
