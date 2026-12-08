@@ -86,7 +86,7 @@
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
                        EnableSwiping="{Binding IsMobile}"
                        ContentTransitionDuration="{Binding TabTransitionDuration}"
-                       TabBarSize="48"
+                       TabBarSize="60"
                        TabWidthMode="SizeToContent"
                        TabHeaderAlignment="Start"
                        HeaderItemSpacing="32"
@@ -196,7 +196,7 @@
                                                             </CollectionView>
 
                                                         <!-- Actions stack vertically in the left corner of the expanded band -->
-                                                        <VerticalStackLayout Spacing="{StaticResource SpaceSM}" HorizontalOptions="Start">
+                                                        <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" HorizontalOptions="Start">
                                                             <buttons:SfButton Text="View Activity"
                                                                     Style="{StaticResource SecondaryButton}"
                                                                     WidthRequest="200"
@@ -213,7 +213,7 @@
                                                                     IsEnabled="{Binding CanClose}"
                                                                     Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenClosureCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}" />
-                                                        </VerticalStackLayout>
+                                                        </HorizontalStackLayout>
                                                         </VerticalStackLayout>
                                                     </Grid>
                                                 </exp:SfExpander.Content>
