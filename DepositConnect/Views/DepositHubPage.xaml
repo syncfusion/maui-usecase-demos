@@ -49,10 +49,16 @@
         <!-- Hub workspaces -->
         <tab:SfTabView Grid.Row="2"
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                       EnableSwiping="{Binding IsMobile}"
+                       IndicatorPlacement="Bottom"
+                       IndicatorBackground="{DynamicResource Primary}"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
 
             <!-- My Deposits -->
             <tab:SfTabItem Header="My Deposits">
+                <tab:SfTabItem.ImageSource>
+                    <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource TextSecondary}" Size="20" />
+                </tab:SfTabItem.ImageSource>
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
                         <Label Grid.Row="0"
@@ -95,6 +101,7 @@
                                     <lv:SfListView.ItemTemplate>
                                         <DataTemplate x:DataType="vm:DepositRowViewModel">
                                             <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
+                                                            AnimationDuration="{Binding ExpandDuration}"
                                                             BackgroundColor="{DynamicResource Surface}">
                                                 <exp:SfExpander.Header>
                                                     <Grid ColumnDefinitions="4,*"
@@ -227,6 +234,9 @@
 
             <!-- Explore Products -->
             <tab:SfTabItem Header="Explore Products">
+                <tab:SfTabItem.ImageSource>
+                    <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource TextSecondary}" Size="20" />
+                </tab:SfTabItem.ImageSource>
                 <tab:SfTabItem.Content>
                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_SpaceMD}">
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
@@ -318,7 +328,7 @@
                 SemanticProperties.Description="Open New Deposit" />
 
         <!-- Modals: popup on desktop, bottom sheet on mobile. Bodies are shared views in Views/Modals. -->
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ActivityModalContent WidthRequest="640" />
@@ -341,7 +351,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ComparisonModalContent WidthRequest="720" />
@@ -364,7 +374,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:RenameModalContent WidthRequest="560" />
@@ -387,7 +397,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ClosureModalContent WidthRequest="560" />

@@ -33,6 +33,8 @@ public partial class OpenPlanPage : ContentPage
         {
             _viewModel.SetLayout(Width >= DesktopBreakpoint);
         }
+
+        _viewModel.RefreshMotion();
     }
 
     protected override bool OnBackButtonPressed() =>

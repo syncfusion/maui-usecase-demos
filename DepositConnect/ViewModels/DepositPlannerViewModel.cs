@@ -12,10 +12,16 @@ public sealed partial class DepositPlannerViewModel(
     IDepositCalculationService calc,
     IDepositValidationService validation,
     IDepositSessionService session,
+    ISettingsService settings,
     INavigationService navigation,
     TimeProvider timeProvider) : ObservableObject
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
+
+    /// <summary>Popup open/close time: 200 ms, or 0 when Reduce Motion is on (R8.4).</summary>
+    public double PopupDuration => settings.IsMotionReduced ? 0 : 200;
+
+    public void RefreshMotion() => OnPropertyChanged(nameof(PopupDuration));
 
     private DepositProduct _product = new();
     private bool _hasEdited;

@@ -12,6 +12,7 @@ namespace DepositConnect.ViewModels;
 /// </summary>
 public sealed partial class DepositDetailsViewModel(
     IDepositSessionService session,
+    ISettingsService settings,
     INavigationService navigation) : ObservableObject
 {
     [ObservableProperty]
@@ -43,10 +44,11 @@ public sealed partial class DepositDetailsViewModel(
         }
 
         var activity = session.ActivitiesFor(deposit.Id);
-        Row = new DepositRowViewModel(deposit, activity.Take(3).ToList());
+        var mask = settings.MaskBalances;
+        Row = new DepositRowViewModel(deposit, activity.Take(3).ToList()) { MaskValues = mask };
         foreach (var item in activity.Take(3))
         {
-            Activities.Add(new ActivityRowViewModel(item));
+            Activities.Add(new ActivityRowViewModel(item, mask));
         }
 
         AccountDetails.Add(new SummaryRow("Opening Date", deposit.OpeningDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))));

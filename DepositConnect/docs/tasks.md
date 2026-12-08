@@ -35,13 +35,13 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - `Views/AppShell.xaml(.cs)` with routes, `CommandBar` desktop and mobile variants, avatar menu state (`IsAvatarMenuOpen`), mobile "+" action on the hub, flow header text "Deposit Setup in Progress". Known gap: the avatar menu is not a `SfPopup` yet; the desktop 768 dp switch is driven by `SetLayout`, which the page calls from `SizeChanged`
   - _Requirements: R3.1, R3.2, R3.3, R3.5, R9.1, R9.4_
 - [ ] 11. Deposit Hub tabs
-  - `SfTabView` exists with two tabs. Missing: icons on tabs, 180 ms indicator, swipe rules per platform, tab state persistence check
+  - `SfTabView` exists with two tabs. Done in this batch: tab icons (`FontImageSource`, `account_balance` and `explore`), indicator at the bottom in Primary, swipe enabled only below 768 dp (`EnableSwiping` bound to `IsMobile`). Missing: selected-tab icon tint (the icon is TextSecondary in both states), 180 ms indicator time (the Syncfusion skill does not document an indicator duration property; check the API reference), tab state persistence check
   - _Requirements: R4.1_
 - [ ] 12. My Deposits ledger (desktop)
   - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type (it was hard-coded to Fixed). Missing: expanded-band tint and edge, per-status colours (Primary for locked, Warning for payouts), mobile details page (step 14)
   - _Requirements: R4.2, R4.13, R12.4, R9.2_
 - [ ] 13. Deposit expansion and details
-  - Done: `SfExpander` bands with single expansion and the three action buttons. Missing: 220 ms animation setting, selected edge and tint, Savings details fields as specified, Recent Activity fixed to three rows per type
+  - Done: `SfExpander` bands with single expansion and the three action buttons; the expander animation is 220 ms (0 with Reduce Motion). Missing: selected edge and tint, Savings details fields as specified, Recent Activity fixed to three rows per type
   - _Requirements: R4.3, R4.4, R4.5, R4.6_
 - [ ] 14. My Deposits on mobile
   - Done: stacked mobile bands; a tap below 768 dp opens the Deposit Details page (`details?id=`), which shows the header, key values, account details, three recent activities, and Rename Deposit and Close Account/Request Early Closure. Both actions return to the hub and open the modal. Missing: device check of the page layout and the floating action wiring check
@@ -83,7 +83,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit
   - _Requirements: R7.5, R7.6, R7.7, R4.14_
 - [ ] 27. Settings
-  - Done: `SfSegmentedControl` theme, `SfSwitch` mask and reduce motion, persistence. Missing: reduce-motion applied to every duration, masking applied per scope check
+  - Done: `SfSegmentedControl` theme, `SfSwitch` mask and reduce motion, persistence. Done in this batch: masking covers the deposit bands, the details page (it previously showed real amounts), activity amounts, and the closure and settlement modal (updates live while open); popups (`SfPopup.AnimationDuration` 200 ms, 0 with Reduce Motion) and the deposit expander use the reduce-motion setting. Missing: OS reduce-motion read per platform (G14), explore band and Calculation Details expanders (200 ms), tab indicator duration, popup duration in the step bar and sheets
   - _Requirements: R8.1, R8.2, R8.3, R8.4, R2.3_
 - [ ] 28. Profile
   - Done: page with name, initials, reference, currency, region, deposit counts. Missing: visual match to the Settings frame, the back action check
@@ -95,7 +95,7 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Semantic properties, 44 dp targets, focus ring and order, keyboard support, focus return, announcements, contrast check in both themes
   - _Requirements: R10.1, R10.2, R10.3, R10.5, R10.8_
 - [ ] 31. Code-behind audit
-  - Search all `*.xaml.cs` for logic; move any to view models or behaviors
+  - Search all `*.xaml.cs` for logic; move any to view models or behaviors. Audit done: no business logic found. Remaining: `RenameModalContent.xaml.cs` adds a `PropertyChanged` handler on every binding-context change and never removes it; `DepositHubPage.xaml.cs` passes the 768 dp layout flag from width (glue, kept). `PresentationSync` wiring is glue that calls view-model commands.
   - _Requirements: R11.1, R11.2_
 - [ ] 32. Design validation
   - Check every screen in the inventory at 1280 dp and 390 dp in light and dark; write `design/design-validation.md` with results, accepted deviations and what remains for a device reviewer. Reference images: `design/reference/Digital-Deposit-Hub.zip`

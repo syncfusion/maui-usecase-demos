@@ -193,7 +193,7 @@
         </ScrollView>
 
         <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
-        <popup:SfPopup Grid.RowSpan="2" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="2" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:StartDateModalContent WidthRequest="360" />
@@ -216,7 +216,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="2" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="2" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:ReviewModalContent WidthRequest="672" />

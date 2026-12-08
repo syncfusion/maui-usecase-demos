@@ -77,7 +77,7 @@
         </Grid>
 
         <!-- Avatar menu: Profile and Settings -->
-        <popup:SfPopup x:Name="AvatarPopup" IsOpen="{Binding IsAvatarMenuOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup x:Name="AvatarPopup" IsOpen="{Binding IsAvatarMenuOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate>
                     <VerticalStackLayout Padding="{StaticResource SpaceSM}" Spacing="4" WidthRequest="200" BackgroundColor="{DynamicResource Surface}">
