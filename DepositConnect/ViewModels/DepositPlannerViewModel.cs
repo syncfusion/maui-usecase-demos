@@ -139,6 +139,36 @@ public sealed partial class DepositPlannerViewModel(
 
     public double SliderStep => _product.Type == DepositType.Fixed ? 1000 : 100;
 
+    /// <summary>Label grid spacing. Labels start at the minimum, so 500 (Fixed) and 50 (Recurring) divide every product's minimum and the labelled values.</summary>
+    public double SliderLabelInterval => _product.Type == DepositType.Fixed ? 500 : 50;
+
+    /// <summary>
+    /// Keeps only the spec's slider labels and blanks the rest. Fixed: the minimum, every $10,000 at least one step
+    /// below the maximum, and the maximum. Recurring: $100, $1,000, $2,500, $4,000 and $5,000.
+    /// </summary>
+    public string FilterSliderLabel(string label)
+    {
+        var digits = new string(label.Where(char.IsDigit).ToArray());
+        if (!double.TryParse(digits, NumberStyles.None, Us, out var value))
+        {
+            return label;
+        }
+
+        return ShowsSliderLabel(value) ? label : string.Empty;
+    }
+
+    private bool ShowsSliderLabel(double value)
+    {
+        if (_product.Type == DepositType.Fixed)
+        {
+            return value == SliderMinimum
+                || value == SliderMaximum
+                || (value % 10000 == 0 && value <= SliderMaximum - SliderStep);
+        }
+
+        return value is 100d or 1000d or 2500d or 4000d or 5000d;
+    }
+
     public IReadOnlyList<int> TenureOptions => _product.TenureMonths;
 
     public bool HasTenureChoice => _product.HasTenureRange;
