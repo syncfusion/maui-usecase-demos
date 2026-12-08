@@ -80,8 +80,9 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Done: desktop two columns (form, then the preview in `Views/Controls/DepositPreview`). Mobile (below 768 dp): one column (form) with the preview below it when expanded; a sticky bottom bar with the collapsed "Deposit Certificate Preview · Projected Maturity: …" line (tap toggles, chevron icon) and sticky Back and Review & Create (disabled unless the plan is valid). The desktop footer is outside the scroll area.
   - Caveat: the last-valid retention check is not verified on a device. The mobile preview is shown below the form when expanded, not as a separate overlay.
   - _Requirements: R6.5, R6.11, R6.12, R9.2_
-- [ ] 25. Review & Create
-  - Done: popup with summary, funding block, Calculation Details expander (rows from the planner's last valid result), close icon that returns to the planner, confirmation checkbox, Create rule. Mobile bottom sheet done (shared body view, see step 15)
+- [x] 25. Review & Create
+  - Done: one body (`Views/Modals/ReviewModalContent`) for both hosts. Desktop popup: centred header with the type-specific title and subtitle, close icon, footer "Back to Planner" and "Create Fixed/Recurring Deposit". Mobile full-height sheet: back-arrow title bar with "Configure Deposit", the deposit name and "amount · rate" context; footer "Back to Planner" and "Create Deposit" side by side. Both hosts: summary strip (Deposit Name, Scheme, Deposit Type, "Ready to Create"), plan values, funding block (Funding Balance Before, Deposit Debit or First Contribution Debit, Funding Balance After), Calculation Details expander, and the R7.2 confirmation text. Create is disabled until the plan is valid and the box is checked. Close is ignored while creating. The deposit name shown in the review is the same value that is stored (`ReviewDepositName`).
+  - Caveats: the mobile sheet height uses `FullExpandedRatio="0.9"`; the Toolkit XML does not state the allowed range, so this needs a device check. Not built or run here.
   - _Requirements: R7.1, R7.2, R7.3, R7.4, R7.8_
 - [x] 26. Create and Deposit Created
   - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit
