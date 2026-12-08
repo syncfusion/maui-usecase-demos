@@ -1,6 +1,6 @@
 # Tasks (status at handoff)
 
-Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticked = not done. Work them in order; each is small enough to verify on its own.
+Ticked = done in this repository, with the caveats listed under each step. Unticked = not done. Work them in order; each is small enough to verify on its own.
 
 - [x] 1. Project scaffold
   - `DepositConnect/` at the repository root: `DepositConnect.slnx`, `DepositConnect.csproj` (four target frameworks with host conditions, Syncfusion packages `Version="*"`, CommunityToolkit.Mvvm 8.4.0, `ConfigureSyncfusionToolkit()`), `MauiProgram.cs` (license from `SYNCFUSION_LICENSE_KEY`), `Platforms/` (Android, iOS, MacCatalyst, Windows)
@@ -10,11 +10,11 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - _Requirements: R2.4, R1.4_
 - [x] 3. Themes and shared styles
   - `Resources/Themes/LightTheme.xaml`, `DarkTheme.xaml` (identical key sets), `Resources/Styles/Spacing.xaml`, `Typography.xaml`, `Controls.xaml`
-  - Known gap: no Text button style for every state; no focus-ring style; disabled style only on the primary button (see HANDOFF.md)
+  - Known gap: no Text button style for every state; no focus-ring style; disabled style only on the primary button
   - _Requirements: R2.1, R2.5, R2.6, R2.7_
 - [x] 4. Runtime theme switching
   - `Services/ThemeService.cs` swaps the theme dictionary, sets `Application.UserAppTheme`, sets the Syncfusion `VisualTheme`
-  - Known gap: the Syncfusion primary-colour override is not applied (see HANDOFF.md)
+  - Known gap: the Syncfusion primary-colour override is not applied (`SyncfusionThemeResourceDictionary` sets `VisualTheme` only)
   - _Requirements: R2.2, R2.3_
 - [x] 5. Models and seed data
   - `Models/Models.cs`, `Data/Deposits.json`, `Data/Products.json`, `Data/Activities.json`, `Data/Accounts.json` (checked against the spec's Data tables), `DemoTimeProvider` (fixed 2026-12-01), `DepositDataService` (600 ms, failed-load result)
@@ -23,10 +23,10 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - `Services/DepositCalculationService.cs`. All worked examples in the spec were checked with a console harness (10,473.17; 11,012.18; 17,589.12; 789.12; 2,512.73; 25,932.93; 8,518.17; 4,862.22; 17,820.00; 12 completed months)
   - _Requirements: R4.10, R4.11, R6.12, R11.4_
 - [x] 7. Validation service
-  - `Services/DepositValidationService.cs`. Known gap: review and closure enable rules are in view models, not the service (see HANDOFF.md)
+  - `Services/DepositValidationService.cs`. Review and closure enable rules are `CanCreateDeposit` and `CanSubmitClosure` in the service, called from the view models
   - _Requirements: R5.5, R5.6, R6.13, R10.6, R10.7_
 - [x] 8. Session, settings and navigation services
-  - `DepositSessionService`, `SettingsService` (Preferences keys), `ThemeService`, `NavigationService` (routes). Known gaps: OS reduce-motion detection is not read from the platform; Android-back rules are not implemented (see HANDOFF.md)
+  - `DepositSessionService`, `SettingsService` (Preferences keys), `ThemeService`, `NavigationService` (routes). Known gap: OS reduce-motion detection is not read from the platform (only the Settings switch is read)
   - _Requirements: R3.4, R4.12, R4.14, R7.5, R8.2, R8.4_
 - [ ] 9. Shared controls
   - Done: `CommandBar`, `LabelValue`, `StatusBadge`. Missing: `DepositBand`, `ProductBand`, `MoneyLabel` (balance masking), the mobile top-bar variant and the back-arrow variant as separate controls
@@ -106,3 +106,19 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
 - [ ] 34. Final build check
   - Not confirmed. Last Windows build log fixed through the XAML parse stage; the C# and XAML compile was not clean at the last report. Build `dotnet build -f net10.0-android` and every host-available target; report what could not be built
   - _Requirements: R12.1_
+
+## Code conventions (keep these to avoid build errors)
+
+- View models use classic fields: `[ObservableProperty] private bool _isLoading;` generates `IsLoading`. Do not use `public partial` property syntax: it did not compile in this project.
+- Generated change hooks are `partial void OnIsLoadingChanged(bool value)`.
+- XAML must not combine two `StaticResource` values in one attribute. Use named `Thickness` resources (`Inset_*` in `Resources/Styles/Spacing.xaml`).
+- Every `DataTemplate` in a compiled-binding page declares `x:DataType`.
+- `SfSegmentedControl` items are set with `SfSegmentedControl.ItemsSource` (an `x:Array` of `x:String`), not `SfSegmentItem` children.
+- `SfCheckBox` has no `Command`; react to `IsChecked` in the view model.
+- `SfSlider` uses `StepSize`; there is no `ShowTooltip` property.
+- `AppShell.xaml.cs` must be in namespace `DepositConnect` to match `x:Class`.
+- Platform folders came from ExpenseTracker with names replaced. Do not change `Package.appxmanifest` placeholders: the MAUI build fills them.
+- Property names come from the Syncfusion plugin skills in `/workspace/.boldcreate/plugins/syncfusion-maui/1.0.2/skills/`. Read the matching `SKILL.md` before using a control.
+- No business logic in code-behind. Navigation only through `INavigationService`.
+- Never commit the Syncfusion licence key. It is read from the `SYNCFUSION_LICENSE_KEY` environment variable.
+- Build: `dotnet build -f net10.0-android` (and `net10.0-windows10.0.19041.0` on Windows).
