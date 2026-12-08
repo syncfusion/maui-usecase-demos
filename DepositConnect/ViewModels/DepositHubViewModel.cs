@@ -491,6 +491,7 @@ public sealed partial class DepositHubViewModel(
     {
         _banner = true;
         IsBannerVisible = true;
+        SemanticScreenReader.Announce(BannerText);
         await Task.Delay(TimeSpan.FromSeconds(5));
         if (_banner)
         {

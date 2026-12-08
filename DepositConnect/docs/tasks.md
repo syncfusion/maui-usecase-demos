@@ -44,8 +44,9 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Not verified: `SfTabItem.Triggers` on `IsSelected` has not been run on device; the build has not been run in this sandbox.
   - _Requirements: R4.1_
   - _Requirements: R4.1_
-- [ ] 12. My Deposits ledger (desktop)
-  - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type (it was hard-coded to Fixed). Missing: expanded-band tint and edge, per-status colours (Primary for locked, Warning for payouts), mobile details page (step 14)
+- [x] 12. My Deposits ledger (desktop)
+  - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type. Expanded-band tint and edge, per-status colours and the mobile details page are done in steps 13 and 14. Band hover: `DepositBand` sets the `PointerOver` visual state (documented MAUI state, mouse only) to the new `SurfaceHover` token, which is SurfaceSecondary at 60% in both themes.
+  - Caveat: hover needs a mouse check on Windows or Mac Catalyst (not run here).
   - _Requirements: R4.2, R4.13, R12.4, R9.2_
 - [x] 13. Deposit expansion and details
   - Done: `SfExpander` bands with single expansion and the three action buttons; the expander animation is 220 ms (0 with Reduce Motion). Added: a 3 px teal edge on the expanded band (kept beside the 4 px category edge), a selected surface tint behind the expanded body (SurfaceSelected at 40%), the expanded rate and expand indicator in PrimaryPressed, and status icon and colour by status kind (`active` check_circle Success, `locked` lock Primary, `autodebit` event_repeat Success, `payout` payments Primary, `closure` schedule Warning, `closed` cancel TextMuted), using `DynamicResource` triggers so they follow the theme. Per-type detail fields on `DepositRowViewModel.DetailRows` (Savings: Opening Date, Interest-Credit Frequency, Ownership Mode; Fixed: Opening Date, Tenure, Interest Payout; Recurring: Start Date, Tenure, Installments "n of N Paid"), shared with the details page. Recent Activity shows the latest three rows in an Activity / Date / Amount table with signed amounts and masking.
@@ -79,8 +80,9 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`) with mobile labels "Choose", "Configure", "Review" (`FlowSteps.ApplyLabels`, applied from the 768 dp layout flag), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, mobile "Min: $…" line in each row, the selected-product panel (icon, name, type, check "Selected", rate/tenure/minimum and the product detail rows from R5.3). Entry points: Open, Continue from the comparison (mobile and desktop) and a band tap in the mobile Explore list all preselect the product (`TakePendingProductId`).
   - Caveat: not built or run here; the entry points and labels need a device check.
   - _Requirements: R3.3, R6.1, R6.2, R6.3, R6.4_
-- [ ] 22. Planner form
-  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup, moved into the shared `Views/Controls/PlannerForm` control so desktop and mobile use one form. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
+- [x] 22. Planner form
+  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup, moved into the shared `Views/Controls/PlannerForm` control so desktop and mobile use one form. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit directly under each control in the new `FieldError` control: error icon plus the specific message, shown only while a message exists, and announced to screen readers (R10.5, R10.6). Inputs use minimum heights so they can grow at large text scales.
+  - Decision: validation messages come from `DepositValidationService` through the planner view model, not from the DataForm validation pipeline. R10.7 says the rules live in the service, so routing them through DataForm attributes would duplicate them. Recorded as an accepted deviation in `design/design-validation.md`.
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [x] 23. Amount, slider and date picker
   - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Calendar icon (`calendar_month`) on the start-date field, drawn as a non-touch overlay on the button. Slider labels per spec: `Interval` is 500 (Fixed) or 50 (Recurring), so the labels fall on the grid from the minimum; `LabelCreated` forwards each label to `DepositPlannerViewModel.FilterSliderLabel`, which keeps Fixed (minimum, every $10,000 one step below the maximum, maximum) and Recurring ($100, $1,000, $2,500, $4,000, $5,000). Tooltip: `SfSlider.Tooltip` with `SliderTooltip` (shows while dragging). Caveats: not compiled; the label filter and tooltip need a device check
@@ -96,26 +98,34 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [x] 26. Create and Deposit Created
   - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit
   - _Requirements: R7.5, R7.6, R7.7, R4.14_
-- [ ] 27. Settings
-  - Done: `SfSegmentedControl` theme, `SfSwitch` mask and reduce motion, persistence. Done in this batch: masking covers the deposit bands, the details page (it previously showed real amounts), activity amounts, and the closure and settlement modal (updates live while open); popups (`SfPopup.AnimationDuration` 200 ms, 0 with Reduce Motion) and the deposit expander use the reduce-motion setting. Missing: OS reduce-motion read per platform (G14), explore band and Calculation Details expanders (200 ms), tab indicator duration, popup duration in the step bar and sheets
+- [x] 27. Settings
+  - Done: `SfSegmentedControl` theme (Light, Dark), `SfSwitch` mask and reduce motion, persistence. Masking covers the deposit bands, the details page, activity amounts, and the closure and settlement modal (updates live while open). Reduce Motion: popups (`SfPopup.AnimationDuration` 200 ms), the deposit expander (220 ms), the Explore band expander and Calculation Details expander (200 ms, bound to `PopupDuration`) and the step bars (`ProgressAnimationDuration`, 200 ms) are 0 when it is on. The OS preference is now read by `Services/OsMotionPreference.cs` (Android animator duration scale 0, Windows `UISettings.AnimationsEnabled` false, iOS and Mac Catalyst `UIAccessibility.IsReduceMotionEnabled`) at launch and on window resume, and feeds `SettingsService.IsMotionReduced`; the hub reloads durations when it appears.
+  - Known limits: `SfTabView` has no indicator duration property, and `SfBottomSheet` has no animation duration property in the Toolkit XML, so those two keep the library timing (the tab content transition is 0 with Reduce Motion). A resume while the hub is already showing applies the OS change the next time the hub appears. Device check needed for the per-platform reads.
   - _Requirements: R8.1, R8.2, R8.3, R8.4, R2.3_
-- [ ] 28. Profile
-  - Done: page with name, initials, reference, currency, region, deposit counts. Missing: visual match to the Settings frame, the back action check
+- [x] 28. Profile
+  - Done: page with name, initials, reference, currency, region, deposit counts. Follows the Settings frame (720 dp max width, 32 × 40 padding, one bordered group per section, 16 dp rows with 1 px dividers, label left in secondary text and value right, "Deposits" heading at title-sm). The back action is the `PageTopBar` back button bound to `BackCommand`. Profile shows counts only, so masking does not apply.
+  - Caveat: no reference screen exists; device check of the back action.
   - _Requirements: R8.5, R8.6_
 - [ ] 29. Responsive and edge-case pass
   - Resize across 768 dp keeps state, text scale up to 200%, long names, all edge cases in the spec
+  - Done in code: planner inputs (funding account, amount, tenure) and the mobile top bar use minimum heights instead of fixed heights, so they can grow with the text scale; modal re-presentation across 768 dp (step 15). Long deposit names truncate with an ellipsis on the band.
+  - Remaining (needs a device): resize with a band expanded and form values entered, text scale 200% on each screen, and the edge cases in the spec's "Edge cases" section.
   - _Requirements: R9.1, R9.4, R9.5_
 - [ ] 30. Accessibility pass
   - Semantic properties, 44 dp targets, announcements, contrast check in both themes. Keyboard and focus items are out of scope (see Scope decisions).
+  - Done: announcements (`SemanticScreenReader.Announce`) for field errors and the compare-limit message (`FieldError`), the comparison selection count, the closure banner and Deposit Created. The AR avatar is 44 × 44 on both bars. Contrast of the token pairs was computed for both themes; results are in `design/design-validation.md`.
+  - Remaining: light-theme pairs below 4.5:1 (Warning 4.45, TextMuted 3.66 as text, Primary on SurfaceSelected 4.34) and WarmGold 2.70 for the 28 px maturity value (needs 3:1). They use the spec's token values, so a decision is needed: darken the light tokens or accept the deviation. Screen-reader pass on a device.
   - _Requirements: R10.1, R10.2, R10.5, R10.8_ (R10.3 is out of scope)
 - [x] 31. Code-behind audit
   - Search all `*.xaml.cs` for logic; move any to view models or behaviors. Audit done: no business logic found. Fixed: `RenameModalContent.xaml.cs` now unsubscribes from the previous view model before subscribing again. Remaining glue (kept, no rules): the 768 dp layout flag from width, `PresentationSync` wiring to view-model commands, and explicit binding contexts for sheet bodies.
   - _Requirements: R11.1, R11.2_
 - [ ] 32. Design validation
   - Check every screen in the inventory at 1280 dp and 390 dp in light and dark; write `design/design-validation.md` with results, accepted deviations and what remains for a device reviewer. Reference images: `design/reference/Digital-Deposit-Hub.zip`
+  - Done: `design/design-validation.md` rewritten with the code-level result per screen, accepted deviations, the contrast table and the device checklist. The reference screens were compared from their HTML tokens and images for the hub, Explore, planner, Settings and details screens; the modal screens were built from the spec text and have not been compared with their reference images.
+  - Remaining: the side-by-side check on a device at 1280 dp and 390 dp in both themes.
   - _Requirements: R1.1, R1.2, R1.3, R1.4, R1.5, R12.3_
 - [ ] 33. README and repository index
-  - Sample README exists (Overview, Features, AI Workflow, Getting Started, Requirements). Missing: Screenshots section. Root README list: not added (no root README exists; the customer said no repository README is needed)
+  - Sample README exists (Overview, Features, AI Workflow, Getting Started, Screenshots, Requirements). The Screenshots section lists the captures to take and where to save them (`docs/screenshots/`); the images themselves need a device or emulator. Root README list: not added (no root README exists; the customer said no repository README is needed)
   - _Requirements: R12.2_
 - [ ] 34. Final build check
   - Not confirmed. Last Windows build log fixed through the XAML parse stage; the C# and XAML compile was not clean at the last report. Build `dotnet build -f net10.0-android` and every host-available target; report what could not be built

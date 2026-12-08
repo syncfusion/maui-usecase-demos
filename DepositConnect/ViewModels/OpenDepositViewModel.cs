@@ -25,6 +25,9 @@ public sealed partial class OpenDepositViewModel(
 
     public ObservableCollection<StepProgressBarItem> StepItems { get; } = FlowSteps.Create();
 
+    /// <summary>Step bar progress time: 200 ms, or 0 when Reduce Motion is on (R8.4).</summary>
+    public double StepAnimationDuration => planner.PopupDuration;
+
     [ObservableProperty]
     private DepositProduct? _selectedProduct;
 

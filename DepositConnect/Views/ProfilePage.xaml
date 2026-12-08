@@ -16,9 +16,9 @@
                          BackCommand="{Binding BackCommand}" BackDescription="Back" />
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="{StaticResource SpaceLG}"
+            <VerticalStackLayout Padding="40,32"
                                  Spacing="{StaticResource SpaceXL}"
-                                 MaximumWidthRequest="{StaticResource MaxContentWidth}"
+                                 MaximumWidthRequest="720"
                                  HorizontalOptions="Center">
 
                 <HorizontalStackLayout Spacing="{StaticResource SpaceMD}">
@@ -40,34 +40,38 @@
                     </VerticalStackLayout>
                 </HorizontalStackLayout>
 
-                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Preferred Currency" Style="{StaticResource BodyText}" />
-                            <Label Grid.Column="1" Text="{Binding Currency}" Style="{StaticResource FinancialValue}" />
+                <Border Style="{StaticResource LedgerContainer}" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+                        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource SpaceMD}">
+                            <Label Text="Preferred Currency" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Currency}" Style="{StaticResource BodyText}" />
                         </Grid>
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Region" Style="{StaticResource BodyText}" />
-                            <Label Grid.Column="1" Text="{Binding Region}" Style="{StaticResource FinancialValue}" />
+                        <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource SpaceMD}">
+                            <Label Text="Region" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Region}" Style="{StaticResource BodyText}" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
 
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                    <Label Text="Deposits" Style="{StaticResource SectionHeading}" />
-                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
-                        <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Savings" Style="{StaticResource BodyText}" />
-                                <Label Grid.Column="1" Text="{Binding SavingsCount}" Style="{StaticResource FinancialValue}" />
+                    <Label Text="Deposits" Style="{StaticResource CardTitle}" FontSize="{StaticResource FontSizeTitleSm}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Border Style="{StaticResource LedgerContainer}" Padding="0">
+                        <VerticalStackLayout Spacing="0">
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource SpaceMD}">
+                                <Label Text="Savings" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding SavingsCount}" Style="{StaticResource BodyText}" />
                             </Grid>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Fixed Deposit" Style="{StaticResource BodyText}" />
-                                <Label Grid.Column="1" Text="{Binding FixedCount}" Style="{StaticResource FinancialValue}" />
+                            <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource SpaceMD}">
+                                <Label Text="Fixed Deposit" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding FixedCount}" Style="{StaticResource BodyText}" />
                             </Grid>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Recurring Deposit" Style="{StaticResource BodyText}" />
-                                <Label Grid.Column="1" Text="{Binding RecurringCount}" Style="{StaticResource FinancialValue}" />
+                            <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource SpaceMD}">
+                                <Label Text="Recurring Deposit" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding RecurringCount}" Style="{StaticResource BodyText}" />
                             </Grid>
                         </VerticalStackLayout>
                     </Border>

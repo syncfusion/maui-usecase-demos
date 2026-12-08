@@ -250,8 +250,7 @@
                         </seg:SfSegmentedControl>
 
                         <Label Text="{Binding Explore.SelectionStatus}" Style="{StaticResource CaptionText}" />
-                        <Label Text="{Binding Explore.SelectionMessage}"
-                               TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+                        <ctrl:FieldError Text="{Binding Explore.SelectionMessage}" />
 
                         <Border Style="{StaticResource LedgerContainer}">
                             <lv:SfListView ItemsSource="{Binding Explore.Products}"
@@ -263,6 +262,7 @@
                                         <Grid>
                                         <!-- Desktop: the band expands in place -->
                                         <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
+                                                        AnimationDuration="{Binding Source={x:Reference Page}, Path=ViewModel.PopupDuration}"
                                                         IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.Explore.IsDesktop}"
                                                         BackgroundColor="{DynamicResource Surface}">
                                             <exp:SfExpander.Header>

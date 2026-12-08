@@ -30,6 +30,7 @@
 
                 <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}"
                                            ActiveStepIndex="{Binding ActiveStep}"
+                                           ProgressAnimationDuration="{Binding StepAnimationDuration}"
                                            HeightRequest="88" />
 
                 <VerticalStackLayout Spacing="4">

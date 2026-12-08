@@ -64,7 +64,21 @@
     <!-- Ledger band header for one deposit (R2.5 category edge, R4.3 expanded edge, R2.6 rate colour). Bound to Row. -->
     <Grid ColumnDefinitions="3,4,*"
           ColumnSpacing="{StaticResource SpaceMD}"
+          BackgroundColor="Transparent"
           BindingContext="{Binding Row, Source={x:Reference Root}}">
+        <!-- Hover: SurfaceSecondary at 60% (spec ledger). PointerOver only occurs with a mouse, so touch is unaffected. -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceHover}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </VisualStateManager.VisualStateGroups>
         <!-- Expanded band: 3 px teal edge (R4.3). Transparent when collapsed. -->
         <BoxView Grid.Column="0" Color="Transparent">
             <BoxView.Triggers>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.Modals.RenameModalContent"
              x:DataType="vm:DepositHubViewModel"
@@ -23,7 +24,7 @@
             <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
             <Entry x:Name="RenameEntry" Text="{Binding RenameText, Mode=TwoWay}" MaxLength="40" ClearButtonVisibility="WhileEditing" />
             <Grid ColumnDefinitions="*,Auto">
-                <Label Text="{Binding RenameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
+                <ctrl:FieldError Text="{Binding RenameError}" />
                 <Label Grid.Column="1" Text="{Binding RenameCounter}" Style="{StaticResource CaptionText}" />
             </Grid>
             <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />

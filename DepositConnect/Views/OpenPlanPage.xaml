@@ -24,7 +24,8 @@
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
                                  MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
 
-                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}" HeightRequest="88" />
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}"
+                                           ProgressAnimationDuration="{Binding PopupDuration}" HeightRequest="88" />
 
                 <!-- Desktop: form left, live preview right -->
                 <Grid ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}" VerticalOptions="Start"

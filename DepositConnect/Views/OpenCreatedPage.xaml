@@ -24,7 +24,8 @@
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
                                  MaximumWidthRequest="672" HorizontalOptions="Center">
-                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}" HeightRequest="88" />
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}"
+                                           ProgressAnimationDuration="{Binding PopupDuration}" HeightRequest="88" />
 
                 <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceXL}">
                     <VerticalStackLayout Spacing="{StaticResource SpaceLG}">

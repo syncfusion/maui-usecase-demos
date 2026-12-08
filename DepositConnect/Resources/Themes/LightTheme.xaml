@@ -13,6 +13,7 @@
     <Color x:Key="Background">#F4F7F9</Color>
     <Color x:Key="Surface">#FFFFFF</Color>
     <Color x:Key="SurfaceSecondary">#EAF1F5</Color>
+    <Color x:Key="SurfaceHover">#99EAF1F5</Color>
     <Color x:Key="SurfaceSelected">#E4F4F0</Color>
     <Color x:Key="TextPrimary">#172B4D</Color>
     <Color x:Key="TextSecondary">#52606D</Color>
