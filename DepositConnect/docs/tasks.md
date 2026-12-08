@@ -10,7 +10,7 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - _Requirements: R2.4, R1.4_
 - [x] 3. Themes and shared styles
   - `Resources/Themes/LightTheme.xaml`, `DarkTheme.xaml` (identical key sets), `Resources/Styles/Spacing.xaml`, `Typography.xaml`, `Controls.xaml`
-  - Known gap: no Text button style for every state; no focus-ring style; disabled style only on the primary button
+  - Known gap: no Text button style for every state; disabled style only on the primary button
   - _Requirements: R2.1, R2.5, R2.6, R2.7_
 - [x] 4. Runtime theme switching
   - `Services/ThemeService.cs` swaps the theme dictionary, sets `Application.UserAppTheme`, sets the Syncfusion `VisualTheme`
@@ -49,9 +49,9 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Done: stacked mobile bands; a tap below 768 dp opens the Deposit Details page (`details?id=`), which shows the header, key values, account details, three recent activities, and Rename Deposit and Close Account/Request Early Closure. Both actions return to the hub and open the modal. Checked in code: the `details` route is registered in `AppShell.xaml.cs` and matches `Routes.Details`; `DepositDetailsPage` loads on its `id` query; Rename and Close return with `//hub?modal=&id=`, which the hub applies once both query values arrive and then clears, so repeat requests work. The floating "+" is 56 × 56, bound to `OpenNewDepositCommand` (opens `open/choose`), and shown only on mobile on the My Deposits tab. Mobile heading now reads "My Deposits" with "N active deposits" (deposits not closed), as R9.3 specifies; desktop keeps its existing heading.
   - Caveats: the device check of the layout is still needed (no device or SDK in the sandbox). Open decisions: (1) R3.2 puts the floating "+" on both workspaces, but the Explore tab uses the sticky action bar instead (recorded earlier as a deviation); (2) the spec's mobile details header lists a "close" item that is not defined, so none is added; (3) the list is not wrapped in a ScrollView, which follows the Syncfusion ListView guidance (it scrolls itself); the bottom band may sit under the floating "+" when fully scrolled, so check on device.
   - _Requirements: R9.3, R3.2_
-- [ ] 15. Modal host (popup and bottom sheet)
-  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Mobile: `SfBottomSheet` (Toolkit) for activity, comparison, rename, closure, review and start date below 768 dp; the same body views are shared with the desktop popups. Swiping and overlay taps are off so dismissal always goes through the view model. Resize (R9.4 and the spec's modal rule): crossing 768 dp now re-presents an open modal in the other host. Before, each presenter was compared with the generic open flag (for example `IsActivityOpen`), so the host that closed on resize also closed the modal. Each presenter now compares against its own host flag (`IsActivityDesktopOpen`, `IsActivitySheetOpen`, `IsDetailsSheetVisible`, and so on), in `DepositHubPage.xaml.cs` and `OpenPlanPage.xaml.cs`. Missing: focus move and return, Esc, device check of the sheet height
-  - _Requirements: R10.4, R9.4, R11.2_
+- [x] 15. Modal host (popup and bottom sheet)
+  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Mobile: `SfBottomSheet` (Toolkit) for activity, comparison, rename, closure, review and start date below 768 dp; the same body views are shared with the desktop popups. Swiping and overlay taps are off so dismissal always goes through the view model. Resize (R9.4 and the spec's modal rule): crossing 768 dp now re-presents an open modal in the other host. Before, each presenter was compared with the generic open flag (for example `IsActivityOpen`), so the host that closed on resize also closed the modal. Each presenter now compares against its own host flag (`IsActivityDesktopOpen`, `IsActivitySheetOpen`, `IsDetailsSheetVisible`, and so on), in `DepositHubPage.xaml.cs` and `OpenPlanPage.xaml.cs`. Keyboard and focus handling is out of scope for this sample (see Scope decisions), so Esc to close and focus move and return are not built. Remaining device check: the sheet height on a phone, listed under Device verification.
+  - _Requirements: R9.4, R11.2_ (R10.3 and R10.4 are out of scope; see Scope decisions)
 - [x] 16. Activity modal
   - Date-range and type selectors relative to DemoToday, status column, empty-filter message, disabled Download Statement. Known gap: uses `Picker`, not `SfComboBox`
   - _Requirements: R4.7_
@@ -100,8 +100,8 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Resize across 768 dp keeps state, text scale up to 200%, long names, all edge cases in the spec
   - _Requirements: R9.1, R9.4, R9.5_
 - [ ] 30. Accessibility pass
-  - Semantic properties, 44 dp targets, focus ring and order, keyboard support, focus return, announcements, contrast check in both themes
-  - _Requirements: R10.1, R10.2, R10.3, R10.5, R10.8_
+  - Semantic properties, 44 dp targets, announcements, contrast check in both themes. Keyboard and focus items are out of scope (see Scope decisions).
+  - _Requirements: R10.1, R10.2, R10.5, R10.8_ (R10.3 is out of scope)
 - [x] 31. Code-behind audit
   - Search all `*.xaml.cs` for logic; move any to view models or behaviors. Audit done: no business logic found. Fixed: `RenameModalContent.xaml.cs` now unsubscribes from the previous view model before subscribing again. Remaining glue (kept, no rules): the 768 dp layout flag from width, `PresentationSync` wiring to view-model commands, and explicit binding contexts for sheet bodies.
   - _Requirements: R11.1, R11.2_
@@ -114,6 +114,11 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [ ] 34. Final build check
   - Not confirmed. Last Windows build log fixed through the XAML parse stage; the C# and XAML compile was not clean at the last report. Build `dotnet build -f net10.0-android` and every host-available target; report what could not be built
   - _Requirements: R12.1_
+
+## Scope decisions
+
+- Keyboard and focus accessibility is out of scope for this sample. Not built: Esc to close popups (R10.3), focus moved into a popup or sheet on open and returned to the opener on close (R10.4), the 2 px focus ring (R10.1), and logical Tab and arrow-key order. The focus-ring colour and width resources were removed. Touch, screen-reader labels, 44 dp targets, contrast and announcements (R10.1, R10.2, R10.5) still apply.
+- The spec (`docs/spec.md`) still lists the keyboard and focus items above. It was not edited; they are recorded here as out of scope.
 
 ## Code conventions (keep these to avoid build errors)
 

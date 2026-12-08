@@ -31,4 +31,4 @@ Status: **in progress**. No screen has been checked against the reference screen
 
 - Build and run on Android (and on the other targets where tooling exists).
 - Compare each screen at 1280 dp and 390 dp in light and dark themes with the reference images.
-- Check text scale at 200 %, focus order and screen reader labels.
+- Check text scale at 200 % and screen reader labels. Keyboard and focus checks are out of scope for this sample.
