@@ -47,15 +47,15 @@ public partial class DepositHubPage : ContentPage
         ProductDetailsSheetContent.BindingContext = viewModel;
 
         // Popups and sheets can close themselves (outside tap, overlay tap). Report that back to the view model.
-        PresentationSync.CloseViewModelWhenDismissed(ActivityPopup, () => ActivityPopup.IsOpen, () => _viewModel.IsActivityOpen, () => _viewModel.CloseModalCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(RenamePopup, () => RenamePopup.IsOpen, () => _viewModel.IsRenameOpen, () => _viewModel.CloseModalCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ClosurePopup, () => ClosurePopup.IsOpen, () => _viewModel.IsClosureOpen, () => _viewModel.CloseModalCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ComparisonPopup, () => ComparisonPopup.IsOpen, () => _viewModel.Explore.IsComparisonOpen, () => _viewModel.Explore.CloseComparisonCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ActivitySheet, () => ActivitySheet.IsOpen, () => _viewModel.IsActivityOpen, () => _viewModel.CloseModalCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(RenameSheet, () => RenameSheet.IsOpen, () => _viewModel.IsRenameOpen, () => _viewModel.CloseModalCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ClosureSheet, () => ClosureSheet.IsOpen, () => _viewModel.IsClosureOpen, () => _viewModel.CloseModalCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ComparisonSheet, () => ComparisonSheet.IsOpen, () => _viewModel.Explore.IsComparisonOpen, () => _viewModel.Explore.CloseComparisonCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ProductDetailsSheet, () => ProductDetailsSheet.IsOpen, () => _viewModel.Explore.IsDetailsSheetOpen, () => _viewModel.Explore.CloseDetailsCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ActivityPopup, () => ActivityPopup.IsOpen, () => _viewModel.IsActivityDesktopOpen, () => _viewModel.CloseModalCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(RenamePopup, () => RenamePopup.IsOpen, () => _viewModel.IsRenameDesktopOpen, () => _viewModel.CloseModalCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ClosurePopup, () => ClosurePopup.IsOpen, () => _viewModel.IsClosureDesktopOpen, () => _viewModel.CloseModalCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ComparisonPopup, () => ComparisonPopup.IsOpen, () => _viewModel.IsComparisonDesktopOpen, () => _viewModel.Explore.CloseComparisonCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ActivitySheet, () => ActivitySheet.IsOpen, () => _viewModel.IsActivitySheetOpen, () => _viewModel.CloseModalCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(RenameSheet, () => RenameSheet.IsOpen, () => _viewModel.IsRenameSheetOpen, () => _viewModel.CloseModalCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ClosureSheet, () => ClosureSheet.IsOpen, () => _viewModel.IsClosureSheetOpen, () => _viewModel.CloseModalCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ComparisonSheet, () => ComparisonSheet.IsOpen, () => _viewModel.IsComparisonSheetOpen, () => _viewModel.Explore.CloseComparisonCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ProductDetailsSheet, () => ProductDetailsSheet.IsOpen, () => _viewModel.Explore.IsDetailsSheetVisible, () => _viewModel.Explore.CloseDetailsCommand.Execute(null));
     }
 
     protected override async void OnAppearing()
