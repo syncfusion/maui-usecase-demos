@@ -62,8 +62,8 @@ public sealed class ThemeService : IThemeService
     }
 
     /// <summary>
-    /// Replaces both theme dictionaries in place, so every merged dictionary keeps its position.
-    /// The Syncfusion theme is replaced as a new instance, as the Syncfusion theming guide describes.
+    /// Swaps the token dictionary for the matching light or dark one, and sets the Syncfusion
+    /// VisualTheme on the existing Syncfusion dictionary. Both keep their merge positions.
     /// </summary>
     private static void ReplaceThemeDictionaries(Application app, bool useDark)
     {
@@ -81,19 +81,16 @@ public sealed class ThemeService : IThemeService
             merged.Add(tokens);
         }
 
-        var syncfusionIndex = IndexOfFirst(merged, d => d is SyncfusionThemeResourceDictionary);
-        var syncfusion = new SyncfusionThemeResourceDictionary
+        // Same instance, VisualTheme changed in place: the pattern used by the Sprint Management sample
+        // and the Syncfusion enum example in the theming guide.
+        var syncfusion = merged.OfType<SyncfusionThemeResourceDictionary>().FirstOrDefault();
+        if (syncfusion is null)
         {
-            VisualTheme = useDark ? SfVisuals.MaterialDark : SfVisuals.MaterialLight
-        };
-        if (syncfusionIndex >= 0)
-        {
-            merged[syncfusionIndex] = syncfusion;
-        }
-        else
-        {
+            syncfusion = new SyncfusionThemeResourceDictionary();
             merged.Insert(0, syncfusion);
         }
+
+        syncfusion.VisualTheme = useDark ? SfVisuals.MaterialDark : SfVisuals.MaterialLight;
     }
 
     private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e)
