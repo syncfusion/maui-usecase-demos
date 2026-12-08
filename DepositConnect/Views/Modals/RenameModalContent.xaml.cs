@@ -5,6 +5,8 @@ namespace DepositConnect.Views.Modals;
 
 public partial class RenameModalContent : ContentView
 {
+    private DepositHubViewModel? _viewModel;
+
     public RenameModalContent()
     {
         InitializeComponent();
@@ -13,9 +15,15 @@ public partial class RenameModalContent : ContentView
     protected override void OnBindingContextChanged()
     {
         base.OnBindingContextChanged();
-        if (BindingContext is DepositHubViewModel viewModel)
+        if (_viewModel is not null)
         {
-            viewModel.PropertyChanged += OnViewModelPropertyChanged;
+            _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        }
+
+        _viewModel = BindingContext as DepositHubViewModel;
+        if (_viewModel is not null)
+        {
+            _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         }
     }
 

@@ -13,6 +13,7 @@ public static class Icons
     public const string VisibilityOff = "\uE8F5";
     public const string ExpandMore = "\uE5CF";
     public const string ExpandLess = "\uE5CE";
+    public const string ChevronLeft = "\uE5CB";
     public const string ChevronRight = "\uE5CC";
     public const string ArrowBack = "\uE5C4";
     public const string Close = "\uE5CD";

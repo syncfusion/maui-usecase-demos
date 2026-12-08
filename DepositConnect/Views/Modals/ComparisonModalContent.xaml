@@ -4,10 +4,9 @@
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:dg="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
-             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
-             x:Class="DepositConnect.Views.Modals.ComparisonModalContent"
-             x:DataType="vm:DepositHubViewModel"
+             x:Name="Root"
              BackgroundColor="{DynamicResource Surface}">
+    <!-- No x:DataType: the grid columns bind through Root, which needs runtime bindings. -->
     <VerticalStackLayout Spacing="0">
         <!-- Header -->
         <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
@@ -22,22 +21,126 @@
                               SemanticProperties.Description="Close comparison" />
         </Grid>
 
-        <!-- Body: the Feature column is frozen -->
+        <!-- Mobile pager: two products are shown at a time -->
+        <Grid ColumnDefinitions="Auto,*,Auto"
+              Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+              IsVisible="{Binding Explore.ShowComparisonPager}">
+            <buttons:SfButton Grid.Column="0" Text="{x:Static ico:Icons.ChevronLeft}"
+                              Style="{StaticResource IconButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              IsEnabled="{Binding Explore.CanPageBack}"
+                              Command="{Binding Explore.PageComparisonBackCommand}"
+                              SemanticProperties.Description="Show previous products" />
+            <Label Grid.Column="1" Text="{Binding Explore.ComparisonPageText}"
+                   Style="{StaticResource CaptionText}"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+            <buttons:SfButton Grid.Column="2" Text="{x:Static ico:Icons.ChevronRight}"
+                              Style="{StaticResource IconButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              IsEnabled="{Binding Explore.CanPageForward}"
+                              Command="{Binding Explore.PageComparisonForwardCommand}"
+                              SemanticProperties.Description="Show next products" />
+        </Grid>
+        <Label Text="Swipe or switch columns to compare all 3 products."
+               Style="{StaticResource CaptionText}"
+               Margin="{StaticResource Inset_SpaceLG_0}"
+               IsVisible="{Binding Explore.ShowComparisonPager}" />
+
+        <!-- Body: the Feature column is frozen. Product headers select a product. -->
         <dg:SfDataGrid ItemsSource="{Binding Explore.ComparisonRows}"
+                       ColumnWidthMode="Fill"
                        FrozenColumnCount="1"
+                       HeaderRowHeight="64"
+                       RowHeight="48"
                        HeightRequest="420"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
             <dg:SfDataGrid.Columns>
                 <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
-                <dg:DataGridTextColumn MappingName="First" HeaderText="Product 1" />
-                <dg:DataGridTextColumn MappingName="Second" HeaderText="Product 2" />
-                <dg:DataGridTextColumn MappingName="Third" HeaderText="Product 3" />
+                <dg:DataGridTextColumn MappingName="First"
+                                       Visible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsVisible}">
+                    <dg:DataGridTextColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 8" Padding="8,4">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                                 Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsSelected}"
+                                                 Value="True">
+                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
+                                                          CommandParameter="0" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].Name}"
+                                       Style="{StaticResource CardTitle}"
+                                       LineBreakMode="TailTruncation" />
+                            </Border>
+                        </DataTemplate>
+                    </dg:DataGridTextColumn.HeaderTemplate>
+                </dg:DataGridTextColumn>
+                <dg:DataGridTextColumn MappingName="Second"
+                                       Visible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsVisible}">
+                    <dg:DataGridTextColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 8" Padding="8,4">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                                 Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsSelected}"
+                                                 Value="True">
+                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
+                                                          CommandParameter="1" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].Name}"
+                                       Style="{StaticResource CardTitle}"
+                                       LineBreakMode="TailTruncation" />
+                            </Border>
+                        </DataTemplate>
+                    </dg:DataGridTextColumn.HeaderTemplate>
+                </dg:DataGridTextColumn>
+                <dg:DataGridTextColumn MappingName="Third"
+                                       Visible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsVisible}">
+                    <dg:DataGridTextColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 8" Padding="8,4">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                                 Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}"
+                                                 Value="True">
+                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
+                                                          CommandParameter="2" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].Name}"
+                                       Style="{StaticResource CardTitle}"
+                                       LineBreakMode="TailTruncation" />
+                            </Border>
+                        </DataTemplate>
+                    </dg:DataGridTextColumn.HeaderTemplate>
+                </dg:DataGridTextColumn>
             </dg:SfDataGrid.Columns>
         </dg:SfDataGrid>
 
-        <!-- Footer -->
+        <!-- Footer: Continue is the mobile action; desktop closes with Close only -->
         <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Command="{Binding Explore.CloseComparisonCommand}" />
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}"
+                              Margin="{StaticResource Inset_0_0_16_0}"
+                              Command="{Binding Explore.CloseComparisonCommand}" />
+            <buttons:SfButton Text="Continue with Selected Product" Style="{StaticResource PrimaryButton}"
+                              IsVisible="{Binding Explore.IsMobile}"
+                              IsEnabled="{Binding Explore.CanContinueComparison}"
+                              Command="{Binding Explore.ContinueComparisonCommand}" />
         </FlexLayout>
     </VerticalStackLayout>
 </ContentView>

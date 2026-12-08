@@ -238,6 +238,8 @@
                     <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource TextSecondary}" Size="20" />
                 </tab:SfTabItem.ImageSource>
                 <tab:SfTabItem.Content>
+                    <Grid RowDefinitions="*,Auto">
+                    <ScrollView Grid.Row="0">
                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_SpaceMD}">
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
     <seg:SfSegmentedControl.ItemsSource>
@@ -256,7 +258,10 @@
                                            BackgroundColor="Transparent">
                                 <lv:SfListView.ItemTemplate>
                                     <DataTemplate x:DataType="vm:ProductRowViewModel">
+                                        <Grid>
+                                        <!-- Desktop: the band expands in place -->
                                         <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
+                                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.IsDesktop}"
                                                         BackgroundColor="{DynamicResource Surface}">
                                             <exp:SfExpander.Header>
                                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource SpaceMD}">
@@ -288,12 +293,49 @@
                                                 </VerticalStackLayout>
                                             </exp:SfExpander.Content>
                                         </exp:SfExpander>
+
+                                        <!-- Mobile: a tap opens the product details sheet -->
+                                        <Border IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.IsMobile}"
+                                                BackgroundColor="{DynamicResource Surface}"
+                                                StrokeThickness="0"
+                                                Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.OpenDetailsCommand}"
+                                                    CommandParameter="{Binding Product.Id}" />
+                                            </Border.GestureRecognizers>
+                                            <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                                                    <sb:SfCheckBox Grid.Column="0"
+                                                                   IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                   CheckedColor="{DynamicResource Primary}" />
+                                                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                                        <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
+                                                    </VerticalStackLayout>
+                                                    <Label Grid.Column="2"
+                                                           Text="{x:Static ico:Icons.ChevronRight}"
+                                                           FontFamily="{StaticResource FontIcons}"
+                                                           FontSize="24"
+                                                           TextColor="{DynamicResource TextSecondary}"
+                                                           VerticalOptions="Center" />
+                                                </Grid>
+                                                <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding RateText}" />
+                                                <ctrl:LabelValue Label="Tenure" Value="{Binding TenureText}" />
+                                                <ctrl:LabelValue Label="Minimum" Value="{Binding MinAmountText}" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                        </Grid>
                                     </DataTemplate>
                                 </lv:SfListView.ItemTemplate>
                             </lv:SfListView>
                         </Border>
 
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                    </VerticalStackLayout>
+                    </ScrollView>
+
+                        <!-- Desktop action row -->
+                        <FlexLayout Grid.Row="1" IsVisible="{Binding Explore.IsDesktop}" JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_0_SpaceMD}">
                             <buttons:SfButton Text="Compare Products"
                                     Style="{StaticResource SecondaryButton}"
                                     IsEnabled="{Binding Explore.CanCompare}"
@@ -304,7 +346,28 @@
                                     IsEnabled="{Binding Explore.CanOpen}"
                                     Command="{Binding Explore.OpenSelectedCommand}" />
                         </FlexLayout>
-                    </VerticalStackLayout>
+
+                        <!-- Mobile sticky action bar -->
+                        <Grid Grid.Row="1"
+                              IsVisible="{Binding Explore.IsMobile}"
+                              ColumnDefinitions="*,*"
+                              ColumnSpacing="{StaticResource SpaceMD}"
+                              BackgroundColor="{DynamicResource Surface}"
+                              Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                            <buttons:SfButton Grid.Column="0"
+                                    Text="Compare Products"
+                                    Style="{StaticResource SecondaryButton}"
+                                    HorizontalOptions="Fill"
+                                    IsEnabled="{Binding Explore.CanCompare}"
+                                    Command="{Binding Explore.CompareCommand}" />
+                            <buttons:SfButton Grid.Column="1"
+                                    Text="{Binding Explore.OpenActionLabel}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    HorizontalOptions="Fill"
+                                    IsEnabled="{Binding Explore.CanOpen}"
+                                    Command="{Binding Explore.OpenSelectedCommand}" />
+                        </Grid>
+                    </Grid>
                 </tab:SfTabItem.Content>
             </tab:SfTabItem>
         </tab:SfTabView>
@@ -323,7 +386,7 @@
                 TextColor="{DynamicResource OnPrimary}"
                 HorizontalOptions="End"
                 VerticalOptions="End"
-                IsVisible="{Binding IsMobile}"
+                IsVisible="{Binding ShowNewDepositButton}"
                 Command="{Binding OpenNewDepositCommand}"
                 SemanticProperties.Description="Open New Deposit" />
 
@@ -371,6 +434,22 @@
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.Content>
                 <modals:ComparisonModalContent x:Name="ComparisonSheetContent" />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
+
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="ProductDetailsSheet"
+                                   IsVisible="{Binding Explore.IsDetailsSheetVisible}"
+                                   IsOpen="{Binding Explore.IsDetailsSheetVisible}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:ProductDetailsModalContent x:Name="ProductDetailsSheetContent" />
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 

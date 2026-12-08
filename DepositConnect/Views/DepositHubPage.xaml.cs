@@ -44,6 +44,7 @@ public partial class DepositHubPage : ContentPage
         ComparisonSheetContent.BindingContext = viewModel;
         RenameSheetContent.BindingContext = viewModel;
         ClosureSheetContent.BindingContext = viewModel;
+        ProductDetailsSheetContent.BindingContext = viewModel;
 
         // Popups and sheets can close themselves (outside tap, overlay tap). Report that back to the view model.
         PresentationSync.CloseViewModelWhenDismissed(ActivityPopup, () => ActivityPopup.IsOpen, () => _viewModel.IsActivityOpen, () => _viewModel.CloseModalCommand.Execute(null));
@@ -54,6 +55,7 @@ public partial class DepositHubPage : ContentPage
         PresentationSync.CloseViewModelWhenDismissed(RenameSheet, () => RenameSheet.IsOpen, () => _viewModel.IsRenameOpen, () => _viewModel.CloseModalCommand.Execute(null));
         PresentationSync.CloseViewModelWhenDismissed(ClosureSheet, () => ClosureSheet.IsOpen, () => _viewModel.IsClosureOpen, () => _viewModel.CloseModalCommand.Execute(null));
         PresentationSync.CloseViewModelWhenDismissed(ComparisonSheet, () => ComparisonSheet.IsOpen, () => _viewModel.Explore.IsComparisonOpen, () => _viewModel.Explore.CloseComparisonCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ProductDetailsSheet, () => ProductDetailsSheet.IsOpen, () => _viewModel.Explore.IsDetailsSheetOpen, () => _viewModel.Explore.CloseDetailsCommand.Execute(null));
     }
 
     protected override async void OnAppearing()

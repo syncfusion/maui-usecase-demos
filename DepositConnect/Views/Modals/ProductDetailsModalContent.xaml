@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ProductDetailsModalContent"
+             BackgroundColor="{DynamicResource Surface}">
+    <!-- Mobile product details: title "name · rate", detail rows, then the open action. BindingContext is the hub view model. -->
+    <VerticalStackLayout Spacing="0">
+        <Label Text="{Binding Explore.DetailsRow.SheetTitle}"
+               Style="{StaticResource SectionHeading}"
+               Padding="{StaticResource Inset_SpaceLG_SpaceMD}" />
+
+        <ScrollView MaximumHeightRequest="480">
+            <CollectionView ItemsSource="{Binding Explore.DetailsRow.DetailRows}"
+                            Margin="{StaticResource Inset_SpaceLG_0}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SummaryRow">
+                        <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="{Binding Explore.DetailsOpenLabel}"
+                              Style="{StaticResource PrimaryButton}"
+                              Command="{Binding Explore.OpenDetailsProductCommand}" />
+            <buttons:SfButton Text="Close"
+                              Style="{StaticResource SecondaryButton}"
+                              Command="{Binding Explore.CloseDetailsCommand}" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

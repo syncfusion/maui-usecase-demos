@@ -174,8 +174,15 @@ public sealed partial class DepositHubViewModel(
     partial void OnIsDesktopChanged(bool value)
     {
         OnPropertyChanged(nameof(IsMobile));
+        OnPropertyChanged(nameof(ShowNewDepositButton));
+        explore.SetLayout(value);
         RaiseModalPresentation();
     }
+
+    partial void OnSelectedTabIndexChanged(int value) => OnPropertyChanged(nameof(ShowNewDepositButton));
+
+    /// <summary>The mobile floating button is hidden on Explore Products, where the sticky action bar sits at the bottom.</summary>
+    public bool ShowNewDepositButton => IsMobile && SelectedTabIndex == 0;
 
     /// <summary>
     /// Each modal is shown as a popup on desktop and as a bottom sheet on mobile. Only one of the two is open at a time.
@@ -503,6 +510,18 @@ public sealed partial class DepositHubViewModel(
         if (Modal != ActiveModal.None)
         {
             CloseModal();
+            return true;
+        }
+
+        if (explore.IsComparisonOpen)
+        {
+            explore.CloseComparisonCommand.Execute(null);
+            return true;
+        }
+
+        if (explore.IsDetailsSheetVisible)
+        {
+            explore.CloseDetailsCommand.Execute(null);
             return true;
         }
 

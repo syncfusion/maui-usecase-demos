@@ -14,6 +14,7 @@ public sealed partial class ExploreProductsViewModel(
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
 
     private IReadOnlyList<DepositProduct> _allProducts = [];
+    private IReadOnlyList<DepositProduct> _comparedProducts = [];
     private bool _revertingSelection;
     private string? _pendingProductId;
 
@@ -41,20 +42,58 @@ public sealed partial class ExploreProductsViewModel(
     [ObservableProperty]
     private bool _isComparisonOpen;
 
+    [ObservableProperty]
+    private bool _isDesktop = true;
+
+    [ObservableProperty]
+    private bool _isDetailsSheetOpen;
+
+    [ObservableProperty]
+    private ProductRowViewModel? _detailsRow;
+
+    [ObservableProperty]
+    private int _comparisonPage;
+
+    [ObservableProperty]
+    private int _selectedComparisonIndex = -1;
+
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
 
     public ObservableCollection<ComparisonRow> ComparisonRows { get; } = [];
+
+    /// <summary>Column headers of the comparison grid: product name, visibility on mobile, and selection state.</summary>
+    public ComparisonHeader[] ComparisonHeaders { get; } = [new(), new(), new()];
 
     public IReadOnlyList<DepositProduct> SelectedProducts =>
         Products.Where(p => p.IsSelected).Select(p => p.Product).ToList();
 
     public IReadOnlyList<DepositProduct> AllProducts => _allProducts;
 
+    public bool IsMobile => !IsDesktop;
+
+    public bool IsDetailsSheetVisible => IsDetailsSheetOpen && IsMobile;
+
+    public bool ShowComparisonPager => IsMobile && _comparedProducts.Count == 3;
+
+    public bool CanPageBack => ComparisonPage > 0;
+
+    public bool CanPageForward => ComparisonPage < 1;
+
+    public string ComparisonPageText => ComparisonPage == 0 ? "1–2 of 3" : "2–3 of 3";
+
+    public bool CanContinueComparison => SelectedComparisonIndex >= 0;
+
+    public string DetailsOpenLabel => DetailsRow?.Product.Type == DepositType.Recurring
+        ? "Start Recurring Deposit"
+        : "Open Fixed Deposit";
+
     public void Load(IReadOnlyList<DepositProduct> products)
     {
         _allProducts = products;
         RebuildList();
     }
+
+    public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
 
     /// <summary>
     /// Returns the product chosen by Open or Continue actions once, so the Open Deposit flow starts with it preselected.
@@ -74,6 +113,25 @@ public sealed partial class ExploreProductsViewModel(
         RebuildList();
     }
 
+    partial void OnIsDesktopChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsMobile));
+        OnPropertyChanged(nameof(IsDetailsSheetVisible));
+        UpdateComparisonColumns();
+    }
+
+    partial void OnIsDetailsSheetOpenChanged(bool value) => OnPropertyChanged(nameof(IsDetailsSheetVisible));
+
+    partial void OnDetailsRowChanged(ProductRowViewModel? value) => OnPropertyChanged(nameof(DetailsOpenLabel));
+
+    partial void OnComparisonPageChanged(int value) => UpdateComparisonColumns();
+
+    partial void OnSelectedComparisonIndexChanged(int value)
+    {
+        OnPropertyChanged(nameof(CanContinueComparison));
+        UpdateComparisonColumns();
+    }
+
     [RelayCommand]
     private void Compare()
     {
@@ -83,14 +141,14 @@ public sealed partial class ExploreProductsViewModel(
             return;
         }
 
+        _comparedProducts = selected;
         var rows = selected.Select(p => new ProductRowViewModel(p, Us)).ToList();
-        ComparisonRows.Clear();
-        ComparisonRows.Add(new ComparisonRow(
-            "Product",
-            Cell(rows, 0, r => r.Name),
-            Cell(rows, 1, r => r.Name),
-            Cell(rows, 2, r => r.Name)));
+        for (var i = 0; i < ComparisonHeaders.Length; i++)
+        {
+            ComparisonHeaders[i].Name = i < rows.Count ? rows[i].Name : string.Empty;
+        }
 
+        ComparisonRows.Clear();
         foreach (var (label, pick) in ComparisonFields(selected[0].Type))
         {
             ComparisonRows.Add(new ComparisonRow(
@@ -100,11 +158,71 @@ public sealed partial class ExploreProductsViewModel(
                 Cell(rows, 2, pick)));
         }
 
+        ComparisonPage = 0;
+        SelectedComparisonIndex = -1;
+        UpdateComparisonColumns();
         IsComparisonOpen = true;
     }
 
     [RelayCommand]
     private void CloseComparison() => IsComparisonOpen = false;
+
+    [RelayCommand]
+    private void SelectComparisonProduct(string? index)
+    {
+        if (int.TryParse(index, out var position) && position < _comparedProducts.Count)
+        {
+            SelectedComparisonIndex = position;
+        }
+    }
+
+    [RelayCommand]
+    private void PageComparisonBack()
+    {
+        if (CanPageBack)
+        {
+            ComparisonPage = 0;
+        }
+    }
+
+    [RelayCommand]
+    private void PageComparisonForward()
+    {
+        if (ShowComparisonPager && CanPageForward)
+        {
+            ComparisonPage = 1;
+        }
+    }
+
+    [RelayCommand]
+    private Task ContinueComparisonAsync()
+    {
+        if (!CanContinueComparison)
+        {
+            return Task.CompletedTask;
+        }
+
+        _pendingProductId = _comparedProducts[SelectedComparisonIndex].Id;
+        IsComparisonOpen = false;
+        return navigation.GoToAsync(Routes.OpenChoose);
+    }
+
+    /// <summary>On mobile, the comparison columns are the two products shown by the pager; on desktop all products are shown.</summary>
+    private void UpdateComparisonColumns()
+    {
+        for (var i = 0; i < ComparisonHeaders.Length; i++)
+        {
+            var header = ComparisonHeaders[i];
+            header.IsVisible = i < _comparedProducts.Count
+                && (IsDesktop || (i >= ComparisonPage && i <= ComparisonPage + 1));
+            header.IsSelected = i == SelectedComparisonIndex;
+        }
+
+        OnPropertyChanged(nameof(ShowComparisonPager));
+        OnPropertyChanged(nameof(CanPageBack));
+        OnPropertyChanged(nameof(CanPageForward));
+        OnPropertyChanged(nameof(ComparisonPageText));
+    }
 
     private static string Cell(IReadOnlyList<ProductRowViewModel> rows, int index, Func<ProductRowViewModel, string> pick) =>
         index < rows.Count ? pick(rows[index]) : "—";
@@ -148,6 +266,30 @@ public sealed partial class ExploreProductsViewModel(
         {
             row.IsExpanded = row.Product.Id == ExpandedProductId;
         }
+    }
+
+    /// <summary>Mobile product band tap: opens the details sheet for the product.</summary>
+    [RelayCommand]
+    private void OpenDetails(string? productId)
+    {
+        DetailsRow = Products.FirstOrDefault(p => p.Product.Id == productId);
+        IsDetailsSheetOpen = DetailsRow is not null;
+    }
+
+    [RelayCommand]
+    private void CloseDetails() => IsDetailsSheetOpen = false;
+
+    [RelayCommand]
+    private Task OpenDetailsProductAsync()
+    {
+        if (DetailsRow is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        _pendingProductId = DetailsRow.Product.Id;
+        IsDetailsSheetOpen = false;
+        return navigation.GoToAsync(Routes.OpenChoose);
     }
 
     private void OnRowPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -227,6 +369,18 @@ public sealed partial class ExploreProductsViewModel(
 
 public sealed record ComparisonRow(string Feature, string First, string Second, string Third);
 
+public sealed partial class ComparisonHeader : ObservableObject
+{
+    [ObservableProperty]
+    private string _name = string.Empty;
+
+    [ObservableProperty]
+    private bool _isVisible;
+
+    [ObservableProperty]
+    private bool _isSelected;
+}
+
 public sealed partial class ProductRowViewModel(DepositProduct product, CultureInfo culture) : ObservableObject
 {
     public DepositProduct Product { get; } = product;
@@ -240,6 +394,7 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
     public string Name => Product.Name;
     public string Purpose => Product.Purpose;
     public string RateText => $"{(Product.Rate * 100m):0.00}% p.a.";
+    public string SheetTitle => $"{Name} · {RateText}";
     public string TenureText => Product.HasTenureRange
         ? $"{Product.TenureMonths.Min()}–{Product.TenureMonths.Max()} months"
         : $"{Product.DefaultTenureMonths} months";

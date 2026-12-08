@@ -58,11 +58,13 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [x] 18. Closure modals and closed states
   - Summaries, acknowledgment (`SfCheckBox`), status change, disabled closure button, dismissible banner
   - _Requirements: R4.10, R4.11, R4.12_
-- [ ] 19. Explore Products list
-  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Missing: mobile stacked bands, sticky mobile action bar, product details sheet, Compare Products action (see step 20)
+- [x] 19. Explore Products list
+  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), desktop band expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Mobile (below 768 dp): stacked bands with rate, tenure and minimum; a band tap opens the product details `SfBottomSheet` titled "name · rate" with the detail rows and the open action; a sticky bottom bar holds Compare Products and the open action. The floating "+" button is hidden on this tab so it does not cover the bar. Mobile bands are a separate element from the desktop `SfExpander` (shown by layout), so the expander's own header toggle never has to be cancelled.
+  - Caveat: the 200 ms expansion uses the expander's default 220 ms (see step 27)
   - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7, R5.11, R12.4_
-- [ ] 20. Product comparison
-  - Partly done: Compare Products action (2–3 same-type products) opens a popup with `SfDataGrid`, frozen Feature column, and the spec's rows per type. Bottom sheet on mobile done (see step 15). Missing: header tap selects a product, mobile two-column pager, and a product action from the comparison
+- [x] 20. Product comparison
+  - Done: Compare Products (2–3 same-type products) opens a desktop popup (720 dp) or a mobile bottom sheet. The `SfDataGrid` has a frozen Feature column and product headers showing the product names. Tapping a header selects that product (2 dp Primary outline). On mobile the grid shows two products at a time with a "1–2 of 3" pager and chevrons, and the pager is hidden for two products. The mobile footer adds "Continue with Selected Product" (enabled once a product is selected), which opens the Open New Deposit flow with that product preselected. Android back closes the comparison first.
+  - Caveat: the Feature column is equal width (the grid uses `ColumnWidthMode="Fill"`), not the spec's 28%. Setting the 28% needs a width from the layout, which is not yet computed. Desktop footer keeps Close only, as the spec's desktop footer says.
   - _Requirements: R5.8, R5.9, R5.10_
 - [ ] 21. Open New Deposit step 1
   - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
@@ -94,8 +96,8 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [ ] 30. Accessibility pass
   - Semantic properties, 44 dp targets, focus ring and order, keyboard support, focus return, announcements, contrast check in both themes
   - _Requirements: R10.1, R10.2, R10.3, R10.5, R10.8_
-- [ ] 31. Code-behind audit
-  - Search all `*.xaml.cs` for logic; move any to view models or behaviors. Audit done: no business logic found. Remaining: `RenameModalContent.xaml.cs` adds a `PropertyChanged` handler on every binding-context change and never removes it; `DepositHubPage.xaml.cs` passes the 768 dp layout flag from width (glue, kept). `PresentationSync` wiring is glue that calls view-model commands.
+- [x] 31. Code-behind audit
+  - Search all `*.xaml.cs` for logic; move any to view models or behaviors. Audit done: no business logic found. Fixed: `RenameModalContent.xaml.cs` now unsubscribes from the previous view model before subscribing again. Remaining glue (kept, no rules): the 768 dp layout flag from width, `PresentationSync` wiring to view-model commands, and explicit binding contexts for sheet bodies.
   - _Requirements: R11.1, R11.2_
 - [ ] 32. Design validation
   - Check every screen in the inventory at 1280 dp and 390 dp in light and dark; write `design/design-validation.md` with results, accepted deviations and what remains for a device reviewer. Reference images: `design/reference/Digital-Deposit-Hub.zip`
