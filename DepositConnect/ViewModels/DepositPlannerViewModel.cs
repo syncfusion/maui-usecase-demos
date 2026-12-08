@@ -226,6 +226,10 @@ public sealed partial class DepositPlannerViewModel(
 
     public string ProductRateText => $"{(_product.Rate * 100m):0.00}% p.a.";
 
+    public string ProductMinimumText => _product.MinAmount.ToString("$#,##0", Us);
+
+    public string ProductMinimumLabel => _product.Type == DepositType.Fixed ? "Minimum Opening Amount" : "Minimum Monthly Contribution";
+
     public string ProductTypeText => _product.Type == DepositType.Fixed ? "Fixed Deposit" : "Recurring Deposit";
 
     public string ReviewTitle => _product.Type == DepositType.Fixed ? "Review & Create Fixed Deposit" : "Review & Create Recurring Deposit";

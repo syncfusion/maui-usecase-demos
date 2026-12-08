@@ -6,9 +6,9 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 
 | Screen | Code-level result | Notes |
 |---|---|---|
-| Command bar (desktop) and mobile top bar | Match | Navy bar with `OnDeepNavy` text in both themes. 44 dp teal "AR" avatar. Avatar menu offers Profile and Settings. |
+| Command bar (desktop) and mobile top bar | Match, two deviations | Navy bar with `OnDeepNavy` text in both themes. Balance-visibility and theme icon buttons, 44 × 44, 8 gap, on both widths. Avatar menu removed (customer decision), so the reference avatar is not shown. |
 | Deposit Hub: My Deposits | Match, hover added | `SfTabView` (48 dp bar, 2 px teal indicator, 1 px divider), `SfListView` ledger, `SfExpander` bands (220 ms), shimmer, empty and error states. Band hover uses the `SurfaceHover` token (SurfaceSecondary at 60%) through the `PointerOver` visual state. |
-| Deposit details (expanded band and mobile page) | Match, one deviation | Per-type detail rows, three recent activities, three actions. The 3 px teal expanded edge sits beside the 4 px category edge (R4.3 and R2.5 both apply). |
+| Deposit details (expanded band and mobile page) | Match, one deviation | Per-type detail rows, three recent activities, three actions. The 3 px teal expanded edge was removed on customer request; the 4 px category edge stays (R2.5). Spec R4.3 is updated to match. |
 | View Activity, Rename, Close / Early Closure | Match | Popups on desktop, bottom sheets on mobile. Rename error uses the shared error row (icon and message). Activity uses `Picker`, not the reference filter control. |
 | Explore Products | Match | `SfSegmentedControl` in the shared teal style, checkbox selection (up to three), band columns, comparison, mobile sheet and sticky bar. The floating "+" is hidden on this tab (see deviations). |
 | Comparison (desktop popup, mobile sheet) | Partial | `SfDataGrid` with frozen Feature column. Feature column is equal width, not 28%. |
@@ -16,12 +16,13 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 | Deposit Planner (step 2) | Match | `SfDataForm` groups with custom editors. Field errors show an error icon and the message. Validation messages come from the planner view model, not the DataForm validation pipeline (see deviations). Certificate preview follows the reference (status, identity, rows, 28 px gold maturity value). |
 | Review & Create | Match | One body for popup and sheet, Calculation Details expander (200 ms). |
 | Deposit Created | Match | Announced to screen readers when the page appears. |
-| Settings | Match, one deviation | Title, subtitle, 720 dp width, three groups. Theme offers Light and Dark only. |
-| Profile | Match to the Settings frame | No reference screen exists. 720 dp width, 32 × 40 padding, 16 dp rows with 1 px dividers, "Deposits" group. |
+| Settings | Removed (customer decision) | The Settings page and its reference are not shown in the sample. Theme and balance masking are set from the command bar. |
+| Profile | Removed (customer decision) | No reference screen exists. The Profile page and its avatar menu entry were removed. |
 
 ## Accepted deviations
 
-- Settings theme has Light and Dark only. The reference Settings screen also shows System, which the sample no longer offers (customer decision: no device-following theme; Light is the default).
+- Settings and Profile are removed from the sample (customer decision). The reference Settings screen's System theme option was dropped earlier; the theme is Light or Dark only, Light by default.
+- Reduce Motion has no in-app switch now. It follows the operating system preference only.
 - Icons use the Material Icons font bundled with the sample, not Material Symbols.
 - Inter is bundled from the Uno.Fonts.Inter NuGet package (OFL).
 - Calculated values follow the Indian-standard method in the specification, so they differ from the reference screens by design.
@@ -29,7 +30,7 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 - The tab indicator uses the library animation time. `SfTabView` has no indicator duration property, so only the content transition is 180 ms.
 - Comparison Feature column is equal width (`ColumnWidthMode="Fill"`), not 28%.
 - Planner validation messages come from the view model (`DepositValidationService`), not from `SfDataForm` validation. The messages and the disabled Review & Create button behave as the spec describes.
-- The AR avatar is 44 × 44 so it meets the 44 dp hit target (R10.1). The reference shows a 36 px chip.
+
 - Keyboard and focus behaviour (Esc, focus move and return, focus ring, Tab order) is out of scope for this sample, so R10.1 (focus ring), R10.3 and R10.4 are not built.
 
 ## Contrast check (R10.2)

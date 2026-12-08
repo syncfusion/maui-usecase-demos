@@ -195,24 +195,25 @@
                                                                 </CollectionView.ItemTemplate>
                                                             </CollectionView>
 
-                                                        <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center">
+                                                        <!-- Actions stack vertically in the left corner of the expanded band -->
+                                                        <VerticalStackLayout Spacing="{StaticResource SpaceSM}" HorizontalOptions="Start">
                                                             <buttons:SfButton Text="View Activity"
                                                                     Style="{StaticResource SecondaryButton}"
+                                                                    WidthRequest="200"
                                                                     Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenActivityCommand}"
-                                                                    CommandParameter="{Binding Deposit.Id}"
-                                                                    Margin="{StaticResource Inset_0_0_16_8}" />
+                                                                    CommandParameter="{Binding Deposit.Id}" />
                                                             <buttons:SfButton Text="Rename Deposit"
                                                                     Style="{StaticResource SecondaryButton}"
+                                                                    WidthRequest="200"
                                                                     Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenRenameCommand}"
-                                                                    CommandParameter="{Binding Deposit.Id}"
-                                                                    Margin="{StaticResource Inset_0_0_16_8}" />
+                                                                    CommandParameter="{Binding Deposit.Id}" />
                                                             <buttons:SfButton Text="{Binding CloseActionLabel}"
                                                                     Style="{StaticResource SecondaryButton}"
+                                                                    WidthRequest="200"
                                                                     IsEnabled="{Binding CanClose}"
                                                                     Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenClosureCommand}"
-                                                                    CommandParameter="{Binding Deposit.Id}"
-                                                                    Margin="{StaticResource Inset_0_0_16_8}" />
-                                                        </FlexLayout>
+                                                                    CommandParameter="{Binding Deposit.Id}" />
+                                                        </VerticalStackLayout>
                                                         </VerticalStackLayout>
                                                     </Grid>
                                                 </exp:SfExpander.Content>
@@ -235,7 +236,6 @@
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}"
                                                 HorizontalOptions="Start"
                                                 SegmentHeight="40"
-                                                SegmentWidth="228"
                                                 SegmentBackground="{DynamicResource SurfaceSecondary}"
                                                 Stroke="{DynamicResource Border}"
                                                 StrokeThickness="1"
@@ -305,17 +305,20 @@
                     </ScrollView>
 
                         <!-- Desktop action row -->
-                        <FlexLayout Grid.Row="1" IsVisible="{Binding Explore.IsDesktop}" JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_0_SpaceMD}">
+                        <!-- Desktop action column: stacked and right aligned below the product list -->
+                        <VerticalStackLayout Grid.Row="1" IsVisible="{Binding Explore.IsDesktop}" HorizontalOptions="End"
+                                             Spacing="{StaticResource SpaceSM}" Padding="{StaticResource Inset_0_SpaceMD}">
                             <buttons:SfButton Text="Compare Products"
                                     Style="{StaticResource SecondaryButton}"
+                                    WidthRequest="220"
                                     IsEnabled="{Binding Explore.CanCompare}"
-                                    Command="{Binding Explore.CompareCommand}"
-                                    Margin="{StaticResource Inset_0_0_16_0}" />
+                                    Command="{Binding Explore.CompareCommand}" />
                             <buttons:SfButton Text="{Binding Explore.OpenActionLabel}"
                                     Style="{StaticResource PrimaryButton}"
+                                    WidthRequest="220"
                                     IsEnabled="{Binding Explore.CanOpen}"
                                     Command="{Binding Explore.OpenSelectedCommand}" />
-                        </FlexLayout>
+                        </VerticalStackLayout>
 
                         <!-- Mobile sticky action bar -->
                         <Grid Grid.Row="1"
@@ -364,7 +367,7 @@
         <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:ActivityModalContent WidthRequest="640" />
+                    <modals:ActivityModalContent WidthRequest="{StaticResource PopupWidth}" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -387,7 +390,7 @@
         <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:ComparisonModalContent WidthRequest="720" />
+                    <modals:ComparisonModalContent WidthRequest="{StaticResource PopupWidth}" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -426,7 +429,7 @@
         <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:RenameModalContent WidthRequest="560" />
+                    <modals:RenameModalContent WidthRequest="{StaticResource PopupWidth}" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -449,7 +452,7 @@
         <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:ClosureModalContent WidthRequest="560" />
+                    <modals:ClosureModalContent WidthRequest="{StaticResource PopupWidth}" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>

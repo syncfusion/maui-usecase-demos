@@ -73,9 +73,6 @@ public sealed partial class DepositHubViewModel(
     private string? _bannerText;
 
     [ObservableProperty]
-    private bool _isAvatarMenuOpen;
-
-    [ObservableProperty]
     private bool _isBannerVisible;
 
     [ObservableProperty]
@@ -306,23 +303,6 @@ public sealed partial class DepositHubViewModel(
 
     private void OnActiveThemeChanged(object? sender, EventArgs e) => IsDarkTheme = themeService.IsDarkActive;
 
-    [RelayCommand]
-    private void ToggleAvatarMenu() => IsAvatarMenuOpen = !IsAvatarMenuOpen;
-
-    [RelayCommand]
-    private Task OpenProfileAsync()
-    {
-        IsAvatarMenuOpen = false;
-        return navigation.GoToAsync(Routes.Profile);
-    }
-
-    [RelayCommand]
-    private Task OpenSettingsAsync()
-    {
-        IsAvatarMenuOpen = false;
-        return navigation.GoToAsync(Routes.Settings);
-    }
-
     public string MaskIcon => MaskBalances ? Icons.VisibilityOff : Icons.Visibility;
 
     public string ThemeIcon => IsDarkTheme ? Icons.LightMode : Icons.DarkMode;
@@ -508,16 +488,10 @@ public sealed partial class DepositHubViewModel(
     }
 
     /// <summary>
-    /// Android back: closes the open modal or the avatar menu first. Returns false when the page should handle back.
+    /// Android back: closes the open modal first. Returns false when the page should handle back.
     /// </summary>
     public bool HandleBackPressed()
     {
-        if (IsAvatarMenuOpen)
-        {
-            IsAvatarMenuOpen = false;
-            return true;
-        }
-
         if (Modal != ActiveModal.None)
         {
             CloseModal();

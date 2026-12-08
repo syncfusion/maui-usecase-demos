@@ -4,7 +4,7 @@
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
              x:Class="DepositConnect.Views.Controls.MobileTopBar">
-    <!-- Mobile top bar (below 768 dp, R3.2). Inherits the hub's binding context for theme and avatar commands. -->
+    <!-- Mobile top bar (below 768 dp, R3.2). Inherits the hub's binding context for the balance and theme commands. -->
     <Grid ColumnDefinitions="*,Auto"
           BackgroundColor="{DynamicResource DeepNavy}"
           Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
@@ -20,24 +20,21 @@
                    FontSize="18"
                    TextColor="{DynamicResource OnDeepNavy}" />
         </HorizontalStackLayout>
-        <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" VerticalOptions="Center">
+        <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+            <buttons:SfButton Text="{Binding MaskIcon}"
+                    FontFamily="{StaticResource FontIcons}"
+                    Command="{Binding ToggleBalancesCommand}"
+                    Style="{StaticResource IconButton}"
+                    WidthRequest="{StaticResource HitTarget}"
+                    HeightRequest="{StaticResource HitTarget}"
+                    SemanticProperties.Description="Show or hide balances" />
             <buttons:SfButton Text="{Binding ThemeIcon}"
                     FontFamily="{StaticResource FontIcons}"
                     Command="{Binding ToggleThemeCommand}"
                     Style="{StaticResource IconButton}"
+                    WidthRequest="{StaticResource HitTarget}"
+                    HeightRequest="{StaticResource HitTarget}"
                     SemanticProperties.Description="Toggle light and dark theme" />
-            <buttons:SfButton Text="AR"
-                    Command="{Binding ToggleAvatarMenuCommand}"
-                    FontFamily="{StaticResource FontSemiBold}"
-                    FontSize="13"
-                    Background="{DynamicResource Primary}"
-                    TextColor="{DynamicResource OnPrimary}"
-                    CornerRadius="22"
-                    WidthRequest="44"
-                    HeightRequest="44"
-                    Padding="0"
-                    VerticalOptions="Center"
-                    SemanticProperties.Description="Account menu" />
         </HorizontalStackLayout>
     </Grid>
 </ContentView>

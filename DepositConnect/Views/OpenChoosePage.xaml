@@ -29,6 +29,7 @@
                                  MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
 
                 <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}"
+                                           Orientation="Horizontal"
                                            ActiveStepIndex="{Binding ActiveStep}"
                                            ProgressAnimationDuration="{Binding StepAnimationDuration}"
                                            HeightRequest="88" />
@@ -39,6 +40,7 @@
                 </VerticalStackLayout>
 
                 <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}"
+                                        HorizontalOptions="Start"
                                         SegmentHeight="40"
                                         SegmentBackground="{DynamicResource SurfaceSecondary}"
                                         Stroke="{DynamicResource Border}"

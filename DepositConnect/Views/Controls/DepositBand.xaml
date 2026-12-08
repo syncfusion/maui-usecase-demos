@@ -62,7 +62,7 @@
     </ContentView.Resources>
 
     <!-- Ledger band header for one deposit (R2.5 category edge, R4.3 expanded edge, R2.6 rate colour). Bound to Row. -->
-    <Grid ColumnDefinitions="3,4,*"
+    <Grid ColumnDefinitions="4,*"
           ColumnSpacing="{StaticResource SpaceMD}"
           BackgroundColor="Transparent"
           BindingContext="{Binding Row, Source={x:Reference Root}}">
@@ -79,19 +79,11 @@
                 </VisualStateGroup>
             </VisualStateGroupList>
         </VisualStateManager.VisualStateGroups>
-        <!-- Expanded band: 3 px teal edge (R4.3). Transparent when collapsed. -->
-        <BoxView Grid.Column="0" Color="Transparent">
-            <BoxView.Triggers>
-                <DataTrigger TargetType="BoxView" Binding="{Binding IsExpanded}" Value="True">
-                    <Setter Property="Color" Value="{DynamicResource Primary}" />
-                </DataTrigger>
-            </BoxView.Triggers>
-        </BoxView>
-        <!-- Category edge: 4 px in the category colour (R2.5). -->
-        <BoxView Grid.Column="1" Color="{Binding CategoryColor}" />
+        <!-- Category edge: 4 px in the category colour (R2.5). The expanded state no longer draws an edge. -->
+        <BoxView Grid.Column="0" Color="{Binding CategoryColor}" />
 
         <!-- Desktop: five columns (identity, value, rate, date, chevron). Value, rate and date are right aligned. -->
-        <Grid Grid.Column="2"
+        <Grid Grid.Column="1"
               IsVisible="{Binding IsDesktop, Source={x:Reference Root}}"
               ColumnDefinitions="1.4*,1*,0.7*,0.9*,Auto"
               ColumnSpacing="{StaticResource SpaceLG}"
@@ -138,7 +130,7 @@
         </Grid>
 
         <!-- Mobile: stacked rows. Name and chevron, type and status, then value and date. -->
-        <Grid Grid.Column="2"
+        <Grid Grid.Column="1"
               IsVisible="{Binding IsDesktop, Source={x:Reference Root}, Converter={StaticResource InverseBool}}"
               ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto"
               RowSpacing="{StaticResource SpaceXS}"

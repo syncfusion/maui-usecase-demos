@@ -12,22 +12,19 @@ public interface ISettingsService
 
     bool MaskBalances { get; set; }
 
-    bool ReduceMotion { get; set; }
-
     bool IsMotionReduced { get; }
 
     void SetOsReduceMotion(bool osPreference);
 }
 
 /// <summary>
-/// Persists the three local preferences with Preferences. Motion is reduced when the switch
-/// or the operating system preference is on.
+/// Persists the theme and balance masking with Preferences. Motion is reduced only when the
+/// operating system preference is on (there is no in-app switch).
 /// </summary>
 public sealed class SettingsService : ISettingsService
 {
     private const string ThemeKey = "theme";
     private const string MaskKey = "maskBalances";
-    private const string MotionKey = "reduceMotion";
 
     private bool _osReduceMotion;
 
@@ -46,13 +43,7 @@ public sealed class SettingsService : ISettingsService
         set => Preferences.Default.Set(MaskKey, value);
     }
 
-    public bool ReduceMotion
-    {
-        get => Preferences.Default.Get(MotionKey, false);
-        set => Preferences.Default.Set(MotionKey, value);
-    }
-
-    public bool IsMotionReduced => ReduceMotion || _osReduceMotion;
+    public bool IsMotionReduced => _osReduceMotion;
 
     public void SetOsReduceMotion(bool osPreference) => _osReduceMotion = osPreference;
 }

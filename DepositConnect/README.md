@@ -13,7 +13,7 @@ Deposit Connect is a demonstration of a deposit-opening workflow. Everything run
 - **Explore Products**: Fixed and Recurring products, selection with checkboxes (up to three, one category at a time), and product details.
 - **Open New Deposit**: Choose a product, then configure the deposit (name, funding account, amount or monthly contribution, tenure, start date) with a live certificate preview, a review step, and creation of the deposit in memory.
 - **Calculations**: Indian-standard quarterly compounding for Fixed and Recurring deposits, with early-closure estimates.
-- **Settings and Profile**: Light or Dark theme (applied without restart, Light by default), balance masking, reduced motion (the Settings switch, or the operating system preference), and a profile summary.
+- **Theme and masking**: Light or Dark theme (applied without restart, Light by default) and balance masking, both set from the command bar. Reduced motion follows the operating system preference. There is no Settings or Profile page.
 - **Responsive layout**: Desktop command bar at 768 dp and wider; a mobile top bar and a floating "+" action below 768 dp.
 
 ## AI Workflow

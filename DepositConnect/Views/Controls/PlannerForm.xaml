@@ -9,35 +9,54 @@
              xmlns:dataForm="clr-namespace:Syncfusion.Maui.DataForm;assembly=Syncfusion.Maui.DataForm"
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              x:Class="DepositConnect.Views.Controls.PlannerForm">
+    <ContentView.Resources>
+        <!-- Group headers sit on the card, so they take no fill of their own (DataForm's default is a lavender band). -->
+        <Style x:Key="PlannerGroupHeader" TargetType="Label" BasedOn="{StaticResource CaptionText}">
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+        </Style>
+    </ContentView.Resources>
+
     <!-- Deposit form shared by the desktop two-column layout and the mobile single column. Bound to the planner. -->
     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
         <dataForm:SfDataForm DataObject="{Binding .}" AutoGenerateItems="False">
+            <dataForm:SfDataForm.DefaultLayoutSettings>
+                <dataForm:DataFormDefaultLayoutSettings LabelPosition="Top" />
+            </dataForm:SfDataForm.DefaultLayoutSettings>
             <dataForm:SfDataForm.Items>
 
-                <dataForm:DataFormGroupItem Name="Product">
+                <dataForm:DataFormGroupItem Name="Product" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
                         <dataForm:DataFormCustomItem FieldName="ProductSummary" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <Border Style="{StaticResource InputBorder}" Padding="{StaticResource SpaceMD}">
-                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-                                        <VerticalStackLayout Spacing="2">
-                                            <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
-                                            <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
-                                        </VerticalStackLayout>
-                                        <buttons:SfButton Grid.Column="1" Text="Change Product" Style="{StaticResource TextButton}"
-                                                          Command="{Binding ChangeProductCommand}" />
-                                        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" Margin="{StaticResource Inset_0_8_0_0}">
-                                            <ctrl:LabelValue Label="Rate" Value="{Binding ProductRateText}" />
-                                            <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureMonths, StringFormat='{0} months'}" />
+                                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                                            <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
+                                                    BackgroundColor="{DynamicResource SurfaceSelected}" StrokeShape="RoundRectangle 8">
+                                                <Label Text="{x:Static ico:Icons.Savings}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                                                       TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                                <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
+                                                <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
+                                            </VerticalStackLayout>
+                                            <buttons:SfButton Grid.Column="2" Text="Change Product" Style="{StaticResource TextButton}"
+                                                              VerticalOptions="Center" Command="{Binding ChangeProductCommand}" />
                                         </Grid>
-                                    </Grid>
+                                        <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                                            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
+                                            <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureMonths, StringFormat='{0} months'}" />
+                                            <ctrl:LabelValue Grid.Column="2" Label="{Binding ProductMinimumLabel}" Value="{Binding ProductMinimumText}" />
+                                        </Grid>
+                                    </VerticalStackLayout>
                                 </Border>
                             </dataForm:DataFormCustomItem.EditorView>
                         </dataForm:DataFormCustomItem>
                     </dataForm:DataFormGroupItem.Items>
                 </dataForm:DataFormGroupItem>
 
-                <dataForm:DataFormGroupItem Name="Funding">
+                <dataForm:DataFormGroupItem Name="Funding" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
                         <dataForm:DataFormCustomItem FieldName="FundingAccount" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
@@ -55,7 +74,7 @@
                     </dataForm:DataFormGroupItem.Items>
                 </dataForm:DataFormGroupItem>
 
-                <dataForm:DataFormGroupItem Name="Deposit Setup">
+                <dataForm:DataFormGroupItem Name="Deposit Setup" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
                         <dataForm:DataFormCustomItem FieldName="DepositName" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
