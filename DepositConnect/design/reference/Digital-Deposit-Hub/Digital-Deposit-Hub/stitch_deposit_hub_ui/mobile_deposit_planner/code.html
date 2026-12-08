@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fixed Deposit Planner — Mobile | Deposit Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'category-savings': '#2B6CB0',
+        'category-fixed': '#087F6D',
+        'category-recurring': '#6B5B95',
+        'light-primary': '#087F6D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#066B5C',
+        'light-primary-pressed': '#05584D',
+        'light-secondary': '#102A43',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-hover': '#173F5F',
+        'light-accent': '#C89520',
+        'light-on-accent': '#172B4D',
+        'light-background': '#F4F7F9',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#EAF1F5',
+        'light-surface-selected': '#E4F4F0',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-secondary': '#52606D',
+        'light-on-surface-muted': '#7B8794',
+        'light-outline': '#D7E0E7',
+        'light-outline-strong': '#C4D0D9',
+        'light-success': '#167C57',
+        'light-warning': '#A96916',
+        'light-error': '#C43D4E',
+        'light-focus': '#2EB7A0',
+        'dark-primary': '#35B9A1',
+        'dark-on-primary': '#07111D',
+        'dark-primary-hover': '#4CC9B3',
+        'dark-secondary': '#07111D',
+        'dark-on-secondary': '#F2F6F8',
+        'dark-accent': '#E0B64B',
+        'dark-on-accent': '#07111D',
+        'dark-background': '#091522',
+        'dark-surface': '#122538',
+        'dark-surface-secondary': '#183149',
+        'dark-surface-selected': '#173D3A',
+        'dark-on-surface': '#F2F6F8',
+        'dark-on-surface-secondary': '#B3C1CC',
+        'dark-on-surface-muted': '#8496A5',
+        'dark-outline': '#294257',
+        'dark-outline-strong': '#38546A',
+        'dark-success': '#46BE8A',
+        'dark-warning': '#E0A64B',
+        'dark-error': '#F0717E',
+        'dark-focus': '#57D3BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md-sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tab-switch': '180ms',
+        'deposit-expansion': '220ms',
+        'product-expansion': '200ms',
+        'popup': '200ms',
+        'chart-update': '300ms',
+        'success': '250ms',
+      },
+      transitionDelay: {
+        'tab-switch': '0ms',
+        'deposit-expansion': '0ms',
+        'product-expansion': '0ms',
+        'popup': '0ms',
+        'chart-update': '0ms',
+        'success': '0ms',
+      },
+      transitionTimingFunction: {
+        'tab-switch': 'ease-out',
+        'deposit-expansion': 'cubic-bezier(0.2, 0, 0, 1)',
+        'product-expansion': 'cubic-bezier(0.2, 0, 0, 1)',
+        'popup': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chart-update': 'ease-in-out',
+        'success': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .dc-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .dc-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: transparent;
+    }
+    .dc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #0F766E;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      margin-top: -7px;
+    }
+    .dark .dc-slider::-webkit-slider-thumb {
+      background: #2DD4BF;
+      border-color: #0F172A;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-background dark:bg-dark-background pb-[env(safe-area-inset-bottom)]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Static One-Row App Bar + Compact SfStepProgressBar -->
+    <header class="sticky top-0 z-30 bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary border-b border-light-outline-strong/20 dark:border-dark-outline pt-[env(safe-area-inset-top)]">
+      <div class="px-md py-sm flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="material-symbols-outlined text-title-lg text-dark-primary shrink-0" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary dark:text-dark-on-secondary tracking-tight whitespace-nowrap">Deposit Connect</span>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch color theme" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded border border-light-on-secondary/20 dark:border-dark-outline text-light-on-secondary dark:text-dark-on-surface hover:bg-light-secondary-hover dark:hover:bg-dark-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-tab-switch">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button type="button" aria-label="Customer profile and settings" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded border border-light-on-secondary/20 dark:border-dark-outline text-light-on-secondary dark:text-dark-on-surface hover:bg-light-secondary-hover dark:hover:bg-dark-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-tab-switch">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact SfStepProgressBar -->
+      <nav aria-label="Deposit setup steps" class="bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-md py-sm">
+        <ol class="grid grid-cols-3 items-center gap-xs">
+          <li class="flex items-center gap-xs">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Choose</span>
+          </li>
+          <li class="flex items-center gap-xs">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm tabular-nums shrink-0">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-light-primary dark:text-dark-primary">Configure</span>
+          </li>
+          <li class="flex items-center gap-xs">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-label text-label-sm tabular-nums shrink-0">3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Review</span>
+          </li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- Single Vertical Scroll Form -->
+    <main class="flex-1 w-full px-md py-md flex flex-col gap-md pb-lg">
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Back to Choose Product" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -ml-sm rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-tab-switch shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Deposit Planner</h1>
+      </div>
+
+      <!-- Selected Product Summary Card -->
+      <section aria-label="Selected product summary" class="rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-selected dark:bg-dark-surface-selected shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-sm text-light-primary dark:text-dark-primary">lock_clock</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Secure 12</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Fixed Deposit</span>
+            </div>
+          </div>
+          <button type="button" class="min-h-[44px] px-sm font-label text-label-md text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus rounded">Change</button>
+        </div>
+        <div class="grid grid-cols-3 gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Rate</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-primary dark:text-dark-primary">4.65% p.a.</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Tenure</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">12 Months</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Minimum</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">$1,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deposit Instruction Form -->
+      <form id="fd-planner-form" novalidate class="rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-lg">
+
+        <!-- Deposit Name -->
+        <div class="flex flex-col gap-xs">
+          <label for="deposit-name-input" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Deposit Name (Optional)</span>
+            <input id="deposit-name-input" name="depositName" type="text" maxlength="40" placeholder="Secure 12 - Dec 2026" class="w-full min-h-12 px-md rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-secondary/70 dark:placeholder:text-dark-on-surface-secondary/70 font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-focus dark:focus:ring-dark-focus">
+          </label>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Used to identify this deposit in My Deposits.</span>
+        </div>
+
+        <!-- Funding Account -->
+        <div class="flex flex-col gap-xs pt-md border-t border-light-outline dark:border-dark-outline">
+          <label for="funding-account-select" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Funding Account</span>
+            <select id="funding-account-select" class="w-full min-h-12 px-md rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-focus dark:focus:ring-dark-focus">
+              <option value="everyday-1042" selected>Everyday Savings · •••• 1042</option>
+            </select>
+          </label>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Available Balance: $42,850.65</span>
+        </div>
+
+        <!-- Deposit Amount + Slider -->
+        <div class="flex flex-col gap-sm pt-md border-t border-light-outline dark:border-dark-outline">
+          <div class="flex items-center justify-between gap-sm">
+            <label for="deposit-amount-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Deposit Amount</label>
+            <span id="amount-readout" data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-primary dark:text-dark-primary">$10,000.00</span>
+          </div>
+
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">attach_money</span>
+            <input id="deposit-amount-input" type="text" inputmode="numeric" value="10,000" class="w-full min-h-12 pl-2xl pr-md rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-title text-title-md tabular-nums text-right focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-focus dark:focus:ring-dark-focus">
+          </div>
+
+          <div class="pt-xs flex flex-col gap-xs">
+            <div class="relative flex items-center py-xs">
+              <div class="w-full h-2 rounded-full bg-light-outline dark:bg-dark-outline overflow-hidden">
+                <div class="h-full w-[22%] bg-light-primary dark:bg-dark-primary rounded-full"></div>
+              </div>
+              <input type="range" min="1000" max="42000" step="1000" value="10000" aria-label="Deposit amount slider" class="dc-slider absolute inset-0 w-full h-full">
+            </div>
+            <div class="flex items-center justify-between text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$1,000</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$20,000</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$42,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Tenure + Start Date -->
+        <div class="grid grid-cols-1 gap-md pt-md border-t border-light-outline dark:border-dark-outline">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Fixed Tenure</span>
+            <div class="min-h-12 px-md rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary/60 dark:bg-dark-surface-secondary/60 flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface">12 Months</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Fixed</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Start Date</span>
+            <button type="button" aria-haspopup="dialog" class="min-h-12 px-md rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-tab-switch">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface">01 Dec 2026</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary" aria-hidden="true">calendar_month</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Collapsed-by-default Deposit Certificate Preview (SfExpander) -->
+      <section aria-label="Deposit Certificate Preview" class="rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface overflow-hidden shadow-sm">
+        <button id="cert-preview-toggle" type="button" aria-expanded="false" aria-controls="cert-preview-panel" class="w-full px-md py-md flex items-center justify-between gap-sm text-left bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary/75 dark:text-dark-on-secondary uppercase tracking-wider">Deposit Certificate Preview</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-on-secondary dark:text-dark-on-secondary">Projected Maturity: $10,465.00</span>
+          </div>
+          <span id="cert-preview-chevron" class="material-symbols-outlined text-title-lg text-light-on-secondary dark:text-dark-on-secondary transition-transform duration-deposit-expansion shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="cert-preview-panel" class="hidden px-md py-sm divide-y divide-light-outline dark:divide-dark-outline">
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Principal</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">$10,000.00</span>
+          </div>
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Annual Interest Rate</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-primary dark:text-dark-primary">4.65% p.a.</span>
+          </div>
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Maturity Date</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface">01 Dec 2027</span>
+          </div>
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Estimated Interest</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">$465.00</span>
+          </div>
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Remaining After Opening</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">$32,850.65</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="shrink-0 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-md py-md-sm pb-[calc(12px+env(safe-area-inset-bottom))]">
+      <div class="grid grid-cols-2 gap-sm">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-secondary dark:border-dark-primary text-light-secondary dark:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-tab-switch">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-light-primary dark:bg-dark-primary border border-light-primary dark:border-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:bg-light-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-tab-switch">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Review &amp; Create</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var toggle = document.getElementById('cert-preview-toggle');
+      var panel = document.getElementById('cert-preview-panel');
+      var chevron = document.getElementById('cert-preview-chevron');
+      if (toggle && panel && chevron) {
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          panel.classList.toggle('hidden', expanded);
+          chevron.classList.toggle('rotate-180', !expanded);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
