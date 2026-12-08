@@ -148,7 +148,9 @@ public sealed partial class DepositHubViewModel(
     public void LoadPreferences()
     {
         MaskBalances = settings.MaskBalances;
-        IsDarkTheme = settings.Theme == AppThemeChoice.Dark;
+        themeService.ActiveThemeChanged -= OnActiveThemeChanged;
+        themeService.ActiveThemeChanged += OnActiveThemeChanged;
+        IsDarkTheme = themeService.IsDarkActive;
         OnPropertyChanged(nameof(PopupDuration));
         foreach (var row in Deposits)
         {
@@ -293,11 +295,12 @@ public sealed partial class DepositHubViewModel(
     [RelayCommand]
     private void ToggleTheme()
     {
-        IsDarkTheme = !IsDarkTheme;
-        var choice = IsDarkTheme ? AppThemeChoice.Dark : AppThemeChoice.Light;
+        var choice = themeService.IsDarkActive ? AppThemeChoice.Light : AppThemeChoice.Dark;
         settings.Theme = choice;
         themeService.Apply(choice);
     }
+
+    private void OnActiveThemeChanged(object? sender, EventArgs e) => IsDarkTheme = themeService.IsDarkActive;
 
     [RelayCommand]
     private void ToggleAvatarMenu() => IsAvatarMenuOpen = !IsAvatarMenuOpen;
