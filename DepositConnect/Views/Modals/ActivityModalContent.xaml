@@ -19,7 +19,7 @@
         </Grid>
 
         <!-- Body -->
-        <ScrollView MaximumHeightRequest="480" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+        <ScrollView MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                 <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
@@ -45,9 +45,9 @@
         </ScrollView>
 
         <!-- Footer actions -->
-        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource SecondaryButton}" Margin="{StaticResource Inset_0_0_16_0}" />
-            <buttons:SfButton Text="Close" Style="{StaticResource PrimaryButton}" Command="{Binding CloseModalCommand}" />
-        </FlexLayout>
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Command="{Binding CloseModalCommand}" />
+            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource PrimaryButton}" />
+        </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentView>

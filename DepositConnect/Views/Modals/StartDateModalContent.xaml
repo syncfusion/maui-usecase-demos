@@ -19,18 +19,27 @@
                               SemanticProperties.Description="Close date picker" />
         </Grid>
 
-        <!-- Body -->
+        <!-- Body: wheels use the design system colours (surface, primary selection, theme text) -->
         <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceMD}">
             <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
             <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
                              MinimumDate="{Binding MinStartDate}"
-                             MaximumDate="{Binding MaxStartDate}" />
+                             MaximumDate="{Binding MaxStartDate}"
+                             DatePickerBackground="{DynamicResource Surface}"
+                             HeaderTextColor="{DynamicResource TextSecondary}"
+                             NormalTextColor="{DynamicResource TextPrimary}"
+                             SelectedTextColor="{DynamicResource Primary}"
+                             NormalYearColumnTextColor="{DynamicResource TextPrimary}"
+                             NormalDayColumnTextColor="{DynamicResource TextPrimary}"
+                             NormalMonthColumnTextColor="{DynamicResource TextPrimary}"
+                             DisabledTextColor="{DynamicResource TextMuted}"
+                             HeightRequest="240" />
         </VerticalStackLayout>
 
-        <!-- Footer actions -->
-        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+        <!-- Footer actions: right aligned, Cancel then Apply Date -->
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" />
             <buttons:SfButton Text="Apply Date" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyDateCommand}" />
-        </FlexLayout>
+        </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentView>

@@ -54,7 +54,7 @@
                        FrozenColumnCount="1"
                        HeaderRowHeight="64"
                        RowHeight="48"
-                       HeightRequest="420"
+                       HeightRequest="456"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
             <dg:SfDataGrid.Columns>
                 <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
@@ -134,14 +134,13 @@
         </dg:SfDataGrid>
 
         <!-- Footer: Continue is the mobile action; desktop closes with Close only -->
-        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}"
-                              Margin="{StaticResource Inset_0_0_16_0}"
                               Command="{Binding Explore.CloseComparisonCommand}" />
             <buttons:SfButton Text="Continue with Selected Product" Style="{StaticResource PrimaryButton}"
                               IsVisible="{Binding Explore.IsMobile}"
                               IsEnabled="{Binding Explore.CanContinueComparison}"
                               Command="{Binding Explore.ContinueComparisonCommand}" />
-        </FlexLayout>
+        </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentView>
