@@ -24,8 +24,32 @@
              SizeChanged="OnPageSizeChanged">
 
     <ContentPage.Resources>
-        <FontImageSource x:Key="AccountBalanceSelected" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource Primary}" Size="20" />
-        <FontImageSource x:Key="ExploreSelected" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource Primary}" Size="20" />
+        <FontImageSource x:Key="AccountBalanceIcon" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource TextSecondary}" Size="20" />
+        <FontImageSource x:Key="AccountBalanceSelectedIcon" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource Primary}" Size="20" />
+        <FontImageSource x:Key="ExploreIcon" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource TextSecondary}" Size="20" />
+        <FontImageSource x:Key="ExploreSelectedIcon" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource Primary}" Size="20" />
+
+        <!-- Selected state comes from the view model's SelectedTabIndex. SfTabItem.IsSelected is not a bindable property, so it cannot drive a Trigger. -->
+        <Style x:Key="MyDepositsTabStyle" TargetType="tab:SfTabItem">
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="ImageSource" Value="{StaticResource AccountBalanceIcon}" />
+            <Style.Triggers>
+                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding SelectedTabIndex, Source={x:Reference Page}}" Value="0">
+                    <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                    <Setter Property="ImageSource" Value="{StaticResource AccountBalanceSelectedIcon}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ExploreTabStyle" TargetType="tab:SfTabItem">
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="ImageSource" Value="{StaticResource ExploreIcon}" />
+            <Style.Triggers>
+                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding SelectedTabIndex, Source={x:Reference Page}}" Value="1">
+                    <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                    <Setter Property="ImageSource" Value="{StaticResource ExploreSelectedIcon}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,Auto,*">
@@ -62,16 +86,7 @@
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
 
             <!-- My Deposits -->
-            <tab:SfTabItem Header="My Deposits" TextColor="{DynamicResource TextSecondary}">
-                <tab:SfTabItem.ImageSource>
-                    <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource TextSecondary}" Size="20" />
-                </tab:SfTabItem.ImageSource>
-                <tab:SfTabItem.Triggers>
-                    <Trigger TargetType="tab:SfTabItem" Property="IsSelected" Value="True">
-                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
-                        <Setter Property="ImageSource" Value="{StaticResource AccountBalanceSelected}" />
-                    </Trigger>
-                </tab:SfTabItem.Triggers>
+            <tab:SfTabItem Header="My Deposits" Style="{StaticResource MyDepositsTabStyle}">
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
                         <Label Grid.Row="0"
@@ -204,16 +219,7 @@
             </tab:SfTabItem>
 
             <!-- Explore Products -->
-            <tab:SfTabItem Header="Explore Products" TextColor="{DynamicResource TextSecondary}">
-                <tab:SfTabItem.ImageSource>
-                    <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource TextSecondary}" Size="20" />
-                </tab:SfTabItem.ImageSource>
-                <tab:SfTabItem.Triggers>
-                    <Trigger TargetType="tab:SfTabItem" Property="IsSelected" Value="True">
-                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
-                        <Setter Property="ImageSource" Value="{StaticResource ExploreSelected}" />
-                    </Trigger>
-                </tab:SfTabItem.Triggers>
+            <tab:SfTabItem Header="Explore Products" Style="{StaticResource ExploreTabStyle}">
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="*,Auto">
                     <ScrollView Grid.Row="0">
