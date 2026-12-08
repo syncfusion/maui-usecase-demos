@@ -25,7 +25,8 @@
                                  MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
 
                 <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
-                                           ProgressAnimationDuration="{Binding PopupDuration}" HeightRequest="88" />
+                                           ProgressAnimationDuration="{Binding PopupDuration}"
+                                           HorizontalOptions="Center" MaximumWidthRequest="720" HeightRequest="88" />
 
                 <!-- Desktop: form left, live preview right -->
                 <Grid ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}" VerticalOptions="Start"
@@ -43,14 +44,14 @@
         </ScrollView>
 
         <!-- Desktop footer -->
-        <FlexLayout Grid.Row="2" JustifyContent="End" Wrap="Wrap" Direction="Row"
-                    Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
-                    IsVisible="{Binding IsDesktop}">
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="{StaticResource SpaceMD}"
+                               Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                               IsVisible="{Binding IsDesktop}">
             <buttons:SfButton Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
-                    Command="{Binding BackToChooseCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+                    Command="{Binding BackToChooseCommand}" />
             <buttons:SfButton Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
                     IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
-        </FlexLayout>
+        </HorizontalStackLayout>
 
         <!-- Mobile sticky bottom: collapsed preview bar and Back / Review & Create -->
         <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsMobile}"
@@ -76,10 +77,11 @@
         </VerticalStackLayout>
 
         <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
-        <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
-                    <modals:StartDateModalContent WidthRequest="{StaticResource PopupWidth}" />
+                    <modals:StartDateModalContent />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -94,15 +96,16 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:StartDateModalContent x:Name="StartDateSheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
-                    <modals:ReviewModalContent WidthRequest="{StaticResource PopupWidth}" />
+                    <modals:ReviewModalContent />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -117,9 +120,9 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ReviewModalContent x:Name="ReviewSheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
     </Grid>
 </ContentPage>
