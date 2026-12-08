@@ -79,7 +79,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <exp:SfExpander>
+                <exp:SfExpander AnimationDuration="{Binding PopupDuration}">
                     <exp:SfExpander.Header>
                         <Label Text="Calculation Details" Style="{StaticResource CardTitle}" Padding="{StaticResource SpaceSM}" />
                     </exp:SfExpander.Header>

@@ -5,10 +5,10 @@ namespace DepositConnect.Services;
 
 public interface IThemeService
 {
-    /// <summary>True when the dark theme is showing, whether chosen or followed from the device.</summary>
+    /// <summary>True when the dark theme is showing.</summary>
     bool IsDarkActive { get; }
 
-    /// <summary>Raised after the active theme changes, including when the device theme changes under System.</summary>
+    /// <summary>Raised after the active theme changes.</summary>
     event EventHandler? ActiveThemeChanged;
 
     void Apply(AppThemeChoice choice);
@@ -16,13 +16,11 @@ public interface IThemeService
 
 /// <summary>
 /// Swaps the app's light or dark token dictionary and the Syncfusion theme at runtime.
-/// Under System it follows the device theme, including changes made while the app runs.
+/// The choice is always explicit (Light or Dark), so the app does not follow the device theme.
 /// </summary>
 public sealed class ThemeService : IThemeService
 {
-    private AppThemeChoice _choice = AppThemeChoice.System;
     private bool _appliedDark;
-    private bool _applying;
 
     public bool IsDarkActive => _appliedDark;
 
@@ -32,29 +30,8 @@ public sealed class ThemeService : IThemeService
     {
         var app = Application.Current ?? throw new InvalidOperationException("Application is not running.");
 
-        _choice = choice;
-        app.RequestedThemeChanged -= OnRequestedThemeChanged;
-        app.RequestedThemeChanged += OnRequestedThemeChanged;
-
-        // Setting UserAppTheme raises RequestedThemeChanged synchronously. The guard stops that
-        // event from re-entering Apply while the swap below is still running.
-        _applying = true;
-        try
-        {
-            app.UserAppTheme = choice switch
-            {
-                AppThemeChoice.Light => AppTheme.Light,
-                AppThemeChoice.Dark => AppTheme.Dark,
-                _ => AppTheme.Unspecified
-            };
-        }
-        finally
-        {
-            _applying = false;
-        }
-
-        // Read after UserAppTheme is set, so System resolves to the device theme.
-        var useDark = app.RequestedTheme == AppTheme.Dark;
+        var useDark = choice == AppThemeChoice.Dark;
+        app.UserAppTheme = useDark ? AppTheme.Dark : AppTheme.Light;
         ReplaceThemeDictionaries(app, useDark);
 
         _appliedDark = useDark;
@@ -91,19 +68,6 @@ public sealed class ThemeService : IThemeService
         }
 
         syncfusion.VisualTheme = useDark ? SfVisuals.MaterialDark : SfVisuals.MaterialLight;
-    }
-
-    private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e)
-    {
-        if (_applying || _choice != AppThemeChoice.System || Application.Current is not { } app)
-        {
-            return;
-        }
-
-        if ((app.RequestedTheme == AppTheme.Dark) != _appliedDark)
-        {
-            Apply(AppThemeChoice.System);
-        }
     }
 
     private static int IndexOfFirst(IList<ResourceDictionary> dictionaries, Func<ResourceDictionary, bool> match)

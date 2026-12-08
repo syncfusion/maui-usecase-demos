@@ -365,6 +365,12 @@ public sealed partial class ExploreProductsViewModel(
             1 => validation.Comparison(selected) ?? "1 product selected.",
             _ => $"{selected.Count} products selected for comparison."
         };
+
+        // R10.5: the comparison count is announced when it changes.
+        if (selected.Count > 0)
+        {
+            SemanticScreenReader.Announce(SelectionStatus);
+        }
     }
 }
 

@@ -36,7 +36,7 @@
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
                         <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                             <Label Text="Theme" Style="{StaticResource CardTitle}" />
-                            <Label Text="Choose how Deposit Connect follows or overrides the device theme."
+                            <Label Text="Choose the light or dark appearance for Deposit Connect."
                                    Style="{StaticResource CaptionText}" />
                             <seg:SfSegmentedControl SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
                                                     SegmentHeight="44"
@@ -49,7 +49,7 @@
                                                     TextStyle="{StaticResource SegmentText}"
                                                     SemanticProperties.Description="Theme">
     <seg:SfSegmentedControl.ItemsSource>
-        <x:Array Type="{x:Type x:String}"><x:String>System</x:String><x:String>Light</x:String><x:String>Dark</x:String></x:Array>
+        <x:Array Type="{x:Type x:String}"><x:String>Light</x:String><x:String>Dark</x:String></x:Array>
     </seg:SfSegmentedControl.ItemsSource>
 </seg:SfSegmentedControl>
                         </VerticalStackLayout>
