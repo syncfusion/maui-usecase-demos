@@ -318,7 +318,7 @@
                 SemanticProperties.Description="Open New Deposit" />
 
         <!-- Modals: popup on desktop, bottom sheet on mobile. Bodies are shared views in Views/Modals. -->
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsActivityDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ActivityModalContent WidthRequest="640" />
@@ -326,6 +326,8 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
         <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="ActivitySheet"
+                                   IsVisible="{Binding IsActivitySheetOpen}"
                                    IsOpen="{Binding IsActivitySheetOpen}"
                                    IsModal="True"
                                    EnableSwiping="False"
@@ -339,7 +341,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsComparisonDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ComparisonModalContent WidthRequest="720" />
@@ -347,6 +349,8 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
         <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="ComparisonSheet"
+                                   IsVisible="{Binding IsComparisonSheetOpen}"
                                    IsOpen="{Binding IsComparisonSheetOpen}"
                                    IsModal="True"
                                    EnableSwiping="False"
@@ -360,7 +364,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsRenameDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:RenameModalContent WidthRequest="560" />
@@ -368,6 +372,8 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
         <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="RenameSheet"
+                                   IsVisible="{Binding IsRenameSheetOpen}"
                                    IsOpen="{Binding IsRenameSheetOpen}"
                                    IsModal="True"
                                    EnableSwiping="False"
@@ -381,7 +387,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" IsOpen="{Binding IsClosureDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ClosureModalContent WidthRequest="560" />
@@ -389,6 +395,8 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
         <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="ClosureSheet"
+                                   IsVisible="{Binding IsClosureSheetOpen}"
                                    IsOpen="{Binding IsClosureSheetOpen}"
                                    IsModal="True"
                                    EnableSwiping="False"

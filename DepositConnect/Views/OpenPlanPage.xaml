@@ -193,7 +193,7 @@
         </ScrollView>
 
         <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
-        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsDatePickerDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="2" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:StartDateModalContent WidthRequest="360" />
@@ -201,6 +201,8 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
         <bottomSheet:SfBottomSheet Grid.RowSpan="2"
+                                   x:Name="DateSheet"
+                                   IsVisible="{Binding IsDatePickerSheetOpen}"
                                    IsOpen="{Binding IsDatePickerSheetOpen}"
                                    IsModal="True"
                                    EnableSwiping="False"
@@ -214,7 +216,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="2" IsOpen="{Binding IsReviewDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="2" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:ReviewModalContent WidthRequest="672" />
@@ -222,6 +224,8 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
         <bottomSheet:SfBottomSheet Grid.RowSpan="2"
+                                   x:Name="ReviewSheet"
+                                   IsVisible="{Binding IsReviewSheetOpen}"
                                    IsOpen="{Binding IsReviewSheetOpen}"
                                    IsModal="True"
                                    EnableSwiping="False"
