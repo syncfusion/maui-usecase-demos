@@ -633,8 +633,6 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
 
     public ExistingDeposit Deposit { get; } = deposit;
 
-    public IReadOnlyList<DepositActivity> RecentActivity { get; } = recent;
-
     [ObservableProperty]
     private bool _isExpanded;
 
@@ -656,9 +654,44 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
         ? (Deposit.IsClosed ? "Closed" : "Close Account")
         : (Deposit.IsClosureRequested ? "Closure Requested" : "Request Early Closure");
 
-    public string StatusIcon => Deposit.IsClosed || Deposit.IsClosureRequested
-        ? Icons.Schedule
-        : Deposit.Type == DepositType.Savings ? Icons.CheckCircle : Icons.Lock;
+    /// <summary>Status icon from the spec: active check_circle, locked lock, auto-debit event_repeat, payout payments, closure schedule, closed cancel.</summary>
+    public string StatusIcon => Deposit.StatusKind switch
+    {
+        "locked" => Icons.Lock,
+        "payout" => Icons.Payments,
+        "autodebit" => Icons.EventRepeat,
+        "closure" => Icons.Schedule,
+        "closed" => Icons.Cancel,
+        _ => Icons.CheckCircle,
+    };
+
+    public string DetailTitle => Deposit.Type == DepositType.Savings ? "Account Details" : "Deposit Details";
+
+    /// <summary>Per-type detail fields from the spec (Data section). Shared by the hub band and the details page.</summary>
+    public IReadOnlyList<SummaryRow> DetailRows
+    {
+        get
+        {
+            var opening = Deposit.OpeningDate.ToString("dd MMM yyyy", Us);
+            var tenure = $"{Deposit.TenureMonths} months";
+            if (Deposit.Type == DepositType.Savings)
+            {
+                return [new("Opening Date", opening), new("Interest-Credit Frequency", Deposit.InterestCreditFrequency), new("Ownership Mode", Deposit.OwnershipMode)];
+            }
+
+            if (Deposit.Type == DepositType.Fixed)
+            {
+                return [new("Opening Date", opening), new("Tenure", tenure), new("Interest Payout", Deposit.InterestPayout)];
+            }
+
+            return [new("Start Date", opening), new("Tenure", tenure), new("Installments", $"{Deposit.InstallmentsPaid} of {Deposit.InstallmentsTotal} Paid")];
+        }
+    }
+
+    public bool HasActivities => recent.Count > 0;
+
+    /// <summary>Latest three activity rows, masked with the same setting as the band values.</summary>
+    public IReadOnlyList<ActivityRowViewModel> ActivityRows => recent.Select(a => new ActivityRowViewModel(a, MaskValues)).ToList();
 
     public bool IsClosedOrRequested => Deposit.IsClosed || Deposit.IsClosureRequested;
 
@@ -694,7 +727,11 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
         _ => Icons.Autorenew,
     };
 
-    partial void OnMaskValuesChanged(bool value) => OnPropertyChanged(nameof(Value));
+    partial void OnMaskValuesChanged(bool value)
+    {
+        OnPropertyChanged(nameof(Value));
+        OnPropertyChanged(nameof(ActivityRows));
+    }
 }
 
 public sealed class ActivityRowViewModel(DepositActivity activity, bool maskValues)

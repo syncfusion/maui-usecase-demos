@@ -5,14 +5,79 @@
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              x:Class="DepositConnect.Views.Controls.DepositBand"
              x:Name="Root">
-    <!-- Ledger band header for one deposit (R2.5 category edge, R2.6 rate colour). Bound to Row. -->
-    <Grid ColumnDefinitions="4,*"
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <!-- Status text and icon colour by status kind (spec: Active Success, Locked Primary, Auto-Debit Success, Payout Primary, Closure Requested Warning, Closed TextMuted). DynamicResource keeps the colour live when the theme changes. -->
+            <Style x:Key="StatusCaption" TargetType="Label" BasedOn="{StaticResource CaptionText}">
+                <Setter Property="TextColor" Value="{DynamicResource Success}" />
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="locked">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="payout">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="closure">
+                        <Setter Property="TextColor" Value="{DynamicResource Warning}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="closed">
+                        <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="StatusIcon" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FontIcons}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="TextColor" Value="{DynamicResource Success}" />
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="locked">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="payout">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="closure">
+                        <Setter Property="TextColor" Value="{DynamicResource Warning}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Deposit.StatusKind}" Value="closed">
+                        <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Expand indicator: TextMuted when collapsed, PrimaryPressed when expanded (spec R4 ledger). -->
+            <Style x:Key="ExpandIndicator" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FontIcons}" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource PrimaryPressed}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <!-- Ledger band header for one deposit (R2.5 category edge, R4.3 expanded edge, R2.6 rate colour). Bound to Row. -->
+    <Grid ColumnDefinitions="3,4,*"
           ColumnSpacing="{StaticResource SpaceMD}"
           BindingContext="{Binding Row, Source={x:Reference Root}}">
-        <BoxView Grid.Column="0" Color="{Binding CategoryColor}" />
+        <!-- Expanded band: 3 px teal edge (R4.3). Transparent when collapsed. -->
+        <BoxView Grid.Column="0" Color="Transparent">
+            <BoxView.Triggers>
+                <DataTrigger TargetType="BoxView" Binding="{Binding IsExpanded}" Value="True">
+                    <Setter Property="Color" Value="{DynamicResource Primary}" />
+                </DataTrigger>
+            </BoxView.Triggers>
+        </BoxView>
+        <!-- Category edge: 4 px in the category colour (R2.5). -->
+        <BoxView Grid.Column="1" Color="{Binding CategoryColor}" />
 
         <!-- Desktop: five columns (identity, value, rate, date, chevron). Value, rate and date are right aligned. -->
-        <Grid Grid.Column="1"
+        <Grid Grid.Column="2"
               IsVisible="{Binding IsDesktop, Source={x:Reference Root}}"
               ColumnDefinitions="1.4*,1*,0.7*,0.9*,Auto"
               ColumnSpacing="{StaticResource SpaceLG}"
@@ -28,9 +93,8 @@
                 <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}">
                     <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
                     <HorizontalStackLayout Spacing="{StaticResource SpaceXS}">
-                        <Label Text="{Binding StatusIcon}" FontFamily="{StaticResource FontIcons}" FontSize="14"
-                               TextColor="{DynamicResource Success}" VerticalOptions="Center" />
-                        <Label Text="{Binding Status}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                        <Label Text="{Binding StatusIcon}" Style="{StaticResource StatusIcon}" FontSize="14" />
+                        <Label Text="{Binding Status}" Style="{StaticResource StatusCaption}" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <Label Text="{Binding MaskedReference}" Style="{StaticResource BodyText}" TextColor="{DynamicResource TextSecondary}" />
                 </VerticalStackLayout>
@@ -43,28 +107,36 @@
             </VerticalStackLayout>
             <VerticalStackLayout Grid.Column="2" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
                 <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                <Label Text="{Binding Rate}" Style="{StaticResource CardTitle}" TextColor="{DynamicResource Primary}" HorizontalTextAlignment="End" />
+                <Label Text="{Binding Rate}" Style="{StaticResource CardTitle}" TextColor="{DynamicResource Primary}" HorizontalTextAlignment="End">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
+                            <Setter Property="TextColor" Value="{DynamicResource PrimaryPressed}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
             </VerticalStackLayout>
             <VerticalStackLayout Grid.Column="3" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
                 <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
                 <Label Text="{Binding Date}" Style="{StaticResource BodyText}" HorizontalTextAlignment="End" />
             </VerticalStackLayout>
             <Label Grid.Column="4" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
-                   FontFamily="{StaticResource FontIcons}" FontSize="28" VerticalOptions="Center"
-                   TextColor="{DynamicResource TextMuted}" />
+                   Style="{StaticResource ExpandIndicator}" FontSize="28" />
         </Grid>
 
         <!-- Mobile: stacked rows. Name and chevron, type and status, then value and date. -->
-        <Grid Grid.Column="1"
+        <Grid Grid.Column="2"
               IsVisible="{Binding IsDesktop, Source={x:Reference Root}, Converter={StaticResource InverseBool}}"
               ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto"
               RowSpacing="{StaticResource SpaceXS}"
               Padding="{StaticResource SpaceMD}">
             <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
             <Label Grid.Column="1" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
-                   FontFamily="{StaticResource FontIcons}" FontSize="24"
-                   TextColor="{DynamicResource TextMuted}" />
-            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" />
+                   Style="{StaticResource ExpandIndicator}" FontSize="24" />
+            <Label Grid.Row="1" Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End">
+                <Label Text="{Binding StatusIcon}" Style="{StaticResource StatusIcon}" FontSize="14" />
+                <Label Text="{Binding Status}" Style="{StaticResource StatusCaption}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
             <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Margin="{StaticResource Inset_0_8_0_0}">
                 <VerticalStackLayout>
                     <Label Text="{Binding ValueLabel}" Style="{StaticResource CaptionText}" />

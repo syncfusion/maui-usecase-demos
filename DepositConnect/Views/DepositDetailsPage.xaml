@@ -48,9 +48,9 @@
 
                 <!-- Account details -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                    <Label Text="Account Details" Style="{StaticResource CardTitle}" />
+                    <Label Text="{Binding Row.DetailTitle}" Style="{StaticResource CardTitle}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
-                        <CollectionView ItemsSource="{Binding AccountDetails}">
+                        <CollectionView ItemsSource="{Binding Row.DetailRows}">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="vm:SummaryRow">
                                     <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
@@ -64,7 +64,7 @@
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}" IsVisible="{Binding HasActivities}">
                     <Label Text="Recent Activity" Style="{StaticResource CardTitle}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
-                        <CollectionView ItemsSource="{Binding Activities}">
+                        <CollectionView ItemsSource="{Binding Row.ActivityRows}">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="vm:ActivityRowViewModel">
                                     <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}" ColumnSpacing="{StaticResource SpaceMD}">

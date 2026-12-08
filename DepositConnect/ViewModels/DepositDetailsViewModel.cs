@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DepositConnect.Models;
@@ -18,13 +17,9 @@ public sealed partial class DepositDetailsViewModel(
     [ObservableProperty]
     private DepositRowViewModel? _row;
 
-    public ObservableCollection<SummaryRow> AccountDetails { get; } = [];
-
-    public ObservableCollection<ActivityRowViewModel> Activities { get; } = [];
-
     public bool HasRow => Row is not null;
 
-    public bool HasActivities => Activities.Count > 0;
+    public bool HasActivities => Row?.HasActivities ?? false;
 
     public bool CanClose => Row?.CanClose ?? false;
 
@@ -33,8 +28,6 @@ public sealed partial class DepositDetailsViewModel(
     public void Load(string? depositId)
     {
         var deposit = session.Deposits.FirstOrDefault(d => d.Id == depositId);
-        AccountDetails.Clear();
-        Activities.Clear();
         if (deposit is null)
         {
             Row = null;
@@ -44,28 +37,7 @@ public sealed partial class DepositDetailsViewModel(
         }
 
         var activity = session.ActivitiesFor(deposit.Id);
-        var mask = settings.MaskBalances;
-        Row = new DepositRowViewModel(deposit, activity.Take(3).ToList()) { MaskValues = mask };
-        foreach (var item in activity.Take(3))
-        {
-            Activities.Add(new ActivityRowViewModel(item, mask));
-        }
-
-        AccountDetails.Add(new SummaryRow("Opening Date", deposit.OpeningDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))));
-        if (deposit.TenureMonths > 0)
-        {
-            AccountDetails.Add(new SummaryRow("Tenure", $"{deposit.TenureMonths} months"));
-        }
-
-        if (!string.IsNullOrEmpty(deposit.InterestPayout))
-        {
-            AccountDetails.Add(new SummaryRow("Interest Payout", deposit.InterestPayout));
-        }
-
-        if (!string.IsNullOrEmpty(deposit.SettlementAccount))
-        {
-            AccountDetails.Add(new SummaryRow("Settlement Account", deposit.SettlementAccount));
-        }
+        Row = new DepositRowViewModel(deposit, activity.Take(3).ToList()) { MaskValues = settings.MaskBalances };
 
         OnPropertyChanged(nameof(HasRow));
         OnPropertyChanged(nameof(HasActivities));
