@@ -35,6 +35,15 @@
                     WidthRequest="{StaticResource HitTarget}"
                     HeightRequest="{StaticResource HitTarget}"
                     SemanticProperties.Description="Toggle light and dark theme" />
+            <!-- Static customer initials: not a button, opens no menu -->
+            <Border WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                    BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                    SemanticProperties.Description="Alex Rivera">
+                <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                       TextColor="{DynamicResource OnPrimary}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
         </HorizontalStackLayout>
     </Grid>
 </ContentView>

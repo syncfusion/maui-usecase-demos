@@ -6,7 +6,7 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 
 | Screen | Code-level result | Notes |
 |---|---|---|
-| Command bar (desktop) and mobile top bar | Match, two deviations | Navy bar with `OnDeepNavy` text in both themes. Balance-visibility and theme icon buttons, 44 × 44, 8 gap, on both widths. Avatar menu removed (customer decision), so the reference avatar is not shown. |
+| Command bar (desktop) and mobile top bar | Match, one deviation | Navy bar with `OnDeepNavy` text in both themes. Balance-visibility and theme icon buttons, 44 × 44, 8 gap, on both widths, then a static 44 × 44 "AR" initials circle. The avatar is not a button and opens no menu (customer decision); the reference avatar was a menu button. |
 | Deposit Hub: My Deposits | Match, hover added | `SfTabView` (48 dp bar, 2 px teal indicator, 1 px divider), `SfListView` ledger, `SfExpander` bands (220 ms), shimmer, empty and error states. Band hover uses the `SurfaceHover` token (SurfaceSecondary at 60%) through the `PointerOver` visual state. |
 | Deposit details (expanded band and mobile page) | Match, one deviation | Per-type detail rows, three recent activities, three actions. The 3 px teal expanded edge was removed on customer request; the 4 px category edge stays (R2.5). Spec R4.3 is updated to match. |
 | View Activity, Rename, Close / Early Closure | Match | Popups on desktop, bottom sheets on mobile. Rename error uses the shared error row (icon and message). Activity uses `Picker`, not the reference filter control. |
