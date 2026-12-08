@@ -7,15 +7,20 @@ namespace DepositConnect.Views.Controls;
 /// </summary>
 public static class PresentationSync
 {
+    /// <param name="hostIsOpen">
+    /// The host-specific flag that drives this presenter (for example IsActivityDesktopOpen, or IsActivitySheetOpen).
+    /// It turns false when the layout switches between popup and sheet, so a resize closes the old host without
+    /// closing the modal. Only a dismissal by the user, while the flag is still true, closes the view model.
+    /// </param>
     public static void CloseViewModelWhenDismissed(
         BindableObject presenter,
         Func<bool> presenterIsOpen,
-        Func<bool> viewModelIsOpen,
+        Func<bool> hostIsOpen,
         Action closeViewModel)
     {
         presenter.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == "IsOpen" && !presenterIsOpen() && viewModelIsOpen())
+            if (e.PropertyName == "IsOpen" && !presenterIsOpen() && hostIsOpen())
             {
                 closeViewModel();
             }

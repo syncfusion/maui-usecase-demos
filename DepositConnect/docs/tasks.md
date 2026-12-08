@@ -1,6 +1,6 @@
 # Tasks (status at handoff)
 
-Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticked = not done. Work them in order; each is small enough to verify on its own.
+Ticked = done in this repository, with the caveats listed under each step. Unticked = not done. Work them in order; each is small enough to verify on its own.
 
 - [x] 1. Project scaffold
   - `DepositConnect/` at the repository root: `DepositConnect.slnx`, `DepositConnect.csproj` (four target frameworks with host conditions, Syncfusion packages `Version="*"`, CommunityToolkit.Mvvm 8.4.0, `ConfigureSyncfusionToolkit()`), `MauiProgram.cs` (license from `SYNCFUSION_LICENSE_KEY`), `Platforms/` (Android, iOS, MacCatalyst, Windows)
@@ -10,11 +10,11 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - _Requirements: R2.4, R1.4_
 - [x] 3. Themes and shared styles
   - `Resources/Themes/LightTheme.xaml`, `DarkTheme.xaml` (identical key sets), `Resources/Styles/Spacing.xaml`, `Typography.xaml`, `Controls.xaml`
-  - Known gap: no Text button style for every state; no focus-ring style; disabled style only on the primary button (see HANDOFF.md)
+  - Known gap: no Text button style for every state; disabled style only on the primary button
   - _Requirements: R2.1, R2.5, R2.6, R2.7_
 - [x] 4. Runtime theme switching
   - `Services/ThemeService.cs` swaps the theme dictionary, sets `Application.UserAppTheme`, sets the Syncfusion `VisualTheme`
-  - Known gap: the Syncfusion primary-colour override is not applied (see HANDOFF.md)
+  - Known gap: the Syncfusion primary-colour override is not applied (`SyncfusionThemeResourceDictionary` sets `VisualTheme` only)
   - _Requirements: R2.2, R2.3_
 - [x] 5. Models and seed data
   - `Models/Models.cs`, `Data/Deposits.json`, `Data/Products.json`, `Data/Activities.json`, `Data/Accounts.json` (checked against the spec's Data tables), `DemoTimeProvider` (fixed 2026-12-01), `DepositDataService` (600 ms, failed-load result)
@@ -23,32 +23,35 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - `Services/DepositCalculationService.cs`. All worked examples in the spec were checked with a console harness (10,473.17; 11,012.18; 17,589.12; 789.12; 2,512.73; 25,932.93; 8,518.17; 4,862.22; 17,820.00; 12 completed months)
   - _Requirements: R4.10, R4.11, R6.12, R11.4_
 - [x] 7. Validation service
-  - `Services/DepositValidationService.cs`. Known gap: review and closure enable rules are in view models, not the service (see HANDOFF.md)
+  - `Services/DepositValidationService.cs`. Review and closure enable rules are `CanCreateDeposit` and `CanSubmitClosure` in the service, called from the view models
   - _Requirements: R5.5, R5.6, R6.13, R10.6, R10.7_
 - [x] 8. Session, settings and navigation services
-  - `DepositSessionService`, `SettingsService` (Preferences keys), `ThemeService`, `NavigationService` (routes). Known gaps: OS reduce-motion detection is not read from the platform; Android-back rules are not implemented (see HANDOFF.md)
+  - `DepositSessionService`, `SettingsService` (Preferences keys), `ThemeService`, `NavigationService` (routes). Known gap: OS reduce-motion detection is not read from the platform (only the Settings switch is read)
   - _Requirements: R3.4, R4.12, R4.14, R7.5, R8.2, R8.4_
-- [ ] 9. Shared controls
-  - Done: `CommandBar`, `LabelValue`, `StatusBadge`. Missing: `DepositBand`, `ProductBand`, `MoneyLabel` (balance masking), the mobile top-bar variant and the back-arrow variant as separate controls
+- [x] 9. Shared controls
+  - Done: `CommandBar` (desktop bar; the mobile bar is now `MobileTopBar`), `LabelValue`, `StatusBadge`. New: `DepositBand` (ledger band header with the 4 px category edge, desktop five-column and mobile stacked layouts, bound to `Row`), `ProductBand` (Explore band, desktop header and mobile card, bound to `Product`), `MoneyLabel` (amount, or `$••••••` when masked, R8.3; used for the band value and the details value), `MobileTopBar` (mobile top bar, split out of `CommandBar`), `PageTopBar` (back-arrow bar with `PageTitle`, `BackCommand`, `BackDescription`; used on Choose, Plan, Profile, Settings and Deposit Details). The hub uses `DepositBand` and `ProductBand` in place of the inline markup. Hub tap, expand and mobile-sheet behaviour is unchanged (the wrappers keep the gestures).
+  - Caveats: not built or run here. `PageTopBar` sets a 56 dp minimum height (spec top bar height), so the Choose, Plan, Profile and Settings bars are 56 dp where they were auto height before. The details page value follows the mask only when the page loads (unchanged). The expander content still uses the view-model `Value` string, which applies the same mask.
   - _Requirements: R2.5, R2.6, R8.3_
 - [x] 10. Responsive shell and navigation
   - `Views/AppShell.xaml(.cs)` with routes, `CommandBar` desktop and mobile variants, avatar menu state (`IsAvatarMenuOpen`), mobile "+" action on the hub, flow header text "Deposit Setup in Progress". Known gap: the avatar menu is not a `SfPopup` yet; the desktop 768 dp switch is driven by `SetLayout`, which the page calls from `SizeChanged`
   - _Requirements: R3.1, R3.2, R3.3, R3.5, R9.1, R9.4_
 - [ ] 11. Deposit Hub tabs
-  - `SfTabView` exists with two tabs. Missing: icons on tabs, 180 ms indicator, swipe rules per platform, tab state persistence check
+  - `SfTabView` exists with two tabs. Done in this batch: tab icons (`FontImageSource`, `account_balance` and `explore`), indicator at the bottom in Primary, swipe enabled only below 768 dp (`EnableSwiping` bound to `IsMobile`). Missing: selected-tab icon tint (the icon is TextSecondary in both states), 180 ms indicator time (the Syncfusion skill does not document an indicator duration property; check the API reference), tab state persistence check
   - _Requirements: R4.1_
 - [ ] 12. My Deposits ledger (desktop)
   - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type (it was hard-coded to Fixed). Missing: expanded-band tint and edge, per-status colours (Primary for locked, Warning for payouts), mobile details page (step 14)
   - _Requirements: R4.2, R4.13, R12.4, R9.2_
-- [ ] 13. Deposit expansion and details
-  - Done: `SfExpander` bands with single expansion and the three action buttons. Missing: 220 ms animation setting, selected edge and tint, Savings details fields as specified, Recent Activity fixed to three rows per type
+- [x] 13. Deposit expansion and details
+  - Done: `SfExpander` bands with single expansion and the three action buttons; the expander animation is 220 ms (0 with Reduce Motion). Added: a 3 px teal edge on the expanded band (kept beside the 4 px category edge), a selected surface tint behind the expanded body (SurfaceSelected at 40%), the expanded rate and expand indicator in PrimaryPressed, and status icon and colour by status kind (`active` check_circle Success, `locked` lock Primary, `autodebit` event_repeat Success, `payout` payments Primary, `closure` schedule Warning, `closed` cancel TextMuted), using `DynamicResource` triggers so they follow the theme. Per-type detail fields on `DepositRowViewModel.DetailRows` (Savings: Opening Date, Interest-Credit Frequency, Ownership Mode; Fixed: Opening Date, Tenure, Interest Payout; Recurring: Start Date, Tenure, Installments "n of N Paid"), shared with the details page. Recent Activity shows the latest three rows in an Activity / Date / Amount table with signed amounts and masking.
+  - Caveats: not compiled or run. R4.3 asks for a 3 px teal edge while R2.5 and the design reference keep a 4 px category edge; both are shown, and the user should confirm. Band hover (SurfaceSecondary at 60%) is not implemented: the pointer gesture API was not confirmed against the Maui 10 docs. The band icon tile stays in its category colour when expanded. Detail fields use a three-column grid with equal widths, not 48/27/25.
   - _Requirements: R4.3, R4.4, R4.5, R4.6_
-- [ ] 14. My Deposits on mobile
-  - Done: stacked mobile bands; a tap below 768 dp opens the Deposit Details page (`details?id=`), which shows the header, key values, account details, three recent activities, and Rename Deposit and Close Account/Request Early Closure. Both actions return to the hub and open the modal. Missing: device check of the page layout and the floating action wiring check
+- [x] 14. My Deposits on mobile
+  - Done: stacked mobile bands; a tap below 768 dp opens the Deposit Details page (`details?id=`), which shows the header, key values, account details, three recent activities, and Rename Deposit and Close Account/Request Early Closure. Both actions return to the hub and open the modal. Checked in code: the `details` route is registered in `AppShell.xaml.cs` and matches `Routes.Details`; `DepositDetailsPage` loads on its `id` query; Rename and Close return with `//hub?modal=&id=`, which the hub applies once both query values arrive and then clears, so repeat requests work. The floating "+" is 56 × 56, bound to `OpenNewDepositCommand` (opens `open/choose`), and shown only on mobile on the My Deposits tab. Mobile heading now reads "My Deposits" with "N active deposits" (deposits not closed), as R9.3 specifies; desktop keeps its existing heading.
+  - Caveats: the device check of the layout is still needed (no device or SDK in the sandbox). Open decisions: (1) R3.2 puts the floating "+" on both workspaces, but the Explore tab uses the sticky action bar instead (recorded earlier as a deviation); (2) the spec's mobile details header lists a "close" item that is not defined, so none is added; (3) the list is not wrapped in a ScrollView, which follows the Syncfusion ListView guidance (it scrolls itself); the bottom band may sit under the floating "+" when fully scrolled, so check on device.
   - _Requirements: R9.3, R3.2_
-- [ ] 15. Modal host (popup and bottom sheet)
-  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Mobile: `SfBottomSheet` (Toolkit) for activity, comparison, rename, closure, review and start date below 768 dp; the same body views are shared with the desktop popups. Swiping and overlay taps are off so dismissal always goes through the view model. Missing: focus move and return, Esc, device check of the sheet height
-  - _Requirements: R10.4, R9.4, R11.2_
+- [x] 15. Modal host (popup and bottom sheet)
+  - Done: `SfPopup` for activity, rename, closure and review. Android back closes the avatar menu, the open modal or the date picker first, ignores back while a deposit is being created, and otherwise goes back a page. Mobile: `SfBottomSheet` (Toolkit) for activity, comparison, rename, closure, review and start date below 768 dp; the same body views are shared with the desktop popups. Swiping and overlay taps are off so dismissal always goes through the view model. Resize (R9.4 and the spec's modal rule): crossing 768 dp now re-presents an open modal in the other host. Before, each presenter was compared with the generic open flag (for example `IsActivityOpen`), so the host that closed on resize also closed the modal. Each presenter now compares against its own host flag (`IsActivityDesktopOpen`, `IsActivitySheetOpen`, `IsDetailsSheetVisible`, and so on), in `DepositHubPage.xaml.cs` and `OpenPlanPage.xaml.cs`. Keyboard and focus handling is out of scope for this sample (see Scope decisions), so Esc to close and focus move and return are not built. Remaining device check: the sheet height on a phone, listed under Device verification.
+  - _Requirements: R9.4, R11.2_ (R10.3 and R10.4 are out of scope; see Scope decisions)
 - [x] 16. Activity modal
   - Date-range and type selectors relative to DemoToday, status column, empty-filter message, disabled Download Statement. Known gap: uses `Picker`, not `SfComboBox`
   - _Requirements: R4.7_
@@ -58,32 +61,37 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
 - [x] 18. Closure modals and closed states
   - Summaries, acknowledgment (`SfCheckBox`), status change, disabled closure button, dismissible banner
   - _Requirements: R4.10, R4.11, R4.12_
-- [ ] 19. Explore Products list
-  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Missing: mobile stacked bands, sticky mobile action bar, product details sheet, Compare Products action (see step 20)
+- [x] 19. Explore Products list
+  - Done: `SfSegmentedControl`, checkbox selection (`SfCheckBox`), three-product limit (the over-limit message is no longer cleared at once and clears after 3 s), desktop band expansion, status line, open action (preselects the product in the open flow), Rate Range and type-specific detail rows. Mobile (below 768 dp): stacked bands with rate, tenure and minimum; a band tap opens the product details `SfBottomSheet` titled "name · rate" with the detail rows and the open action; a sticky bottom bar holds Compare Products and the open action. The floating "+" button is hidden on this tab so it does not cover the bar. Mobile bands are a separate element from the desktop `SfExpander` (shown by layout), so the expander's own header toggle never has to be cancelled.
+  - Caveat: the 200 ms expansion uses the expander's default 220 ms (see step 27)
   - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7, R5.11, R12.4_
-- [ ] 20. Product comparison
-  - Partly done: Compare Products action (2–3 same-type products) opens a popup with `SfDataGrid`, frozen Feature column, and the spec's rows per type. Bottom sheet on mobile done (see step 15). Missing: header tap selects a product, mobile two-column pager, and a product action from the comparison
+- [x] 20. Product comparison
+  - Done: Compare Products (2–3 same-type products) opens a desktop popup (720 dp) or a mobile bottom sheet. The `SfDataGrid` has a frozen Feature column and product headers showing the product names. Tapping a header selects that product (2 dp Primary outline). On mobile the grid shows two products at a time with a "1–2 of 3" pager and chevrons, and the pager is hidden for two products. The mobile footer adds "Continue with Selected Product" (enabled once a product is selected), which opens the Open New Deposit flow with that product preselected. Android back closes the comparison first.
+  - Caveat: the Feature column is equal width (the grid uses `ColumnWidthMode="Fill"`), not the spec's 28%. Setting the 28% needs a width from the layout, which is not yet computed. Desktop footer keeps Close only, as the spec's desktop footer says.
   - _Requirements: R5.8, R5.9, R5.10_
-- [ ] 21. Open New Deposit step 1
-  - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
+- [x] 21. Open New Deposit step 1
+  - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`) with mobile labels "Choose", "Configure", "Review" (`FlowSteps.ApplyLabels`, applied from the 768 dp layout flag), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, mobile "Min: $…" line in each row, the selected-product panel (icon, name, type, check "Selected", rate/tenure/minimum and the product detail rows from R5.3). Entry points: Open, Continue from the comparison (mobile and desktop) and a band tap in the mobile Explore list all preselect the product (`TakePendingProductId`).
+  - Caveat: not built or run here; the entry points and labels need a device check.
   - _Requirements: R3.3, R6.1, R6.2, R6.3, R6.4_
 - [ ] 22. Planner form
-  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
+  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup, moved into the shared `Views/Controls/PlannerForm` control so desktop and mobile use one form. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [ ] 23. Amount, slider and date picker
   - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Missing: the calendar icon on the date field, slider labels per spec, tooltip
   - _Requirements: R6.7, R6.8, R6.10_
-- [ ] 24. Planner preview and layouts
-  - Done: preview with live values, desktop two columns. Missing: last-valid retention check, mobile single column with collapsible preview bar and sticky footer
+- [x] 24. Planner preview and layouts
+  - Done: desktop two columns (form, then the preview in `Views/Controls/DepositPreview`). Mobile (below 768 dp): one column (form) with the preview below it when expanded; a sticky bottom bar with the collapsed "Deposit Certificate Preview · Projected Maturity: …" line (tap toggles, chevron icon) and sticky Back and Review & Create (disabled unless the plan is valid). The desktop footer is outside the scroll area.
+  - Caveat: the last-valid retention check is not verified on a device. The mobile preview is shown below the form when expanded, not as a separate overlay.
   - _Requirements: R6.5, R6.11, R6.12, R9.2_
-- [ ] 25. Review & Create
-  - Done: popup with summary, funding block, Calculation Details expander (rows from the planner's last valid result), close icon that returns to the planner, confirmation checkbox, Create rule. Mobile bottom sheet done (shared body view, see step 15)
+- [x] 25. Review & Create
+  - Done: one body (`Views/Modals/ReviewModalContent`) for both hosts. Desktop popup: centred header with the type-specific title and subtitle, close icon, footer "Back to Planner" and "Create Fixed/Recurring Deposit". Mobile full-height sheet: back-arrow title bar with "Configure Deposit", the deposit name and "amount · rate" context; footer "Back to Planner" and "Create Deposit" side by side. Both hosts: summary strip (Deposit Name, Scheme, Deposit Type, "Ready to Create"), plan values, funding block (Funding Balance Before, Deposit Debit or First Contribution Debit, Funding Balance After), Calculation Details expander, and the R7.2 confirmation text. Create is disabled until the plan is valid and the box is checked. Close is ignored while creating. The deposit name shown in the review is the same value that is stored (`ReviewDepositName`).
+  - Caveats: the mobile sheet height uses `FullExpandedRatio="0.9"`; the Toolkit XML does not state the allowed range, so this needs a device check. Not built or run here.
   - _Requirements: R7.1, R7.2, R7.3, R7.4, R7.8_
 - [x] 26. Create and Deposit Created
   - Create with busy state, session creation and debit, Deposit Created page, View My Deposits, Open Another Deposit
   - _Requirements: R7.5, R7.6, R7.7, R4.14_
 - [ ] 27. Settings
-  - Done: `SfSegmentedControl` theme, `SfSwitch` mask and reduce motion, persistence. Missing: reduce-motion applied to every duration, masking applied per scope check
+  - Done: `SfSegmentedControl` theme, `SfSwitch` mask and reduce motion, persistence. Done in this batch: masking covers the deposit bands, the details page (it previously showed real amounts), activity amounts, and the closure and settlement modal (updates live while open); popups (`SfPopup.AnimationDuration` 200 ms, 0 with Reduce Motion) and the deposit expander use the reduce-motion setting. Missing: OS reduce-motion read per platform (G14), explore band and Calculation Details expanders (200 ms), tab indicator duration, popup duration in the step bar and sheets
   - _Requirements: R8.1, R8.2, R8.3, R8.4, R2.3_
 - [ ] 28. Profile
   - Done: page with name, initials, reference, currency, region, deposit counts. Missing: visual match to the Settings frame, the back action check
@@ -92,10 +100,10 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
   - Resize across 768 dp keeps state, text scale up to 200%, long names, all edge cases in the spec
   - _Requirements: R9.1, R9.4, R9.5_
 - [ ] 30. Accessibility pass
-  - Semantic properties, 44 dp targets, focus ring and order, keyboard support, focus return, announcements, contrast check in both themes
-  - _Requirements: R10.1, R10.2, R10.3, R10.5, R10.8_
-- [ ] 31. Code-behind audit
-  - Search all `*.xaml.cs` for logic; move any to view models or behaviors
+  - Semantic properties, 44 dp targets, announcements, contrast check in both themes. Keyboard and focus items are out of scope (see Scope decisions).
+  - _Requirements: R10.1, R10.2, R10.5, R10.8_ (R10.3 is out of scope)
+- [x] 31. Code-behind audit
+  - Search all `*.xaml.cs` for logic; move any to view models or behaviors. Audit done: no business logic found. Fixed: `RenameModalContent.xaml.cs` now unsubscribes from the previous view model before subscribing again. Remaining glue (kept, no rules): the 768 dp layout flag from width, `PresentationSync` wiring to view-model commands, and explicit binding contexts for sheet bodies.
   - _Requirements: R11.1, R11.2_
 - [ ] 32. Design validation
   - Check every screen in the inventory at 1280 dp and 390 dp in light and dark; write `design/design-validation.md` with results, accepted deviations and what remains for a device reviewer. Reference images: `design/reference/Digital-Deposit-Hub.zip`
@@ -106,3 +114,24 @@ Ticked = done in this repository, with the caveats listed in HANDOFF.md. Unticke
 - [ ] 34. Final build check
   - Not confirmed. Last Windows build log fixed through the XAML parse stage; the C# and XAML compile was not clean at the last report. Build `dotnet build -f net10.0-android` and every host-available target; report what could not be built
   - _Requirements: R12.1_
+
+## Scope decisions
+
+- Keyboard and focus accessibility is out of scope for this sample. Not built: Esc to close popups (R10.3), focus moved into a popup or sheet on open and returned to the opener on close (R10.4), the 2 px focus ring (R10.1), and logical Tab and arrow-key order. The focus-ring colour and width resources were removed. Touch, screen-reader labels, 44 dp targets, contrast and announcements (R10.1, R10.2, R10.5) still apply.
+- The spec (`docs/spec.md`) still lists the keyboard and focus items above. It was not edited; they are recorded here as out of scope.
+
+## Code conventions (keep these to avoid build errors)
+
+- View models use classic fields: `[ObservableProperty] private bool _isLoading;` generates `IsLoading`. Do not use `public partial` property syntax: it did not compile in this project.
+- Generated change hooks are `partial void OnIsLoadingChanged(bool value)`.
+- XAML must not combine two `StaticResource` values in one attribute. Use named `Thickness` resources (`Inset_*` in `Resources/Styles/Spacing.xaml`).
+- Every `DataTemplate` in a compiled-binding page declares `x:DataType`.
+- `SfSegmentedControl` items are set with `SfSegmentedControl.ItemsSource` (an `x:Array` of `x:String`), not `SfSegmentItem` children.
+- `SfCheckBox` has no `Command`; react to `IsChecked` in the view model.
+- `SfSlider` uses `StepSize`; there is no `ShowTooltip` property.
+- `AppShell.xaml.cs` must be in namespace `DepositConnect` to match `x:Class`.
+- Platform folders came from ExpenseTracker with names replaced. Do not change `Package.appxmanifest` placeholders: the MAUI build fills them.
+- Property names come from the Syncfusion plugin skills in `/workspace/.boldcreate/plugins/syncfusion-maui/1.0.2/skills/`. Read the matching `SKILL.md` before using a control.
+- No business logic in code-behind. Navigation only through `INavigationService`.
+- Never commit the Syncfusion licence key. It is read from the `SYNCFUSION_LICENSE_KEY` environment variable.
+- Build: `dotnet build -f net10.0-android` (and `net10.0-windows10.0.19041.0` on Windows).

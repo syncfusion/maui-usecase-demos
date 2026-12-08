@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             x:Class="DepositConnect.Views.Controls.PageTopBar"
+             x:Name="Root">
+    <!-- Back-arrow top bar for pages other than the hub (R3.2). -->
+    <Grid ColumnDefinitions="Auto,*"
+          BackgroundColor="{DynamicResource DeepNavy}"
+          Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
+          ColumnSpacing="{StaticResource SpaceMD}"
+          MinimumHeightRequest="56">
+        <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
+                          Command="{Binding BackCommand, Source={x:Reference Root}}"
+                          Style="{StaticResource IconButton}"
+                          SemanticProperties.Description="{Binding BackDescription, Source={x:Reference Root}}" />
+        <Label Grid.Column="1"
+               Text="{Binding PageTitle, Source={x:Reference Root}}"
+               FontFamily="{StaticResource FontSemiBold}"
+               FontSize="{StaticResource FontSizeTitleLg}"
+               TextColor="{DynamicResource OnPrimary}"
+               VerticalOptions="Center" />
+    </Grid>
+</ContentView>

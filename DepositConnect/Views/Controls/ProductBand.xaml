@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sb="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             x:Class="DepositConnect.Views.Controls.ProductBand"
+             x:Name="Root">
+    <!-- Explore product band. Desktop: one header row (the expander shows the details). Mobile: stacked card. Bound to Product. -->
+    <Grid BindingContext="{Binding Product, Source={x:Reference Root}}">
+
+        <!-- Desktop header -->
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource SpaceMD}"
+              IsVisible="{Binding IsDesktop, Source={x:Reference Root}}">
+            <sb:SfCheckBox Grid.Column="0"
+                           IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                           CheckedColor="{DynamicResource Primary}" />
+            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
+                <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Mobile card: identity with chevron, then rate, tenure and minimum -->
+        <VerticalStackLayout Spacing="{StaticResource SpaceMD}"
+                             IsVisible="{Binding IsDesktop, Source={x:Reference Root}, Converter={StaticResource InverseBool}}">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                <sb:SfCheckBox Grid.Column="0"
+                               IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                               CheckedColor="{DynamicResource Primary}" />
+                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                    <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                    <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
+                </VerticalStackLayout>
+                <Label Grid.Column="2"
+                       Text="{x:Static ico:Icons.ChevronRight}"
+                       FontFamily="{StaticResource FontIcons}"
+                       FontSize="24"
+                       TextColor="{DynamicResource TextSecondary}"
+                       VerticalOptions="Center" />
+            </Grid>
+            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding RateText}" />
+            <ctrl:LabelValue Label="Tenure" Value="{Binding TenureText}" />
+            <ctrl:LabelValue Label="Minimum" Value="{Binding MinAmountText}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

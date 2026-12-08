@@ -20,10 +20,10 @@ public partial class OpenPlanPage : ContentPage
         ReviewSheetContent.BindingContext = viewModel;
 
         // Popups and sheets can close themselves (outside tap, overlay tap). Report that back to the view model.
-        PresentationSync.CloseViewModelWhenDismissed(DatePopup, () => DatePopup.IsOpen, () => _viewModel.IsDatePickerOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(DateSheet, () => DateSheet.IsOpen, () => _viewModel.IsDatePickerOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ReviewPopup, () => ReviewPopup.IsOpen, () => _viewModel.IsReviewOpen, () => _viewModel.CloseReviewCommand.Execute(null));
-        PresentationSync.CloseViewModelWhenDismissed(ReviewSheet, () => ReviewSheet.IsOpen, () => _viewModel.IsReviewOpen, () => _viewModel.CloseReviewCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(DatePopup, () => DatePopup.IsOpen, () => _viewModel.IsDatePickerDesktopOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(DateSheet, () => DateSheet.IsOpen, () => _viewModel.IsDatePickerSheetOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ReviewPopup, () => ReviewPopup.IsOpen, () => _viewModel.IsReviewDesktopOpen, () => _viewModel.CloseReviewCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ReviewSheet, () => ReviewSheet.IsOpen, () => _viewModel.IsReviewSheetOpen, () => _viewModel.CloseReviewCommand.Execute(null));
     }
 
     protected override void OnAppearing()
@@ -33,6 +33,8 @@ public partial class OpenPlanPage : ContentPage
         {
             _viewModel.SetLayout(Width >= DesktopBreakpoint);
         }
+
+        _viewModel.RefreshMotion();
     }
 
     protected override bool OnBackButtonPressed() =>

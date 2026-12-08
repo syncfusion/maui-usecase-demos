@@ -12,10 +12,16 @@ public sealed partial class DepositPlannerViewModel(
     IDepositCalculationService calc,
     IDepositValidationService validation,
     IDepositSessionService session,
+    ISettingsService settings,
     INavigationService navigation,
     TimeProvider timeProvider) : ObservableObject
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
+
+    /// <summary>Popup open/close time: 200 ms, or 0 when Reduce Motion is on (R8.4).</summary>
+    public double PopupDuration => settings.IsMotionReduced ? 0 : 200;
+
+    public void RefreshMotion() => OnPropertyChanged(nameof(PopupDuration));
 
     private DepositProduct _product = new();
     private bool _hasEdited;
@@ -84,6 +90,9 @@ public sealed partial class DepositPlannerViewModel(
 
     [ObservableProperty]
     private ExistingDeposit? _createdDeposit;
+
+    [ObservableProperty]
+    private bool _isPreviewExpanded;
 
     [ObservableProperty]
     private bool _isDatePickerOpen;
@@ -189,6 +198,31 @@ public sealed partial class DepositPlannerViewModel(
 
     public string ProductTypeText => _product.Type == DepositType.Fixed ? "Fixed Deposit" : "Recurring Deposit";
 
+    public string ReviewTitle => _product.Type == DepositType.Fixed ? "Review & Create Fixed Deposit" : "Review & Create Recurring Deposit";
+
+    public string ReviewCreateText => _product.Type == DepositType.Fixed ? "Create Fixed Deposit" : "Create Recurring Deposit";
+
+    public string ReviewAmountLabel => _product.Type == DepositType.Fixed ? "Principal" : "Monthly Contribution";
+
+    public string ReviewDebitLabel => _product.Type == DepositType.Fixed ? "Deposit Debit" : "First Contribution Debit";
+
+    public string ReviewDebitText => $"−{Amount.ToString("$#,##0.00", Us)}";
+
+    public string ReviewFundingBeforeText => SelectedAccount is null ? string.Empty : SelectedAccount.Balance.ToString("$#,##0.00", Us);
+
+    public string ReviewContextText => $"{Amount.ToString("$#,##0.00", Us)} · {ProductRateText}";
+
+    /// <summary>Deposit name as it will be stored: the typed name, or the product name and start month when blank.</summary>
+    public string ReviewDepositName => string.IsNullOrWhiteSpace(DepositName)
+        ? $"{_product.Name} - {StartDate.ToString("MMM yyyy", Us)}"
+        : DepositName.Trim();
+
+    /// <summary>Mobile review footer uses "Create Deposit" (R7.3). The desktop footer uses the type-specific label.</summary>
+    public string MobileCreateText => "Create Deposit";
+
+    /// <summary>Review body is capped at 480 dp in the desktop popup; the mobile sheet uses the full height.</summary>
+    public double ReviewBodyMaxHeight => IsDesktop ? 480 : double.PositiveInfinity;
+
     public string AmountLabel => _product.Type == DepositType.Fixed ? "Amount" : "Monthly Contribution";
 
     public string AvailableBalanceText => SelectedAccount is null ? "" : $"Available Balance: {SelectedAccount.Balance.ToString("$#,##0.00", Us)}";
@@ -269,9 +303,23 @@ public sealed partial class DepositPlannerViewModel(
 
     public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
 
+    /// <summary>Mobile collapsed bar text (spec R6.5): the preview is collapsed by default.</summary>
+    public string PreviewSummaryText => $"Deposit Certificate Preview · Projected Maturity: {MaturityValueText}";
+
+    public string PreviewToggleIcon => IsPreviewExpanded ? Controls.Icons.ExpandLess : Controls.Icons.ExpandMore;
+
+    partial void OnMaturityValueTextChanged(string value) => OnPropertyChanged(nameof(PreviewSummaryText));
+
+    partial void OnIsPreviewExpandedChanged(bool value) => OnPropertyChanged(nameof(PreviewToggleIcon));
+
+    [RelayCommand]
+    private void TogglePreview() => IsPreviewExpanded = !IsPreviewExpanded;
+
     partial void OnIsDesktopChanged(bool value)
     {
         OnPropertyChanged(nameof(IsMobile));
+        OnPropertyChanged(nameof(ReviewBodyMaxHeight));
+        FlowSteps.ApplyLabels(StepItems, !value);
         RaisePresentation();
     }
 
@@ -350,6 +398,11 @@ public sealed partial class DepositPlannerViewModel(
     [RelayCommand]
     private void CloseReview()
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         IsReviewOpen = false;
         IsTermsAccepted = false;
     }
@@ -367,11 +420,7 @@ public sealed partial class DepositPlannerViewModel(
         try
         {
             await Task.Delay(400);
-            var effectiveName = string.IsNullOrWhiteSpace(DepositName)
-                ? $"{_product.Name} - {StartDate:MMM yyyy}"
-                : DepositName.Trim();
-
-            var plan = new DepositPlan(_product, SelectedAccount!, Amount, TenureMonths, StartDate, effectiveName);
+            var plan = new DepositPlan(_product, SelectedAccount!, Amount, TenureMonths, StartDate, ReviewDepositName);
             CreatedDeposit = session.CreateDeposit(plan);
             IsReviewOpen = false;
             await navigation.GoToAsync(Routes.OpenCreated);

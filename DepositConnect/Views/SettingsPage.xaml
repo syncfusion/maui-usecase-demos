@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
              xmlns:sw="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
@@ -13,22 +14,8 @@
              BackgroundColor="{DynamicResource Background}">
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Grid.Row="0"
-              ColumnDefinitions="Auto,*"
-              BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
-              ColumnSpacing="{StaticResource SpaceMD}">
-            <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
-                    Command="{Binding BackCommand}"
-                    Style="{StaticResource IconButton}"
-                    SemanticProperties.Description="Back" />
-            <Label Grid.Column="1"
-                   Text="Settings"
-                   FontFamily="{StaticResource FontSemiBold}"
-                   FontSize="{StaticResource FontSizeTitleLg}"
-                   TextColor="{DynamicResource OnPrimary}"
-                   VerticalOptions="Center" />
-        </Grid>
+        <ctrl:PageTopBar Grid.Row="0" PageTitle="Settings"
+                         BackCommand="{Binding BackCommand}" BackDescription="Back" />
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}"

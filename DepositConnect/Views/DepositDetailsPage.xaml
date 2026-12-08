@@ -12,20 +12,8 @@
              BackgroundColor="{DynamicResource Background}">
 
     <Grid RowDefinitions="Auto,*">
-        <!-- Top bar: back arrow and page title (mobile) -->
-        <Grid Grid.Row="0" ColumnDefinitions="Auto,*"
-              BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
-              ColumnSpacing="{StaticResource SpaceMD}"
-              HeightRequest="56">
-            <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
-                              Command="{Binding BackCommand}"
-                              Style="{StaticResource IconButton}"
-                              SemanticProperties.Description="Back to My Deposits" />
-            <Label Grid.Column="1" Text="Deposit Details"
-                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
-                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
-        </Grid>
+        <ctrl:PageTopBar Grid.Row="0" PageTitle="Deposit Details"
+                         BackCommand="{Binding BackCommand}" BackDescription="Back to My Deposits" />
 
         <ScrollView Grid.Row="1" IsVisible="{Binding HasRow}">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}">
@@ -48,8 +36,9 @@
                 <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                         <Label Text="{Binding Row.ValueLabel}" Style="{StaticResource CaptionText}" />
-                        <Label Text="{Binding Row.Value}" FontFamily="{StaticResource FontSemiBold}"
-                               FontSize="{StaticResource FontSizeDisplay}" TextColor="{DynamicResource TextPrimary}" />
+                        <ctrl:MoneyLabel Amount="{Binding Row.Deposit.Principal}" IsMasked="{Binding Row.MaskValues}"
+                                         FontFamily="{StaticResource FontSemiBold}"
+                                         FontSize="{StaticResource FontSizeDisplay}" TextColor="{DynamicResource TextPrimary}" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
                             <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding Row.Rate}" />
                             <ctrl:LabelValue Grid.Column="1" Label="{Binding Row.DateLabel}" Value="{Binding Row.Date}" />
@@ -59,9 +48,9 @@
 
                 <!-- Account details -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                    <Label Text="Account Details" Style="{StaticResource CardTitle}" />
+                    <Label Text="{Binding Row.DetailTitle}" Style="{StaticResource CardTitle}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
-                        <CollectionView ItemsSource="{Binding AccountDetails}">
+                        <CollectionView ItemsSource="{Binding Row.DetailRows}">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="vm:SummaryRow">
                                     <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
@@ -75,7 +64,7 @@
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}" IsVisible="{Binding HasActivities}">
                     <Label Text="Recent Activity" Style="{StaticResource CardTitle}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
-                        <CollectionView ItemsSource="{Binding Activities}">
+                        <CollectionView ItemsSource="{Binding Row.ActivityRows}">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="vm:ActivityRowViewModel">
                                     <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}" ColumnSpacing="{StaticResource SpaceMD}">

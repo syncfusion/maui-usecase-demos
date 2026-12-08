@@ -49,16 +49,31 @@
         <!-- Hub workspaces -->
         <tab:SfTabView Grid.Row="2"
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                       EnableSwiping="{Binding IsMobile}"
+                       IndicatorPlacement="Bottom"
+                       IndicatorBackground="{DynamicResource Primary}"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
 
             <!-- My Deposits -->
             <tab:SfTabItem Header="My Deposits">
+                <tab:SfTabItem.ImageSource>
+                    <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource TextSecondary}" Size="20" />
+                </tab:SfTabItem.ImageSource>
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
                         <Label Grid.Row="0"
                                Text="Your deposits"
                                Style="{StaticResource SectionHeading}"
-                               Margin="{StaticResource Inset_0_0_0_8}" />
+                               Margin="{StaticResource Inset_0_0_0_8}"
+                               IsVisible="{Binding IsDesktop}" />
+
+                        <!-- Mobile heading and summary line (spec R9.3) -->
+                        <VerticalStackLayout Grid.Row="0" Spacing="{StaticResource SpaceXS}"
+                                             Margin="{StaticResource Inset_0_0_0_8}"
+                                             IsVisible="{Binding IsMobile}">
+                            <Label Text="My Deposits" Style="{StaticResource SectionHeading}" />
+                            <Label Text="{Binding ActiveDepositsText}" Style="{StaticResource CaptionText}" />
+                        </VerticalStackLayout>
 
                         <Grid Grid.Row="1">
                             <!-- Loading -->
@@ -95,105 +110,54 @@
                                     <lv:SfListView.ItemTemplate>
                                         <DataTemplate x:DataType="vm:DepositRowViewModel">
                                             <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
+                                                            AnimationDuration="{Binding ExpandDuration}"
                                                             BackgroundColor="{DynamicResource Surface}">
                                                 <exp:SfExpander.Header>
-                                                    <Grid ColumnDefinitions="4,*"
-                                                          ColumnSpacing="{StaticResource SpaceMD}">
+                                                    <Grid>
                                                         <Grid.GestureRecognizers>
                                                             <TapGestureRecognizer
                                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleDepositCommand}"
                                                                 CommandParameter="{Binding Deposit.Id}" />
                                                         </Grid.GestureRecognizers>
-                                                        <BoxView Grid.Column="0" Color="{Binding CategoryColor}" />
-
-                                                        <!-- Desktop: five columns (identity, value, rate, date, chevron). Value, rate and date are right aligned. -->
-                                                        <Grid Grid.Column="1"
-                                                              IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsDesktop}"
-                                                              ColumnDefinitions="1.4*,1*,0.7*,0.9*,Auto"
-                                                              ColumnSpacing="{StaticResource SpaceLG}"
-                                                              Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
-                                                              VerticalOptions="Center">
-                                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceMD}" VerticalOptions="Center">
-                                                                <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" Padding="0"
-                                                                        BackgroundColor="{DynamicResource SurfaceSecondary}"
-                                                                        StrokeThickness="0" StrokeShape="RoundRectangle 6" VerticalOptions="Start">
-                                                                    <Label Text="{Binding Icon}" FontFamily="{StaticResource FontIcons}" FontSize="20"
-                                                                           TextColor="{Binding CategoryColor}" HorizontalOptions="Center" VerticalOptions="Center" />
-                                                                </Border>
-                                                                <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}">
-                                                                    <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
-                                                                    <HorizontalStackLayout Spacing="{StaticResource SpaceXS}">
-                                                                        <Label Text="{Binding StatusIcon}" FontFamily="{StaticResource FontIcons}" FontSize="14"
-                                                                               TextColor="{DynamicResource Success}" VerticalOptions="Center" />
-                                                                        <Label Text="{Binding Status}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
-                                                                    </HorizontalStackLayout>
-                                                                    <Label Text="{Binding MaskedReference}" Style="{StaticResource BodyText}" TextColor="{DynamicResource TextSecondary}" />
-                                                                </VerticalStackLayout>
-                                                            </Grid>
-                                                            <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
-                                                                <Label Text="{Binding ValueLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Value}" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeHeadlineLg}"
-                                                                       TextColor="{DynamicResource TextPrimary}" HorizontalTextAlignment="End" />
-                                                            </VerticalStackLayout>
-                                                            <VerticalStackLayout Grid.Column="2" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
-                                                                <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Rate}" Style="{StaticResource CardTitle}" TextColor="{DynamicResource Primary}" HorizontalTextAlignment="End" />
-                                                            </VerticalStackLayout>
-                                                            <VerticalStackLayout Grid.Column="3" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
-                                                                <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                <Label Text="{Binding Date}" Style="{StaticResource BodyText}" HorizontalTextAlignment="End" />
-                                                            </VerticalStackLayout>
-                                                            <Label Grid.Column="4" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
-                                                                   FontFamily="{StaticResource FontIcons}" FontSize="28" VerticalOptions="Center"
-                                                                   TextColor="{DynamicResource TextMuted}" />
-                                                        </Grid>
-
-                                                        <!-- Mobile: stacked rows. Name and chevron, type and status, then value and date. -->
-                                                        <Grid Grid.Column="1"
-                                                              IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsMobile}"
-                                                              ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto"
-                                                              RowSpacing="{StaticResource SpaceXS}"
-                                                              Padding="{StaticResource SpaceMD}">
-                                                            <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
-                                                            <Label Grid.Column="1" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
-                                                                   FontFamily="{StaticResource FontIcons}" FontSize="24"
-                                                                   TextColor="{DynamicResource TextMuted}" />
-                                                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" />
-                                                            <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Margin="{StaticResource Inset_0_8_0_0}">
-                                                                <VerticalStackLayout>
-                                                                    <Label Text="{Binding ValueLabel}" Style="{StaticResource CaptionText}" />
-                                                                    <Label Text="{Binding Value}" Style="{StaticResource FinancialValue}" HorizontalTextAlignment="Start" />
-                                                                </VerticalStackLayout>
-                                                                <VerticalStackLayout Grid.Column="1">
-                                                                    <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                                    <Label Text="{Binding Date}" Style="{StaticResource FinancialValue}" />
-                                                                </VerticalStackLayout>
-                                                            </Grid>
-                                                        </Grid>
+                                                        <ctrl:DepositBand Row="{Binding}"
+                                                                          IsDesktop="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsDesktop}" />
                                                     </Grid>
                                                 </exp:SfExpander.Header>
 
                                                 <exp:SfExpander.Content>
-                                                    <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
-                                                                         BackgroundColor="{DynamicResource SurfaceSelected}">
-                                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}" RowSpacing="{StaticResource SpaceMD}">
-                                                            <ctrl:LabelValue Grid.Column="0" Label="{Binding ValueLabel}" Value="{Binding Value}" />
-                                                            <ctrl:LabelValue Grid.Column="1" Label="Rate" Value="{Binding Rate}" />
-                                                            <ctrl:LabelValue Grid.Column="2" Label="{Binding DateLabel}" Value="{Binding Date}" />
-                                                        </Grid>
+                                                    <Grid>
+                                                        <BoxView Color="{DynamicResource SurfaceSelected}" Opacity="0.4" />
+                                                        <BoxView HeightRequest="1" Color="{DynamicResource Border}" VerticalOptions="Start" />
+                                                        <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}">
+                                                            <Label Text="{Binding DetailTitle}" Style="{StaticResource CardTitle}" />
+                                                            <CollectionView ItemsSource="{Binding DetailRows}">
+                                                                <CollectionView.ItemsLayout>
+                                                                    <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="{StaticResource SpaceMD}" VerticalItemSpacing="{StaticResource SpaceMD}" />
+                                                                </CollectionView.ItemsLayout>
+                                                                <CollectionView.ItemTemplate>
+                                                                    <DataTemplate x:DataType="vm:SummaryRow">
+                                                                        <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" />
+                                                                    </DataTemplate>
+                                                                </CollectionView.ItemTemplate>
+                                                            </CollectionView>
 
-                                                        <Label Text="Recent Activity" Style="{StaticResource SectionHeading}" />
-                                                        <CollectionView ItemsSource="{Binding RecentActivity}">
-                                                            <CollectionView.ItemTemplate>
-                                                                <DataTemplate x:DataType="models:DepositActivity">
-                                                                    <Grid ColumnDefinitions="*,Auto,Auto" Padding="{StaticResource Inset_0_6}" ColumnSpacing="{StaticResource SpaceMD}">
-                                                                        <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
-                                                                        <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" Style="{StaticResource CaptionText}" />
-                                                                        <Label Grid.Column="2" Text="{Binding Amount, StringFormat='+{0:$#,##0.00}'}" FontFamily="{StaticResource FontSemiBold}" TextColor="{DynamicResource PrimaryPressed}" />
-                                                                    </Grid>
-                                                                </DataTemplate>
-                                                            </CollectionView.ItemTemplate>
-                                                        </CollectionView>
+                                                            <Label Text="Recent Activity" Style="{StaticResource SectionHeading}" />
+                                                            <Grid ColumnDefinitions="48*,27*,25*" ColumnSpacing="{StaticResource SpaceMD}">
+                                                                <Label Text="Activity" Style="{StaticResource CaptionText}" />
+                                                                <Label Grid.Column="1" Text="Date" Style="{StaticResource CaptionText}" />
+                                                                <Label Grid.Column="2" Text="Amount" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                                            </Grid>
+                                                            <CollectionView ItemsSource="{Binding ActivityRows}">
+                                                                <CollectionView.ItemTemplate>
+                                                                    <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                                                                        <Grid ColumnDefinitions="48*,27*,25*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_6}">
+                                                                            <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                                                                            <Label Grid.Column="1" Text="{Binding Date}" Style="{StaticResource CaptionText}" />
+                                                                            <Label Grid.Column="2" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}" TextColor="{DynamicResource PrimaryPressed}" HorizontalTextAlignment="End" />
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </CollectionView.ItemTemplate>
+                                                            </CollectionView>
 
                                                         <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center">
                                                             <buttons:SfButton Text="View Activity"
@@ -213,7 +177,8 @@
                                                                     CommandParameter="{Binding Deposit.Id}"
                                                                     Margin="{StaticResource Inset_0_0_16_8}" />
                                                         </FlexLayout>
-                                                    </VerticalStackLayout>
+                                                        </VerticalStackLayout>
+                                                    </Grid>
                                                 </exp:SfExpander.Content>
                                             </exp:SfExpander>
                                         </DataTemplate>
@@ -227,7 +192,12 @@
 
             <!-- Explore Products -->
             <tab:SfTabItem Header="Explore Products">
+                <tab:SfTabItem.ImageSource>
+                    <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource TextSecondary}" Size="20" />
+                </tab:SfTabItem.ImageSource>
                 <tab:SfTabItem.Content>
+                    <Grid RowDefinitions="*,Auto">
+                    <ScrollView Grid.Row="0">
                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_SpaceMD}">
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
     <seg:SfSegmentedControl.ItemsSource>
@@ -246,22 +216,13 @@
                                            BackgroundColor="Transparent">
                                 <lv:SfListView.ItemTemplate>
                                     <DataTemplate x:DataType="vm:ProductRowViewModel">
+                                        <Grid>
+                                        <!-- Desktop: the band expands in place -->
                                         <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
+                                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.IsDesktop}"
                                                         BackgroundColor="{DynamicResource Surface}">
                                             <exp:SfExpander.Header>
-                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource SpaceMD}">
-                                                    <sb:SfCheckBox Grid.Column="0"
-                                                                   IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                                   CheckedColor="{DynamicResource Primary}" />
-                                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
-                                                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-                                                        <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
-                                                    </VerticalStackLayout>
-                                                    <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
-                                                        <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                                                        <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
-                                                    </VerticalStackLayout>
-                                                </Grid>
+                                                <ctrl:ProductBand Product="{Binding}" IsDesktop="True" />
                                             </exp:SfExpander.Header>
                                             <exp:SfExpander.Content>
                                                 <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}"
@@ -278,12 +239,30 @@
                                                 </VerticalStackLayout>
                                             </exp:SfExpander.Content>
                                         </exp:SfExpander>
+
+                                        <!-- Mobile: a tap opens the product details sheet -->
+                                        <Border IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.IsMobile}"
+                                                BackgroundColor="{DynamicResource Surface}"
+                                                StrokeThickness="0"
+                                                Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.OpenDetailsCommand}"
+                                                    CommandParameter="{Binding Product.Id}" />
+                                            </Border.GestureRecognizers>
+                                            <ctrl:ProductBand Product="{Binding}" IsDesktop="False" />
+                                        </Border>
+                                        </Grid>
                                     </DataTemplate>
                                 </lv:SfListView.ItemTemplate>
                             </lv:SfListView>
                         </Border>
 
-                        <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                    </VerticalStackLayout>
+                    </ScrollView>
+
+                        <!-- Desktop action row -->
+                        <FlexLayout Grid.Row="1" IsVisible="{Binding Explore.IsDesktop}" JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_0_SpaceMD}">
                             <buttons:SfButton Text="Compare Products"
                                     Style="{StaticResource SecondaryButton}"
                                     IsEnabled="{Binding Explore.CanCompare}"
@@ -294,7 +273,28 @@
                                     IsEnabled="{Binding Explore.CanOpen}"
                                     Command="{Binding Explore.OpenSelectedCommand}" />
                         </FlexLayout>
-                    </VerticalStackLayout>
+
+                        <!-- Mobile sticky action bar -->
+                        <Grid Grid.Row="1"
+                              IsVisible="{Binding Explore.IsMobile}"
+                              ColumnDefinitions="*,*"
+                              ColumnSpacing="{StaticResource SpaceMD}"
+                              BackgroundColor="{DynamicResource Surface}"
+                              Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                            <buttons:SfButton Grid.Column="0"
+                                    Text="Compare Products"
+                                    Style="{StaticResource SecondaryButton}"
+                                    HorizontalOptions="Fill"
+                                    IsEnabled="{Binding Explore.CanCompare}"
+                                    Command="{Binding Explore.CompareCommand}" />
+                            <buttons:SfButton Grid.Column="1"
+                                    Text="{Binding Explore.OpenActionLabel}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    HorizontalOptions="Fill"
+                                    IsEnabled="{Binding Explore.CanOpen}"
+                                    Command="{Binding Explore.OpenSelectedCommand}" />
+                        </Grid>
+                    </Grid>
                 </tab:SfTabItem.Content>
             </tab:SfTabItem>
         </tab:SfTabView>
@@ -313,12 +313,12 @@
                 TextColor="{DynamicResource OnPrimary}"
                 HorizontalOptions="End"
                 VerticalOptions="End"
-                IsVisible="{Binding IsMobile}"
+                IsVisible="{Binding ShowNewDepositButton}"
                 Command="{Binding OpenNewDepositCommand}"
                 SemanticProperties.Description="Open New Deposit" />
 
         <!-- Modals: popup on desktop, bottom sheet on mobile. Bodies are shared views in Views/Modals. -->
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ActivityModalContent WidthRequest="640" />
@@ -341,7 +341,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ComparisonModalContent WidthRequest="720" />
@@ -364,7 +364,23 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="ProductDetailsSheet"
+                                   IsVisible="{Binding Explore.IsDetailsSheetVisible}"
+                                   IsOpen="{Binding Explore.IsDetailsSheetVisible}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.Content>
+                <modals:ProductDetailsModalContent x:Name="ProductDetailsSheetContent" />
+            </bottomSheet:SfBottomSheet.Content>
+        </bottomSheet:SfBottomSheet>
+
+        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:RenameModalContent WidthRequest="560" />
@@ -387,7 +403,7 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ClosureModalContent WidthRequest="560" />

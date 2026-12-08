@@ -126,6 +126,8 @@ public sealed partial class DepositHubViewModel(
 
     public ObservableCollection<SummaryRow> ClosureRows { get; } = [];
 
+    private readonly List<(string Label, decimal? Amount, string? Text)> _closureLines = [];
+
     public ExploreProductsViewModel Explore => explore;
 
     public bool IsLoaded => !IsLoading && !HasError && !IsEmpty;
@@ -147,7 +149,17 @@ public sealed partial class DepositHubViewModel(
     {
         MaskBalances = settings.MaskBalances;
         IsDarkTheme = settings.Theme == AppThemeChoice.Dark;
+        OnPropertyChanged(nameof(PopupDuration));
+        foreach (var row in Deposits)
+        {
+            row.ExpandDuration = Motion(220);
+        }
     }
+
+    /// <summary>Popup open/close time: 200 ms, or 0 when Reduce Motion is on (R8.4).</summary>
+    public double PopupDuration => Motion(200);
+
+    private double Motion(int milliseconds) => settings.IsMotionReduced ? 0 : milliseconds;
 
     public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
 
@@ -162,8 +174,15 @@ public sealed partial class DepositHubViewModel(
     partial void OnIsDesktopChanged(bool value)
     {
         OnPropertyChanged(nameof(IsMobile));
+        OnPropertyChanged(nameof(ShowNewDepositButton));
+        explore.SetLayout(value);
         RaiseModalPresentation();
     }
+
+    partial void OnSelectedTabIndexChanged(int value) => OnPropertyChanged(nameof(ShowNewDepositButton));
+
+    /// <summary>The mobile floating button is hidden on Explore Products, where the sticky action bar sits at the bottom.</summary>
+    public bool ShowNewDepositButton => IsMobile && SelectedTabIndex == 0;
 
     /// <summary>
     /// Each modal is shown as a popup on desktop and as a bottom sheet on mobile. Only one of the two is open at a time.
@@ -213,6 +232,12 @@ public sealed partial class DepositHubViewModel(
         foreach (var row in Deposits)
         {
             row.MaskValues = value;
+        }
+
+        RebuildActivityRows();
+        if (Modal == ActiveModal.Closure)
+        {
+            RebuildClosureRows();
         }
     }
 
@@ -391,7 +416,7 @@ public sealed partial class DepositHubViewModel(
 
         ModalDeposit = deposit;
         IsClosureAcknowledged = false;
-        ClosureRows.Clear();
+        _closureLines.Clear();
 
         var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
         if (deposit.Type == DepositType.Savings)
@@ -399,10 +424,9 @@ public sealed partial class DepositHubViewModel(
             ClosureTitle = "Close Savings Account";
             ClosureActionLabel = "Close Account";
             _closureSettlement = deposit.Principal + deposit.PendingInterest;
-            ClosureRows.Add(new SummaryRow("Available Balance", deposit.Principal.ToString("$#,##0.00", Us)));
-            ClosureRows.Add(new SummaryRow("Pending Interest", deposit.PendingInterest.ToString("$#,##0.00", Us)));
-            ClosureRows.Add(new SummaryRow("Settlement Account", deposit.SettlementAccount));
-            ClosureSettlementText = _closureSettlement.ToString("$#,##0.00", Us);
+            _closureLines.Add(("Available Balance", deposit.Principal, null));
+            _closureLines.Add(("Pending Interest", deposit.PendingInterest, null));
+            _closureLines.Add(("Settlement Account", null, deposit.SettlementAccount));
         }
         else
         {
@@ -413,14 +437,13 @@ public sealed partial class DepositHubViewModel(
                     calc.CompletedMonths(deposit.OpeningDate, today), IsPaidOut(deposit))
                 : calc.RecurringClosure(deposit.MonthlyContribution, deposit.Rate, deposit.EarlyClosureReduction,
                     deposit.TenureMonths, deposit.InstallmentsPaid);
-            ClosureRows.Add(new SummaryRow(deposit.Type == DepositType.Fixed ? "Principal" : "Principal Paid",
-                estimate.Principal.ToString("$#,##0.00", Us)));
-            ClosureRows.Add(new SummaryRow("Accrued Interest", estimate.AccruedInterest.ToString("$#,##0.00", Us)));
-            ClosureRows.Add(new SummaryRow("Early Closure Adjustment", estimate.Adjustment.ToString("$#,##0.00", Us)));
+            _closureLines.Add((deposit.Type == DepositType.Fixed ? "Principal" : "Principal Paid", estimate.Principal, null));
+            _closureLines.Add(("Accrued Interest", estimate.AccruedInterest, null));
+            _closureLines.Add(("Early Closure Adjustment", estimate.Adjustment, null));
             _closureSettlement = estimate.Settlement;
-            ClosureSettlementText = _closureSettlement.ToString("$#,##0.00", Us);
         }
 
+        RebuildClosureRows();
         Modal = ActiveModal.Closure;
         UpdateClosureSubmit();
     }
@@ -490,8 +513,33 @@ public sealed partial class DepositHubViewModel(
             return true;
         }
 
+        if (explore.IsComparisonOpen)
+        {
+            explore.CloseComparisonCommand.Execute(null);
+            return true;
+        }
+
+        if (explore.IsDetailsSheetVisible)
+        {
+            explore.CloseDetailsCommand.Execute(null);
+            return true;
+        }
+
         return false;
     }
+
+    private void RebuildClosureRows()
+    {
+        ClosureRows.Clear();
+        foreach (var line in _closureLines)
+        {
+            ClosureRows.Add(new SummaryRow(line.Label, line.Amount is decimal amount ? Money(amount) : line.Text!));
+        }
+
+        ClosureSettlementText = Money(_closureSettlement);
+    }
+
+    private string Money(decimal amount) => MaskBalances ? "$••••••" : amount.ToString("$#,##0.00", Us);
 
     private static bool IsPaidOut(ExistingDeposit deposit) =>
         !string.IsNullOrEmpty(deposit.InterestPayout) && deposit.InterestPayout != "At Maturity";
@@ -527,7 +575,7 @@ public sealed partial class DepositHubViewModel(
                 continue;
             }
 
-            ActivityRows.Add(new ActivityRowViewModel(activity));
+            ActivityRows.Add(new ActivityRowViewModel(activity, MaskBalances));
         }
 
         HasActivityRows = ActivityRows.Count > 0;
@@ -555,8 +603,19 @@ public sealed partial class DepositHubViewModel(
 
     private void OnSessionChanged(object? sender, EventArgs e) => RebuildRows();
 
+    /// <summary>Mobile My Deposits summary line (spec R9.3): deposits that are not closed.</summary>
+    public string ActiveDepositsText
+    {
+        get
+        {
+            var count = session.Deposits.Count(d => !d.IsClosed);
+            return count == 1 ? "1 active deposit" : $"{count} active deposits";
+        }
+    }
+
     private void RebuildRows()
     {
+        OnPropertyChanged(nameof(ActiveDepositsText));
         Deposits.Clear();
         foreach (var deposit in session.Deposits)
         {
@@ -564,6 +623,7 @@ public sealed partial class DepositHubViewModel(
             {
                 MaskValues = MaskBalances,
                 IsExpanded = deposit.Id == ExpandedDepositId,
+                ExpandDuration = Motion(220),
             });
         }
 
@@ -584,13 +644,14 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
 
     public ExistingDeposit Deposit { get; } = deposit;
 
-    public IReadOnlyList<DepositActivity> RecentActivity { get; } = recent;
-
     [ObservableProperty]
     private bool _isExpanded;
 
     [ObservableProperty]
     private bool _maskValues;
+
+    [ObservableProperty]
+    private double _expandDuration = 220;
 
     public string Name => Deposit.Name;
 
@@ -604,9 +665,44 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
         ? (Deposit.IsClosed ? "Closed" : "Close Account")
         : (Deposit.IsClosureRequested ? "Closure Requested" : "Request Early Closure");
 
-    public string StatusIcon => Deposit.IsClosed || Deposit.IsClosureRequested
-        ? Icons.Schedule
-        : Deposit.Type == DepositType.Savings ? Icons.CheckCircle : Icons.Lock;
+    /// <summary>Status icon from the spec: active check_circle, locked lock, auto-debit event_repeat, payout payments, closure schedule, closed cancel.</summary>
+    public string StatusIcon => Deposit.StatusKind switch
+    {
+        "locked" => Icons.Lock,
+        "payout" => Icons.Payments,
+        "autodebit" => Icons.EventRepeat,
+        "closure" => Icons.Schedule,
+        "closed" => Icons.Cancel,
+        _ => Icons.CheckCircle,
+    };
+
+    public string DetailTitle => Deposit.Type == DepositType.Savings ? "Account Details" : "Deposit Details";
+
+    /// <summary>Per-type detail fields from the spec (Data section). Shared by the hub band and the details page.</summary>
+    public IReadOnlyList<SummaryRow> DetailRows
+    {
+        get
+        {
+            var opening = Deposit.OpeningDate.ToString("dd MMM yyyy", Us);
+            var tenure = $"{Deposit.TenureMonths} months";
+            if (Deposit.Type == DepositType.Savings)
+            {
+                return [new("Opening Date", opening), new("Interest-Credit Frequency", Deposit.InterestCreditFrequency), new("Ownership Mode", Deposit.OwnershipMode)];
+            }
+
+            if (Deposit.Type == DepositType.Fixed)
+            {
+                return [new("Opening Date", opening), new("Tenure", tenure), new("Interest Payout", Deposit.InterestPayout)];
+            }
+
+            return [new("Start Date", opening), new("Tenure", tenure), new("Installments", $"{Deposit.InstallmentsPaid} of {Deposit.InstallmentsTotal} Paid")];
+        }
+    }
+
+    public bool HasActivities => recent.Count > 0;
+
+    /// <summary>Latest three activity rows, masked with the same setting as the band values.</summary>
+    public IReadOnlyList<ActivityRowViewModel> ActivityRows => recent.Select(a => new ActivityRowViewModel(a, MaskValues)).ToList();
 
     public bool IsClosedOrRequested => Deposit.IsClosed || Deposit.IsClosureRequested;
 
@@ -642,10 +738,14 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
         _ => Icons.Autorenew,
     };
 
-    partial void OnMaskValuesChanged(bool value) => OnPropertyChanged(nameof(Value));
+    partial void OnMaskValuesChanged(bool value)
+    {
+        OnPropertyChanged(nameof(Value));
+        OnPropertyChanged(nameof(ActivityRows));
+    }
 }
 
-public sealed class ActivityRowViewModel(DepositActivity activity)
+public sealed class ActivityRowViewModel(DepositActivity activity, bool maskValues)
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
 
@@ -653,7 +753,7 @@ public sealed class ActivityRowViewModel(DepositActivity activity)
 
     public string Date => activity.Date.ToString("dd MMM yyyy", Us);
 
-    public string Amount => activity.Amount >= 0
+    public string Amount => maskValues ? "$••••••" : activity.Amount >= 0
         ? "+" + activity.Amount.ToString("$#,##0.00", Us)
         : "−" + Math.Abs(activity.Amount).ToString("$#,##0.00", Us);
 

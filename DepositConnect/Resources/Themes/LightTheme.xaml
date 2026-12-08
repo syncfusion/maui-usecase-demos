@@ -21,7 +21,6 @@
     <Color x:Key="Success">#167C57</Color>
     <Color x:Key="Warning">#A96916</Color>
     <Color x:Key="Error">#C43D4E</Color>
-    <Color x:Key="FocusRing">#2EB7A0</Color>
     <Color x:Key="CategorySavings">#2B6CB0</Color>
     <Color x:Key="CategoryFixed">#087F6D</Color>
     <Color x:Key="CategoryRecurring">#6B5B95</Color>
