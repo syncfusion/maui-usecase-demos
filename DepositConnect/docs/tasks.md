@@ -28,8 +28,9 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [x] 8. Session, settings and navigation services
   - `DepositSessionService`, `SettingsService` (Preferences keys), `ThemeService`, `NavigationService` (routes). Known gap: OS reduce-motion detection is not read from the platform (only the Settings switch is read)
   - _Requirements: R3.4, R4.12, R4.14, R7.5, R8.2, R8.4_
-- [ ] 9. Shared controls
-  - Done: `CommandBar`, `LabelValue`, `StatusBadge`. Missing: `DepositBand`, `ProductBand`, `MoneyLabel` (balance masking), the mobile top-bar variant and the back-arrow variant as separate controls
+- [x] 9. Shared controls
+  - Done: `CommandBar` (desktop bar; the mobile bar is now `MobileTopBar`), `LabelValue`, `StatusBadge`. New: `DepositBand` (ledger band header with the 4 px category edge, desktop five-column and mobile stacked layouts, bound to `Row`), `ProductBand` (Explore band, desktop header and mobile card, bound to `Product`), `MoneyLabel` (amount, or `$••••••` when masked, R8.3; used for the band value and the details value), `MobileTopBar` (mobile top bar, split out of `CommandBar`), `PageTopBar` (back-arrow bar with `PageTitle`, `BackCommand`, `BackDescription`; used on Choose, Plan, Profile, Settings and Deposit Details). The hub uses `DepositBand` and `ProductBand` in place of the inline markup. Hub tap, expand and mobile-sheet behaviour is unchanged (the wrappers keep the gestures).
+  - Caveats: not built or run here. `PageTopBar` sets a 56 dp minimum height (spec top bar height), so the Choose, Plan, Profile and Settings bars are 56 dp where they were auto height before. The details page value follows the mask only when the page loads (unchanged). The expander content still uses the view-model `Value` string, which applies the same mask.
   - _Requirements: R2.5, R2.6, R8.3_
 - [x] 10. Responsive shell and navigation
   - `Views/AppShell.xaml(.cs)` with routes, `CommandBar` desktop and mobile variants, avatar menu state (`IsAvatarMenuOpen`), mobile "+" action on the hub, flow header text "Deposit Setup in Progress". Known gap: the avatar menu is not a `SfPopup` yet; the desktop 768 dp switch is driven by `SetLayout`, which the page calls from `SizeChanged`

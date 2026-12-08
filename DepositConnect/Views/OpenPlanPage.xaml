@@ -17,19 +17,8 @@
              SizeChanged="OnPageSizeChanged">
 
     <Grid RowDefinitions="Auto,*,Auto">
-        <Grid Grid.Row="0"
-              ColumnDefinitions="Auto,*,Auto"
-              BackgroundColor="{DynamicResource DeepNavy}"
-              Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
-              ColumnSpacing="{StaticResource SpaceMD}">
-            <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
-                    Command="{Binding BackToChooseCommand}"
-                    Style="{StaticResource IconButton}"
-                    SemanticProperties.Description="Back to Choose Product" />
-            <Label Grid.Column="1" Text="Deposit Setup in Progress"
-                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
-                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
-        </Grid>
+        <ctrl:PageTopBar Grid.Row="0" PageTitle="Deposit Setup in Progress"
+                         BackCommand="{Binding BackToChooseCommand}" BackDescription="Back to Choose Product" />
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
