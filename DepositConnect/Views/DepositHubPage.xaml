@@ -64,7 +64,16 @@
                         <Label Grid.Row="0"
                                Text="Your deposits"
                                Style="{StaticResource SectionHeading}"
-                               Margin="{StaticResource Inset_0_0_0_8}" />
+                               Margin="{StaticResource Inset_0_0_0_8}"
+                               IsVisible="{Binding IsDesktop}" />
+
+                        <!-- Mobile heading and summary line (spec R9.3) -->
+                        <VerticalStackLayout Grid.Row="0" Spacing="{StaticResource SpaceXS}"
+                                             Margin="{StaticResource Inset_0_0_0_8}"
+                                             IsVisible="{Binding IsMobile}">
+                            <Label Text="My Deposits" Style="{StaticResource SectionHeading}" />
+                            <Label Text="{Binding ActiveDepositsText}" Style="{StaticResource CaptionText}" />
+                        </VerticalStackLayout>
 
                         <Grid Grid.Row="1">
                             <!-- Loading -->

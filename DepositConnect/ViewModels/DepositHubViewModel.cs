@@ -603,8 +603,19 @@ public sealed partial class DepositHubViewModel(
 
     private void OnSessionChanged(object? sender, EventArgs e) => RebuildRows();
 
+    /// <summary>Mobile My Deposits summary line (spec R9.3): deposits that are not closed.</summary>
+    public string ActiveDepositsText
+    {
+        get
+        {
+            var count = session.Deposits.Count(d => !d.IsClosed);
+            return count == 1 ? "1 active deposit" : $"{count} active deposits";
+        }
+    }
+
     private void RebuildRows()
     {
+        OnPropertyChanged(nameof(ActiveDepositsText));
         Deposits.Clear();
         foreach (var deposit in session.Deposits)
         {
