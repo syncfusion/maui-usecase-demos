@@ -19,21 +19,26 @@
                               SemanticProperties.Description="Close date picker" />
         </Grid>
 
-        <!-- Body: wheels use the design system colours (surface, primary selection, theme text) -->
+        <!-- Body. The column header uses the design system surface and text colours; the wheel colours
+             follow the Syncfusion theme set by ThemeService (MaterialLight / MaterialDark). -->
         <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceMD}">
             <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
             <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
                              MinimumDate="{Binding MinStartDate}"
                              MaximumDate="{Binding MaxStartDate}"
-                             DatePickerBackground="{DynamicResource Surface}"
-                             HeaderTextColor="{DynamicResource TextSecondary}"
-                             NormalTextColor="{DynamicResource TextPrimary}"
-                             SelectedTextColor="{DynamicResource Primary}"
-                             NormalYearColumnTextColor="{DynamicResource TextPrimary}"
-                             NormalDayColumnTextColor="{DynamicResource TextPrimary}"
-                             NormalMonthColumnTextColor="{DynamicResource TextPrimary}"
-                             DisabledTextColor="{DynamicResource TextMuted}"
-                             HeightRequest="240" />
+                             HeightRequest="240">
+                <pk:SfDatePicker.ColumnHeaderView>
+                    <pk:DatePickerColumnHeaderView Background="{DynamicResource Surface}"
+                                                   DividerColor="{DynamicResource Border}"
+                                                   Height="40">
+                        <pk:DatePickerColumnHeaderView.TextStyle>
+                            <pk:PickerTextStyle TextColor="{DynamicResource TextSecondary}"
+                                                FontSize="{StaticResource FontSizeCaption}"
+                                                FontFamily="{StaticResource FontSemiBold}" />
+                        </pk:DatePickerColumnHeaderView.TextStyle>
+                    </pk:DatePickerColumnHeaderView>
+                </pk:SfDatePicker.ColumnHeaderView>
+            </pk:SfDatePicker>
         </VerticalStackLayout>
 
         <!-- Footer actions: right aligned, Cancel then Apply Date -->
