@@ -20,7 +20,8 @@
 
     <!-- Deposit form shared by the desktop two-column layout and the mobile single column. Bound to the planner. -->
     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
-        <dataForm:SfDataForm DataObject="{Binding .}" AutoGenerateItems="False">
+        <dataForm:SfDataForm DataObject="{Binding .}" AutoGenerateItems="False"
+                             HorizontalOptions="Fill" VerticalOptions="Fill">
             <dataForm:SfDataForm.DefaultLayoutSettings>
                 <dataForm:DataFormDefaultLayoutSettings LabelPosition="Top" />
             </dataForm:SfDataForm.DefaultLayoutSettings>
