@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DepositConnect.Controls;
 using DepositConnect.Models;
 using DepositConnect.Services;
 
@@ -393,6 +394,7 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
 
     public string Name => Product.Name;
     public string Purpose => Product.Purpose;
+    public string Icon => Product.Type == DepositType.Fixed ? Icons.LockClock : Icons.Autorenew;
     public string RateText => $"{(Product.Rate * 100m):0.00}% p.a.";
     public string SheetTitle => $"{Name} · {RateText}";
     public string TenureText => Product.HasTenureRange

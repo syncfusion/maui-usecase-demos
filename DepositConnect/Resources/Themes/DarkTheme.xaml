@@ -8,6 +8,7 @@
     <Color x:Key="OnPrimary">#07111D</Color>
     <Color x:Key="DeepNavy">#07111D</Color>
     <Color x:Key="DeepNavyHover">#0D1D2E</Color>
+    <Color x:Key="OnDeepNavy">#F2F6F8</Color>
     <Color x:Key="WarmGold">#E0B64B</Color>
     <Color x:Key="Background">#091522</Color>
     <Color x:Key="Surface">#122538</Color>

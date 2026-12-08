@@ -37,7 +37,15 @@
                     <Label Text="Choose a product to configure." Style="{StaticResource CaptionText}" />
                 </VerticalStackLayout>
 
-                <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}" HeightRequest="40">
+                <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}"
+                                        SegmentHeight="40"
+                                        SegmentBackground="{DynamicResource SurfaceSecondary}"
+                                        Stroke="{DynamicResource Border}"
+                                        StrokeThickness="1"
+                                        CornerRadius="10"
+                                        SegmentCornerRadius="6"
+                                        SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
+                                        TextStyle="{StaticResource SegmentText}">
     <seg:SfSegmentedControl.ItemsSource>
         <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
     </seg:SfSegmentedControl.ItemsSource>

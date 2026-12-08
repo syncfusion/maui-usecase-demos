@@ -18,7 +18,7 @@
               Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}">
             <Label Text="Deposit Setup Complete"
                    FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
-                   TextColor="{DynamicResource OnPrimary}" VerticalOptions="Center" />
+                   TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">

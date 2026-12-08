@@ -35,6 +35,14 @@
                             <Label Text="Choose how Deposit Connect follows or overrides the device theme."
                                    Style="{StaticResource CaptionText}" />
                             <seg:SfSegmentedControl SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
+                                                    SegmentHeight="44"
+                                                    SegmentBackground="{DynamicResource SurfaceSecondary}"
+                                                    Stroke="{DynamicResource Border}"
+                                                    StrokeThickness="1"
+                                                    CornerRadius="10"
+                                                    SegmentCornerRadius="6"
+                                                    SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
+                                                    TextStyle="{StaticResource SegmentText}"
                                                     SemanticProperties.Description="Theme">
     <seg:SfSegmentedControl.ItemsSource>
         <x:Array Type="{x:Type x:String}"><x:String>System</x:String><x:String>Light</x:String><x:String>Dark</x:String></x:Array>

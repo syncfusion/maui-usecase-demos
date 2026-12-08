@@ -9,19 +9,36 @@
     <!-- Explore product band. Desktop: one header row (the expander shows the details). Mobile: stacked card. Bound to Product. -->
     <Grid BindingContext="{Binding Product, Source={x:Reference Root}}">
 
-        <!-- Desktop header -->
-        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource SpaceMD}"
+        <!-- Desktop header (design: checkbox, icon tile with name and purpose, then rate, tenure and minimum columns, right aligned) -->
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" ColumnSpacing="{StaticResource SpaceLG}" Padding="{StaticResource SpaceLG}"
+              VerticalOptions="Center"
               IsVisible="{Binding IsDesktop, Source={x:Reference Root}}">
             <sb:SfCheckBox Grid.Column="0"
                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                           CheckedColor="{DynamicResource Primary}" />
-            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                           CheckedColor="{DynamicResource Primary}"
+                           VerticalOptions="Center" />
+            <Border Grid.Column="1" WidthRequest="40" HeightRequest="40" Padding="0"
+                    BackgroundColor="{DynamicResource SurfaceSecondary}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 6" VerticalOptions="Center">
+                <Label Text="{Binding Icon}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                       TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="2" Spacing="{StaticResource SpaceXS}" VerticalOptions="Center">
                 <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-                <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
+                <Label Text="{Binding Purpose}" Style="{StaticResource BodyText}" TextColor="{DynamicResource TextSecondary}" />
             </VerticalStackLayout>
-            <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
+            <VerticalStackLayout Grid.Column="3" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
                 <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource Primary}" />
+                <Label Text="{Binding RateText}" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeDisplay}"
+                       TextColor="{DynamicResource Primary}" HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="4" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
+                <Label Text="Tenure" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                <Label Text="{Binding TenureText}" Style="{StaticResource BodyText}" HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="5" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End" VerticalOptions="Center">
+                <Label Text="Minimum Opening Amount" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                <Label Text="{Binding MinAmountText}" Style="{StaticResource CardTitle}" HorizontalTextAlignment="End" />
             </VerticalStackLayout>
         </Grid>
 

@@ -31,6 +31,8 @@
 
         <!-- Selected state comes from the view model's SelectedTabIndex. SfTabItem.IsSelected is not a bindable property, so it cannot drive a Trigger. -->
         <Style x:Key="MyDepositsTabStyle" TargetType="tab:SfTabItem">
+            <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+            <Setter Property="FontSize" Value="{StaticResource FontSizeTitleSm}" />
             <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="ImageSource" Value="{StaticResource AccountBalanceIcon}" />
             <Style.Triggers>
@@ -41,6 +43,8 @@
             </Style.Triggers>
         </Style>
         <Style x:Key="ExploreTabStyle" TargetType="tab:SfTabItem">
+            <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+            <Setter Property="FontSize" Value="{StaticResource FontSizeTitleSm}" />
             <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="ImageSource" Value="{StaticResource ExploreIcon}" />
             <Style.Triggers>
@@ -77,24 +81,28 @@
         </Border>
 
         <!-- Hub workspaces -->
+        <!-- Tab row: icon beside the label, 2 px teal indicator under the selected tab, 1 px border under the row (design: tab header row) -->
         <tab:SfTabView Grid.Row="2"
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
                        EnableSwiping="{Binding IsMobile}"
                        ContentTransitionDuration="{Binding TabTransitionDuration}"
+                       TabBarHeight="48"
+                       TabWidthMode="SizeToContent"
+                       TabHeaderAlignment="Start"
+                       HeaderItemSpacing="32"
                        IndicatorPlacement="Bottom"
                        IndicatorBackground="{DynamicResource Primary}"
+                       IndicatorStrokeThickness="2"
+                       TabBarBackground="Transparent"
+                       ShowTabBarBorder="True"
+                       TabBarBorderColor="{DynamicResource Border}"
+                       TabBarBorderThickness="0,0,0,1"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
 
             <!-- My Deposits -->
             <tab:SfTabItem Header="My Deposits" Style="{StaticResource MyDepositsTabStyle}">
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
-                        <Label Grid.Row="0"
-                               Text="Your deposits"
-                               Style="{StaticResource SectionHeading}"
-                               Margin="{StaticResource Inset_0_0_0_8}"
-                               IsVisible="{Binding IsDesktop}" />
-
                         <!-- Mobile heading and summary line (spec R9.3) -->
                         <VerticalStackLayout Grid.Row="0" Spacing="{StaticResource SpaceXS}"
                                              Margin="{StaticResource Inset_0_0_0_8}"
@@ -139,6 +147,7 @@
                                         <DataTemplate x:DataType="vm:DepositRowViewModel">
                                             <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
                                                             AnimationDuration="{Binding ExpandDuration}"
+                                                            HeaderIconPosition="None"
                                                             BackgroundColor="{DynamicResource Surface}">
                                                 <exp:SfExpander.Header>
                                                     <Grid>
@@ -224,11 +233,21 @@
                     <Grid RowDefinitions="*,Auto">
                     <ScrollView Grid.Row="0">
                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_SpaceMD}">
-                        <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}" HeightRequest="40">
-    <seg:SfSegmentedControl.ItemsSource>
-        <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
-    </seg:SfSegmentedControl.ItemsSource>
-</seg:SfSegmentedControl>
+                        <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}"
+                                                HorizontalOptions="Start"
+                                                SegmentHeight="40"
+                                                SegmentWidth="228"
+                                                SegmentBackground="{DynamicResource SurfaceSecondary}"
+                                                Stroke="{DynamicResource Border}"
+                                                StrokeThickness="1"
+                                                CornerRadius="10"
+                                                SegmentCornerRadius="6"
+                                                SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
+                                                TextStyle="{StaticResource SegmentText}">
+                            <seg:SfSegmentedControl.ItemsSource>
+                                <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
+                            </seg:SfSegmentedControl.ItemsSource>
+                        </seg:SfSegmentedControl>
 
                         <Label Text="{Binding Explore.SelectionStatus}" Style="{StaticResource CaptionText}" />
                         <Label Text="{Binding Explore.SelectionMessage}"
