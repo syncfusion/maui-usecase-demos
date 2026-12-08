@@ -236,7 +236,7 @@
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}"
                                                 HorizontalOptions="Start"
                                                 SegmentHeight="40"
-                                                
+                                                SegmentWidth="200"
                                                 SegmentBackground="{DynamicResource SurfaceSecondary}"
                                                 Stroke="{DynamicResource Border}"
                                                 StrokeThickness="1"
@@ -365,10 +365,11 @@
                 SemanticProperties.Description="Open New Deposit" />
 
         <!-- Modals: popup on desktop, bottom sheet on mobile. Bodies are shared views in Views/Modals. -->
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:ActivityModalContent WidthRequest="{StaticResource PopupWidth}" />
+                    <modals:ActivityModalContent />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -383,15 +384,16 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ActivityModalContent x:Name="ActivitySheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:ComparisonModalContent WidthRequest="{StaticResource PopupWidth}" />
+                    <modals:ComparisonModalContent />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -406,9 +408,9 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ComparisonModalContent x:Name="ComparisonSheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
 
         <bottomSheet:SfBottomSheet Grid.RowSpan="3"
@@ -422,15 +424,16 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ProductDetailsModalContent x:Name="ProductDetailsSheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="RenamePopup" IsOpen="{Binding IsRenameDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:RenameModalContent WidthRequest="{StaticResource PopupWidth}" />
+                    <modals:RenameModalContent />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -445,15 +448,16 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:RenameModalContent x:Name="RenameSheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ClosurePopup" IsOpen="{Binding IsClosureDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
-                    <modals:ClosureModalContent WidthRequest="{StaticResource PopupWidth}" />
+                    <modals:ClosureModalContent />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -468,9 +472,9 @@
                                    CornerRadius="16,16,0,0"
                                    AllowedState="FullExpanded"
                                    FullExpandedRatio="0.9">
-            <bottomSheet:SfBottomSheet.Content>
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ClosureModalContent x:Name="ClosureSheetContent" />
-            </bottomSheet:SfBottomSheet.Content>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
     </Grid>
 </ContentPage>

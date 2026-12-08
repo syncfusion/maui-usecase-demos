@@ -32,6 +32,8 @@
                                            Orientation="Horizontal"
                                            ActiveStepIndex="{Binding ActiveStep}"
                                            ProgressAnimationDuration="{Binding StepAnimationDuration}"
+                                           HorizontalOptions="Center"
+                                           MaximumWidthRequest="720"
                                            HeightRequest="88" />
 
                 <VerticalStackLayout Spacing="4">
@@ -47,6 +49,7 @@
                                         StrokeThickness="1"
                                         CornerRadius="10"
                                         SegmentCornerRadius="6"
+                                        SegmentWidth="200"
                                         SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
                                         TextStyle="{StaticResource SegmentText}">
     <seg:SfSegmentedControl.ItemsSource>
@@ -54,33 +57,34 @@
     </seg:SfSegmentedControl.ItemsSource>
 </seg:SfSegmentedControl>
 
-                <Border Style="{StaticResource LedgerContainer}">
-                    <CollectionView ItemsSource="{Binding Products}" SelectionMode="None">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="vm:ProductRowViewModel">
-                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
-                                      ColumnSpacing="{StaticResource SpaceMD}"
-                                      Padding="{StaticResource SpaceMD}"
-                                      MinimumHeightRequest="56">
-                                    <buttons:SfRadioButton GroupKey="{StaticResource ProductGroup}"
-                                                           IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                           VerticalOptions="Center"
-                                                           SemanticProperties.Description="{Binding Name}" />
-                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-                                        <Label Text="{Binding TenureText}" Style="{StaticResource CaptionText}" />
-                                        <Label Text="{Binding MinimumLabelText}" Style="{StaticResource CaptionText}"
-                                               IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.IsMobile}" />
-                                    </VerticalStackLayout>
-                                    <Label Grid.Column="2" Text="{Binding RateText}" Style="{StaticResource FinancialValue}"
-                                           TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
-                                    <Label Grid.Column="3" Text="{Binding MinAmountText}" Style="{StaticResource CaptionText}" VerticalOptions="Center"
-                                           IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.IsDesktop}" />
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </Border>
+                <!-- One card per product, in a horizontal row; the radio button chooses the product -->
+                <CollectionView ItemsSource="{Binding Products}" SelectionMode="None"
+                                HorizontalOptions="Fill" HorizontalScrollBarVisibility="Never"
+                                ItemSizingStrategy="MeasureFirstItem">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="{StaticResource SpaceMD}" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ProductRowViewModel">
+                            <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}" WidthRequest="260">
+                                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}">
+                                        <buttons:SfRadioButton GroupKey="{StaticResource ProductGroup}"
+                                                               IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                               VerticalOptions="Center"
+                                                               SemanticProperties.Description="{Binding Name}" />
+                                        <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource CardTitle}"
+                                               VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                                    </Grid>
+                                    <Label Text="{Binding TenureText}" Style="{StaticResource CaptionText}" />
+                                    <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}"
+                                           TextColor="{DynamicResource Primary}" />
+                                    <Label Text="{Binding MinimumLabelText}" Style="{StaticResource CaptionText}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
                 <!-- Selected product panel -->
                 <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}" IsVisible="{Binding CanContinue}">
@@ -118,12 +122,12 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <FlexLayout JustifyContent="End" Wrap="Wrap" Direction="Row">
+                <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}">
                     <buttons:SfButton Text="Back to Deposit Hub" Style="{StaticResource TextButton}"
-                                      Command="{Binding BackToHubCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+                                      Command="{Binding BackToHubCommand}" />
                     <buttons:SfButton Text="Continue to Deposit Planner" Style="{StaticResource PrimaryButton}"
                                       IsEnabled="{Binding CanContinue}" Command="{Binding ContinueToPlannerCommand}" />
-                </FlexLayout>
+                </HorizontalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
     </Grid>
