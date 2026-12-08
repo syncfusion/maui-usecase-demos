@@ -1,4 +1,5 @@
 using DepositConnect.ViewModels;
+using DepositConnect.Views.Controls;
 
 namespace DepositConnect.Views;
 
@@ -17,6 +18,12 @@ public partial class OpenPlanPage : ContentPage
         // SfBottomSheet content is not part of the page's binding tree, so give each body its view model explicitly.
         StartDateSheetContent.BindingContext = viewModel;
         ReviewSheetContent.BindingContext = viewModel;
+
+        // Popups and sheets can close themselves (outside tap, overlay tap). Report that back to the view model.
+        PresentationSync.CloseViewModelWhenDismissed(DatePopup, () => DatePopup.IsOpen, () => _viewModel.IsDatePickerOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(DateSheet, () => DateSheet.IsOpen, () => _viewModel.IsDatePickerOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ReviewPopup, () => ReviewPopup.IsOpen, () => _viewModel.IsReviewOpen, () => _viewModel.CloseReviewCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(ReviewSheet, () => ReviewSheet.IsOpen, () => _viewModel.IsReviewOpen, () => _viewModel.CloseReviewCommand.Execute(null));
     }
 
     protected override void OnAppearing()
