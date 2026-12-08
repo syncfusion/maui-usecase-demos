@@ -10,6 +10,7 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - _Requirements: R2.4, R1.4_
 - [x] 3. Themes and shared styles
   - `Resources/Themes/LightTheme.xaml`, `DarkTheme.xaml` (identical key sets), `Resources/Styles/Spacing.xaml`, `Typography.xaml`, `Controls.xaml`
+  - Done (R2.2): Theme System follows the device, and re-applies when the device theme changes while the app runs (`ThemeService` listens to `RequestedThemeChanged`). The hub's theme toggle flips the theme on screen, so a light Windows device no longer saves Dark on the first tap. Preference stored earlier stays until the user picks a theme in Settings.
   - Known gap: no Text button style for every state; disabled style only on the primary button
   - _Requirements: R2.1, R2.5, R2.6, R2.7_
 - [x] 4. Runtime theme switching
@@ -35,8 +36,12 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [x] 10. Responsive shell and navigation
   - `Views/AppShell.xaml(.cs)` with routes, `CommandBar` desktop and mobile variants, avatar menu state (`IsAvatarMenuOpen`), mobile "+" action on the hub, flow header text "Deposit Setup in Progress". Known gap: the avatar menu is not a `SfPopup` yet; the desktop 768 dp switch is driven by `SetLayout`, which the page calls from `SizeChanged`
   - _Requirements: R3.1, R3.2, R3.3, R3.5, R9.1, R9.4_
-- [ ] 11. Deposit Hub tabs
-  - `SfTabView` exists with two tabs. Done in this batch: tab icons (`FontImageSource`, `account_balance` and `explore`), indicator at the bottom in Primary, swipe enabled only below 768 dp (`EnableSwiping` bound to `IsMobile`). Missing: selected-tab icon tint (the icon is TextSecondary in both states), 180 ms indicator time (the Syncfusion skill does not document an indicator duration property; check the API reference), tab state persistence check
+- [x] 11. Deposit Hub tabs
+  - `SfTabView` with two tabs: icons (`FontImageSource`, `account_balance` and `explore`), indicator at the bottom in Primary, swipe enabled only below 768 dp (`EnableSwiping` bound to `IsMobile`). Selected tab: header `TextPrimary` and Primary icon, unselected `TextSecondary`, via `SfTabItem` triggers on `IsSelected` (`TextColor` and `ImageSource` setters).
+  - Switch time: `ContentTransitionDuration` bound to `TabTransitionDuration` (`Motion(180)`, so 0 under Reduce Motion). Syncfusion API reference (`Syncfusion.Maui.Toolkit` 1.0.13 XML): this property sets the content transition; the indicator follows `AnimationEasing`, and no separate indicator duration exists. The indicator animation time is therefore not set to 180 ms; the library default applies.
+  - Tab state persistence: `SelectedIndex` is two-way bound to `SelectedTabIndex` on the view model, so the selected tab survives navigation to the Open flow and back.
+  - Not verified: `SfTabItem.Triggers` on `IsSelected` has not been run on device; the build has not been run in this sandbox.
+  - _Requirements: R4.1_
   - _Requirements: R4.1_
 - [ ] 12. My Deposits ledger (desktop)
   - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type (it was hard-coded to Fixed). Missing: expanded-band tint and edge, per-status colours (Primary for locked, Warning for payouts), mobile details page (step 14)
@@ -76,8 +81,8 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [ ] 22. Planner form
   - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup, moved into the shared `Views/Controls/PlannerForm` control so desktop and mobile use one form. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
-- [ ] 23. Amount, slider and date picker
-  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Missing: the calendar icon on the date field, slider labels per spec, tooltip
+- [x] 23. Amount, slider and date picker
+  - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Calendar icon (`calendar_month`) on the start-date field, drawn as a non-touch overlay on the button. Slider labels per spec: `Interval` is 500 (Fixed) or 50 (Recurring), so the labels fall on the grid from the minimum; `LabelCreated` forwards each label to `DepositPlannerViewModel.FilterSliderLabel`, which keeps Fixed (minimum, every $10,000 one step below the maximum, maximum) and Recurring ($100, $1,000, $2,500, $4,000, $5,000). Tooltip: `SfSlider.Tooltip` with `SliderTooltip` (shows while dragging). Caveats: not compiled; the label filter and tooltip need a device check
   - _Requirements: R6.7, R6.8, R6.10_
 - [x] 24. Planner preview and layouts
   - Done: desktop two columns (form, then the preview in `Views/Controls/DepositPreview`). Mobile (below 768 dp): one column (form) with the preview below it when expanded; a sticky bottom bar with the collapsed "Deposit Certificate Preview · Projected Maturity: …" line (tap toggles, chevron icon) and sticky Back and Review & Create (disabled unless the plan is valid). The desktop footer is outside the scroll area.
@@ -128,7 +133,7 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - Every `DataTemplate` in a compiled-binding page declares `x:DataType`.
 - `SfSegmentedControl` items are set with `SfSegmentedControl.ItemsSource` (an `x:Array` of `x:String`), not `SfSegmentItem` children.
 - `SfCheckBox` has no `Command`; react to `IsChecked` in the view model.
-- `SfSlider` uses `StepSize`; there is no `ShowTooltip` property.
+- `SfSlider` uses `StepSize`. There is no `ShowTooltip` property: set the tooltip with `<sl:SfSlider.Tooltip><sl:SliderTooltip /></sl:SfSlider.Tooltip>` (package `Syncfusion.Maui.Sliders`). Label text is changed with the `LabelCreated` event, which is on the base `RangeView`.
 - `AppShell.xaml.cs` must be in namespace `DepositConnect` to match `x:Class`.
 - Platform folders came from ExpenseTracker with names replaced. Do not change `Package.appxmanifest` placeholders: the MAUI build fills them.
 - Property names come from the Syncfusion plugin skills in `/workspace/.boldcreate/plugins/syncfusion-maui/1.0.2/skills/`. Read the matching `SKILL.md` before using a control.

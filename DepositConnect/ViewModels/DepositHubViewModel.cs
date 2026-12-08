@@ -148,8 +148,11 @@ public sealed partial class DepositHubViewModel(
     public void LoadPreferences()
     {
         MaskBalances = settings.MaskBalances;
-        IsDarkTheme = settings.Theme == AppThemeChoice.Dark;
+        themeService.ActiveThemeChanged -= OnActiveThemeChanged;
+        themeService.ActiveThemeChanged += OnActiveThemeChanged;
+        IsDarkTheme = themeService.IsDarkActive;
         OnPropertyChanged(nameof(PopupDuration));
+        OnPropertyChanged(nameof(TabTransitionDuration));
         foreach (var row in Deposits)
         {
             row.ExpandDuration = Motion(220);
@@ -158,6 +161,9 @@ public sealed partial class DepositHubViewModel(
 
     /// <summary>Popup open/close time: 200 ms, or 0 when Reduce Motion is on (R8.4).</summary>
     public double PopupDuration => Motion(200);
+
+    /// <summary>Tab switch time: 180 ms, or 0 when Reduce Motion is on (R4.1, R8.4).</summary>
+    public double TabTransitionDuration => Motion(180);
 
     private double Motion(int milliseconds) => settings.IsMotionReduced ? 0 : milliseconds;
 
@@ -293,11 +299,12 @@ public sealed partial class DepositHubViewModel(
     [RelayCommand]
     private void ToggleTheme()
     {
-        IsDarkTheme = !IsDarkTheme;
-        var choice = IsDarkTheme ? AppThemeChoice.Dark : AppThemeChoice.Light;
+        var choice = themeService.IsDarkActive ? AppThemeChoice.Light : AppThemeChoice.Dark;
         settings.Theme = choice;
         themeService.Apply(choice);
     }
+
+    private void OnActiveThemeChanged(object? sender, EventArgs e) => IsDarkTheme = themeService.IsDarkActive;
 
     [RelayCommand]
     private void ToggleAvatarMenu() => IsAvatarMenuOpen = !IsAvatarMenuOpen;

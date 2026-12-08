@@ -83,7 +83,14 @@
                                                  Maximum="{Binding SliderMaximum}"
                                                  Value="{Binding AmountSlider, Mode=TwoWay}"
                                                  StepSize="{Binding SliderStep}"
-                                                 ShowLabels="True" />
+                                                 Interval="{Binding SliderLabelInterval}"
+                                                 ShowLabels="True"
+                                                 NumberFormat="$#,##0"
+                                                 LabelCreated="OnSliderLabelCreated">
+                                        <sl:SfSlider.Tooltip>
+                                            <sl:SliderTooltip NumberFormat="$#,##0" />
+                                        </sl:SfSlider.Tooltip>
+                                    </sl:SfSlider>
                                     <Label Text="{Binding AmountError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
                                 </VerticalStackLayout>
                             </dataForm:DataFormCustomItem.EditorView>
@@ -104,11 +111,21 @@
                                         </VerticalStackLayout>
                                         <VerticalStackLayout Grid.Column="1">
                                             <Label Text="START DATE" Style="{StaticResource CaptionText}" />
-                                            <buttons:SfButton Text="{Binding StartDateText}"
-                                                              Style="{StaticResource SecondaryButton}"
-                                                              HorizontalOptions="Fill"
-                                                              Command="{Binding OpenDatePickerCommand}"
-                                                              SemanticProperties.Description="Start date, opens date picker" />
+                                            <Grid>
+                                                <buttons:SfButton Text="{Binding StartDateText}"
+                                                                  Style="{StaticResource SecondaryButton}"
+                                                                  HorizontalOptions="Fill"
+                                                                  Command="{Binding OpenDatePickerCommand}"
+                                                                  SemanticProperties.Description="Start date, opens date picker" />
+                                                <Label Text="{x:Static ico:Icons.CalendarMonth}"
+                                                       FontFamily="MaterialIcons"
+                                                       FontSize="20"
+                                                       TextColor="{DynamicResource TextSecondary}"
+                                                       HorizontalOptions="End"
+                                                       VerticalOptions="Center"
+                                                       Margin="{StaticResource Inset_0_0_16_0}"
+                                                       InputTransparent="True" />
+                                            </Grid>
                                         </VerticalStackLayout>
                                     </Grid>
                                     <Label Text="{Binding DateError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />

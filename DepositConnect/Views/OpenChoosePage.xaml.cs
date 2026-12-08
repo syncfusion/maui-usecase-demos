@@ -6,6 +6,9 @@ public partial class OpenChoosePage : ContentPage
 {
     private readonly OpenDepositViewModel _viewModel;
 
+    /// <summary>Typed view model for XAML bindings that reach it from inside templates.</summary>
+    public OpenDepositViewModel ViewModel => _viewModel;
+
     public OpenChoosePage(OpenDepositViewModel viewModel)
     {
         InitializeComponent();
