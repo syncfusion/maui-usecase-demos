@@ -462,6 +462,7 @@ public sealed partial class DepositPlannerViewModel(
             await Task.Delay(400);
             var plan = new DepositPlan(_product, SelectedAccount!, Amount, TenureMonths, StartDate, ReviewDepositName);
             CreatedDeposit = session.CreateDeposit(plan);
+            ActiveStep = 2;
             IsReviewOpen = false;
             await navigation.GoToAsync(Routes.OpenCreated);
         }
