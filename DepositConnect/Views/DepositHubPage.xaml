@@ -366,7 +366,7 @@
 
         <!-- Modals: popup on desktop, bottom sheet on mobile. Bodies are shared views in Views/Modals. -->
         <popup:SfPopup Grid.RowSpan="3" x:Name="ActivityPopup" IsOpen="{Binding IsActivityDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
-                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
+                              WidthRequest="{StaticResource PopupWideWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ActivityModalContent />
@@ -390,7 +390,7 @@
         </bottomSheet:SfBottomSheet>
 
         <popup:SfPopup Grid.RowSpan="3" x:Name="ComparisonPopup" IsOpen="{Binding IsComparisonDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
-                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
+                              WidthRequest="{StaticResource PopupWideWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositHubViewModel">
                     <modals:ComparisonModalContent />

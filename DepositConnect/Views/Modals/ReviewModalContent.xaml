@@ -106,11 +106,11 @@
         </ScrollView>
 
         <!-- Desktop footer -->
-        <FlexLayout Grid.Row="2" JustifyContent="End" Wrap="Wrap" Direction="Row" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
-                    IsVisible="{Binding IsDesktop}">
-            <buttons:SfButton Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                               IsVisible="{Binding IsDesktop}">
+            <buttons:SfButton Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" />
             <buttons:SfButton Text="{Binding ReviewCreateText}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
-        </FlexLayout>
+        </HorizontalStackLayout>
 
         <!-- Mobile footer: side by side, full width -->
         <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"

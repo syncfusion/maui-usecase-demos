@@ -78,7 +78,7 @@
 
         <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
         <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
-                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
+                              WidthRequest="{StaticResource PopupDateWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:StartDateModalContent />

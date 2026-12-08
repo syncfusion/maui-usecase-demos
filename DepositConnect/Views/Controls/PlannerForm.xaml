@@ -102,6 +102,8 @@
                                                        MinimumHeightRequest="48" />
                                     <sl:SfSlider Minimum="{Binding SliderMinimum}"
                                                  Maximum="{Binding SliderMaximum}"
+                                                 HeightRequest="72"
+                                                 HorizontalOptions="Fill"
                                                  Value="{Binding AmountSlider, Mode=TwoWay}"
                                                  StepSize="{Binding SliderStep}"
                                                  Interval="{Binding SliderLabelInterval}"
