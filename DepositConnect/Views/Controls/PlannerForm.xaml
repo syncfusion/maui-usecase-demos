@@ -10,10 +10,12 @@
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              x:Class="DepositConnect.Views.Controls.PlannerForm">
     <ContentView.Resources>
-        <!-- Group headers sit on the card, so they take no fill of their own (DataForm's default is a lavender band). -->
-        <Style x:Key="PlannerGroupHeader" TargetType="Label" BasedOn="{StaticResource CaptionText}">
-            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
-        </Style>
+        <!-- Group header text: DataFormTextStyle (not a MAUI Style). Headers sit on the card, so their background is transparent. -->
+        <dataForm:DataFormTextStyle x:Key="PlannerGroupHeader"
+                                    TextColor="{DynamicResource TextSecondary}"
+                                    FontSize="{StaticResource FontSizeCaption}"
+                                    FontFamily="{StaticResource FontSemiBold}"
+                                    FontAttributes="None" />
     </ContentView.Resources>
 
     <!-- Deposit form shared by the desktop two-column layout and the mobile single column. Bound to the planner. -->
