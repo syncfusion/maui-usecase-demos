@@ -86,7 +86,7 @@
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
                        EnableSwiping="{Binding IsMobile}"
                        ContentTransitionDuration="{Binding TabTransitionDuration}"
-                       TabBarHeight="48"
+                       TabBarSize="48"
                        TabWidthMode="SizeToContent"
                        TabHeaderAlignment="Start"
                        HeaderItemSpacing="32"
@@ -94,7 +94,6 @@
                        IndicatorBackground="{DynamicResource Primary}"
                        IndicatorStrokeThickness="2"
                        TabBarBackground="Transparent"
-                       ShowTabBarBorder="True"
                        TabBarBorderColor="{DynamicResource Border}"
                        TabBarBorderThickness="0,0,0,1"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
