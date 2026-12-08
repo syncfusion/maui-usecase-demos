@@ -31,6 +31,8 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 - Comparison Feature column is equal width (`ColumnWidthMode="Fill"`), not 28%.
 - Planner validation messages come from the view model (`DepositValidationService`), not from `SfDataForm` validation. The messages and the disabled Review & Create button behave as the spec describes.
 
+- View Activity lists its rows with a `BindableLayout`, not a `CollectionView`, and the view model fills the rows before the popup opens. An auto-height popup measures its content once when it opens, and a `CollectionView` realizes its rows after layout, so the first open was short. The body has a 320 dp minimum height so a filter that leaves few rows does not shrink the popup.
+- The slider track, thumb, label and tooltip colours are set through `SfSlider` style objects from the spec (track 4 dp, thumb 20 dp, Primary active, Border inactive). The slider height (60 dp) is a visual estimate and needs a device check.
 - Keyboard and focus behaviour (Esc, focus move and return, focus ring, Tab order) is out of scope for this sample, so R10.1 (focus ring), R10.3 and R10.4 are not built.
 
 ## Contrast check (R10.2)

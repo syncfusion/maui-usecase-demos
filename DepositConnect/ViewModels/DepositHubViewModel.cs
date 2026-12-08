@@ -361,8 +361,11 @@ public sealed partial class DepositHubViewModel(
 
         ActivityRangeIndex = 0;
         ActivityTypeIndex = 0;
-        Modal = ActiveModal.Activity;
+
+        // Fill the rows before the popup opens: an auto-height popup measures its content when it opens,
+        // so rows added afterwards would not count towards its height.
         RebuildActivityRows();
+        Modal = ActiveModal.Activity;
     }
 
     [RelayCommand]
