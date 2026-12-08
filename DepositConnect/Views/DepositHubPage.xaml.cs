@@ -11,6 +11,9 @@ public partial class DepositHubPage : ContentPage
 
     private readonly DepositHubViewModel _viewModel;
 
+    /// <summary>Typed view model for XAML bindings that reach it from inside templates.</summary>
+    public DepositHubViewModel ViewModel => _viewModel;
+
     private string? _modalAction;
     private string? _modalDepositId;
 

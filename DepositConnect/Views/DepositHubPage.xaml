@@ -17,6 +17,7 @@
              xmlns:models="clr-namespace:DepositConnect.Models"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.DepositHubPage"
+             x:Name="Page"
              x:DataType="vm:DepositHubViewModel"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{DynamicResource Background}"
@@ -116,11 +117,11 @@
                                                     <Grid>
                                                         <Grid.GestureRecognizers>
                                                             <TapGestureRecognizer
-                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleDepositCommand}"
+                                                                Command="{Binding Source={x:Reference Page}, Path=ViewModel.ToggleDepositCommand}"
                                                                 CommandParameter="{Binding Deposit.Id}" />
                                                         </Grid.GestureRecognizers>
                                                         <ctrl:DepositBand Row="{Binding}"
-                                                                          IsDesktop="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsDesktop}" />
+                                                                          IsDesktop="{Binding Source={x:Reference Page}, Path=ViewModel.IsDesktop}" />
                                                     </Grid>
                                                 </exp:SfExpander.Header>
 
@@ -162,18 +163,18 @@
                                                         <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center">
                                                             <buttons:SfButton Text="View Activity"
                                                                     Style="{StaticResource SecondaryButton}"
-                                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenActivityCommand}"
+                                                                    Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenActivityCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}"
                                                                     Margin="{StaticResource Inset_0_0_16_8}" />
                                                             <buttons:SfButton Text="Rename Deposit"
                                                                     Style="{StaticResource SecondaryButton}"
-                                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenRenameCommand}"
+                                                                    Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenRenameCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}"
                                                                     Margin="{StaticResource Inset_0_0_16_8}" />
                                                             <buttons:SfButton Text="{Binding CloseActionLabel}"
                                                                     Style="{StaticResource SecondaryButton}"
                                                                     IsEnabled="{Binding CanClose}"
-                                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenClosureCommand}"
+                                                                    Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenClosureCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}"
                                                                     Margin="{StaticResource Inset_0_0_16_8}" />
                                                         </FlexLayout>
@@ -219,7 +220,7 @@
                                         <Grid>
                                         <!-- Desktop: the band expands in place -->
                                         <exp:SfExpander IsExpanded="{Binding IsExpanded, Mode=OneWay}"
-                                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.IsDesktop}"
+                                                        IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.Explore.IsDesktop}"
                                                         BackgroundColor="{DynamicResource Surface}">
                                             <exp:SfExpander.Header>
                                                 <ctrl:ProductBand Product="{Binding}" IsDesktop="True" />
@@ -241,13 +242,13 @@
                                         </exp:SfExpander>
 
                                         <!-- Mobile: a tap opens the product details sheet -->
-                                        <Border IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.IsMobile}"
+                                        <Border IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.Explore.IsMobile}"
                                                 BackgroundColor="{DynamicResource Surface}"
                                                 StrokeThickness="0"
                                                 Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
                                             <Border.GestureRecognizers>
                                                 <TapGestureRecognizer
-                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Explore.OpenDetailsCommand}"
+                                                    Command="{Binding Source={x:Reference Page}, Path=ViewModel.Explore.OpenDetailsCommand}"
                                                     CommandParameter="{Binding Product.Id}" />
                                             </Border.GestureRecognizers>
                                             <ctrl:ProductBand Product="{Binding}" IsDesktop="False" />
