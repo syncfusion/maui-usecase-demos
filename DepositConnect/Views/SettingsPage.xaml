@@ -18,23 +18,35 @@
                          BackCommand="{Binding BackCommand}" BackDescription="Back" />
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="{StaticResource SpaceLG}"
+            <!-- Design: page max width 720, padding 32 vertical and 40 horizontal -->
+            <VerticalStackLayout Padding="40,32"
                                  Spacing="{StaticResource SpaceXL}"
-                                 MaximumWidthRequest="{StaticResource MaxContentWidth}"
+                                 MaximumWidthRequest="720"
                                  HorizontalOptions="Center">
 
-                <Label Text="Manage local appearance, privacy, and accessibility preferences."
-                       Style="{StaticResource CaptionText}" />
+                <VerticalStackLayout Spacing="{StaticResource SpaceXS}">
+                    <Label Text="Settings" Style="{StaticResource PageTitle}" />
+                    <Label Text="Manage local appearance, privacy, and accessibility preferences."
+                           Style="{StaticResource CaptionText}" />
+                </VerticalStackLayout>
 
                 <!-- Appearance -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                    <Label Text="Appearance" Style="{StaticResource SectionHeading}" />
+                    <Label Text="Appearance" Style="{StaticResource CardTitle}" FontSize="{StaticResource FontSizeTitleSm}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
                         <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                             <Label Text="Theme" Style="{StaticResource CardTitle}" />
                             <Label Text="Choose how Deposit Connect follows or overrides the device theme."
                                    Style="{StaticResource CaptionText}" />
                             <seg:SfSegmentedControl SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
+                                                    SegmentHeight="44"
+                                                    SegmentBackground="{DynamicResource SurfaceSecondary}"
+                                                    Stroke="{DynamicResource Border}"
+                                                    StrokeThickness="1"
+                                                    CornerRadius="10"
+                                                    SegmentCornerRadius="6"
+                                                    SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
+                                                    TextStyle="{StaticResource SegmentText}"
                                                     SemanticProperties.Description="Theme">
     <seg:SfSegmentedControl.ItemsSource>
         <x:Array Type="{x:Type x:String}"><x:String>System</x:String><x:String>Light</x:String><x:String>Dark</x:String></x:Array>
@@ -46,7 +58,7 @@
 
                 <!-- Privacy -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                    <Label Text="Privacy" Style="{StaticResource SectionHeading}" />
+                    <Label Text="Privacy" Style="{StaticResource CardTitle}" FontSize="{StaticResource FontSizeTitleSm}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
                             <VerticalStackLayout Spacing="4">
@@ -62,7 +74,7 @@
 
                 <!-- Accessibility -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                    <Label Text="Accessibility" Style="{StaticResource SectionHeading}" />
+                    <Label Text="Accessibility" Style="{StaticResource CardTitle}" FontSize="{StaticResource FontSizeTitleSm}" />
                     <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
                             <VerticalStackLayout Spacing="4">

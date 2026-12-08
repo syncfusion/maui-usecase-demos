@@ -3,20 +3,42 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              x:Class="DepositConnect.Views.Controls.DepositPreview">
-    <!-- Deposit Certificate Preview, bound to the planner. Shared by the desktop aside and the mobile expandable bar. -->
+    <!-- Deposit Certificate Preview, bound to the planner. Shared by the desktop aside and the mobile expandable bar.
+         Layout follows the design: header band, identity block, label/value rows with dividers, maturity highlight, bottom rows. -->
     <Border Style="{StaticResource LedgerContainer}" VerticalOptions="Start">
         <VerticalStackLayout>
-            <Label Text="Deposit Certificate Preview" Style="{StaticResource CardTitle}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}" />
-            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_0}" Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
-            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
-            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_0}" Label="Maturity Date" Value="{Binding MaturityDateText}" />
-            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Estimated Interest" Value="{Binding EstimatedInterestText}" />
-            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="4">
-                <Label Text="Projected Maturity Value" Style="{StaticResource CaptionText}" />
-                <Label Text="{Binding MaturityValueText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource WarmGold}" />
+            <Grid ColumnDefinitions="*,Auto" BackgroundColor="{DynamicResource SurfaceSecondary}"
+                  Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+                <Label Text="Deposit Certificate Preview" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding PreviewStatusText}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceXS}">
+                <Label Text="{Binding ReviewDepositName}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
+                <Label Text="{Binding PreviewIdentityText}" Style="{StaticResource BodyText}" TextColor="{DynamicResource TextSecondary}" />
+                <Label Text="{Binding PreviewMaskedReference}" Style="{StaticResource BodyText}" TextColor="{DynamicResource TextSecondary}" />
             </VerticalStackLayout>
+
+            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
+            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
+            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Fixed Tenure" Value="{Binding TenureMonths, StringFormat='{0} Months'}" />
+            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Start Date" Value="{Binding StartDateText}" />
+            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Maturity Date" Value="{Binding MaturityDateText}" />
+            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Estimated Interest" Value="{Binding EstimatedInterestText}" />
+
+            <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceXS}">
+                <Label Text="Projected Maturity Value" Style="{StaticResource CaptionText}" />
+                <Label Text="{Binding MaturityValueText}" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeDisplay}" TextColor="{DynamicResource WarmGold}" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                  BackgroundColor="{DynamicResource SurfaceSecondary}">
+                <Label Text="Available Before" Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding PreviewAvailableBeforeText}" Style="{StaticResource FinancialValue}" />
+            </Grid>
             <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-                <Label Text="Remaining After Opening" Style="{StaticResource CardTitle}" />
+                <Label Text="Remaining After Opening" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
                 <Label Grid.Column="1" Text="{Binding RemainingAfterText}" Style="{StaticResource FinancialValue}" />
             </Grid>
         </VerticalStackLayout>

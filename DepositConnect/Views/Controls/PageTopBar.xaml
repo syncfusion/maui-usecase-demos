@@ -19,7 +19,7 @@
                Text="{Binding PageTitle, Source={x:Reference Root}}"
                FontFamily="{StaticResource FontSemiBold}"
                FontSize="{StaticResource FontSizeTitleLg}"
-               TextColor="{DynamicResource OnPrimary}"
+               TextColor="{DynamicResource OnDeepNavy}"
                VerticalOptions="Center" />
     </Grid>
 </ContentView>

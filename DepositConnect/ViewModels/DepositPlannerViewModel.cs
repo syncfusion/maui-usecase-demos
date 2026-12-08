@@ -257,6 +257,12 @@ public sealed partial class DepositPlannerViewModel(
 
     public string AvailableBalanceText => SelectedAccount is null ? "" : $"Available Balance: {SelectedAccount.Balance.ToString("$#,##0.00", Us)}";
 
+    /// <summary>Certificate header and identity block (design: "Status: Draft", "Fixed Deposit · Secure 12", "•••• NEW").</summary>
+    public string PreviewStatusText => "Status: Draft";
+    public string PreviewIdentityText => $"{ProductTypeText} · {ProductName}";
+    public string PreviewMaskedReference => "•••• NEW";
+    public string PreviewAvailableBeforeText => SelectedAccount is null ? "" : SelectedAccount.Balance.ToString("$#,##0.00", Us);
+
     public void Reset()
     {
         _product = new DepositProduct();

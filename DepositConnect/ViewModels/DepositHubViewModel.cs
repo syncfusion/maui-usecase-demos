@@ -637,7 +637,7 @@ public sealed partial class DepositHubViewModel(
         IsEmpty = Deposits.Count == 0 && _data is not null;
     }
 
-    private static string DepositTypeName(DepositType type) => type switch
+    internal static string DepositTypeName(DepositType type) => type switch
     {
         DepositType.Savings => "Savings Account",
         DepositType.Fixed => "Fixed Deposit",
@@ -662,7 +662,7 @@ public sealed partial class DepositRowViewModel(ExistingDeposit deposit, IReadOn
 
     public string Name => Deposit.Name;
 
-    public string MaskedReference => $"{Deposit.Type} {Deposit.MaskedReference}";
+    public string MaskedReference => $"{DepositHubViewModel.DepositTypeName(Deposit.Type)} {Deposit.MaskedReference}";
 
     public string Status => Deposit.Status;
 
