@@ -43,7 +43,26 @@ public sealed partial class OpenDepositViewModel(
     [ObservableProperty]
     private bool _canContinue;
 
+    [ObservableProperty]
+    private bool _isMobile;
+
+    [ObservableProperty]
+    private string? _selectedProductType;
+
+    [ObservableProperty]
+    private IReadOnlyList<SummaryRow> _selectedDetailRows = [];
+
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
+
+    public bool IsDesktop => !IsMobile;
+
+    public void SetLayout(bool isDesktop) => IsMobile = !isDesktop;
+
+    partial void OnIsMobileChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsDesktop));
+        FlowSteps.ApplyLabels(StepItems, value);
+    }
 
     public Task InitializeAsync()
     {
@@ -96,6 +115,8 @@ public sealed partial class OpenDepositViewModel(
         SelectedProductRate = row.RateText;
         SelectedProductTenure = row.TenureText;
         SelectedProductMinimum = row.MinAmountText;
+        SelectedProductType = row.Product.Type == DepositType.Fixed ? "Fixed Deposit" : "Recurring Deposit";
+        SelectedDetailRows = row.DetailRows;
         CanContinue = true;
     }
 

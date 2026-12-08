@@ -4,13 +4,7 @@
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
              xmlns:stepBar="clr-namespace:Syncfusion.Maui.ProgressBar;assembly=Syncfusion.Maui.ProgressBar"
-             xmlns:inp="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
-             xmlns:ne="clr-namespace:Syncfusion.Maui.Toolkit.NumericEntry;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:sl="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
-             xmlns:pk="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
              xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:exp="clr-namespace:Syncfusion.Maui.Toolkit.Expander;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:dataForm="clr-namespace:Syncfusion.Maui.DataForm;assembly=Syncfusion.Maui.DataForm"
              xmlns:bottomSheet="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
              xmlns:modals="clr-namespace:DepositConnect.Views.Modals"
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
@@ -22,7 +16,7 @@
              BackgroundColor="{DynamicResource Background}"
              SizeChanged="OnPageSizeChanged">
 
-    <Grid RowDefinitions="Auto,*">
+    <Grid RowDefinitions="Auto,*,Auto">
         <Grid Grid.Row="0"
               ColumnDefinitions="Auto,*,Auto"
               BackgroundColor="{DynamicResource DeepNavy}"
@@ -38,169 +32,68 @@
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <Grid Padding="{StaticResource SpaceLG}" RowSpacing="{StaticResource SpaceLG}"
-                  MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
+                                 MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
 
                 <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}" HeightRequest="88" />
 
-                <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}">
-                    <!-- Form -->
-                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
-                        <!-- Deposit form: SfDataForm groups, each field hosts a control bound to the planner -->
-                        <dataForm:SfDataForm DataObject="{Binding .}" AutoGenerateItems="False">
-                            <dataForm:SfDataForm.Items>
-
-                                <dataForm:DataFormGroupItem Name="Product">
-                                    <dataForm:DataFormGroupItem.Items>
-                                        <dataForm:DataFormCustomItem FieldName="ProductSummary" ShowLabel="False">
-                                            <dataForm:DataFormCustomItem.EditorView>
-                                                <Border Style="{StaticResource InputBorder}" Padding="{StaticResource SpaceMD}">
-                                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-                                                        <VerticalStackLayout Spacing="2">
-                                                            <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
-                                                            <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
-                                                        </VerticalStackLayout>
-                                                        <buttons:SfButton Grid.Column="1" Text="Change Product" Style="{StaticResource TextButton}"
-                                                                          Command="{Binding ChangeProductCommand}" />
-                                                        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" Margin="{StaticResource Inset_0_8_0_0}">
-                                                            <ctrl:LabelValue Label="Rate" Value="{Binding ProductRateText}" />
-                                                            <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureMonths, StringFormat='{0} months'}" />
-                                                        </Grid>
-                                                    </Grid>
-                                                </Border>
-                                            </dataForm:DataFormCustomItem.EditorView>
-                                        </dataForm:DataFormCustomItem>
-                                    </dataForm:DataFormGroupItem.Items>
-                                </dataForm:DataFormGroupItem>
-
-                                <dataForm:DataFormGroupItem Name="Funding">
-                                    <dataForm:DataFormGroupItem.Items>
-                                        <dataForm:DataFormCustomItem FieldName="FundingAccount" ShowLabel="False">
-                                            <dataForm:DataFormCustomItem.EditorView>
-                                                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                                    <inp:SfComboBox ItemsSource="{Binding Accounts}"
-                                                                    SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
-                                                                    DisplayMemberPath="DisplayName"
-                                                                    Placeholder="Select a funding account"
-                                                                    HeightRequest="48" />
-                                                    <Label Text="{Binding AvailableBalanceText}" Style="{StaticResource CaptionText}" />
-                                                    <Label Text="{Binding AccountError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
-                                                </VerticalStackLayout>
-                                            </dataForm:DataFormCustomItem.EditorView>
-                                        </dataForm:DataFormCustomItem>
-                                    </dataForm:DataFormGroupItem.Items>
-                                </dataForm:DataFormGroupItem>
-
-                                <dataForm:DataFormGroupItem Name="Deposit Setup">
-                                    <dataForm:DataFormGroupItem.Items>
-                                        <dataForm:DataFormCustomItem FieldName="DepositName" ShowLabel="False">
-                                            <dataForm:DataFormCustomItem.EditorView>
-                                                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                                    <Label Text="DEPOSIT NAME" Style="{StaticResource CaptionText}" />
-                                                    <Entry Text="{Binding DepositName, Mode=TwoWay}" MaxLength="40"
-                                                           Placeholder="{Binding DefaultDepositNamePlaceholder}" />
-                                                    <Grid ColumnDefinitions="*,Auto">
-                                                        <Label Text="{Binding NameError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
-                                                        <Label Grid.Column="1" Text="{Binding DepositName.Length, StringFormat='{0} / 40'}" Style="{StaticResource CaptionText}" />
-                                                    </Grid>
-                                                </VerticalStackLayout>
-                                            </dataForm:DataFormCustomItem.EditorView>
-                                        </dataForm:DataFormCustomItem>
-
-                                        <dataForm:DataFormCustomItem FieldName="Amount" ShowLabel="False">
-                                            <dataForm:DataFormCustomItem.EditorView>
-                                                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                                    <Label Text="{Binding AmountLabel}" Style="{StaticResource BodyText}" />
-                                                    <ne:SfNumericEntry Value="{Binding AmountSlider, Mode=TwoWay}"
-                                                                       Minimum="{Binding SliderMinimum}"
-                                                                       Maximum="{Binding SliderMaximum}"
-                                                                       HeightRequest="48" />
-                                                    <sl:SfSlider Minimum="{Binding SliderMinimum}"
-                                                                 Maximum="{Binding SliderMaximum}"
-                                                                 Value="{Binding AmountSlider, Mode=TwoWay}"
-                                                                 StepSize="{Binding SliderStep}"
-                                                                 ShowLabels="True" />
-                                                    <Label Text="{Binding AmountError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
-                                                </VerticalStackLayout>
-                                            </dataForm:DataFormCustomItem.EditorView>
-                                        </dataForm:DataFormCustomItem>
-
-                                        <dataForm:DataFormCustomItem FieldName="TenureAndStart" ShowLabel="False">
-                                            <dataForm:DataFormCustomItem.EditorView>
-                                                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
-                                                        <VerticalStackLayout>
-                                                            <Label Text="TENURE" Style="{StaticResource CaptionText}" />
-                                                            <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
-                                                                            ItemsSource="{Binding TenureOptions}"
-                                                                            SelectedItem="{Binding TenureMonths, Mode=TwoWay}"
-                                                                            HeightRequest="48" />
-                                                            <Label Text="Fixed" IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
-                                                                   Style="{StaticResource BodyText}" />
-                                                        </VerticalStackLayout>
-                                                        <VerticalStackLayout Grid.Column="1">
-                                                            <Label Text="START DATE" Style="{StaticResource CaptionText}" />
-                                                            <buttons:SfButton Text="{Binding StartDateText}"
-                                                                              Style="{StaticResource SecondaryButton}"
-                                                                              HorizontalOptions="Fill"
-                                                                              Command="{Binding OpenDatePickerCommand}"
-                                                                              SemanticProperties.Description="Start date, opens date picker" />
-                                                        </VerticalStackLayout>
-                                                    </Grid>
-                                                    <Label Text="{Binding DateError}" TextColor="{DynamicResource Error}" Style="{StaticResource CaptionText}" />
-                                                </VerticalStackLayout>
-                                            </dataForm:DataFormCustomItem.EditorView>
-                                        </dataForm:DataFormCustomItem>
-                                    </dataForm:DataFormGroupItem.Items>
-                                </dataForm:DataFormGroupItem>
-
-                            </dataForm:SfDataForm.Items>
-                        </dataForm:SfDataForm>
-                    </Border>
-
-                    <!-- Preview -->
-                    <Border Grid.Column="1" Style="{StaticResource LedgerContainer}" VerticalOptions="Start">
-                        <VerticalStackLayout>
-                            <Label Text="Deposit Certificate Preview" Style="{StaticResource CardTitle}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}" />
-                            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_0}" Label="Principal" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
-                            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
-                            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_0}" Label="Maturity Date" Value="{Binding MaturityDateText}" />
-                            <ctrl:LabelValue Margin="{StaticResource Inset_SpaceLG_SpaceSM}" Label="Estimated Interest" Value="{Binding EstimatedInterestText}" />
-                            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="4">
-                                <Label Text="Projected Maturity Value" Style="{StaticResource CaptionText}" />
-                                <Label Text="{Binding MaturityValueText}" Style="{StaticResource FinancialValue}" TextColor="{DynamicResource WarmGold}" />
-                            </VerticalStackLayout>
-                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-                                <Label Text="Remaining After Opening" Style="{StaticResource CardTitle}" />
-                                <Label Grid.Column="1" Text="{Binding RemainingAfterText}" Style="{StaticResource FinancialValue}" />
-                            </Grid>
-                        </VerticalStackLayout>
-                    </Border>
+                <!-- Desktop: form left, live preview right -->
+                <Grid ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}" VerticalOptions="Start"
+                      IsVisible="{Binding IsDesktop}">
+                    <ctrl:PlannerForm />
+                    <ctrl:DepositPreview Grid.Column="1" />
                 </Grid>
 
-                <FlexLayout Grid.Row="2" JustifyContent="End" Wrap="Wrap" Direction="Row">
-                    <buttons:SfButton Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
-                            Command="{Binding BackToChooseCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
-                    <buttons:SfButton Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
-                            IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
-                </FlexLayout>
-            </Grid>
+                <!-- Mobile: one column; the preview expands from the bottom bar -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceLG}" IsVisible="{Binding IsMobile}">
+                    <ctrl:PlannerForm />
+                    <ctrl:DepositPreview IsVisible="{Binding IsPreviewExpanded}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
         </ScrollView>
 
+        <!-- Desktop footer -->
+        <FlexLayout Grid.Row="2" JustifyContent="End" Wrap="Wrap" Direction="Row"
+                    Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                    IsVisible="{Binding IsDesktop}">
+            <buttons:SfButton Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding BackToChooseCommand}" Margin="{StaticResource Inset_0_0_16_0}" />
+            <buttons:SfButton Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
+                    IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
+        </FlexLayout>
+
+        <!-- Mobile sticky bottom: collapsed preview bar and Back / Review & Create -->
+        <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsMobile}"
+                             BackgroundColor="{DynamicResource Surface}">
+            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                  SemanticProperties.Description="Show or hide the deposit certificate preview">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding TogglePreviewCommand}" />
+                </Grid.GestureRecognizers>
+                <Label Text="{Binding PreviewSummaryText}" Style="{StaticResource CaptionText}"
+                       LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding PreviewToggleIcon}"
+                       FontFamily="{StaticResource FontIcons}" FontSize="24"
+                       TextColor="{DynamicResource TextSecondary}" VerticalOptions="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+                  Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                <buttons:SfButton Grid.Column="0" Text="Back" Style="{StaticResource SecondaryButton}"
+                        HorizontalOptions="Fill" Command="{Binding BackToChooseCommand}" />
+                <buttons:SfButton Grid.Column="1" Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
+                        HorizontalOptions="Fill" IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+
         <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
-        <popup:SfPopup Grid.RowSpan="2" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:StartDateModalContent WidthRequest="360" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
-        <bottomSheet:SfBottomSheet Grid.RowSpan="2"
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
                                    x:Name="DateSheet"
                                    IsVisible="{Binding IsDatePickerSheetOpen}"
                                    IsOpen="{Binding IsDatePickerSheetOpen}"
@@ -216,14 +109,14 @@
             </bottomSheet:SfBottomSheet.Content>
         </bottomSheet:SfBottomSheet>
 
-        <popup:SfPopup Grid.RowSpan="2" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:ReviewModalContent WidthRequest="672" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
-        <bottomSheet:SfBottomSheet Grid.RowSpan="2"
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
                                    x:Name="ReviewSheet"
                                    IsVisible="{Binding IsReviewSheetOpen}"
                                    IsOpen="{Binding IsReviewSheetOpen}"

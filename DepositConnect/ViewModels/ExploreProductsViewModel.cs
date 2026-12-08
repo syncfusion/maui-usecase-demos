@@ -399,6 +399,7 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
         ? $"{Product.TenureMonths.Min()}–{Product.TenureMonths.Max()} months"
         : $"{Product.DefaultTenureMonths} months";
     public string MinAmountText => Product.MinAmount.ToString("$#,##0", culture);
+    public string MinimumLabelText => $"Min: {MinAmountText}";
     public string Liquidity => Product.Liquidity;
     public string InterestPayout => Product.InterestPayout;
     public string EarlyClosureText => $"{(Product.EarlyClosureReduction * 100m):0.00}% p.a.";

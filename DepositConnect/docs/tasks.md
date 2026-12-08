@@ -66,17 +66,19 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Done: Compare Products (2–3 same-type products) opens a desktop popup (720 dp) or a mobile bottom sheet. The `SfDataGrid` has a frozen Feature column and product headers showing the product names. Tapping a header selects that product (2 dp Primary outline). On mobile the grid shows two products at a time with a "1–2 of 3" pager and chevrons, and the pager is hidden for two products. The mobile footer adds "Continue with Selected Product" (enabled once a product is selected), which opens the Open New Deposit flow with that product preselected. Android back closes the comparison first.
   - Caveat: the Feature column is equal width (the grid uses `ColumnWidthMode="Fill"`), not the spec's 28%. Setting the 28% needs a width from the layout, which is not yet computed. Desktop footer keeps Close only, as the spec's desktop footer says.
   - _Requirements: R5.8, R5.9, R5.10_
-- [ ] 21. Open New Deposit step 1
-  - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, selected-product panel, Continue rule. Missing: mobile step labels, preselected entry points from the comparison
+- [x] 21. Open New Deposit step 1
+  - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`) with mobile labels "Choose", "Configure", "Review" (`FlowSteps.ApplyLabels`, applied from the 768 dp layout flag), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, mobile "Min: $…" line in each row, the selected-product panel (icon, name, type, check "Selected", rate/tenure/minimum and the product detail rows from R5.3). Entry points: Open, Continue from the comparison (mobile and desktop) and a band tap in the mobile Explore list all preselect the product (`TakePendingProductId`).
+  - Caveat: not built or run here; the entry points and labels need a device check.
   - _Requirements: R3.3, R6.1, R6.2, R6.3, R6.4_
 - [ ] 22. Planner form
-  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
+  - Done: `SfDataForm` (AutoGenerateItems off) with groups Product, Funding and Deposit Setup, moved into the shared `Views/Controls/PlannerForm` control so desktop and mobile use one form. Each field is a `DataFormCustomItem` that hosts the existing control bound to the planner. Field messages sit under each control. Missing: validation routed through the DataForm (`ValidationMode`/`ValidateProperty`), so messages still come from the planner view model
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [ ] 23. Amount, slider and date picker
   - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Missing: the calendar icon on the date field, slider labels per spec, tooltip
   - _Requirements: R6.7, R6.8, R6.10_
-- [ ] 24. Planner preview and layouts
-  - Done: preview with live values, desktop two columns. Missing: last-valid retention check, mobile single column with collapsible preview bar and sticky footer
+- [x] 24. Planner preview and layouts
+  - Done: desktop two columns (form, then the preview in `Views/Controls/DepositPreview`). Mobile (below 768 dp): one column (form) with the preview below it when expanded; a sticky bottom bar with the collapsed "Deposit Certificate Preview · Projected Maturity: …" line (tap toggles, chevron icon) and sticky Back and Review & Create (disabled unless the plan is valid). The desktop footer is outside the scroll area.
+  - Caveat: the last-valid retention check is not verified on a device. The mobile preview is shown below the form when expanded, not as a separate overlay.
   - _Requirements: R6.5, R6.11, R6.12, R9.2_
 - [ ] 25. Review & Create
   - Done: popup with summary, funding block, Calculation Details expander (rows from the planner's last valid result), close icon that returns to the planner, confirmation checkbox, Create rule. Mobile bottom sheet done (shared body view, see step 15)

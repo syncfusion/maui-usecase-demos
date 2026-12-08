@@ -13,6 +13,14 @@ public partial class OpenChoosePage : ContentPage
         BindingContext = viewModel;
     }
 
+    private void OnPageSizeChanged(object? sender, EventArgs e)
+    {
+        if (Width > 0)
+        {
+            _viewModel.SetLayout(Width >= 768);
+        }
+    }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
