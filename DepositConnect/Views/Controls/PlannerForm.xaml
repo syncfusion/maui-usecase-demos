@@ -101,9 +101,10 @@
                                                        Minimum="{Binding SliderMinimum}"
                                                        Maximum="{Binding SliderMaximum}"
                                                        MinimumHeightRequest="48" />
+                                    <!-- Spec: track 4 dp, thumb 20 dp, Primary active track, Border inactive track, labels below. -->
                                     <sl:SfSlider Minimum="{Binding SliderMinimum}"
                                                  Maximum="{Binding SliderMaximum}"
-                                                 HeightRequest="72"
+                                                 HeightRequest="60"
                                                  HorizontalOptions="Fill"
                                                  Value="{Binding AmountSlider, Mode=TwoWay}"
                                                  StepSize="{Binding SliderStep}"
@@ -111,8 +112,35 @@
                                                  ShowLabels="True"
                                                  NumberFormat="$#,##0"
                                                  LabelCreated="OnSliderLabelCreated">
+                                        <sl:SfSlider.TrackStyle>
+                                            <sl:SliderTrackStyle ActiveSize="4" InactiveSize="4"
+                                                                 ActiveFill="{DynamicResource Primary}"
+                                                                 InactiveFill="{DynamicResource Border}" />
+                                        </sl:SfSlider.TrackStyle>
+                                        <sl:SfSlider.ThumbStyle>
+                                            <sl:SliderThumbStyle Radius="10"
+                                                                 Fill="{DynamicResource Primary}"
+                                                                 Stroke="{DynamicResource Primary}"
+                                                                 StrokeThickness="0" />
+                                        </sl:SfSlider.ThumbStyle>
+                                        <sl:SfSlider.ThumbOverlayStyle>
+                                            <sl:SliderThumbOverlayStyle Radius="12" Fill="Transparent" />
+                                        </sl:SfSlider.ThumbOverlayStyle>
+                                        <sl:SfSlider.LabelStyle>
+                                            <sl:SliderLabelStyle ActiveTextColor="{DynamicResource TextSecondary}"
+                                                                 InactiveTextColor="{DynamicResource TextSecondary}"
+                                                                 ActiveFontSize="{StaticResource FontSizeCaption}"
+                                                                 InactiveFontSize="{StaticResource FontSizeCaption}"
+                                                                 ActiveFontFamily="{StaticResource FontRegular}"
+                                                                 InactiveFontFamily="{StaticResource FontRegular}"
+                                                                 Offset="6" />
+                                        </sl:SfSlider.LabelStyle>
                                         <sl:SfSlider.Tooltip>
-                                            <sl:SliderTooltip NumberFormat="$#,##0" />
+                                            <sl:SliderTooltip NumberFormat="$#,##0"
+                                                              Fill="{DynamicResource DeepNavy}"
+                                                              TextColor="{DynamicResource OnDeepNavy}"
+                                                              FontSize="{StaticResource FontSizeCaption}"
+                                                              FontFamily="{StaticResource FontSemiBold}" />
                                         </sl:SfSlider.Tooltip>
                                     </sl:SfSlider>
                                     <ctrl:FieldError Text="{Binding AmountError}" />
@@ -124,7 +152,7 @@
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
-                                        <VerticalStackLayout>
+                                        <VerticalStackLayout Spacing="{StaticResource SpaceXS}">
                                             <Label Text="TENURE" Style="{StaticResource CaptionText}" />
                                             <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
                                                             ItemsSource="{Binding TenureOptions}"
@@ -133,7 +161,7 @@
                                             <Label Text="Fixed" IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
                                                    Style="{StaticResource BodyText}" />
                                         </VerticalStackLayout>
-                                        <VerticalStackLayout Grid.Column="1">
+                                        <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}">
                                             <Label Text="START DATE" Style="{StaticResource CaptionText}" />
                                             <Grid>
                                                 <buttons:SfButton Text="{Binding StartDateText}"

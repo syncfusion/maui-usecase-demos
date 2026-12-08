@@ -19,7 +19,8 @@
         </Grid>
 
         <!-- Body -->
-        <ScrollView MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+        <!-- Min height keeps the popup the same size when a filter leaves few rows; max height scrolls long lists. -->
+        <ScrollView MinimumHeightRequest="320" MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                 <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
@@ -29,8 +30,10 @@
                 <Label Text="No activity for the selected filters."
                        IsVisible="{Binding HasActivityRows, Converter={StaticResource InverseBool}}"
                        Style="{StaticResource CaptionText}" />
-                <CollectionView ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
-                    <CollectionView.ItemTemplate>
+                <!-- BindableLayout builds every row when it binds, so the popup measures the full list on its first open.
+                     A CollectionView realizes its rows after layout, which is too late for an auto-height popup. -->
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
+                    <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:ActivityRowViewModel">
                             <Grid ColumnDefinitions="*,Auto,Auto,Auto" Padding="{StaticResource Inset_0_10}" ColumnSpacing="{StaticResource SpaceMD}">
                                 <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
@@ -39,8 +42,8 @@
                                 <Label Grid.Column="3" Text="{Binding Status}" Style="{StaticResource CaptionText}" />
                             </Grid>
                         </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
 

@@ -108,6 +108,8 @@ public sealed partial class DepositPlannerViewModel(
 
     public string StartDateText => StartDate.ToString("dd MMM yyyy", Us);
 
+    public string PendingStartDateText => PendingStartDate.ToString("dd MMM yyyy", Us);
+
     public string MinStartDateText => $"Minimum date: {Today:dd MMM yyyy}";
 
     public double AmountSlider
@@ -334,7 +336,11 @@ public sealed partial class DepositPlannerViewModel(
         Recompute();
     }
 
-    partial void OnPendingStartDateChanged(DateOnly value) => OnPropertyChanged(nameof(PendingStartDateValue));
+    partial void OnPendingStartDateChanged(DateOnly value)
+    {
+        OnPropertyChanged(nameof(PendingStartDateValue));
+        OnPropertyChanged(nameof(PendingStartDateText));
+    }
 
     [ObservableProperty]
     private bool _isDesktop = true;

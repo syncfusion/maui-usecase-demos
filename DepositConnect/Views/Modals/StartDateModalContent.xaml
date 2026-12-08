@@ -3,48 +3,50 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:pk="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
-             xmlns:ico="clr-namespace:DepositConnect.Controls"
              xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.Modals.StartDateModalContent"
              x:DataType="vm:DepositPlannerViewModel"
              BackgroundColor="{DynamicResource Surface}">
     <VerticalStackLayout Spacing="0">
-        <!-- Header -->
-        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <Label Text="Select Start Date" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
-            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource IconButton}"
-                              TextColor="{DynamicResource TextPrimary}"
-                              Command="{Binding CancelDatePickerCommand}"
-                              SemanticProperties.Description="Close date picker" />
-        </Grid>
-
-        <!-- Body. The column header uses the design system surface and text colours; the wheel colours
-             follow the Syncfusion theme set by ThemeService (MaterialLight / MaterialDark). -->
-        <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceMD}">
-            <Label Text="{Binding MinStartDateText}" Style="{StaticResource CaptionText}" />
-            <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
-                             MinimumDate="{Binding MinStartDate}"
-                             MaximumDate="{Binding MaxStartDate}"
-                             HeightRequest="240">
-                <pk:SfDatePicker.ColumnHeaderView>
-                    <pk:DatePickerColumnHeaderView Background="{DynamicResource Surface}"
-                                                   DividerColor="{DynamicResource Border}"
-                                                   Height="40">
-                        <pk:DatePickerColumnHeaderView.TextStyle>
-                            <pk:PickerTextStyle TextColor="{DynamicResource TextSecondary}"
-                                                FontSize="{StaticResource FontSizeCaption}"
-                                                FontFamily="{StaticResource FontSemiBold}" />
-                        </pk:DatePickerColumnHeaderView.TextStyle>
-                    </pk:DatePickerColumnHeaderView>
-                </pk:SfDatePicker.ColumnHeaderView>
-            </pk:SfDatePicker>
+        <!-- Header band (design): title and chosen date on one line, minimum date below -->
+        <VerticalStackLayout BackgroundColor="{DynamicResource DeepNavy}" Spacing="{StaticResource SpaceXS}"
+                             Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                <Label Text="Select Start Date" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleSm}"
+                       TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding PendingStartDateText}" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeBodySm}" TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+            </Grid>
+            <Label Text="{Binding MinStartDateText}" FontSize="{StaticResource FontSizeCaption}"
+                   TextColor="{DynamicResource OnDeepNavy}" />
         </VerticalStackLayout>
 
-        <!-- Footer actions: right aligned, Cancel then Apply Date -->
-        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CancelDatePickerCommand}" />
-            <buttons:SfButton Text="Apply Date" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyDateCommand}" />
-        </HorizontalStackLayout>
+        <!-- Wheels sit flush under the header. The column header uses the design system colours; the wheel colours
+             follow the Syncfusion theme set by ThemeService (MaterialLight / MaterialDark). -->
+        <pk:SfDatePicker SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
+                         MinimumDate="{Binding MinStartDate}"
+                         MaximumDate="{Binding MaxStartDate}"
+                         HeightRequest="200">
+            <pk:SfDatePicker.ColumnHeaderView>
+                <pk:DatePickerColumnHeaderView Background="{DynamicResource Surface}"
+                                               DividerColor="{DynamicResource Border}"
+                                               Height="32">
+                    <pk:DatePickerColumnHeaderView.TextStyle>
+                        <pk:PickerTextStyle TextColor="{DynamicResource TextSecondary}"
+                                            FontSize="{StaticResource FontSizeCaption}"
+                                            FontFamily="{StaticResource FontSemiBold}" />
+                    </pk:DatePickerColumnHeaderView.TextStyle>
+                </pk:DatePickerColumnHeaderView>
+            </pk:SfDatePicker.ColumnHeaderView>
+        </pk:SfDatePicker>
+
+        <!-- Footer (design): Cancel and Apply Date side by side, equal width -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceSM}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill"
+                              Command="{Binding CancelDatePickerCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="Apply Date" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
+                              Command="{Binding ApplyDateCommand}" />
+        </Grid>
     </VerticalStackLayout>
 </ContentView>

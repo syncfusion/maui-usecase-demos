@@ -27,7 +27,7 @@
     <!-- Wide desktop popups: View Activity and Compare Products tables. -->
     <x:Double x:Key="PopupWideWidth">1000</x:Double>
     <!-- Start date picker popup, sized to the three wheel columns. -->
-    <x:Double x:Key="PopupDateWidth">340</x:Double>
+    <x:Double x:Key="PopupDateWidth">320</x:Double>
     <x:Double x:Key="DesktopBreakpoint">768</x:Double>
 
     <!-- Motion (ms) -->
