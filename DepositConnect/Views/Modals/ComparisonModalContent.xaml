@@ -4,6 +4,7 @@
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
              xmlns:dg="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
+             x:Class="DepositConnect.Views.Modals.ComparisonModalContent"
              x:Name="Root"
              BackgroundColor="{DynamicResource Surface}">
     <!-- No x:DataType: the grid columns bind through Root, which needs runtime bindings. -->
