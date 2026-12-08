@@ -20,28 +20,34 @@
         <ctrl:PageTopBar Grid.Row="0" PageTitle="Deposit Setup in Progress"
                          BackCommand="{Binding BackToChooseCommand}" BackDescription="Back to Choose Product" />
 
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
-                                 MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
+        <!-- SfDataForm scrolls itself and measures itself, so it needs a cell of known size. This is a bounded grid,
+             not a ScrollView: the form fills its cell and scrolls inside it, the preview scrolls in its own column. -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="{StaticResource SpaceLG}"
+              Padding="{StaticResource SpaceLG}"
+              MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
 
-                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
-                                           ProgressAnimationDuration="{Binding PopupDuration}"
-                                           HorizontalOptions="Center" MaximumWidthRequest="720" HeightRequest="88" />
+            <stepBar:SfStepProgressBar Grid.Row="0" ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
+                                       ProgressAnimationDuration="{Binding PopupDuration}"
+                                       HorizontalOptions="Center" MaximumWidthRequest="720" HeightRequest="88" />
 
-                <!-- Desktop: form left, live preview right -->
-                <Grid ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}" VerticalOptions="Start"
-                      IsVisible="{Binding IsDesktop}">
-                    <ctrl:PlannerForm />
-                    <ctrl:DepositPreview Grid.Column="1" />
-                </Grid>
+            <!-- Desktop: form left, live preview right -->
+            <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}"
+                  IsVisible="{Binding IsDesktop}">
+                <ctrl:PlannerForm />
+                <ScrollView Grid.Column="1">
+                    <ctrl:DepositPreview VerticalOptions="Start" />
+                </ScrollView>
+            </Grid>
 
-                <!-- Mobile: one column; the preview expands from the bottom bar -->
-                <VerticalStackLayout Spacing="{StaticResource SpaceLG}" IsVisible="{Binding IsMobile}">
-                    <ctrl:PlannerForm />
-                    <ctrl:DepositPreview IsVisible="{Binding IsPreviewExpanded}" />
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </ScrollView>
+            <!-- Mobile: one column; the preview expands from the bottom bar -->
+            <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="{StaticResource SpaceMD}"
+                  IsVisible="{Binding IsMobile}">
+                <ctrl:PlannerForm />
+                <ScrollView Grid.Row="1" MaximumHeightRequest="280" IsVisible="{Binding IsPreviewExpanded}">
+                    <ctrl:DepositPreview VerticalOptions="Start" />
+                </ScrollView>
+            </Grid>
+        </Grid>
 
         <!-- Desktop footer -->
         <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="{StaticResource SpaceMD}"
