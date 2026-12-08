@@ -36,8 +36,12 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [x] 10. Responsive shell and navigation
   - `Views/AppShell.xaml(.cs)` with routes, `CommandBar` desktop and mobile variants, avatar menu state (`IsAvatarMenuOpen`), mobile "+" action on the hub, flow header text "Deposit Setup in Progress". Known gap: the avatar menu is not a `SfPopup` yet; the desktop 768 dp switch is driven by `SetLayout`, which the page calls from `SizeChanged`
   - _Requirements: R3.1, R3.2, R3.3, R3.5, R9.1, R9.4_
-- [ ] 11. Deposit Hub tabs
-  - `SfTabView` exists with two tabs. Done in this batch: tab icons (`FontImageSource`, `account_balance` and `explore`), indicator at the bottom in Primary, swipe enabled only below 768 dp (`EnableSwiping` bound to `IsMobile`). Missing: selected-tab icon tint (the icon is TextSecondary in both states), 180 ms indicator time (the Syncfusion skill does not document an indicator duration property; check the API reference), tab state persistence check
+- [x] 11. Deposit Hub tabs
+  - `SfTabView` with two tabs: icons (`FontImageSource`, `account_balance` and `explore`), indicator at the bottom in Primary, swipe enabled only below 768 dp (`EnableSwiping` bound to `IsMobile`). Selected tab: header `TextPrimary` and Primary icon, unselected `TextSecondary`, via `SfTabItem` triggers on `IsSelected` (`TextColor` and `ImageSource` setters).
+  - Switch time: `ContentTransitionDuration` bound to `TabTransitionDuration` (`Motion(180)`, so 0 under Reduce Motion). Syncfusion API reference (`Syncfusion.Maui.Toolkit` 1.0.13 XML): this property sets the content transition; the indicator follows `AnimationEasing`, and no separate indicator duration exists. The indicator animation time is therefore not set to 180 ms; the library default applies.
+  - Tab state persistence: `SelectedIndex` is two-way bound to `SelectedTabIndex` on the view model, so the selected tab survives navigation to the Open flow and back.
+  - Not verified: `SfTabItem.Triggers` on `IsSelected` has not been run on device; the build has not been run in this sandbox.
+  - _Requirements: R4.1_
   - _Requirements: R4.1_
 - [ ] 12. My Deposits ledger (desktop)
   - Done: `SfListView` bands, shimmer, empty and error states. Desktop band header is the five-column grid (identity with icon tile and status, value, annual interest rate, date, chevron). Category edge uses the spec colour per type (it was hard-coded to Fixed). Missing: expanded-band tint and edge, per-status colours (Primary for locked, Warning for payouts), mobile details page (step 14)

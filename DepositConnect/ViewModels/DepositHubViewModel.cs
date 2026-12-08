@@ -152,6 +152,7 @@ public sealed partial class DepositHubViewModel(
         themeService.ActiveThemeChanged += OnActiveThemeChanged;
         IsDarkTheme = themeService.IsDarkActive;
         OnPropertyChanged(nameof(PopupDuration));
+        OnPropertyChanged(nameof(TabTransitionDuration));
         foreach (var row in Deposits)
         {
             row.ExpandDuration = Motion(220);
@@ -160,6 +161,9 @@ public sealed partial class DepositHubViewModel(
 
     /// <summary>Popup open/close time: 200 ms, or 0 when Reduce Motion is on (R8.4).</summary>
     public double PopupDuration => Motion(200);
+
+    /// <summary>Tab switch time: 180 ms, or 0 when Reduce Motion is on (R4.1, R8.4).</summary>
+    public double TabTransitionDuration => Motion(180);
 
     private double Motion(int milliseconds) => settings.IsMotionReduced ? 0 : milliseconds;
 

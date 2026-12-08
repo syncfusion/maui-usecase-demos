@@ -23,6 +23,11 @@
              BackgroundColor="{DynamicResource Background}"
              SizeChanged="OnPageSizeChanged">
 
+    <ContentPage.Resources>
+        <FontImageSource x:Key="AccountBalanceSelected" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource Primary}" Size="20" />
+        <FontImageSource x:Key="ExploreSelected" FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource Primary}" Size="20" />
+    </ContentPage.Resources>
+
     <Grid RowDefinitions="Auto,Auto,*">
 
         <ctrl:CommandBar Grid.Row="0" />
@@ -51,15 +56,22 @@
         <tab:SfTabView Grid.Row="2"
                        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
                        EnableSwiping="{Binding IsMobile}"
+                       ContentTransitionDuration="{Binding TabTransitionDuration}"
                        IndicatorPlacement="Bottom"
                        IndicatorBackground="{DynamicResource Primary}"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
 
             <!-- My Deposits -->
-            <tab:SfTabItem Header="My Deposits">
+            <tab:SfTabItem Header="My Deposits" TextColor="{DynamicResource TextSecondary}">
                 <tab:SfTabItem.ImageSource>
                     <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.AccountBalance}" Color="{DynamicResource TextSecondary}" Size="20" />
                 </tab:SfTabItem.ImageSource>
+                <tab:SfTabItem.Triggers>
+                    <Trigger TargetType="tab:SfTabItem" Property="IsSelected" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                        <Setter Property="ImageSource" Value="{StaticResource AccountBalanceSelected}" />
+                    </Trigger>
+                </tab:SfTabItem.Triggers>
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
                         <Label Grid.Row="0"
@@ -192,10 +204,16 @@
             </tab:SfTabItem>
 
             <!-- Explore Products -->
-            <tab:SfTabItem Header="Explore Products">
+            <tab:SfTabItem Header="Explore Products" TextColor="{DynamicResource TextSecondary}">
                 <tab:SfTabItem.ImageSource>
                     <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static ico:Icons.Explore}" Color="{DynamicResource TextSecondary}" Size="20" />
                 </tab:SfTabItem.ImageSource>
+                <tab:SfTabItem.Triggers>
+                    <Trigger TargetType="tab:SfTabItem" Property="IsSelected" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                        <Setter Property="ImageSource" Value="{StaticResource ExploreSelected}" />
+                    </Trigger>
+                </tab:SfTabItem.Triggers>
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="*,Auto">
                     <ScrollView Grid.Row="0">
