@@ -11,6 +11,7 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
 - [x] 3. Themes and shared styles
   - `Resources/Themes/LightTheme.xaml`, `DarkTheme.xaml` (identical key sets), `Resources/Styles/Spacing.xaml`, `Typography.xaml`, `Controls.xaml`
   - Done (R2.2): Theme System follows the device, and re-applies when the device theme changes while the app runs (`ThemeService` listens to `RequestedThemeChanged`). The hub's theme toggle flips the theme on screen, so a light Windows device no longer saves Dark on the first tap. Preference stored earlier stays until the user picks a theme in Settings.
+  - Runtime switch rework: `ThemeService.Apply` guards `RequestedThemeChanged` while it sets `UserAppTheme` (the event fired synchronously and re-entered `Apply`). It replaces the token dictionary and the `SyncfusionThemeResourceDictionary` as new instances at their existing merge positions, following the Syncfusion theming guide. `IsDarkActive` reports the applied theme. Not yet verified on device: whether the Syncfusion controls repaint on switch without a restart.
   - Known gap: no Text button style for every state; disabled style only on the primary button
   - _Requirements: R2.1, R2.5, R2.6, R2.7_
 - [x] 4. Runtime theme switching

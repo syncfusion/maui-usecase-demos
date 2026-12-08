@@ -15,15 +15,16 @@ public interface IThemeService
 }
 
 /// <summary>
-/// Swaps the merged light or dark token dictionary and Syncfusion theme at runtime.
+/// Swaps the app's light or dark token dictionary and the Syncfusion theme at runtime.
 /// Under System it follows the device theme, including changes made while the app runs.
 /// </summary>
 public sealed class ThemeService : IThemeService
 {
     private AppThemeChoice _choice = AppThemeChoice.System;
     private bool _appliedDark;
+    private bool _applying;
 
-    public bool IsDarkActive => IsDark(_choice);
+    public bool IsDarkActive => _appliedDark;
 
     public event EventHandler? ActiveThemeChanged;
 
@@ -35,45 +36,89 @@ public sealed class ThemeService : IThemeService
         app.RequestedThemeChanged -= OnRequestedThemeChanged;
         app.RequestedThemeChanged += OnRequestedThemeChanged;
 
-        app.UserAppTheme = choice switch
+        // Setting UserAppTheme raises RequestedThemeChanged synchronously. The guard stops that
+        // event from re-entering Apply while the swap below is still running.
+        _applying = true;
+        try
         {
-            AppThemeChoice.Light => AppTheme.Light,
-            AppThemeChoice.Dark => AppTheme.Dark,
-            _ => AppTheme.Unspecified
-        };
-
-        var useDark = IsDark(choice);
-        var merged = app.Resources.MergedDictionaries;
-        var current = merged.FirstOrDefault(d => d is LightTheme or DarkTheme);
-        if (current is null || (current is DarkTheme) != useDark)
-        {
-            if (current is not null)
+            app.UserAppTheme = choice switch
             {
-                merged.Remove(current);
-            }
-
-            merged.Add(useDark ? new DarkTheme() : new LightTheme());
+                AppThemeChoice.Light => AppTheme.Light,
+                AppThemeChoice.Dark => AppTheme.Dark,
+                _ => AppTheme.Unspecified
+            };
         }
-
-        var sfTheme = merged.OfType<SyncfusionThemeResourceDictionary>().FirstOrDefault();
-        if (sfTheme is not null)
+        finally
         {
-            sfTheme.VisualTheme = useDark ? SfVisuals.MaterialDark : SfVisuals.MaterialLight;
+            _applying = false;
         }
+
+        // Read after UserAppTheme is set, so System resolves to the device theme.
+        var useDark = app.RequestedTheme == AppTheme.Dark;
+        ReplaceThemeDictionaries(app, useDark);
 
         _appliedDark = useDark;
         ActiveThemeChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e)
+    /// <summary>
+    /// Replaces both theme dictionaries in place, so every merged dictionary keeps its position.
+    /// The Syncfusion theme is replaced as a new instance, as the Syncfusion theming guide describes.
+    /// </summary>
+    private static void ReplaceThemeDictionaries(Application app, bool useDark)
     {
-        if (_choice == AppThemeChoice.System && IsDark(_choice) != _appliedDark)
+        // MAUI exposes MergedDictionaries as ICollection; it is an ObservableCollection, which is also an IList.
+        var merged = (IList<ResourceDictionary>)app.Resources.MergedDictionaries;
+
+        var tokenIndex = IndexOfFirst(merged, d => d is LightTheme or DarkTheme);
+        var tokens = useDark ? (ResourceDictionary)new DarkTheme() : new LightTheme();
+        if (tokenIndex >= 0)
         {
-            Apply(_choice);
+            merged[tokenIndex] = tokens;
+        }
+        else
+        {
+            merged.Add(tokens);
+        }
+
+        var syncfusionIndex = IndexOfFirst(merged, d => d is SyncfusionThemeResourceDictionary);
+        var syncfusion = new SyncfusionThemeResourceDictionary
+        {
+            VisualTheme = useDark ? SfVisuals.MaterialDark : SfVisuals.MaterialLight
+        };
+        if (syncfusionIndex >= 0)
+        {
+            merged[syncfusionIndex] = syncfusion;
+        }
+        else
+        {
+            merged.Insert(0, syncfusion);
         }
     }
 
-    private static bool IsDark(AppThemeChoice choice) =>
-        choice == AppThemeChoice.Dark
-        || (choice == AppThemeChoice.System && Application.Current?.RequestedTheme == AppTheme.Dark);
+    private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e)
+    {
+        if (_applying || _choice != AppThemeChoice.System || Application.Current is not { } app)
+        {
+            return;
+        }
+
+        if ((app.RequestedTheme == AppTheme.Dark) != _appliedDark)
+        {
+            Apply(AppThemeChoice.System);
+        }
+    }
+
+    private static int IndexOfFirst(IList<ResourceDictionary> dictionaries, Func<ResourceDictionary, bool> match)
+    {
+        for (var i = 0; i < dictionaries.Count; i++)
+        {
+            if (match(dictionaries[i]))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
 }
