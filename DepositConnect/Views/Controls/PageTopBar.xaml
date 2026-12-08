@@ -6,7 +6,7 @@
              x:Class="DepositConnect.Views.Controls.PageTopBar"
              x:Name="Root">
     <!-- Back-arrow top bar for pages other than the hub (R3.2). -->
-    <Grid ColumnDefinitions="Auto,*"
+    <Grid ColumnDefinitions="Auto,*,Auto"
           BackgroundColor="{DynamicResource DeepNavy}"
           Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
           ColumnSpacing="{StaticResource SpaceMD}"
@@ -21,5 +21,14 @@
                FontSize="{StaticResource FontSizeTitleLg}"
                TextColor="{DynamicResource OnDeepNavy}"
                VerticalOptions="Center" />
+        <!-- Static customer initials: not a button, opens no menu -->
+        <Border Grid.Column="2" WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                SemanticProperties.Description="Alex Rivera">
+            <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                   TextColor="{DynamicResource OnPrimary}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </Border>
     </Grid>
 </ContentView>

@@ -24,7 +24,7 @@
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
                                  MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
 
-                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}"
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
                                            ProgressAnimationDuration="{Binding PopupDuration}" HeightRequest="88" />
 
                 <!-- Desktop: form left, live preview right -->
@@ -79,7 +79,7 @@
         <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
-                    <modals:StartDateModalContent WidthRequest="360" />
+                    <modals:StartDateModalContent WidthRequest="{StaticResource PopupWidth}" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
@@ -102,7 +102,7 @@
         <popup:SfPopup Grid.RowSpan="3" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
-                    <modals:ReviewModalContent WidthRequest="672" />
+                    <modals:ReviewModalContent WidthRequest="{StaticResource PopupWidth}" />
                 </DataTemplate>
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>

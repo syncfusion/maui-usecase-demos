@@ -8,6 +8,4 @@
        Shell.BackgroundColor="{DynamicResource Background}">
 
     <ShellContent Route="hub" ContentTemplate="{DataTemplate views:DepositHubPage}" />
-    <ShellContent Route="settings" ContentTemplate="{DataTemplate views:SettingsPage}" />
-    <ShellContent Route="profile" ContentTemplate="{DataTemplate views:ProfilePage}" />
 </Shell>

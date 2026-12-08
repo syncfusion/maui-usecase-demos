@@ -13,18 +13,27 @@
              BackgroundColor="{DynamicResource Background}">
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Grid.Row="0"
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto"
               BackgroundColor="{DynamicResource DeepNavy}"
               Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}">
             <Label Text="Deposit Setup Complete"
                    FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
                    TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+            <!-- Static customer initials: not a button, opens no menu -->
+            <Border Grid.Column="1" WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                    BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                    SemanticProperties.Description="Alex Rivera">
+                <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                       TextColor="{DynamicResource OnPrimary}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
         </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
                                  MaximumWidthRequest="672" HorizontalOptions="Center">
-                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" ActiveStepIndex="{Binding ActiveStep}"
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
                                            ProgressAnimationDuration="{Binding PopupDuration}" HeightRequest="88" />
 
                 <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceXL}">
