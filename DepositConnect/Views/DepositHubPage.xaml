@@ -36,9 +36,12 @@
             <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="ImageSource" Value="{StaticResource AccountBalanceIcon}" />
             <Style.Triggers>
-                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding SelectedTabIndex, Source={x:Reference Page}}" Value="0">
+                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding ViewModel.SelectedTabIndex, Source={x:Reference Page}}" Value="0">
                     <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
                     <Setter Property="ImageSource" Value="{StaticResource AccountBalanceSelectedIcon}" />
+                </DataTrigger>
+                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding ViewModel.IsMobile, Source={x:Reference Page}}" Value="True">
+                    <Setter Property="ImagePosition" Value="Left" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -48,9 +51,12 @@
             <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="ImageSource" Value="{StaticResource ExploreIcon}" />
             <Style.Triggers>
-                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding SelectedTabIndex, Source={x:Reference Page}}" Value="1">
+                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding ViewModel.SelectedTabIndex, Source={x:Reference Page}}" Value="1">
                     <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
                     <Setter Property="ImageSource" Value="{StaticResource ExploreSelectedIcon}" />
+                </DataTrigger>
+                <DataTrigger TargetType="tab:SfTabItem" Binding="{Binding ViewModel.IsMobile, Source={x:Reference Page}}" Value="True">
+                    <Setter Property="ImagePosition" Value="Left" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -97,6 +103,12 @@
                        TabBarBorderColor="{DynamicResource Border}"
                        TabBarBorderThickness="0,0,0,1"
                        Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <!-- Phone: two equal tabs with the icon to the left (design). Tablet and desktop keep content-sized tabs. -->
+            <tab:SfTabView.Triggers>
+                <DataTrigger TargetType="tab:SfTabView" Binding="{Binding IsMobile}" Value="True">
+                    <Setter Property="TabWidthMode" Value="Default" />
+                </DataTrigger>
+            </tab:SfTabView.Triggers>
 
             <!-- My Deposits -->
             <tab:SfTabItem Header="My Deposits" Style="{StaticResource MyDepositsTabStyle}">
@@ -331,12 +343,14 @@
                             <buttons:SfButton Grid.Column="0"
                                     Text="Compare Products"
                                     Style="{StaticResource SecondaryButton}"
+                                    Padding="12,8"
                                     HorizontalOptions="Fill"
                                     IsEnabled="{Binding Explore.CanCompare}"
                                     Command="{Binding Explore.CompareCommand}" />
                             <buttons:SfButton Grid.Column="1"
                                     Text="{Binding Explore.OpenActionLabel}"
                                     Style="{StaticResource PrimaryButton}"
+                                    Padding="12,8"
                                     HorizontalOptions="Fill"
                                     IsEnabled="{Binding Explore.CanOpen}"
                                     Command="{Binding Explore.OpenSelectedCommand}" />

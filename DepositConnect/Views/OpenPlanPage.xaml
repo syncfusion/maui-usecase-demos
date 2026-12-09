@@ -115,7 +115,7 @@
         </bottomSheet:SfBottomSheet>
 
         <popup:SfPopup Grid.RowSpan="3" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
-                              WidthRequest="{StaticResource PopupWidth}" AutoSizeMode="Height">
+                              WidthRequest="{StaticResource PopupReviewWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
                     <modals:ReviewModalContent />

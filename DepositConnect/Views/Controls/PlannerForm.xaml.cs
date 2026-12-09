@@ -16,7 +16,7 @@ public partial class PlannerForm : ContentView
         Unloaded += (_, _) => Detach();
     }
 
-    private DataFormCustomItem[] RowItems => [AccountItem, NameItem, AmountItem, DateItem];
+    private DataFormCustomItem[] RowItems => [ProductItem, AccountItem, NameItem, AmountItem, DateItem];
 
     protected override void OnBindingContextChanged()
     {
