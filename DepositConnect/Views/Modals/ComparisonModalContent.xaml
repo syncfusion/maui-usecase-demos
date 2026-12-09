@@ -15,11 +15,17 @@
                 <Label Text="{Binding Explore.ComparisonTitle}" Style="{StaticResource SectionHeading}" />
                 <Label Text="{Binding Explore.ComparisonHint}" Style="{StaticResource CaptionText}" />
             </VerticalStackLayout>
-            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource CloseButton}"
-                              TextColor="{DynamicResource TextPrimary}"
-                              Command="{Binding Explore.CloseComparisonCommand}"
-                              SemanticProperties.Description="Close comparison" />
+            <!-- Design: a plain 44 x 44 icon, no outline. An SfButton's stroke was drawn partly outside the popup's rounded
+                 corner on desktop, so this is a Border with a tap gesture. -->
+            <Border Grid.Column="1" WidthRequest="44" HeightRequest="44" VerticalOptions="Start"
+                    BackgroundColor="Transparent" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                    SemanticProperties.Description="Close comparison">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Explore.CloseComparisonCommand}" />
+                </Border.GestureRecognizers>
+                <Label Text="{x:Static ico:Icons.Close}" FontFamily="{StaticResource FontIcons}" FontSize="24"
+                       TextColor="{DynamicResource TextPrimary}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
         </Grid>
 
         <!-- Mobile (design): product chips, a page switch, radio tiles to select a product, then each detail as
