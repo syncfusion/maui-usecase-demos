@@ -13,7 +13,7 @@ Product facts that apply everywhere:
 | Property | Value |
 |---|---|
 | App name | Deposit Connect |
-| Location | Repository `maui-usecase-demos` (not `maui-ai-usecase-demos`), folder `DepositConnect/` at the repository root next to `ExpenseTracker/`, `MovieBooking/` etc. (project `DepositConnect/DepositConnect.csproj`, solution `DepositConnect.slnx`, same convention as `ExpenseTracker/SmartExpense.slnx`). net10.0, CommunityToolkit.Mvvm, Syncfusion MAUI packages referenced with `Version="*"` (always the latest) |
+| Location | Repository `maui-usecase-demos` (not `maui-ai-usecase-demos`), folder `DepositConnect/` at the repository root next to `ExpenseTracker/`, `MovieBooking/` etc. Same layout as the other samples: the sample folder holds `README.md`, the solution `DepositConnect/DepositConnect.slnx`, the demo GIF and the docs, and the application project is in the inner folder `DepositConnect/DepositConnect/DepositConnect.csproj`. net10.0, CommunityToolkit.Mvvm, Syncfusion MAUI packages referenced with `Version="*"` (always the latest) |
 | Architecture | MVVM, DI, no business logic in code-behind |
 | Data | Local JSON in `Data/` plus in-memory collections. Synthetic data only. No real names, logos or customer data |
 | Platforms | All MAUI targets: `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-windows10.0.19041.0` (conditional TargetFrameworks per host OS). The Linux sandbox can build only Android; the other targets are configured and code-reviewed but not built here |

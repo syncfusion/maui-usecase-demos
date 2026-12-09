@@ -3,7 +3,7 @@
 Ticked = done in this repository, with the caveats listed under each step. Unticked = not done. Work them in order; each is small enough to verify on its own.
 
 - [x] 1. Project scaffold
-  - `DepositConnect/` at the repository root: `DepositConnect.slnx`, `DepositConnect.csproj` (four target frameworks with host conditions, Syncfusion packages `Version="*"`, CommunityToolkit.Mvvm 8.4.0, `ConfigureSyncfusionToolkit()`), `MauiProgram.cs` (license from `SYNCFUSION_LICENSE_KEY`), `Platforms/` (Android, iOS, MacCatalyst, Windows)
+  - `DepositConnect/` at the repository root: `DepositConnect.slnx` and the inner project folder `DepositConnect/DepositConnect.csproj` (four target frameworks with host conditions, Syncfusion packages `Version="*"`, CommunityToolkit.Mvvm 8.4.0, `ConfigureSyncfusionToolkit()`), `MauiProgram.cs` (license from `SYNCFUSION_LICENSE_KEY`), `Platforms/` (Android, iOS, MacCatalyst, Windows)
   - _Requirements: R11.1, R12.1, R12.5_
 - [x] 2. Fonts and icons
   - Inter Regular, Medium, SemiBold bundled. Icon font is Material Icons (`MaterialIconsOutlined-Regular.otf`), not Material Symbols: accepted by the customer. Glyph constants in `Controls/Icons.cs`, verified against the font file.
@@ -133,7 +133,7 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Remaining: the side-by-side check on a device at 1280 dp and 390 dp in both themes.
   - _Requirements: R1.1, R1.2, R1.3, R1.4, R1.5, R12.3_
 - [ ] 33. README and repository index
-  - Sample README exists (Overview, Features, AI Workflow, Getting Started, Screenshots, Requirements). The Screenshots section lists the captures to take and where to save them (`docs/screenshots/`); the images themselves need a device or emulator. Root README list: not added (no root README exists; the customer said no repository README is needed)
+  - Sample README follows the other samples' format (Overview, Features, Controls Used, Platforms, Quick Start and Setup, Architecture, Project Structure, Licensing, Limitations, Troubleshooting, Documentation), with the demo GIF `DepositConnect-demo.gif` in the sample folder. The customer adds the GIF. The README states that the sample does not use AI, in place of a separate AI Workflow section. Root README list: not added (no root README exists; the customer said no repository README is needed)
   - _Requirements: R12.2_
 - [ ] 34. Final build check
   - Not confirmed. Last Windows build log fixed through the XAML parse stage; the C# and XAML compile was not clean at the last report. Build `dotnet build -f net10.0-android` and every host-available target; report what could not be built
