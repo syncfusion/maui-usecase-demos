@@ -5,6 +5,7 @@ namespace DepositConnect.Views;
 
 [QueryProperty(nameof(ModalAction), "modal")]
 [QueryProperty(nameof(ModalDepositId), "id")]
+[QueryProperty(nameof(Tab), "tab")]
 public partial class DepositHubPage : ContentPage
 {
     private const double DesktopBreakpoint = 768;
@@ -33,6 +34,18 @@ public partial class DepositHubPage : ContentPage
         {
             _modalDepositId = value;
             ApplyModalRequest();
+        }
+    }
+
+    /// <summary>"deposits" from the planner's View My Deposits: open the hub on the My Deposits tab (index 0).</summary>
+    public string? Tab
+    {
+        set
+        {
+            if (value == "deposits")
+            {
+                _viewModel.SelectedTabIndex = 0;
+            }
         }
     }
 
