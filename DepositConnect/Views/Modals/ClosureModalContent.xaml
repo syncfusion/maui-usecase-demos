@@ -24,7 +24,7 @@
                 <CollectionView ItemsSource="{Binding ClosureRows}">
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="vm:SummaryRow">
-                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_6}">
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_8}">
                                 <Label Text="{Binding Label}" Style="{StaticResource CaptionText}" />
                                 <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource BodyText}" />
                             </Grid>
@@ -51,9 +51,11 @@
         </ScrollView>
 
         <!-- Footer actions -->
-        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" Command="{Binding CloseModalCommand}" />
-            <buttons:SfButton Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
-        </HorizontalStackLayout>
+        <!-- Design: Cancel in the left half, the closure action filling the right half (grey while disabled) -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" HorizontalOptions="Fill" Command="{Binding CloseModalCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
+                              IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
+        </Grid>
     </VerticalStackLayout>
 </ContentView>

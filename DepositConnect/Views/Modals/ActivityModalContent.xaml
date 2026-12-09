@@ -48,9 +48,10 @@
         </ScrollView>
 
         <!-- Footer actions -->
-        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Command="{Binding CloseModalCommand}" />
-            <buttons:SfButton Text="Download Statement" IsEnabled="False" Style="{StaticResource PrimaryButton}" />
-        </HorizontalStackLayout>
+        <!-- Design: Close in the left half, Download Statement filling the right half (disabled until statements exist) -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill" Command="{Binding CloseModalCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="Download Statement" IsEnabled="False" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill" />
+        </Grid>
     </VerticalStackLayout>
 </ContentView>
