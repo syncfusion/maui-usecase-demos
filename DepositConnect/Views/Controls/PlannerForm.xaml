@@ -122,20 +122,36 @@
                         <dataForm:DataFormCustomItem x:Name="DateItem" FieldName="TenureAndStart" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
-                                        <VerticalStackLayout Spacing="{StaticResource SpaceXS}">
-                                            <Label Text="TENURE" Style="{StaticResource CaptionText}" />
+                                    <!-- Design: one row of equal fields. Recurring adds Contribution Frequency first. FlexLayout skips invisible
+                                         children, so the visible fields share the width equally (Grow 1 from a 0% basis). -->
+                                    <FlexLayout Direction="Row" Wrap="NoWrap" AlignItems="Start">
+                                        <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="0%" Spacing="{StaticResource SpaceXS}"
+                                                             Margin="{StaticResource Inset_0_0_16_0}" IsVisible="{Binding IsRecurring}">
+                                            <Label Text="Contribution Frequency" Style="{StaticResource CaptionText}" />
+                                            <Border Style="{StaticResource InputBorder}" BackgroundColor="{DynamicResource SurfaceSecondary}">
+                                                <Label Text="{Binding ContributionFrequencyText}" Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                                            </Border>
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="0%" Spacing="{StaticResource SpaceXS}"
+                                                             Margin="{StaticResource Inset_0_0_16_0}">
+                                            <Label Text="{Binding TenureFieldLabel}" Style="{StaticResource CaptionText}" />
                                             <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
                                                             ItemsSource="{Binding TenureOptions}"
                                                             SelectedItem="{Binding TenureMonths, Mode=TwoWay}"
                                                             IsEditable="False"
                                                             IsClearButtonVisible="False"
                                                             MinimumHeightRequest="48" />
-                                            <Label Text="Fixed" IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
-                                                   Style="{StaticResource BodyText}" />
+                                            <Border IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
+                                                    Style="{StaticResource InputBorder}" BackgroundColor="{DynamicResource SurfaceSecondary}">
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}">
+                                                    <Label Text="{Binding TenureMonths, StringFormat='{0} Months'}" Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                                                    <Label Grid.Column="1" Text="Fixed" Style="{StaticResource CaptionText}" VerticalOptions="Center"
+                                                           IsVisible="{Binding IsRecurring, Converter={StaticResource InverseBool}}" />
+                                                </Grid>
+                                            </Border>
                                         </VerticalStackLayout>
-                                        <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}">
-                                            <Label Text="START DATE" Style="{StaticResource CaptionText}" />
+                                        <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="0%" Spacing="{StaticResource SpaceXS}">
+                                            <Label Text="Start Date" Style="{StaticResource CaptionText}" />
                                             <!-- Same look as the other inputs (InputBorder, 48 dp): date on the left, calendar icon on the right. -->
                                             <Border Style="{StaticResource InputBorder}"
                                                     SemanticProperties.Description="Start date, opens date picker">
@@ -152,7 +168,7 @@
                                                 </Grid>
                                             </Border>
                                         </VerticalStackLayout>
-                                    </Grid>
+                                    </FlexLayout>
                                     <ctrl:FieldError Text="{Binding DateError}" />
                                 </VerticalStackLayout>
                             </dataForm:DataFormCustomItem.EditorView>

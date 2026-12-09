@@ -74,6 +74,9 @@ public sealed partial class DepositPlannerViewModel(
     [ObservableProperty]
     private string _remainingAfterText = "$0.00";
 
+    [ObservableProperty]
+    private string _totalPrincipalText = "$0.00";
+
     public ObservableCollection<FundingAccount> Accounts { get; } = [];
 
     public ObservableCollection<SummaryRow> CalculationRows { get; } = [];
@@ -252,6 +255,18 @@ public sealed partial class DepositPlannerViewModel(
 
     public string AmountLabel => _product.Type == DepositType.Fixed ? "Amount" : "Monthly Contribution";
 
+    /// <summary>Recurring deposits show Contribution Frequency and Total Principal; Fixed deposits do not.</summary>
+    public bool IsRecurring => _product.Type == DepositType.Recurring;
+
+    public string ContributionFrequencyText => string.IsNullOrWhiteSpace(_product.ContributionFrequency) ? "Monthly" : _product.ContributionFrequency;
+
+    /// <summary>Design: "Fixed Tenure" when the product has one tenure, "Tenure" when the user picks it.</summary>
+    public string TenureFieldLabel => HasTenureChoice ? "Tenure" : "Fixed Tenure";
+
+    public string PreviewBeforeLabel => _product.Type == DepositType.Fixed ? "Available Before" : "Funding Balance Before";
+
+    public string PreviewAfterLabel => _product.Type == DepositType.Fixed ? "Remaining After Opening" : "Funding Balance After First Contribution";
+
     public string AvailableBalanceText => SelectedAccount is null ? "" : $"Available Balance: {SelectedAccount.Balance.ToString("$#,##0.00", Us)}";
 
     /// <summary>Certificate header and identity block (design: "Status: Draft", "Fixed Deposit · Secure 12", "•••• NEW").</summary>
@@ -358,6 +373,11 @@ public sealed partial class DepositPlannerViewModel(
         OnPropertyChanged(nameof(ReviewContextText));
         OnPropertyChanged(nameof(ReviewDebitText));
         OnPropertyChanged(nameof(AmountLabel));
+        OnPropertyChanged(nameof(IsRecurring));
+        OnPropertyChanged(nameof(ContributionFrequencyText));
+        OnPropertyChanged(nameof(TenureFieldLabel));
+        OnPropertyChanged(nameof(PreviewBeforeLabel));
+        OnPropertyChanged(nameof(PreviewAfterLabel));
         OnPropertyChanged(nameof(AmountEntryMaximum));
         OnPropertyChanged(nameof(AmountHelperText));
         OnPropertyChanged(nameof(AmountInput));
@@ -569,6 +589,7 @@ public sealed partial class DepositPlannerViewModel(
 
         MaturityValueText = result.Maturity.ToString("$#,##0.00", Us);
         EstimatedInterestText = result.Interest.ToString("$#,##0.00", Us);
+        TotalPrincipalText = result.TotalPrincipal.ToString("$#,##0.00", Us);
         MaturityDateText = StartDate.AddMonths(TenureMonths).ToString("dd MMM yyyy", Us);
         RemainingAfterText = (SelectedAccount.Balance - Amount).ToString("$#,##0.00", Us);
 
