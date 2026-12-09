@@ -60,14 +60,17 @@
 
                 <dataForm:DataFormGroupItem Name="Funding" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
-                        <!-- EditorHeight is a floor for the row. DataForm measures a custom view once and does not
-                             re-measure when the hidden FieldError appears, so each row reserves its error line. -->
-                        <dataForm:DataFormCustomItem FieldName="FundingAccount" ShowLabel="False" EditorHeight="100">
+                        <!-- Rows have no fixed height. DataForm measures a custom view once, so a row grows by the height of its
+                             error line only while that error shows (PlannerForm.xaml.cs, EditorHeight), and returns to its content height after. -->
+                        <dataForm:DataFormCustomItem x:Name="AccountItem" FieldName="FundingAccount" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                                    <!-- Required, pick-only: not editable and no clear button, so the box cannot be emptied. -->
                                     <inp:SfComboBox ItemsSource="{Binding Accounts}"
                                                     SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
                                                     DisplayMemberPath="DisplayName"
+                                                    IsEditable="False"
+                                                    IsClearButtonVisible="False"
                                                     Placeholder="Select a funding account"
                                                     MinimumHeightRequest="48" />
                                     <Label Text="{Binding AvailableBalanceText}" Style="{StaticResource CaptionText}" />
@@ -80,7 +83,7 @@
 
                 <dataForm:DataFormGroupItem Name="Deposit Setup" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
-                        <dataForm:DataFormCustomItem FieldName="DepositName" ShowLabel="False" EditorHeight="100">
+                        <dataForm:DataFormCustomItem x:Name="NameItem" FieldName="DepositName" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Label Text="DEPOSIT NAME" Style="{StaticResource CaptionText}" />
@@ -95,7 +98,7 @@
                         </dataForm:DataFormCustomItem>
 
                         <!-- Amount is a typed value: the entry updates the planner as the user types (OnKeyFocus), and validation reports the rules. -->
-                        <dataForm:DataFormCustomItem FieldName="Amount" ShowLabel="False" EditorHeight="150">
+                        <dataForm:DataFormCustomItem x:Name="AmountItem" FieldName="Amount" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Label Text="{Binding AmountLabel}" Style="{StaticResource BodyText}" />
@@ -116,7 +119,7 @@
                             </dataForm:DataFormCustomItem.EditorView>
                         </dataForm:DataFormCustomItem>
 
-                        <dataForm:DataFormCustomItem FieldName="TenureAndStart" ShowLabel="False" EditorHeight="96">
+                        <dataForm:DataFormCustomItem x:Name="DateItem" FieldName="TenureAndStart" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
@@ -125,6 +128,8 @@
                                             <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
                                                             ItemsSource="{Binding TenureOptions}"
                                                             SelectedItem="{Binding TenureMonths, Mode=TwoWay}"
+                                                            IsEditable="False"
+                                                            IsClearButtonVisible="False"
                                                             MinimumHeightRequest="48" />
                                             <Label Text="Fixed" IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
                                                    Style="{StaticResource BodyText}" />

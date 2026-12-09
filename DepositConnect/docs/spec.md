@@ -314,7 +314,7 @@ Entering the planner sets these defaults, then the preview is computed.
 
 | Field | Default | Rule |
 |---|---|---|
-| Funding Account | Everyday Savings •••• 1042 | `SfComboBox`, non-editable; "Select a funding account" placeholder shown only if cleared |
+| Funding Account | Everyday Savings •••• 1042 | `SfComboBox`, non-editable, no clear button (the account cannot be emptied, so "Funding account is required." appears only when no account exists); "Select a funding account" placeholder is kept as a fallback |
 | Fixed amount | $10,000, clamped to [product minimum, available balance] | Entry allows 0.00 to 1,000,000.00 (2 decimals); validation rules decide validity |
 | Recurring contribution | $700, clamped to [product minimum, $5,000] | Entry allows 0.00 to 10,000.00 |
 | Tenure | Product's single tenure, or 12 months for range products | Single tenure: read-only field with "Fixed" badge. Range: `SfComboBox` of 12, 24, 36 months |
