@@ -236,7 +236,7 @@
                         <seg:SfSegmentedControl SelectedIndex="{Binding Explore.CategoryIndex, Mode=TwoWay}"
                                                 HorizontalOptions="Start"
                                                 SegmentHeight="40"
-                                                SegmentWidth="200"
+                                                SegmentWidth="{OnIdiom Default=200, Phone=160}"
                                                 SegmentBackground="{DynamicResource SurfaceSecondary}"
                                                 Stroke="{DynamicResource Border}"
                                                 StrokeThickness="1"

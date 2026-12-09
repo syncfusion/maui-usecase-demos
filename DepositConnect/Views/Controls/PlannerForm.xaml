@@ -122,18 +122,19 @@
                         <dataForm:DataFormCustomItem x:Name="DateItem" FieldName="TenureAndStart" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                    <!-- Design: one row of equal fields. Recurring adds Contribution Frequency first. FlexLayout skips invisible
-                                         children, so the visible fields share the width equally (Grow 1 from a 0% basis). -->
-                                    <FlexLayout Direction="Row" Wrap="NoWrap" AlignItems="Start">
-                                        <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="0%" Spacing="{StaticResource SpaceXS}"
-                                                             Margin="{StaticResource Inset_0_0_16_0}" IsVisible="{Binding IsRecurring}">
-                                            <Label Text="Contribution Frequency" Style="{StaticResource CaptionText}" />
+                                    <!-- Design: one row of equal fields. Recurring adds Contribution Frequency first.
+                                         A Grid, not a FlexLayout: DataForm measures this view once with unbounded height, and a Grid
+                                         reports its real height for that call (a FlexLayout did not, which clipped the row).
+                                         PlannerForm.xaml.cs sets the columns for Fixed (2) or Recurring (3). MinimumHeightRequest is a floor. -->
+                                    <Grid x:Name="FieldGrid" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+                                          MinimumHeightRequest="76">
+                                        <VerticalStackLayout x:Name="FrequencyField" Grid.Column="0" Spacing="{StaticResource SpaceXS}" IsVisible="False">
+                                            <Label Text="Contribution Frequency" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
                                             <Border Style="{StaticResource InputBorder}" BackgroundColor="{DynamicResource SurfaceSecondary}">
                                                 <Label Text="{Binding ContributionFrequencyText}" Style="{StaticResource BodyText}" VerticalOptions="Center" />
                                             </Border>
                                         </VerticalStackLayout>
-                                        <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="0%" Spacing="{StaticResource SpaceXS}"
-                                                             Margin="{StaticResource Inset_0_0_16_0}">
+                                        <VerticalStackLayout x:Name="TenureField" Grid.Column="0" Spacing="{StaticResource SpaceXS}">
                                             <Label Text="{Binding TenureFieldLabel}" Style="{StaticResource CaptionText}" />
                                             <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
                                                             ItemsSource="{Binding TenureOptions}"
@@ -150,7 +151,7 @@
                                                 </Grid>
                                             </Border>
                                         </VerticalStackLayout>
-                                        <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="0%" Spacing="{StaticResource SpaceXS}">
+                                        <VerticalStackLayout x:Name="DateField" Grid.Column="1" Spacing="{StaticResource SpaceXS}">
                                             <Label Text="Start Date" Style="{StaticResource CaptionText}" />
                                             <!-- Same look as the other inputs (InputBorder, 48 dp): date on the left, calendar icon on the right. -->
                                             <Border Style="{StaticResource InputBorder}"
@@ -168,7 +169,7 @@
                                                 </Grid>
                                             </Border>
                                         </VerticalStackLayout>
-                                    </FlexLayout>
+                                    </Grid>
                                     <ctrl:FieldError Text="{Binding DateError}" />
                                 </VerticalStackLayout>
                             </dataForm:DataFormCustomItem.EditorView>

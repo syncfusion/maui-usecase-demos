@@ -414,11 +414,7 @@ public sealed partial class DepositPlannerViewModel(
     public void SetLayout(bool isDesktop) => IsDesktop = isDesktop;
 
     /// <summary>Mobile collapsed bar text (spec R6.5): the preview is collapsed by default.</summary>
-    public string PreviewSummaryText => $"Deposit Certificate Preview · Projected Maturity: {MaturityValueText}";
-
     public string PreviewToggleIcon => IsPreviewExpanded ? Controls.Icons.ExpandLess : Controls.Icons.ExpandMore;
-
-    partial void OnMaturityValueTextChanged(string value) => OnPropertyChanged(nameof(PreviewSummaryText));
 
     partial void OnIsPreviewExpandedChanged(bool value) => OnPropertyChanged(nameof(PreviewToggleIcon));
 

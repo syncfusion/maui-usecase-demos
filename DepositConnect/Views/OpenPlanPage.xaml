@@ -62,16 +62,23 @@
         <!-- Mobile sticky bottom: collapsed preview bar and Back / Review & Create -->
         <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsMobile}"
                              BackgroundColor="{DynamicResource Surface}">
+            <!-- Design: navy bar, small caps title over the projected maturity -->
             <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                  BackgroundColor="{DynamicResource DeepNavy}"
                   SemanticProperties.Description="Show or hide the deposit certificate preview">
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding TogglePreviewCommand}" />
                 </Grid.GestureRecognizers>
-                <Label Text="{Binding PreviewSummaryText}" Style="{StaticResource CaptionText}"
-                       LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="DEPOSIT CERTIFICATE PREVIEW" FontFamily="{StaticResource FontSemiBold}" FontSize="11"
+                           TextColor="{DynamicResource OnDeepNavy}" Opacity="0.8" />
+                    <Label Text="{Binding MaturityValueText, StringFormat='Projected Maturity: {0}'}"
+                           FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleSm}"
+                           TextColor="{DynamicResource OnDeepNavy}" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
                 <Label Grid.Column="1" Text="{Binding PreviewToggleIcon}"
                        FontFamily="{StaticResource FontIcons}" FontSize="24"
-                       TextColor="{DynamicResource TextSecondary}" VerticalOptions="Center" />
+                       TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
             </Grid>
             <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
                   Padding="{StaticResource Inset_SpaceMD_SpaceSM}">

@@ -55,12 +55,15 @@
                             <ctrl:LabelValue Grid.Row="3" Grid.Column="1" Label="Maturity Date" Value="{Binding CreatedDeposit.Date, StringFormat='{0:dd MMM yyyy}'}" />
                         </Grid>
 
-                        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}">
+                        <!-- Design: two equal buttons across the width (also on mobile) -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
                             <buttons:SfButton Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
+                                    HorizontalOptions="Fill" Padding="8,8"
                                     Command="{Binding OpenAnotherCommand}" />
-                            <buttons:SfButton Text="View My Deposits" Style="{StaticResource PrimaryButton}"
+                            <buttons:SfButton Grid.Column="1" Text="View My Deposits" Style="{StaticResource PrimaryButton}"
+                                    HorizontalOptions="Fill" Padding="8,8"
                                     Command="{Binding ViewDepositsCommand}" />
-                        </HorizontalStackLayout>
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>

@@ -32,7 +32,20 @@ public partial class PlannerForm : ContentView
         if (_planner is not null)
         {
             _planner.PropertyChanged += OnPlannerPropertyChanged;
+            ArrangeFields(_planner.IsRecurring);
         }
+    }
+
+    // Presentation only: Recurring shows three equal columns (frequency, tenure, start date), Fixed two.
+    private void ArrangeFields(bool isRecurring)
+    {
+        FieldGrid.ColumnDefinitions = isRecurring
+            ? new ColumnDefinitionCollection { new(GridLength.Star), new(GridLength.Star), new(GridLength.Star) }
+            : new ColumnDefinitionCollection { new(GridLength.Star), new(GridLength.Star) };
+        FrequencyField.IsVisible = isRecurring;
+        Grid.SetColumn(FrequencyField, 0);
+        Grid.SetColumn(TenureField, isRecurring ? 1 : 0);
+        Grid.SetColumn(DateField, isRecurring ? 2 : 1);
     }
 
     private void Detach()
@@ -55,6 +68,9 @@ public partial class PlannerForm : ContentView
 
         switch (e.PropertyName)
         {
+            case nameof(DepositPlannerViewModel.IsRecurring):
+                ArrangeFields(_planner.IsRecurring);
+                break;
             case nameof(DepositPlannerViewModel.AccountError):
                 FitRow(AccountItem, _planner.AccountError);
                 break;

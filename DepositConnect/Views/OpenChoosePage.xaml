@@ -49,7 +49,7 @@
                                         StrokeThickness="1"
                                         CornerRadius="10"
                                         SegmentCornerRadius="6"
-                                        SegmentWidth="200"
+                                        SegmentWidth="{OnIdiom Default=200, Phone=160}"
                                         SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
                                         TextStyle="{StaticResource SegmentText}">
     <seg:SfSegmentedControl.ItemsSource>

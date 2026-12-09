@@ -6,7 +6,7 @@
 
     <!-- Segmented control: selected segment Primary with OnPrimary text; unselected text TextSecondary (design: segmented control) -->
     <seg:SelectionIndicatorSettings x:Key="SegmentIndicator" Background="{DynamicResource Primary}" TextColor="{DynamicResource OnPrimary}" />
-    <seg:SegmentTextStyle x:Key="SegmentText" TextColor="{DynamicResource TextSecondary}" FontSize="15" FontFamily="InterSemiBold" />
+    <seg:SegmentTextStyle x:Key="SegmentText" TextColor="{DynamicResource TextSecondary}" FontSize="{OnIdiom Default=15, Phone=14}" FontFamily="InterSemiBold" />
 
     <!-- Buttons: Primary (emerald teal), Secondary (outlined), Icon (command bar) -->
     <Style x:Key="PrimaryButton" TargetType="buttons:SfButton">
