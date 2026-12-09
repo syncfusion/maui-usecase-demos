@@ -67,10 +67,23 @@
                        VerticalOptions="Center" />
             </Grid>
             <!-- Design: each detail is a horizontal row (label left, value right) with a divider -->
-            <!-- Design: the details sit on one card with no line between them; the product divider below separates cards -->
-            <ctrl:DetailRow Label="Annual Interest Rate" Value="{Binding RateText}" Accent="True" ShowDivider="False" />
-            <ctrl:DetailRow Label="Tenure" Value="{Binding TenureText}" ShowDivider="False" />
-            <ctrl:DetailRow Label="Minimum Opening Amount" Value="{Binding MinAmountText}" ShowDivider="False" />
+            <!-- Design: rate (left) and tenure (right) sit side by side, each label above its value;
+                 the minimum opening amount sits below a divider. The product divider separates cards. -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceXS}">
+                    <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" />
+                    <Label Text="{Binding RateText}" Style="{StaticResource CardTitle}" TextColor="{DynamicResource Primary}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End">
+                    <Label Text="Tenure" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                    <Label Text="{Binding TenureText}" Style="{StaticResource CardTitle}" HorizontalTextAlignment="End" />
+                </VerticalStackLayout>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}" RowDefinitions="Auto,Auto" RowSpacing="{StaticResource SpaceSM}">
+                <BoxView Grid.ColumnSpan="2" HeightRequest="1" Color="{DynamicResource Border}" />
+                <Label Grid.Row="1" Text="Minimum Opening Amount" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding MinAmountText}" Style="{StaticResource CardTitle}" HorizontalTextAlignment="End" VerticalOptions="Center" />
+            </Grid>
         </VerticalStackLayout>
     </Grid>
 </ContentView>
