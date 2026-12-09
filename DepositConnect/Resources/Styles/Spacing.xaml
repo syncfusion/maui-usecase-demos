@@ -52,6 +52,7 @@
     <Thickness x:Key="Inset_SpaceLG_SpaceMD_SpaceLG_0">24,16,24,0</Thickness>
     <Thickness x:Key="Inset_SpaceLG_SpaceSM">24,8</Thickness>
     <Thickness x:Key="Inset_SpaceMD_SpaceMDSM">16,12</Thickness>
+    <Thickness x:Key="Inset_SpaceMDSM_SpaceSM">12,8</Thickness>
     <Thickness x:Key="Inset_SpaceMD_SpaceSM">16,8</Thickness>
     <Thickness x:Key="Inset_SpaceXL_SpaceMDSM">32,12</Thickness>
 </ResourceDictionary>

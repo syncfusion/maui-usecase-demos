@@ -67,23 +67,26 @@
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="vm:ProductRowViewModel">
-                            <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                            <!-- Compact card (design): tight padding and gaps so the whole name, rate and tenure fit on one line. -->
+                            <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource Inset_SpaceMDSM_SpaceSM}">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                         <Setter Property="Stroke" Value="{DynamicResource Primary}" />
                                         <Setter Property="Background" Value="{DynamicResource SurfaceSelected}" />
                                     </DataTrigger>
                                 </Border.Triggers>
-                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource SpaceSM}">
                                     <buttons:SfRadioButton Grid.Column="0" GroupKey="{StaticResource ProductGroup}"
                                                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                           VerticalOptions="Center"
+                                                           HorizontalOptions="Start" VerticalOptions="Center"
                                                            SemanticProperties.Description="{Binding Name}" />
                                     <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource CardTitle}"
+                                           FontSize="{StaticResource FontSizeTitleSm}"
                                            VerticalOptions="Center" LineBreakMode="TailTruncation" />
                                     <Label Grid.Column="2" Text="{Binding RateText}" Style="{StaticResource CardTitle}"
+                                           FontSize="{StaticResource FontSizeTitleSm}"
                                            TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
-                                    <Label Grid.Column="3" Text="{Binding TenureText}" Style="{StaticResource BodyText}"
+                                    <Label Grid.Column="3" Text="{Binding TenureText}" Style="{StaticResource CaptionText}"
                                            VerticalOptions="Center" />
                                 </Grid>
                             </Border>

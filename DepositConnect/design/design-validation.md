@@ -62,6 +62,14 @@ The failing pairs use the token values given in the specification (R2.1), so the
 
 Announced with `SemanticScreenReader.Announce`: field errors (planner, rename, compare limit), the comparison selection count, the closure confirmation banner, and Deposit Created.
 
+## Planner, preview and review (design: fixed_deposit_planner, recurring_deposit_planner, fixed_deposit_review_create)
+
+- Choose cards: tighter padding (12,8) and gaps (8), the name and rate at 16 pt and the tenure as caption text, so names such as "Income Payout" are not cut off at 1280 dp.
+- Planner field row: one row of equal fields (`FlexLayout`, Grow 1 from a 0% basis, invisible fields skipped). Fixed: Fixed Tenure (read-only, "Fixed" badge) and Start Date. Recurring: Contribution Frequency, Fixed Tenure, Start Date. A product with a tenure range shows the tenure drop-down labelled "Tenure".
+- Preview: navy header (title, "Status: Draft", name, reference, identity), label-left and value-right rows (`DetailRow`) with the rate in Primary, a maturity band with the value in WarmGold, then the balance rows. Recurring adds Contribution Frequency and Total Principal, and labels the balances "Funding Balance Before" and "Funding Balance After First Contribution".
+- Review popup: summary strip (name, scheme, type, "Ready to Create" badge) wrapping on a narrow sheet; plan rows as `DetailRow` in a wrapping `FlexLayout` (two columns on desktop, one on mobile, set by a style trigger on `IsDesktop`); funding block ending in an emphasised "Funding Balance After"; Calculation Details in a bordered bar; a rule above the footer.
+- Not checked on a device: whether `FlexLayout.Basis` set from a style trigger is applied when the layout switches between desktop and mobile; the 48% two-column width; the equal-width planner row.
+
 ## Remaining for a device reviewer
 
 - Build and run on Android and on the other targets where tooling exists.
