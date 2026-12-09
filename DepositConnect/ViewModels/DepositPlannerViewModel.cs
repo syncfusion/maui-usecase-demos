@@ -282,10 +282,16 @@ public sealed partial class DepositPlannerViewModel(
         }
 
         _product = product;
-        Accounts.Clear();
-        foreach (var account in session.FundingAccounts)
+
+        // The funding accounts are the same session list every time. Clearing and refilling it while the account
+        // box is on screen makes the box reset its selection, so the list is rebuilt only when it really differs.
+        if (!Accounts.SequenceEqual(session.FundingAccounts))
         {
-            Accounts.Add(account);
+            Accounts.Clear();
+            foreach (var account in session.FundingAccounts)
+            {
+                Accounts.Add(account);
+            }
         }
 
         SelectedAccount = Accounts.FirstOrDefault();
@@ -312,8 +318,20 @@ public sealed partial class DepositPlannerViewModel(
         Recompute();
     }
 
+    private FundingAccount? _lastAccount;
+
     partial void OnSelectedAccountChanged(FundingAccount? value)
     {
+        // The account box is required and cannot be cleared by the user. A null written back by the control while
+        // the account is still in the list is the box resetting itself (items refreshed, layout rebuilt), not a
+        // choice, so the account is restored instead of showing "Funding account is required".
+        if (value is null && _lastAccount is not null && Accounts.Contains(_lastAccount))
+        {
+            SelectedAccount = _lastAccount;
+            return;
+        }
+
+        _lastAccount = value;
         _hasEdited = true;
         OnPropertyChanged(nameof(AmountHelperText));
         OnPropertyChanged(nameof(AvailableBalanceText));
