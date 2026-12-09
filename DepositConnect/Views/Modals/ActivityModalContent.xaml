@@ -26,8 +26,10 @@
         <ScrollView MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
-                    <Picker Title="Date Range" ItemsSource="{Binding DateRangeLabels}" SelectedIndex="{Binding ActivityRangeIndex, Mode=TwoWay}" />
-                    <Picker Grid.Column="1" Title="Activity Type" ItemsSource="{Binding ActivityTypes}" SelectedIndex="{Binding ActivityTypeIndex, Mode=TwoWay}" />
+                    <Picker Title="Date Range" TitleColor="{DynamicResource TextSecondary}" TextColor="{DynamicResource TextPrimary}"
+                            ItemsSource="{Binding DateRangeLabels}" SelectedIndex="{Binding ActivityRangeIndex, Mode=TwoWay}" />
+                    <Picker Grid.Column="1" Title="Activity Type" TitleColor="{DynamicResource TextSecondary}" TextColor="{DynamicResource TextPrimary}"
+                            ItemsSource="{Binding ActivityTypes}" SelectedIndex="{Binding ActivityTypeIndex, Mode=TwoWay}" />
                 </Grid>
                 <Label Text="No activity for the selected filters."
                        IsVisible="{Binding HasActivityRows, Converter={StaticResource InverseBool}}"

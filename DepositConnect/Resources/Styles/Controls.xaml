@@ -39,13 +39,13 @@
 
     <Style x:Key="SecondaryButton" TargetType="buttons:SfButton">
         <Setter Property="Background" Value="{DynamicResource Surface}" />
-        <Setter Property="TextColor" Value="{DynamicResource DeepNavy}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
         <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
         <Setter Property="CornerRadius" Value="{StaticResource RadiusStandard}" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="Stroke" Value="{DynamicResource DeepNavy}" />
+        <Setter Property="Stroke" Value="{DynamicResource TextPrimary}" />
         <Setter Property="Padding" Value="24,8" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
