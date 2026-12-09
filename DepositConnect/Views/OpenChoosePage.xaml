@@ -57,68 +57,80 @@
     </seg:SfSegmentedControl.ItemsSource>
 </seg:SfSegmentedControl>
 
-                <!-- One card per product, in a horizontal row; the radio button chooses the product -->
+                <!-- One row per product: radio, name, rate and tenure side by side (design); the radio button chooses the product -->
                 <CollectionView ItemsSource="{Binding Products}" SelectionMode="None"
-                                HorizontalOptions="Fill" HorizontalScrollBarVisibility="Never"
-                                ItemSizingStrategy="MeasureFirstItem">
+                                HorizontalOptions="Fill" ItemSizingStrategy="MeasureFirstItem">
                     <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="{StaticResource SpaceMD}" />
+                        <GridItemsLayout Orientation="Vertical" Span="{Binding CardColumns}"
+                                         HorizontalItemSpacing="{StaticResource SpaceMD}"
+                                         VerticalItemSpacing="{StaticResource SpaceMD}" />
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="vm:ProductRowViewModel">
-                            <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}" WidthRequest="260">
-                                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
-                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}">
-                                        <buttons:SfRadioButton GroupKey="{StaticResource ProductGroup}"
-                                                               IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                               VerticalOptions="Center"
-                                                               SemanticProperties.Description="{Binding Name}" />
-                                        <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource CardTitle}"
-                                               VerticalOptions="Center" LineBreakMode="TailTruncation" />
-                                    </Grid>
-                                    <Label Text="{Binding TenureText}" Style="{StaticResource CaptionText}" />
-                                    <Label Text="{Binding RateText}" Style="{StaticResource FinancialValue}"
-                                           TextColor="{DynamicResource Primary}" />
-                                    <Label Text="{Binding MinimumLabelText}" Style="{StaticResource CaptionText}" />
-                                </VerticalStackLayout>
+                            <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                        <Setter Property="Background" Value="{DynamicResource SurfaceSelected}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                                    <buttons:SfRadioButton Grid.Column="0" GroupKey="{StaticResource ProductGroup}"
+                                                           IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                           VerticalOptions="Center"
+                                                           SemanticProperties.Description="{Binding Name}" />
+                                    <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource CardTitle}"
+                                           VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                                    <Label Grid.Column="2" Text="{Binding RateText}" Style="{StaticResource CardTitle}"
+                                           TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
+                                    <Label Grid.Column="3" Text="{Binding TenureText}" Style="{StaticResource BodyText}"
+                                           VerticalOptions="Center" />
+                                </Grid>
                             </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
 
-                <!-- Selected product panel -->
-                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}" IsVisible="{Binding CanContinue}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
-                            <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
-                                    BackgroundColor="{DynamicResource SurfaceSelected}" StrokeShape="RoundRectangle 8">
-                                <Label Text="{x:Static ico:Icons.Savings}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                <!-- Selected product panel: navy header (icon, name, type, purpose, Selected) and the detail fields in a row -->
+                <Border Style="{StaticResource LedgerContainer}" IsVisible="{Binding CanContinue}" Padding="0">
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}"
+                              BackgroundColor="{DynamicResource DeepNavy}" Padding="{StaticResource SpaceLG}">
+                            <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
+                                    BackgroundColor="{DynamicResource Surface}" StrokeShape="RoundRectangle 8"
+                                    VerticalOptions="Center">
+                                <Label Text="{Binding SelectedProductIcon}" FontFamily="{StaticResource FontIcons}" FontSize="22"
                                        TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
                             </Border>
-                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                <Label Text="Selected Product" Style="{StaticResource CaptionText}" />
-                                <Label Text="{Binding SelectedProductName}" Style="{StaticResource CardTitle}" />
-                                <Label Text="{Binding SelectedProductType}" Style="{StaticResource CaptionText}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}" VerticalOptions="Center">
+                                <HorizontalStackLayout Spacing="{StaticResource SpaceSM}">
+                                    <Label Text="{Binding SelectedProductName}" Style="{StaticResource CardTitle}"
+                                           TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+                                    <Border BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+                                            Padding="{StaticResource Inset_8_4}" StrokeShape="RoundRectangle 6" VerticalOptions="Center">
+                                        <Label Text="{Binding SelectedProductType}" Style="{StaticResource CaptionText}"
+                                               TextColor="{DynamicResource Primary}" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding SelectedProductPurpose}" Style="{StaticResource CaptionText}"
+                                       TextColor="{DynamicResource OnDeepNavy}" />
                             </VerticalStackLayout>
-                            <HorizontalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                            <HorizontalStackLayout Grid.Column="2" Spacing="{StaticResource SpaceXS}" VerticalOptions="Center">
                                 <Label Text="{x:Static ico:Icons.CheckCircle}" FontFamily="{StaticResource FontIcons}" FontSize="18"
-                                       TextColor="{DynamicResource Success}" VerticalOptions="Center" />
+                                       TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
                                 <Label Text="Selected" Style="{StaticResource CaptionText}"
-                                       TextColor="{DynamicResource Success}" VerticalOptions="Center" />
+                                       TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
                             </HorizontalStackLayout>
                         </Grid>
-                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}">
-                            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding SelectedProductRate}" />
-                            <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding SelectedProductTenure}" />
-                            <ctrl:LabelValue Grid.Column="2" Label="Minimum" Value="{Binding SelectedProductMinimum}" />
-                        </Grid>
-                        <CollectionView ItemsSource="{Binding SelectedDetailRows}">
-                            <CollectionView.ItemTemplate>
+                        <FlexLayout Padding="{StaticResource SpaceLG}" Direction="Row" Wrap="Wrap" AlignItems="Start"
+                                    BindableLayout.ItemsSource="{Binding SelectedDetailRows}">
+                            <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:SummaryRow">
-                                    <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
+                                    <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}"
+                                                     Margin="{StaticResource Inset_0_0_32_16}" />
                                 </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
                     </VerticalStackLayout>
                 </Border>
 

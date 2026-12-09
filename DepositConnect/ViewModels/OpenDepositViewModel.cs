@@ -35,13 +35,10 @@ public sealed partial class OpenDepositViewModel(
     private string? _selectedProductName;
 
     [ObservableProperty]
-    private string? _selectedProductRate;
+    private string? _selectedProductIcon;
 
     [ObservableProperty]
-    private string? _selectedProductTenure;
-
-    [ObservableProperty]
-    private string? _selectedProductMinimum;
+    private string? _selectedProductPurpose;
 
     [ObservableProperty]
     private bool _canContinue;
@@ -59,11 +56,15 @@ public sealed partial class OpenDepositViewModel(
 
     public bool IsDesktop => !IsMobile;
 
+    /// <summary>Design: the product cards sit side by side on desktop and stack on mobile.</summary>
+    public int CardColumns => IsDesktop ? 3 : 1;
+
     public void SetLayout(bool isDesktop) => IsMobile = !isDesktop;
 
     partial void OnIsMobileChanged(bool value)
     {
         OnPropertyChanged(nameof(IsDesktop));
+        OnPropertyChanged(nameof(CardColumns));
         FlowSteps.ApplyLabels(StepItems, value);
     }
 
@@ -115,11 +116,16 @@ public sealed partial class OpenDepositViewModel(
 
         SelectedProduct = row.Product;
         SelectedProductName = row.Name;
-        SelectedProductRate = row.RateText;
-        SelectedProductTenure = row.TenureText;
-        SelectedProductMinimum = row.MinAmountText;
+        SelectedProductIcon = row.Icon;
+        SelectedProductPurpose = row.Purpose;
         SelectedProductType = row.Product.Type == DepositType.Fixed ? "Fixed Deposit" : "Recurring Deposit";
-        SelectedDetailRows = row.DetailRows;
+        SelectedDetailRows =
+        [
+            new("Annual Interest Rate", row.RateText),
+            new("Tenure", row.TenureText),
+            new("Minimum Opening Amount", row.MinAmountText),
+            .. row.DetailRows,
+        ];
         CanContinue = true;
     }
 

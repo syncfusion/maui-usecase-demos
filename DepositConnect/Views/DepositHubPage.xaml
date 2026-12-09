@@ -269,18 +269,18 @@
                                                 <ctrl:ProductBand Product="{Binding}" IsDesktop="True" />
                                             </exp:SfExpander.Header>
                                             <exp:SfExpander.Content>
-                                                <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceMD}"
-                                                                     BackgroundColor="{DynamicResource SurfaceSelected}">
-                                                    <ctrl:LabelValue Label="Tenure" Value="{Binding TenureText}" />
-                                                    <ctrl:LabelValue Label="Minimum" Value="{Binding MinAmountText}" />
-                                                    <CollectionView ItemsSource="{Binding DetailRows}">
-                                                        <CollectionView.ItemTemplate>
-                                                            <DataTemplate x:DataType="vm:SummaryRow">
-                                                                <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}" Margin="{StaticResource Inset_0_6}" />
-                                                            </DataTemplate>
-                                                        </CollectionView.ItemTemplate>
-                                                    </CollectionView>
-                                                </VerticalStackLayout>
+                                                <!-- Design: the detail fields run across the band as label and value pairs, wrapping when there is no room -->
+                                                <FlexLayout Padding="{StaticResource SpaceLG}"
+                                                            BackgroundColor="{DynamicResource SurfaceSelected}"
+                                                            Direction="Row" Wrap="Wrap" AlignItems="Start"
+                                                            BindableLayout.ItemsSource="{Binding DetailRows}">
+                                                    <BindableLayout.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:SummaryRow">
+                                                            <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}"
+                                                                             Margin="{StaticResource Inset_0_0_32_16}" />
+                                                        </DataTemplate>
+                                                    </BindableLayout.ItemTemplate>
+                                                </FlexLayout>
                                             </exp:SfExpander.Content>
                                         </exp:SfExpander>
 
