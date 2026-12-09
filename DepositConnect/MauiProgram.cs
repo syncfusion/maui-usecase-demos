@@ -43,6 +43,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDepositCalculationService, DepositCalculationService>();
         builder.Services.AddSingleton<IDepositValidationService, DepositValidationService>();
         builder.Services.AddSingleton<IDepositSessionService, DepositSessionService>();
+        builder.Services.AddSingleton<IStatementExportService, StatementExportService>();
 
         builder.Services.AddSingleton<ExploreProductsViewModel>();
         builder.Services.AddSingleton<DepositHubViewModel>();

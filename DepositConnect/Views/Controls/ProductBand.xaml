@@ -67,9 +67,10 @@
                        VerticalOptions="Center" />
             </Grid>
             <!-- Design: each detail is a horizontal row (label left, value right) with a divider -->
-            <ctrl:DetailRow Label="Annual Interest Rate" Value="{Binding RateText}" />
-            <ctrl:DetailRow Label="Tenure" Value="{Binding TenureText}" />
-            <ctrl:DetailRow Label="Minimum Opening Amount" Value="{Binding MinAmountText}" />
+            <!-- Design: the details sit on one card with no line between them; the product divider below separates cards -->
+            <ctrl:DetailRow Label="Annual Interest Rate" Value="{Binding RateText}" Accent="True" ShowDivider="False" />
+            <ctrl:DetailRow Label="Tenure" Value="{Binding TenureText}" ShowDivider="False" />
+            <ctrl:DetailRow Label="Minimum Opening Amount" Value="{Binding MinAmountText}" ShowDivider="False" />
         </VerticalStackLayout>
     </Grid>
 </ContentView>

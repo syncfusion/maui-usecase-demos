@@ -404,7 +404,7 @@
                                    ShowGrabber="True"
                                    CornerRadius="16,16,0,0"
                                    AllowedState="HalfExpanded"
-                                   HalfExpandedRatio="0.7">
+                                   HalfExpandedRatio="0.6">
             <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ActivityModalContent x:Name="ActivitySheetContent" />
             </bottomSheet:SfBottomSheet.BottomSheetContent>
@@ -485,7 +485,7 @@
                                    ShowGrabber="True"
                                    CornerRadius="16,16,0,0"
                                    AllowedState="HalfExpanded"
-                                   HalfExpandedRatio="0.5">
+                                   HalfExpandedRatio="0.45">
             <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:RenameModalContent x:Name="RenameSheetContent" />
             </bottomSheet:SfBottomSheet.BottomSheetContent>
@@ -508,8 +508,8 @@
                                    CollapseOnOverlayTap="False"
                                    ShowGrabber="True"
                                    CornerRadius="16,16,0,0"
-                                   AllowedState="FullExpanded"
-                                   FullExpandedRatio="0.9">
+                                   AllowedState="HalfExpanded"
+                                   HalfExpandedRatio="0.7">
             <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ClosureModalContent x:Name="ClosureSheetContent" />
             </bottomSheet:SfBottomSheet.BottomSheetContent>
