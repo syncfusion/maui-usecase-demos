@@ -208,7 +208,7 @@
                                                                     Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenRenameCommand}"
                                                                     CommandParameter="{Binding Deposit.Id}" />
                                                             <buttons:SfButton Text="{Binding CloseActionLabel}"
-                                                                    Style="{StaticResource SecondaryButton}"
+                                                                    Style="{StaticResource DestructiveButton}"
                                                                     WidthRequest="200"
                                                                     IsEnabled="{Binding CanClose}"
                                                                     Command="{Binding Source={x:Reference Page}, Path=ViewModel.OpenClosureCommand}"

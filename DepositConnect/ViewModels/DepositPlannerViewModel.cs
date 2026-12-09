@@ -507,7 +507,7 @@ public sealed partial class DepositPlannerViewModel(
     }
 
     [RelayCommand]
-    private Task ViewDepositsAsync() => navigation.GoToAsync($"//{Routes.Hub}");
+    private Task ViewDepositsAsync() => navigation.GoToAsync($"//{Routes.Hub}?tab=deposits");
 
     [RelayCommand]
     private Task OpenAnotherAsync()

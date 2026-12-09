@@ -152,11 +152,13 @@ public sealed partial class ExploreProductsViewModel(
         ComparisonRows.Clear();
         foreach (var (label, pick) in ComparisonFields(selected[0].Type))
         {
+            var values = rows.Select(pick).ToList();
             ComparisonRows.Add(new ComparisonRow(
                 label,
                 Cell(rows, 0, pick),
                 Cell(rows, 1, pick),
-                Cell(rows, 2, pick)));
+                Cell(rows, 2, pick),
+                values.Distinct().Count() > 1));
         }
 
         ComparisonPage = 0;
@@ -375,7 +377,8 @@ public sealed partial class ExploreProductsViewModel(
     }
 }
 
-public sealed record ComparisonRow(string Feature, string First, string Second, string Third);
+/// <summary>IsDifference: the compared products differ on this feature (design: those rows are emphasised).</summary>
+public sealed record ComparisonRow(string Feature, string First, string Second, string Third, bool IsDifference);
 
 public sealed partial class ComparisonHeader : ObservableObject
 {

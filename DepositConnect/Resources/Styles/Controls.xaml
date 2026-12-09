@@ -63,6 +63,12 @@
         </Setter>
     </Style>
 
+    <!-- Destructive outline (Close Account / early closure in the expanded deposit band): Error red text and border -->
+    <Style x:Key="DestructiveButton" TargetType="buttons:SfButton" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="TextColor" Value="{DynamicResource Error}" />
+        <Setter Property="Stroke" Value="{DynamicResource Error}" />
+    </Style>
+
     <Style x:Key="TextButton" TargetType="buttons:SfButton">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="TextColor" Value="{DynamicResource Primary}" />

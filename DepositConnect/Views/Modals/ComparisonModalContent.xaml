@@ -2,12 +2,12 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
-             xmlns:dg="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
              xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
              x:Class="DepositConnect.Views.Modals.ComparisonModalContent"
              x:Name="Root"
              BackgroundColor="{DynamicResource Surface}">
-    <!-- No x:DataType: the grid columns bind through Root, which needs runtime bindings. -->
+    <!-- No x:DataType on the page: the header cells bind through Root, which needs runtime bindings. -->
     <VerticalStackLayout Spacing="0">
         <!-- Header -->
         <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
@@ -48,90 +48,131 @@
                Margin="{StaticResource Inset_SpaceLG_0}"
                IsVisible="{Binding Explore.ShowComparisonPager}" />
 
-        <!-- Body: the Feature column is frozen. Product headers select a product. -->
-        <dg:SfDataGrid ItemsSource="{Binding Explore.ComparisonRows}"
-                       ColumnWidthMode="Fill"
-                       FrozenColumnCount="1"
-                       HeaderRowHeight="64"
-                       RowHeight="48"
-                       HeightRequest="456"
-                       Margin="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <dg:SfDataGrid.Columns>
-                <dg:DataGridTextColumn MappingName="Feature" HeaderText="Feature" />
-                <dg:DataGridTextColumn MappingName="First"
-                                       Visible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsVisible}">
-                    <dg:DataGridTextColumn.HeaderTemplate>
-                        <DataTemplate>
-                            <Border BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2"
-                                    StrokeShape="RoundRectangle 8" Padding="8,4">
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border"
-                                                 Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsSelected}"
-                                                 Value="True">
-                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
-                                                          CommandParameter="0" />
-                                </Border.GestureRecognizers>
-                                <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].Name}"
-                                       Style="{StaticResource CardTitle}"
-                                       LineBreakMode="TailTruncation" />
-                            </Border>
+        <!-- Table (design): bordered card, tinted header row, product columns centred. Each row is a FlexLayout:
+             the Feature column takes 34%, and the product columns share the rest. A hidden product column is skipped
+             by FlexLayout, so the visible ones widen to fill the row. Product headers select a product. -->
+        <Border Margin="{StaticResource Inset_SpaceLG_SpaceMD}"
+                Padding="0"
+                BackgroundColor="{DynamicResource Surface}"
+                Stroke="{DynamicResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12">
+            <VerticalStackLayout Spacing="0">
+                <FlexLayout Direction="Row" Wrap="NoWrap" AlignItems="Stretch" BackgroundColor="{DynamicResource SurfaceSecondary}">
+                    <Label Text="Feature" Style="{StaticResource CaptionText}"
+                           FontFamily="{StaticResource FontSemiBold}" TextColor="{DynamicResource TextSecondary}"
+                           FlexLayout.Basis="34%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}" VerticalOptions="Center" />
+
+                    <Border FlexLayout.Grow="1" FlexLayout.Basis="0%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                            BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2" StrokeShape="RoundRectangle 8"
+                            IsVisible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsVisible}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border"
+                                         Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsSelected}"
+                                         Value="True">
+                                <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
+                                                  CommandParameter="0" />
+                        </Border.GestureRecognizers>
+                        <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].Name}"
+                               Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                    </Border>
+
+                    <Border FlexLayout.Grow="1" FlexLayout.Basis="0%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                            BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2" StrokeShape="RoundRectangle 8"
+                            IsVisible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsVisible}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border"
+                                         Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsSelected}"
+                                         Value="True">
+                                <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
+                                                  CommandParameter="1" />
+                        </Border.GestureRecognizers>
+                        <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].Name}"
+                               Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                    </Border>
+
+                    <Border FlexLayout.Grow="1" FlexLayout.Basis="0%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                            BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2" StrokeShape="RoundRectangle 8"
+                            IsVisible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsVisible}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border"
+                                         Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}"
+                                         Value="True">
+                                <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
+                                                  CommandParameter="2" />
+                        </Border.GestureRecognizers>
+                        <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].Name}"
+                               Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                    </Border>
+                </FlexLayout>
+                <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Explore.ComparisonRows}" Spacing="0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ComparisonRow">
+                            <VerticalStackLayout Spacing="0">
+                                <FlexLayout Direction="Row" Wrap="NoWrap" AlignItems="Stretch">
+                                    <FlexLayout.Triggers>
+                                        <DataTrigger TargetType="FlexLayout" Binding="{Binding IsDifference}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSecondary}" />
+                                        </DataTrigger>
+                                    </FlexLayout.Triggers>
+                                    <Label Text="{Binding Feature}" Style="{StaticResource BodyText}"
+                                           TextColor="{DynamicResource TextSecondary}"
+                                           FlexLayout.Basis="34%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}" VerticalOptions="Center" />
+
+                                    <Label Text="{Binding First}" Style="{StaticResource BodyText}"
+                                           FlexLayout.Grow="1" FlexLayout.Basis="0%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                                           HorizontalTextAlignment="Center" VerticalOptions="Center"
+                                           IsVisible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsVisible}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsDifference}" Value="True">
+                                                <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+                                    <Label Text="{Binding Second}" Style="{StaticResource BodyText}"
+                                           FlexLayout.Grow="1" FlexLayout.Basis="0%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                                           HorizontalTextAlignment="Center" VerticalOptions="Center"
+                                           IsVisible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsVisible}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsDifference}" Value="True">
+                                                <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+                                    <Label Text="{Binding Third}" Style="{StaticResource BodyText}"
+                                           FlexLayout.Grow="1" FlexLayout.Basis="0%" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                                           HorizontalTextAlignment="Center" VerticalOptions="Center"
+                                           IsVisible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsVisible}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsDifference}" Value="True">
+                                                <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </FlexLayout>
+                                <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                            </VerticalStackLayout>
                         </DataTemplate>
-                    </dg:DataGridTextColumn.HeaderTemplate>
-                </dg:DataGridTextColumn>
-                <dg:DataGridTextColumn MappingName="Second"
-                                       Visible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsVisible}">
-                    <dg:DataGridTextColumn.HeaderTemplate>
-                        <DataTemplate>
-                            <Border BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2"
-                                    StrokeShape="RoundRectangle 8" Padding="8,4">
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border"
-                                                 Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsSelected}"
-                                                 Value="True">
-                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
-                                                          CommandParameter="1" />
-                                </Border.GestureRecognizers>
-                                <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].Name}"
-                                       Style="{StaticResource CardTitle}"
-                                       LineBreakMode="TailTruncation" />
-                            </Border>
-                        </DataTemplate>
-                    </dg:DataGridTextColumn.HeaderTemplate>
-                </dg:DataGridTextColumn>
-                <dg:DataGridTextColumn MappingName="Third"
-                                       Visible="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsVisible}">
-                    <dg:DataGridTextColumn.HeaderTemplate>
-                        <DataTemplate>
-                            <Border BackgroundColor="Transparent" Stroke="Transparent" StrokeThickness="2"
-                                    StrokeShape="RoundRectangle 8" Padding="8,4">
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border"
-                                                 Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}"
-                                                 Value="True">
-                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}"
-                                                          CommandParameter="2" />
-                                </Border.GestureRecognizers>
-                                <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].Name}"
-                                       Style="{StaticResource CardTitle}"
-                                       LineBreakMode="TailTruncation" />
-                            </Border>
-                        </DataTemplate>
-                    </dg:DataGridTextColumn.HeaderTemplate>
-                </dg:DataGridTextColumn>
-            </dg:SfDataGrid.Columns>
-        </dg:SfDataGrid>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
 
         <!-- Footer: Continue is the mobile action; desktop closes with Close only -->
         <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
