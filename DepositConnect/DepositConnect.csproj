@@ -41,7 +41,6 @@
 		<PackageReference Include="Syncfusion.Licensing" Version="*" />
 		<PackageReference Include="Syncfusion.Maui.Buttons" Version="*" />
 		<PackageReference Include="Syncfusion.Maui.Core" Version="*" />
-		<PackageReference Include="Syncfusion.Maui.DataForm" Version="*" />
 		<PackageReference Include="Syncfusion.Maui.DataGrid" Version="*" />
 		<PackageReference Include="Syncfusion.Maui.Inputs" Version="*" />
 		<PackageReference Include="Syncfusion.Maui.ListView" Version="*" />

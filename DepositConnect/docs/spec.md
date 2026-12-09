@@ -89,7 +89,7 @@ From the request: "Implement the UI using specified Syncfusion .NET MAUI control
 3. IF no product is selected THEN THE SYSTEM SHALL keep "Continue to Deposit Planner" (mobile "Continue") disabled; Back to Deposit Hub (mobile "Back") returns to the hub with the previous tab and selection preserved.
 4. WHEN the user continues THE SYSTEM SHALL mark step 1 complete (check icon) and show the planner (step 2).
 5. THE SYSTEM SHALL lay the planner out on desktop as two columns (form left "Deposit Instruction", live "Deposit Certificate Preview" right), and on mobile as one column with a collapsed bottom summary bar "Deposit Certificate Preview · Projected Maturity: $10,473.17" (for the default $10,000 Secure 12 plan) that expands to the full preview, and sticky Back and Review & Create buttons.
-6. THE SYSTEM SHALL build the form with `SfDataForm` in these groups: Product (read-only summary with a "Change Product" / "Change" text action, rate, fixed tenure, minimum), Deposit Name (optional; helper "Used to identify this deposit in My Deposits."; placeholder is the product name, " - ", and the month and year of the start date, for example "Secure 12 - Dec 2026"), Funding (Funding Account `SfComboBox`, helper "Available Balance: $42,850.65"), Deposit Setup, and tenure/date fields.
+6. THE SYSTEM SHALL build the form as one plain layout (`PlannerForm`; no `SfDataForm`, because each field sized by its own content and nothing needs measuring) in these groups: Product (read-only summary with a "Change Product" / "Change" text action, rate, fixed tenure, minimum), Deposit Name (optional; helper "Used to identify this deposit in My Deposits."; placeholder is the product name, " - ", and the month and year of the start date, for example "Secure 12 - Dec 2026"), Funding (Funding Account `SfComboBox`, helper "Available Balance: $42,850.65"), Deposit Setup, and tenure/date fields.
 7. THE SYSTEM SHALL for Fixed products show Deposit Amount as an `SfNumericEntry` only (currency $, 2 decimals, right aligned; no slider) with helper "Enter an exact amount from $1,000 up to $42,850.65." (values from the selected account). The entry updates the planner as the user types; validation reports the minimum and the available balance.
 8. THE SYSTEM SHALL for Recurring products show Monthly Contribution as an `SfNumericEntry` only (no slider), with helper "Enter a monthly contribution between $100 and $5,000.", and read-only Contribution Frequency "Monthly".
 9. THE SYSTEM SHALL show Fixed Tenure as a read-only field with badge "Fixed" when the product has a single tenure, and as an `SfComboBox` of the available terms (Income Payout: 12, 24, 36 months; Flexi Recurring: 12, 24, 36 months) when the product has a range.
@@ -174,7 +174,7 @@ flowchart LR
     Hub --> Exp[Explore: SfSegmentedControl + product bands]
     Exp --> Cmp[Comparison: SfPopup/Sheet + SfDataGrid]
     Shell --> Open[OpenDepositPage: SfStepProgressBar + SfRadioButton]
-    Open --> Plan[PlannerPage: SfDataForm + SfNumericEntry + SfDatePicker]
+    Open --> Plan[PlannerPage: plain form layout + SfNumericEntry + SfDatePicker]
     Plan --> Rev[Review: SfPopup / Sheet]
     Rev --> Done[Deposit Created]
   end
@@ -369,7 +369,7 @@ Property names are confirmed from each control's user guide when it is added; th
 | `SfRadioButton` | Step 1 product list | One group per type; one row per product; row tap selects; checked color Primary; 20 dp glyph in a 44 dp hit area |
 | `SfCheckBox` | Product bands, confirmations | 20 dp glyph in a 44 dp hit area; checked color Primary; label text beside it is part of the hit area |
 | `SfStepProgressBar` | Planner flow header | Horizontal, 3 steps with the labels given; step status Completed / InProgress / NotStarted driven by the flow state; completed shows a check, current shows the number with a 2 px Primary ring, upcoming shows the number with a Border outline; completed connector Primary, others Border; no animation under Reduce Motion |
-| `SfDataForm` | Planner | Groups Product, Funding, Deposit Setup; labels above fields; custom editors for `SfComboBox` (funding account, tenure), `SfNumericEntry` (amount or contribution), `SfDatePicker` field (start date) and a text entry (deposit name); validation messages come from `DepositValidationService`, shown under the field with the error icon, not from data annotations |
+| Plain layout (no `SfDataForm`) | Planner | Groups Product, Funding, Deposit Setup; labels above fields; `SfComboBox` (funding account, tenure), `SfNumericEntry` (amount or contribution), a date field that opens `SfDatePicker` (start date) and a text entry (deposit name). Tenure, frequency and start date sit side by side on wide forms and stack one per row below 440 dp. Validation messages come from `DepositValidationService`, shown under the field with the error icon, not from data annotations |
 | `SfComboBox` | Funding account, tenure | Non-editable, drop-down, item text "Everyday Savings · •••• 1042", min height 48 |
 | `SfNumericEntry` | Amount, contribution | Currency format `$#,##0.00` (en-US), 2 decimals, `ShowClearButton` off, spin buttons hidden, right-aligned text, `ValueChangeMode` `OnKeyFocus` so the planner recalculates while typing, `AllowNull` on so an empty entry is reported as below the minimum, `Minimum` 0 and `Maximum` 1,000,000 (Fixed) or 10,000 (Recurring) |
 | `SfDatePicker` | Start date | Day, Month, Year columns; minimum date DemoToday, maximum DemoToday + 90 days; desktop relative dialog under the field, mobile bottom sheet; header title "Select Start Date"; Cancel and Apply Date footer; value is applied only on Apply Date |
@@ -528,7 +528,7 @@ Local persistence: `Preferences` keys `theme`, `maskBalances` only. Deposits and
 - Platforms: all MAUI targets (customer decision).
 - No AI: this is not an AI sample (customer decision). No AI AssistView, no AI services, no AI credentials; the README AI Workflow section states this.
 - Currency: US dollars ($, en-US formatting, thousands separators, 2 decimals) everywhere (customer decision).
-- The planner screens, not the Syncfusion mapping table, define the planner's fields; `SfDataForm` is used with custom editors for `SfComboBox`, `SfNumericEntry` and `SfDatePicker`.
+- The planner screens, not the Syncfusion mapping table, define the planner's fields. The planner form is a plain layout (no `SfDataForm`) using `SfComboBox`, `SfNumericEntry` and a date field that opens `SfDatePicker`.
 - The servicing actions (View Activity, Rename, Close Account, Request Early Closure) are in scope because reference screens exist for them; they are simulated.
 - The deposit-created, review and comparison modals follow the design-system popup rules (centered desktop, bottom sheet mobile).
 - Desktop width threshold is 768 dp; content max width is 1280 dp.

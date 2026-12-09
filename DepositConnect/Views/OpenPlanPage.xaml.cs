@@ -19,6 +19,9 @@ public partial class OpenPlanPage : ContentPage
         StartDateSheetContent.BindingContext = viewModel;
         ReviewSheetContent.BindingContext = viewModel;
 
+        // Desktop: the date picker opens under the Start Date field (design: popup under the field).
+        DatePopup.RelativeView = DesktopPlannerForm.StartDateAnchor;
+
         // Popups and sheets can close themselves (outside tap, overlay tap). Report that back to the view model.
         PresentationSync.CloseViewModelWhenDismissed(DatePopup, () => DatePopup.IsOpen, () => _viewModel.IsDatePickerDesktopOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
         PresentationSync.CloseViewModelWhenDismissed(DateSheet, () => DateSheet.IsOpen, () => _viewModel.IsDatePickerSheetOpen, () => _viewModel.CancelDatePickerCommand.Execute(null));
