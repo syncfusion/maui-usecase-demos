@@ -20,8 +20,7 @@
         <ctrl:PageTopBar Grid.Row="0" PageTitle="Deposit Setup in Progress"
                          BackCommand="{Binding BackToChooseCommand}" BackDescription="Back to Choose Product" />
 
-        <!-- SfDataForm scrolls itself and measures itself, so it needs a cell of known size. This is a bounded grid,
-             not a ScrollView: the form fills its cell and scrolls inside it, the preview scrolls in its own column. -->
+        <!-- The form scrolls in its own cell; the preview scrolls in its own column. -->
         <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="{StaticResource SpaceLG}"
               Padding="{StaticResource SpaceLG}"
               MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
@@ -33,7 +32,9 @@
             <!-- Desktop: form left, live preview right -->
             <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}"
                   IsVisible="{Binding IsDesktop}">
-                <ctrl:PlannerForm />
+                <ScrollView>
+                    <ctrl:PlannerForm x:Name="DesktopPlannerForm" />
+                </ScrollView>
                 <ScrollView Grid.Column="1">
                     <ctrl:DepositPreview VerticalOptions="Start" />
                 </ScrollView>
@@ -42,7 +43,9 @@
             <!-- Mobile: one column; the preview expands from the bottom bar -->
             <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="{StaticResource SpaceMD}"
                   IsVisible="{Binding IsMobile}">
-                <ctrl:PlannerForm />
+                <ScrollView>
+                    <ctrl:PlannerForm />
+                </ScrollView>
                 <ScrollView Grid.Row="1" MaximumHeightRequest="280" IsVisible="{Binding IsPreviewExpanded}">
                     <ctrl:DepositPreview VerticalOptions="Start" />
                 </ScrollView>
@@ -91,6 +94,7 @@
 
         <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
         <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              RelativePosition="AlignBottomLeft"
                               WidthRequest="{StaticResource PopupDateWidth}" AutoSizeMode="Height">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate x:DataType="vm:DepositPlannerViewModel">
@@ -107,8 +111,8 @@
                                    CollapseOnOverlayTap="False"
                                    ShowGrabber="True"
                                    CornerRadius="16,16,0,0"
-                                   AllowedState="FullExpanded"
-                                   FullExpandedRatio="0.9">
+                                   AllowedState="HalfExpanded"
+                                   HalfExpandedRatio="0.5">
             <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:StartDateModalContent x:Name="StartDateSheetContent" />
             </bottomSheet:SfBottomSheet.BottomSheetContent>

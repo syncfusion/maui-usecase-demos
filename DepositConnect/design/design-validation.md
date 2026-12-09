@@ -13,7 +13,7 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 | Explore Products | Match | `SfSegmentedControl` in the shared teal style, checkbox selection (up to three), band columns, comparison, mobile sheet and sticky bar. The floating "+" is hidden on this tab (see deviations). |
 | Comparison (desktop popup, mobile sheet) | Partial | `SfDataGrid` with frozen Feature column. Feature column is equal width, not 28%. |
 | Open New Deposit step 1 | Match | `SfStepProgressBar`, `SfSegmentedControl`, `SfRadioButton` rows, selected-product panel. |
-| Deposit Planner (step 2) | Match | `SfDataForm` groups with custom editors. Field errors show an error icon and the message. Validation messages come from the planner view model, not the DataForm validation pipeline (see deviations). Certificate preview follows the reference (status, identity, rows, 28 px gold maturity value). |
+| Deposit Planner (step 2) | Match | Plain form layout (`PlannerForm`) with the design's groups and side-by-side tenure and start date on desktop. Field errors show an error icon and the message. Validation messages come from the planner view model (see deviations). Certificate preview follows the reference (status, identity, rows, 28 px gold maturity value). |
 | Review & Create | Match | One body for popup and sheet, Calculation Details expander (200 ms). |
 | Deposit Created | Match | Announced to screen readers when the page appears. |
 | Settings | Removed (customer decision) | The Settings page and its reference are not shown in the sample. Theme and balance masking are set from the command bar. |
@@ -29,11 +29,11 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 - Floating "+" is hidden on the Explore tab on mobile, because the sticky action bar uses that space (R3.2).
 - The tab indicator uses the library animation time. `SfTabView` has no indicator duration property, so only the content transition is 180 ms.
 - Comparison Feature column is equal width (`ColumnWidthMode="Fill"`), not 28%.
-- Planner validation messages come from the view model (`DepositValidationService`), not from `SfDataForm` validation. The messages and the disabled Review & Create button behave as the spec describes.
+- Planner validation messages come from the view model (`DepositValidationService`), not from form validation attributes. The messages and the disabled Review & Create button behave as the spec describes.
 
 - View Activity lists its rows with a `BindableLayout`, not a `CollectionView`, and the view model fills the rows before the popup opens. An auto-height popup measures its content once when it opens, and a `CollectionView` realizes its rows after layout, so the first open was short. The body has a 320 dp minimum height so a filter that leaves few rows does not shrink the popup.
 - The amount slider was removed by customer decision. The amount is a numeric entry with helper text and the error line; the spec amount rules are updated to match.
-- `SfDataForm` measures a custom editor once (`Measure(width, ∞)`) and sizes the row from that, and a hidden `FieldError` that later appears is not re-measured. Planner rows therefore have no fixed height: `PlannerForm.xaml.cs` sets a row's `EditorHeight` to its measured height only while that row's error shows, and back to the content height (NaN) when it clears, so there is no empty space under a field without an error. Needs a device check.
+- The planner form is a plain layout, not `SfDataForm`. `SfDataForm` measures a custom editor once, which clipped the planner rows on phones and left the product card blank in device screenshots, so it was removed. Each row sizes to its content. Below 440 dp of form width the tenure, frequency and start date fields stack one per row so no label or value wraps. Needs a device check.
 - The funding account box (and the tenure box) is pick-only: `IsEditable="False"`, `IsClearButtonVisible="False"` (public on `SfDropdownEntry`, checked in the assembly; the clear button was visible in the screenshot). The planner restores the account if the control writes a null while the account is still in the list, and no longer clears and refills the account list when it has not changed.
 - The Start Date field is an `InputBorder` with a tap gesture, not an `SfButton`, so it matches the other inputs and left-aligns the date as in the design.
 - Keyboard and focus behaviour (Esc, focus move and return, focus ring, Tab order) is out of scope for this sample, so R10.1 (focus ring), R10.3 and R10.4 are not built.
