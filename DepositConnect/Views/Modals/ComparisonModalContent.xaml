@@ -10,7 +10,7 @@
     <!-- No x:DataType on the page: the header cells bind through Root, which needs runtime bindings. -->
     <VerticalStackLayout Spacing="0">
         <!-- Header -->
-        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+        <Grid ColumnDefinitions="*,44" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
                 <Label Text="{Binding Explore.ComparisonTitle}" Style="{StaticResource SectionHeading}" />
                 <Label Text="{Binding Explore.ComparisonHint}" Style="{StaticResource CaptionText}" />

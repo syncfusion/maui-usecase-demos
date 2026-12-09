@@ -91,14 +91,17 @@
         <Setter Property="Padding" Value="8,0" />
     </Style>
 
-    <!-- Sheet and popup close button: 36 dp, so it does not stretch in its grid cell. Defined after IconButton, which it extends. -->
+    <!-- Sheet and popup close button: the 44 dp design target, centred in its grid cell. A cell sized to the button
+         (Auto) and an End-aligned 36 dp button clipped the stroke and corner on the right in the comparison popup.
+         Defined after IconButton, which it extends. -->
     <Style x:Key="CloseButton" TargetType="buttons:SfButton" BasedOn="{StaticResource IconButton}">
-        <Setter Property="WidthRequest" Value="36" />
-        <Setter Property="HeightRequest" Value="36" />
-        <Setter Property="MinimumWidthRequest" Value="36" />
-        <Setter Property="MinimumHeightRequest" Value="36" />
+        <Setter Property="WidthRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="HeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="HorizontalOptions" Value="End" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
     <!-- Ledger container: one connected surface with 1 px border -->
