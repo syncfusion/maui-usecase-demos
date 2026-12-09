@@ -10,20 +10,36 @@ public partial class RenameModalContent : ContentView
     public RenameModalContent()
     {
         InitializeComponent();
+        // The view model is a singleton, so the handler must not outlive this view: attach while loaded, detach on unload.
+        Loaded += (_, _) => Attach();
+        Unloaded += (_, _) => Detach();
     }
 
     protected override void OnBindingContextChanged()
     {
         base.OnBindingContextChanged();
-        if (_viewModel is not null)
-        {
-            _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
-        }
-
+        Detach();
         _viewModel = BindingContext as DepositHubViewModel;
+        if (IsLoaded)
+        {
+            Attach();
+        }
+    }
+
+    private void Attach()
+    {
+        Detach();
         if (_viewModel is not null)
         {
             _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        }
+    }
+
+    private void Detach()
+    {
+        if (_viewModel is not null)
+        {
+            _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         }
     }
 

@@ -6,6 +6,7 @@ using DepositConnect.Controls;
 using Microsoft.Maui.Graphics;
 using DepositConnect.Models;
 using DepositConnect.Services;
+using Microsoft.Extensions.Logging;
 
 namespace DepositConnect.ViewModels;
 
@@ -26,7 +27,8 @@ public sealed partial class DepositHubViewModel(
     ISettingsService settings,
     IThemeService themeService,
     TimeProvider timeProvider,
-    ExploreProductsViewModel explore) : ObservableObject
+    ExploreProductsViewModel explore,
+    ILogger<DepositHubViewModel> logger) : ObservableObject
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
     private static readonly string[] RangeLabels = ["Last 30 Days", "Last 90 Days", "Year to Date", "All Time"];
@@ -39,7 +41,8 @@ public sealed partial class DepositHubViewModel(
     ];
 
     private DepositData? _data;
-    private bool _banner;
+    /// <summary>Identifies the banner on screen, so a timer from an earlier banner cannot dismiss a newer one.</summary>
+    private int _bannerId;
     private decimal _closureSettlement;
 
     [ObservableProperty]
@@ -466,20 +469,19 @@ public sealed partial class DepositHubViewModel(
     [RelayCommand]
     private void DismissBanner()
     {
-        _banner = false;
         IsBannerVisible = false;
     }
 
     private async Task ShowBannerAsync()
     {
-        _banner = true;
+        var id = ++_bannerId;
         IsBannerVisible = true;
         if (!string.IsNullOrEmpty(BannerText))
         {
             SemanticScreenReader.Announce(BannerText);
         }
         await Task.Delay(TimeSpan.FromSeconds(5));
-        if (_banner)
+        if (id == _bannerId && IsBannerVisible)
         {
             DismissBanner();
         }
@@ -574,19 +576,31 @@ public sealed partial class DepositHubViewModel(
         IsLoading = true;
         HasError = false;
 
-        var result = await dataService.LoadAsync();
-        IsLoading = false;
-
-        if (!result.Succeeded || result.Value is null)
+        // Runs from the page's async void OnAppearing, where an escaping exception ends the app. Any failure
+        // becomes the error state and is logged, and IsLoading is always cleared.
+        try
         {
-            HasError = true;
-            return;
-        }
+            var result = await dataService.LoadAsync();
+            if (!result.Succeeded || result.Value is null)
+            {
+                HasError = true;
+                return;
+            }
 
-        _data = result.Value;
-        session.Load(_data.Deposits, _data.Activities, _data.Accounts.FundingAccounts);
-        explore.Load(_data.Products);
-        RebuildRows();
+            _data = result.Value;
+            session.Load(_data.Deposits, _data.Activities, _data.Accounts.FundingAccounts);
+            explore.Load(_data.Products);
+            RebuildRows();
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Deposit Connect could not load the deposit hub.");
+            HasError = true;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
     }
 
     private void OnSessionChanged(object? sender, EventArgs e) => RebuildRows();

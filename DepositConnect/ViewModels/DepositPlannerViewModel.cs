@@ -112,63 +112,48 @@ public sealed partial class DepositPlannerViewModel(
 
     public string MinStartDateText => $"Minimum date: {Today:dd MMM yyyy}";
 
-    public double AmountSlider
+    private bool _amountCleared;
+
+    /// <summary>
+    /// The amount entry's value, two-way. Typing sets the amount as typed and recalculates at once; the entry is
+    /// null while empty, and validation then reports the minimum (spec: numeric entry cleared).
+    /// </summary>
+    public double? AmountInput
     {
-        get => (double)Amount;
+        get => _amountCleared ? null : (double)Amount;
         set
         {
-            Amount = Math.Round((decimal)value, 0);
-            OnPropertyChanged();
+            _amountCleared = value is null;
+            _hasEdited = true;
+            var next = value is null ? 0m : Math.Round((decimal)value.Value, 2);
+            if (next == Amount)
+            {
+                Recompute();
+            }
+            else
+            {
+                Amount = next;
+            }
         }
     }
 
-    public double SliderMinimum => (double)_product.MinAmount;
+    /// <summary>Upper limit of the entry (spec: Fixed 0.00 to 1,000,000.00; Recurring 0.00 to 10,000.00). Product rules are validated separately.</summary>
+    public double AmountEntryMaximum => _product.Type == DepositType.Fixed ? 1_000_000d : 10_000d;
 
-    public double SliderMaximum
+    public string AmountHelperText
     {
         get
         {
-            if (SelectedAccount is null)
+            var minimum = _product.MinAmount.ToString("$#,##0", Us);
+            if (_product.Type == DepositType.Recurring)
             {
-                return SliderMinimum;
+                return $"Enter a monthly contribution between {minimum} and {DepositValidationService.MaxContribution.ToString("$#,##0", Us)}.";
             }
 
-            return _product.Type == DepositType.Fixed
-                ? (double)Math.Max(_product.MinAmount, Math.Floor(SelectedAccount.Balance / 1000m) * 1000m)
-                : (double)Math.Max(_product.MinAmount, 5000m);
+            return SelectedAccount is null
+                ? $"Enter an amount of at least {minimum}."
+                : $"Enter an exact amount from {minimum} up to {SelectedAccount.Balance.ToString("$#,##0.00", Us)}.";
         }
-    }
-
-    public double SliderStep => _product.Type == DepositType.Fixed ? 1000 : 100;
-
-    /// <summary>Label grid spacing. Labels start at the minimum, so 500 (Fixed) and 50 (Recurring) divide every product's minimum and the labelled values.</summary>
-    public double SliderLabelInterval => _product.Type == DepositType.Fixed ? 500 : 50;
-
-    /// <summary>
-    /// Keeps only the spec's slider labels and blanks the rest. Fixed: the minimum, every $10,000 at least one step
-    /// below the maximum, and the maximum. Recurring: $100, $1,000, $2,500, $4,000 and $5,000.
-    /// </summary>
-    public string FilterSliderLabel(string label)
-    {
-        var digits = new string(label.Where(char.IsDigit).ToArray());
-        if (!double.TryParse(digits, NumberStyles.None, Us, out var value))
-        {
-            return label;
-        }
-
-        return ShowsSliderLabel(value) ? label : string.Empty;
-    }
-
-    private bool ShowsSliderLabel(double value)
-    {
-        if (_product.Type == DepositType.Fixed)
-        {
-            return value == SliderMinimum
-                || value == SliderMaximum
-                || (value % 10000 == 0 && value <= SliderMaximum - SliderStep);
-        }
-
-        return value is 100d or 1000d or 2500d or 4000d or 5000d;
     }
 
     public IReadOnlyList<int> TenureOptions => _product.TenureMonths;
@@ -214,7 +199,13 @@ public sealed partial class DepositPlannerViewModel(
 
     public string CreatedRateText => CreatedDeposit is null ? string.Empty : $"{CreatedDeposit.Rate * 100m:0.00}% p.a.";
 
-    partial void OnCreatedDepositChanged(ExistingDeposit? value) => OnPropertyChanged(string.Empty);
+    // Named notifications only: notifying with string.Empty re-reads every binding on the page, including the entry and the form.
+    partial void OnCreatedDepositChanged(ExistingDeposit? value)
+    {
+        OnPropertyChanged(nameof(CreatedTitle));
+        OnPropertyChanged(nameof(CreatedTypeText));
+        OnPropertyChanged(nameof(CreatedRateText));
+    }
 
     partial void OnIsValidChanged(bool value) => OnPropertyChanged(nameof(CanCreate));
 
@@ -302,28 +293,63 @@ public sealed partial class DepositPlannerViewModel(
         StartDate = Today;
         DepositName = string.Empty;
         IsTermsAccepted = false;
+        _amountCleared = false;
         Amount = product.Type == DepositType.Fixed
             ? Math.Max(product.MinAmount, Math.Min(10000m, SelectedAccount?.Balance ?? 10000m))
             : Math.Clamp(700m, product.MinAmount, 5000m);
         _hasEdited = false;
         ActiveStep = 1;
         Recompute();
-        OnPropertyChanged(string.Empty);
+        NotifyProductDependent();
     }
 
     partial void OnAmountChanged(decimal value)
     {
         _hasEdited = true;
-        OnPropertyChanged(nameof(AmountSlider));
+        OnPropertyChanged(nameof(AmountInput));
+        OnPropertyChanged(nameof(ReviewDebitText));
+        OnPropertyChanged(nameof(ReviewContextText));
         Recompute();
     }
 
     partial void OnSelectedAccountChanged(FundingAccount? value)
     {
         _hasEdited = true;
-        OnPropertyChanged(nameof(SliderMaximum));
+        OnPropertyChanged(nameof(AmountHelperText));
         OnPropertyChanged(nameof(AvailableBalanceText));
+        OnPropertyChanged(nameof(PreviewAvailableBeforeText));
+        OnPropertyChanged(nameof(ReviewFundingBeforeText));
         Recompute();
+    }
+
+    /// <summary>
+    /// Raises every product-dependent binding after the product changes. Named properties only: a blanket
+    /// notification re-reads every binding on the page, including the entry and the form inputs.
+    /// </summary>
+    private void NotifyProductDependent()
+    {
+        OnPropertyChanged(nameof(ProductName));
+        OnPropertyChanged(nameof(ProductTypeText));
+        OnPropertyChanged(nameof(ProductRateText));
+        OnPropertyChanged(nameof(ProductMinimumText));
+        OnPropertyChanged(nameof(ProductMinimumLabel));
+        OnPropertyChanged(nameof(ReviewTitle));
+        OnPropertyChanged(nameof(ReviewCreateText));
+        OnPropertyChanged(nameof(ReviewAmountLabel));
+        OnPropertyChanged(nameof(ReviewDebitLabel));
+        OnPropertyChanged(nameof(ReviewContextText));
+        OnPropertyChanged(nameof(ReviewDebitText));
+        OnPropertyChanged(nameof(AmountLabel));
+        OnPropertyChanged(nameof(AmountEntryMaximum));
+        OnPropertyChanged(nameof(AmountHelperText));
+        OnPropertyChanged(nameof(AmountInput));
+        OnPropertyChanged(nameof(DefaultDepositNamePlaceholder));
+        OnPropertyChanged(nameof(PreviewIdentityText));
+        OnPropertyChanged(nameof(TenureOptions));
+        OnPropertyChanged(nameof(HasTenureChoice));
+        OnPropertyChanged(nameof(TenureMonths));
+        OnPropertyChanged(nameof(HasProduct));
+        OnPropertyChanged(nameof(CurrentProduct));
     }
 
     partial void OnTenureMonthsChanged(int value) => Recompute();
@@ -416,10 +442,25 @@ public sealed partial class DepositPlannerViewModel(
     }
 
     [RelayCommand]
-    private Task BackToChooseAsync() => navigation.GoToAsync(Routes.OpenChoose);
+    private Task BackToChooseAsync()
+    {
+        CloseOpenPopups();
+        return navigation.GoToAsync(Routes.OpenChoose);
+    }
 
     [RelayCommand]
-    private Task ChangeProductAsync() => navigation.GoToAsync(Routes.OpenChoose);
+    private Task ChangeProductAsync()
+    {
+        CloseOpenPopups();
+        return navigation.GoToAsync(Routes.OpenChoose);
+    }
+
+    /// <summary>Popups are part of this page. Leaving the page closes them, so the singleton's flags never reopen them on the next visit.</summary>
+    private void CloseOpenPopups()
+    {
+        CancelDatePicker();
+        CloseReview();
+    }
 
     [RelayCommand]
     private void OpenReview()
