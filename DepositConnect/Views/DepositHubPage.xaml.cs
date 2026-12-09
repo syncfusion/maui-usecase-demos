@@ -3,8 +3,6 @@ using DepositConnect.Views.Controls;
 
 namespace DepositConnect.Views;
 
-[QueryProperty(nameof(ModalAction), "modal")]
-[QueryProperty(nameof(ModalDepositId), "id")]
 [QueryProperty(nameof(Tab), "tab")]
 public partial class DepositHubPage : ContentPage
 {
@@ -14,28 +12,6 @@ public partial class DepositHubPage : ContentPage
 
     /// <summary>Typed view model for XAML bindings that reach it from inside templates.</summary>
     public DepositHubViewModel ViewModel => _viewModel;
-
-    private string? _modalAction;
-    private string? _modalDepositId;
-
-    /// <summary>Rename or closure requested from the mobile details page.</summary>
-    public string? ModalAction
-    {
-        set
-        {
-            _modalAction = value;
-            ApplyModalRequest();
-        }
-    }
-
-    public string? ModalDepositId
-    {
-        set
-        {
-            _modalDepositId = value;
-            ApplyModalRequest();
-        }
-    }
 
     /// <summary>"deposits" from the planner's View My Deposits: open the hub on the My Deposits tab (index 0).</summary>
     public string? Tab
@@ -57,6 +33,7 @@ public partial class DepositHubPage : ContentPage
 
         // SfBottomSheet content is not part of the page's binding tree, so give each body its view model explicitly.
         ActivitySheetContent.BindingContext = viewModel;
+        DetailsSheetContent.BindingContext = viewModel;
         ComparisonSheetContent.BindingContext = viewModel;
         RenameSheetContent.BindingContext = viewModel;
         ClosureSheetContent.BindingContext = viewModel;
@@ -72,6 +49,7 @@ public partial class DepositHubPage : ContentPage
         PresentationSync.CloseViewModelWhenDismissed(ClosureSheet, () => ClosureSheet.IsOpen, () => _viewModel.IsClosureSheetOpen, () => _viewModel.CloseModalCommand.Execute(null));
         PresentationSync.CloseViewModelWhenDismissed(ComparisonSheet, () => ComparisonSheet.IsOpen, () => _viewModel.IsComparisonSheetOpen, () => _viewModel.Explore.CloseComparisonCommand.Execute(null));
         PresentationSync.CloseViewModelWhenDismissed(ProductDetailsSheet, () => ProductDetailsSheet.IsOpen, () => _viewModel.Explore.IsDetailsSheetVisible, () => _viewModel.Explore.CloseDetailsCommand.Execute(null));
+        PresentationSync.CloseViewModelWhenDismissed(DetailsSheet, () => DetailsSheet.IsOpen, () => _viewModel.IsDetailsSheetOpen, () => _viewModel.CloseDetailsCommand.Execute(null));
     }
 
     protected override async void OnAppearing()
@@ -91,18 +69,6 @@ public partial class DepositHubPage : ContentPage
 
     protected override bool OnBackButtonPressed() =>
         _viewModel.HandleBackPressed() || base.OnBackButtonPressed();
-
-    private void ApplyModalRequest()
-    {
-        if (_modalAction is null || _modalDepositId is null)
-        {
-            return;
-        }
-
-        _viewModel.OpenFromRoute(_modalAction, _modalDepositId);
-        _modalAction = null;
-        _modalDepositId = null;
-    }
 
     private void OnPageSizeChanged(object? sender, EventArgs e)
     {

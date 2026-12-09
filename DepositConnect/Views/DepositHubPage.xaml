@@ -115,12 +115,12 @@
                 <tab:SfTabItem.Content>
                     <Grid RowDefinitions="Auto,*">
                         <!-- Mobile heading and summary line (spec R9.3) -->
-                        <VerticalStackLayout Grid.Row="0" Spacing="{StaticResource SpaceXS}"
-                                             Margin="{StaticResource Inset_0_0_0_8}"
-                                             IsVisible="{Binding IsMobile}">
-                            <Label Text="My Deposits" Style="{StaticResource SectionHeading}" />
-                            <Label Text="{Binding ActiveDepositsText}" Style="{StaticResource CaptionText}" />
-                        </VerticalStackLayout>
+                        <!-- Design: title left, active count right on the same line -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="{StaticResource Inset_0_0_0_8}"
+                              IsVisible="{Binding IsMobile}">
+                            <Label Text="My Deposits" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding ActiveDepositsText}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                        </Grid>
 
                         <Grid Grid.Row="1">
                             <!-- Loading -->
@@ -173,7 +173,8 @@
                                                 </exp:SfExpander.Header>
 
                                                 <exp:SfExpander.Content>
-                                                    <Grid>
+                                                    <!-- SfExpander expands on its own header tap, so phones hide this content: the details sheet is the mobile view. -->
+                                                    <Grid IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.IsDesktop}">
                                                         <BoxView Color="{DynamicResource SurfaceSelected}" Opacity="0.4" />
                                                         <BoxView HeightRequest="1" Color="{DynamicResource Border}" VerticalOptions="Start" />
                                                         <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}">
@@ -440,6 +441,23 @@
                                    FullExpandedRatio="0.9">
             <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ProductDetailsModalContent x:Name="ProductDetailsSheetContent" />
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
+        </bottomSheet:SfBottomSheet>
+
+        <!-- Mobile deposit details (design): opened from a My Deposits band, over the hub -->
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="DetailsSheet"
+                                   IsVisible="{Binding IsDetailsSheetOpen}"
+                                   IsOpen="{Binding IsDetailsSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
+                <modals:DepositDetailsModalContent x:Name="DetailsSheetContent" />
             </bottomSheet:SfBottomSheet.BottomSheetContent>
         </bottomSheet:SfBottomSheet>
 

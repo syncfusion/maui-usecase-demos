@@ -60,6 +60,10 @@ public sealed partial class DepositHubViewModel(
     [ObservableProperty]
     private string? _expandedDepositId;
 
+    /// <summary>The deposit shown in the mobile details sheet; null when the sheet is closed.</summary>
+    [ObservableProperty]
+    private DepositRowViewModel? _detailsRow;
+
     [ObservableProperty]
     private bool _maskBalances;
 
@@ -182,8 +186,17 @@ public sealed partial class DepositHubViewModel(
         OnPropertyChanged(nameof(IsMobile));
         OnPropertyChanged(nameof(ShowNewDepositButton));
         explore.SetLayout(value);
+        if (value)
+        {
+            DetailsRow = null;
+        }
+
         RaiseModalPresentation();
     }
+
+    partial void OnDetailsRowChanged(DepositRowViewModel? value) => RaiseModalPresentation();
+
+    public bool IsDetailsSheetOpen => DetailsRow is not null && IsMobile;
 
     partial void OnSelectedTabIndexChanged(int value) => OnPropertyChanged(nameof(ShowNewDepositButton));
 
@@ -219,6 +232,7 @@ public sealed partial class DepositHubViewModel(
         OnPropertyChanged(nameof(IsClosureSheetOpen));
         OnPropertyChanged(nameof(IsComparisonDesktopOpen));
         OnPropertyChanged(nameof(IsComparisonSheetOpen));
+        OnPropertyChanged(nameof(IsDetailsSheetOpen));
     }
 
     private void OnExplorePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -310,30 +324,33 @@ public sealed partial class DepositHubViewModel(
 
     public string ThemeIcon => IsDarkTheme ? Icons.LightMode : Icons.DarkMode;
 
+    /// <summary>Desktop expands the band inline. Mobile opens the deposit details sheet (design).</summary>
     [RelayCommand]
-    private Task ToggleDepositAsync(string? depositId)
+    private void ToggleDeposit(string? depositId)
     {
         if (IsMobile)
         {
-            return navigation.GoToAsync($"{Routes.Details}?id={Uri.EscapeDataString(depositId ?? string.Empty)}");
-        }
-
-        ExpandedDepositId = ExpandedDepositId == depositId ? null : depositId;
-        return Task.CompletedTask;
-    }
-
-    /// <summary>
-    /// Opens a modal requested from the deposit details page (rename or closure) when the hub is shown.
-    /// </summary>
-    public void OpenFromRoute(string? action, string? depositId)
-    {
-        if (string.IsNullOrEmpty(depositId))
-        {
+            DetailsRow = Deposits.FirstOrDefault(d => d.Deposit.Id == depositId);
             return;
         }
 
+        ExpandedDepositId = ExpandedDepositId == depositId ? null : depositId;
+    }
+
+    [RelayCommand]
+    private void CloseDetails() => DetailsRow = null;
+
+    /// <summary>Actions in the details sheet close the sheet, then open the matching modal for the same deposit.</summary>
+    [RelayCommand]
+    private void DetailsAction(string? action)
+    {
+        var depositId = DetailsRow?.Deposit.Id;
+        DetailsRow = null;
         switch (action)
         {
+            case "activity":
+                OpenActivity(depositId);
+                break;
             case "rename":
                 OpenRename(depositId);
                 break;
@@ -503,6 +520,12 @@ public sealed partial class DepositHubViewModel(
             return true;
         }
 
+        if (DetailsRow is not null)
+        {
+            DetailsRow = null;
+            return true;
+        }
+
         if (explore.IsComparisonOpen)
         {
             explore.CloseComparisonCommand.Execute(null);
@@ -627,6 +650,13 @@ public sealed partial class DepositHubViewModel(
                 IsExpanded = deposit.Id == ExpandedDepositId,
                 ExpandDuration = Motion(220),
             });
+        }
+
+        // The open details sheet shows the row object, so point it at the rebuilt row (or close it if the deposit is gone).
+        if (DetailsRow is not null)
+        {
+            var depositId = DetailsRow.Deposit.Id;
+            DetailsRow = Deposits.FirstOrDefault(d => d.Deposit.Id == depositId);
         }
 
         IsEmpty = Deposits.Count == 0 && _data is not null;

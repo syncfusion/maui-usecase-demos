@@ -129,21 +129,32 @@
                    Style="{StaticResource ExpandIndicator}" FontSize="28" />
         </Grid>
 
-        <!-- Mobile: stacked rows. Name and chevron, type and status, then value and date. -->
+        <!-- Mobile card (design): icon and name with a right chevron at the top right; type and status; then the value and
+             date pairs. Tapping opens the details sheet rather than expanding the band. -->
         <Grid Grid.Column="1"
               IsVisible="{Binding IsDesktop, Source={x:Reference Root}, Converter={StaticResource InverseBool}}"
-              ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto"
-              RowSpacing="{StaticResource SpaceXS}"
+              ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto"
+              ColumnSpacing="{StaticResource SpaceMD}"
+              RowSpacing="{StaticResource SpaceSM}"
               Padding="{StaticResource SpaceMD}">
-            <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
-            <Label Grid.Column="1" Text="{Binding IsExpanded, Converter={StaticResource ExpandIcon}}"
-                   Style="{StaticResource ExpandIndicator}" FontSize="24" />
-            <Label Grid.Row="1" Text="{Binding MaskedReference}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
-            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End">
+            <Border Grid.Column="0" WidthRequest="32" HeightRequest="32" Padding="0"
+                    BackgroundColor="{DynamicResource SurfaceSecondary}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 6" VerticalOptions="Center">
+                <Label Text="{Binding Icon}" FontFamily="{StaticResource FontIcons}" FontSize="18"
+                       TextColor="{Binding CategoryColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource CardTitle}"
+                   LineBreakMode="TailTruncation" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="{x:Static ico:Icons.ChevronRight}"
+                   FontFamily="{StaticResource FontIcons}" FontSize="24"
+                   TextColor="{DynamicResource TextSecondary}" VerticalOptions="Center" />
+            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding MaskedReference}"
+                   Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
+            <HorizontalStackLayout Grid.Row="1" Grid.Column="2" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End">
                 <Label Text="{Binding StatusIcon}" Style="{StaticResource StatusIcon}" FontSize="14" />
                 <Label Text="{Binding Status}" Style="{StaticResource StatusCaption}" VerticalOptions="Center" />
             </HorizontalStackLayout>
-            <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Margin="{StaticResource Inset_0_8_0_0}">
+            <Grid Grid.Row="2" Grid.ColumnSpan="3" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
                 <VerticalStackLayout>
                     <Label Text="{Binding ValueLabel}" Style="{StaticResource CaptionText}" />
                     <ctrl:MoneyLabel Amount="{Binding Deposit.Principal}" IsMasked="{Binding MaskValues}"
@@ -151,7 +162,7 @@
                 </VerticalStackLayout>
                 <VerticalStackLayout Grid.Column="1">
                     <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
-                    <Label Text="{Binding Date}" Style="{StaticResource FinancialValue}" />
+                    <Label Text="{Binding Date}" Style="{StaticResource FinancialValue}" HorizontalTextAlignment="End" />
                 </VerticalStackLayout>
             </Grid>
         </Grid>

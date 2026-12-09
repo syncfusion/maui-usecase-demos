@@ -48,13 +48,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<DepositHubViewModel>();
         builder.Services.AddSingleton<DepositPlannerViewModel>();
         builder.Services.AddTransient<OpenDepositViewModel>();
-        builder.Services.AddTransient<DepositDetailsViewModel>();
 
         builder.Services.AddTransient<DepositHubPage>();
         builder.Services.AddTransient<OpenChoosePage>();
         builder.Services.AddTransient<OpenPlanPage>();
         builder.Services.AddTransient<OpenCreatedPage>();
-        builder.Services.AddTransient<DepositDetailsPage>();
 
         return builder.Build();
     }
