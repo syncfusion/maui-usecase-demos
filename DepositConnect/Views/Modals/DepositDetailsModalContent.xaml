@@ -126,6 +126,7 @@
                               Style="{StaticResource SecondaryButton}"
                               FontSize="{StaticResource FontSizeBodySm}"
                               Padding="12,8"
+                              LineBreakMode="WordWrap"
                               HorizontalOptions="Fill"
                               Command="{Binding DetailsActionCommand}"
                               CommandParameter="rename" />
@@ -133,6 +134,7 @@
                               Style="{StaticResource DestructiveButton}"
                               FontSize="{StaticResource FontSizeBodySm}"
                               Padding="12,8"
+                              LineBreakMode="WordWrap"
                               HorizontalOptions="Fill"
                               IsEnabled="{Binding DetailsRow.CanClose}"
                               Command="{Binding DetailsActionCommand}"

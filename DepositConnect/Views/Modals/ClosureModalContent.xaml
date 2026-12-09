@@ -56,7 +56,7 @@
             <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" HorizontalOptions="Fill" Command="{Binding CloseModalCommand}" />
             <!-- Design: the wider action button, with 12 dp side padding, keeps "Request Early Closure" on one line -->
             <buttons:SfButton Grid.Column="1" Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
-                              FontSize="{StaticResource FontSizeBodySm}" Padding="12,8"
+                              FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" LineBreakMode="WordWrap"
                               IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
         </Grid>
     </VerticalStackLayout>
