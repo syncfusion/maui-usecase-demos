@@ -5,7 +5,6 @@
              xmlns:ico="clr-namespace:DepositConnect.Controls"
              xmlns:inp="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              xmlns:ne="clr-namespace:Syncfusion.Maui.Toolkit.NumericEntry;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:sl="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
              xmlns:dataForm="clr-namespace:Syncfusion.Maui.DataForm;assembly=Syncfusion.Maui.DataForm"
              xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
              x:Class="DepositConnect.Views.Controls.PlannerForm">
@@ -95,66 +94,23 @@
                             </dataForm:DataFormCustomItem.EditorView>
                         </dataForm:DataFormCustomItem>
 
-                        <dataForm:DataFormCustomItem FieldName="Amount" ShowLabel="False" EditorHeight="176">
+                        <!-- Amount is a typed value: the entry updates the planner as the user types (OnKeyFocus), and validation reports the rules. -->
+                        <dataForm:DataFormCustomItem FieldName="Amount" ShowLabel="False" EditorHeight="150">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Label Text="{Binding AmountLabel}" Style="{StaticResource BodyText}" />
-                                    <!-- Entry and slider are one group with no gap: the slider already reserves room above its track for the tooltip. -->
-                                    <VerticalStackLayout Spacing="0">
-                                    <ne:SfNumericEntry Value="{Binding AmountSlider, Mode=TwoWay}"
-                                                       Minimum="{Binding SliderMinimum}"
-                                                       Maximum="{Binding SliderMaximum}"
+                                    <ne:SfNumericEntry Value="{Binding AmountInput, Mode=TwoWay}"
+                                                       AllowNull="True"
+                                                       ValueChangeMode="OnKeyFocus"
+                                                       Minimum="0"
+                                                       Maximum="{Binding AmountEntryMaximum}"
                                                        CustomFormat="$#,##0.00"
                                                        MaximumNumberDecimalDigits="2"
                                                        ShowClearButton="False"
                                                        HorizontalTextAlignment="End"
-                                                       MinimumHeightRequest="48" />
-                                    <!-- Spec: track 4 dp, thumb 20 dp, Primary active track, Border inactive track, labels below.
-                                         No HeightRequest: SfSlider positions its track from the height it measures for itself
-                                         (tooltip room + thumb + labels), so a different fixed height shifts the track out of its bounds. -->
-                                    <sl:SfSlider Minimum="{Binding SliderMinimum}"
-                                                 Maximum="{Binding SliderMaximum}"
-                                                 HorizontalOptions="Fill"
-                                                 Value="{Binding AmountSlider, Mode=TwoWay}"
-                                                 StepSize="{Binding SliderStep}"
-                                                 Interval="{Binding SliderLabelInterval}"
-                                                 ShowLabels="True"
-                                                 NumberFormat="$#,##0"
-                                                 LabelCreated="OnSliderLabelCreated">
-                                        <sl:SfSlider.TrackStyle>
-                                            <sl:SliderTrackStyle ActiveSize="4" InactiveSize="4"
-                                                                 ActiveFill="{DynamicResource Primary}"
-                                                                 InactiveFill="{DynamicResource Border}" />
-                                        </sl:SfSlider.TrackStyle>
-                                        <sl:SfSlider.ThumbStyle>
-                                            <sl:SliderThumbStyle Radius="10"
-                                                                 Fill="{DynamicResource Primary}"
-                                                                 Stroke="{DynamicResource Primary}"
-                                                                 StrokeThickness="0" />
-                                        </sl:SfSlider.ThumbStyle>
-                                        <sl:SfSlider.ThumbOverlayStyle>
-                                            <sl:SliderThumbOverlayStyle Radius="12" Fill="Transparent" />
-                                        </sl:SfSlider.ThumbOverlayStyle>
-                                        <sl:SfSlider.LabelStyle>
-                                            <sl:SliderLabelStyle ActiveTextColor="{DynamicResource TextSecondary}"
-                                                                 InactiveTextColor="{DynamicResource TextSecondary}"
-                                                                 ActiveFontSize="{StaticResource FontSizeCaption}"
-                                                                 InactiveFontSize="{StaticResource FontSizeCaption}"
-                                                                 ActiveFontFamily="{StaticResource FontRegular}"
-                                                                 InactiveFontFamily="{StaticResource FontRegular}"
-                                                                 Offset="6" />
-                                        </sl:SfSlider.LabelStyle>
-                                        <sl:SfSlider.Tooltip>
-                                            <!-- Padding defaults to 15 on every side, which adds about 30 dp of empty space above the track. -->
-                                            <sl:SliderTooltip NumberFormat="$#,##0"
-                                                              Padding="8,4"
-                                                              Fill="{DynamicResource DeepNavy}"
-                                                              TextColor="{DynamicResource OnDeepNavy}"
-                                                              FontSize="{StaticResource FontSizeCaption}"
-                                                              FontFamily="{StaticResource FontSemiBold}" />
-                                        </sl:SfSlider.Tooltip>
-                                    </sl:SfSlider>
-                                    </VerticalStackLayout>
+                                                       MinimumHeightRequest="48"
+                                                       SemanticProperties.Description="Deposit amount" />
+                                    <Label Text="{Binding AmountHelperText}" Style="{StaticResource CaptionText}" />
                                     <ctrl:FieldError Text="{Binding AmountError}" />
                                 </VerticalStackLayout>
                             </dataForm:DataFormCustomItem.EditorView>

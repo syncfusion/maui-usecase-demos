@@ -32,9 +32,8 @@ Status: **code-level review done, device review pending**. The hub, Explore, pla
 - Planner validation messages come from the view model (`DepositValidationService`), not from `SfDataForm` validation. The messages and the disabled Review & Create button behave as the spec describes.
 
 - View Activity lists its rows with a `BindableLayout`, not a `CollectionView`, and the view model fills the rows before the popup opens. An auto-height popup measures its content once when it opens, and a `CollectionView` realizes its rows after layout, so the first open was short. The body has a 320 dp minimum height so a filter that leaves few rows does not shrink the popup.
-- The slider track, thumb, label and tooltip colours are set through `SfSlider` style objects from the spec (track 4 dp, thumb 20 dp, Primary active, Border inactive).
-- The slider has no `HeightRequest`. Read from the assembly: `SfSlider` places its track from the height it measured for itself (tooltip room, thumb, labels), so any other fixed height moves the track out of its bounds. `SliderTooltip.Padding` defaults to 15 on every side and the tooltip room is always reserved above the track, so the tooltip padding is set to 8,4.
-- `SfDataForm` measures a custom editor once (`Measure(width, ∞)`) and sizes the row from that, and a hidden `FieldError` that later appears is not re-measured. Each planner row therefore sets `EditorHeight` (a floor, not a fixed height) that includes its error line. The values (100, 100, 176, 96) are estimates and need a device check.
+- The amount slider was removed by customer decision. The amount is a numeric entry with helper text and the error line; the spec amount rules are updated to match.
+- `SfDataForm` measures a custom editor once (`Measure(width, ∞)`) and sizes the row from that, and a hidden `FieldError` that later appears is not re-measured. Each planner row therefore sets `EditorHeight` (a floor, not a fixed height) that includes its error line. The values (100, 100, 150, 96) are estimates and need a device check.
 - The Start Date field is an `InputBorder` with a tap gesture, not an `SfButton`, so it matches the other inputs and left-aligns the date as in the design.
 - Keyboard and focus behaviour (Esc, focus move and return, focus ring, Tab order) is out of scope for this sample, so R10.1 (focus ring), R10.3 and R10.4 are not built.
 
@@ -68,5 +67,5 @@ Announced with `SemanticScreenReader.Announce`: field errors (planner, rename, c
 - Compare each screen at 1280 dp and 390 dp in light and dark themes with the reference images, and capture the README screenshots.
 - Check that all open pages and Syncfusion controls repaint when the theme changes.
 - Check text scale at 200% (form inputs and the mobile bar now use minimum heights) and screen reader labels.
-- Check the mobile sheet height (`FullExpandedRatio="0.9"`), the slider label filter and tooltip, and the band hover on a mouse.
+- Check the mobile sheet height (`FullExpandedRatio="0.9"`) and the band hover on a mouse.
 - Check the OS reduce-motion read on each platform (read at launch and on resume; the hub applies it when it appears).

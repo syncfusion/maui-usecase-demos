@@ -310,7 +310,7 @@ public sealed partial class ExploreProductsViewModel(
             _revertingSelection = true;
             row.IsSelected = false;
             _revertingSelection = false;
-            ShowSelectionMessage("You can compare up to 3 products.");
+            _ = ShowSelectionMessageAsync("You can compare up to 3 products.");
             return;
         }
 
@@ -318,7 +318,8 @@ public sealed partial class ExploreProductsViewModel(
         UpdateSelectionState();
     }
 
-    private async void ShowSelectionMessage(string message)
+    // Returns a Task, not async void, so an exception is observable and reaches the app's unobserved-task log.
+    private async Task ShowSelectionMessageAsync(string message)
     {
         SelectionMessage = message;
         await Task.Delay(TimeSpan.FromSeconds(3));

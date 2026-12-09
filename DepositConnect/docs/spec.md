@@ -90,8 +90,8 @@ From the request: "Implement the UI using specified Syncfusion .NET MAUI control
 4. WHEN the user continues THE SYSTEM SHALL mark step 1 complete (check icon) and show the planner (step 2).
 5. THE SYSTEM SHALL lay the planner out on desktop as two columns (form left "Deposit Instruction", live "Deposit Certificate Preview" right), and on mobile as one column with a collapsed bottom summary bar "Deposit Certificate Preview · Projected Maturity: $10,473.17" (for the default $10,000 Secure 12 plan) that expands to the full preview, and sticky Back and Review & Create buttons.
 6. THE SYSTEM SHALL build the form with `SfDataForm` in these groups: Product (read-only summary with a "Change Product" / "Change" text action, rate, fixed tenure, minimum), Deposit Name (optional; helper "Used to identify this deposit in My Deposits."; placeholder is the product name, " - ", and the month and year of the start date, for example "Secure 12 - Dec 2026"), Funding (Funding Account `SfComboBox`, helper "Available Balance: $42,850.65"), Deposit Setup, and tenure/date fields.
-7. THE SYSTEM SHALL for Fixed products show Deposit Amount as an `SfNumericEntry` (currency $, 2 decimals, right aligned) with an `SfSlider` (min $1,000 or product minimum, step $1,000, max = available balance rounded down to the nearest $1,000, labels at min, every $10,000 and max, tooltip while dragging) and helper "Use the slider for $1,000 increments up to $42,000, or enter an exact amount up to $42,850.65." (values from the selected account).
-8. THE SYSTEM SHALL for Recurring products show Monthly Contribution as an `SfNumericEntry` with an `SfSlider` (min $100 or product minimum, max $5,000, step $100, labels $100, $1,000, $2,500, $4,000, $5,000), helper "Use the slider for $100 increments or enter a monthly contribution between $100 and $5,000.", and read-only Contribution Frequency "Monthly".
+7. THE SYSTEM SHALL for Fixed products show Deposit Amount as an `SfNumericEntry` only (currency $, 2 decimals, right aligned; no slider) with helper "Enter an exact amount from $1,000 up to $42,850.65." (values from the selected account). The entry updates the planner as the user types; validation reports the minimum and the available balance.
+8. THE SYSTEM SHALL for Recurring products show Monthly Contribution as an `SfNumericEntry` only (no slider), with helper "Enter a monthly contribution between $100 and $5,000.", and read-only Contribution Frequency "Monthly".
 9. THE SYSTEM SHALL show Fixed Tenure as a read-only field with badge "Fixed" when the product has a single tenure, and as an `SfComboBox` of the available terms (Income Payout: 12, 24, 36 months; Flexi Recurring: 12, 24, 36 months) when the product has a range.
 10. THE SYSTEM SHALL show Start Date as a field with a calendar icon that opens an `SfDatePicker` (desktop relative dialog; mobile full-width dialog) with Day, Month, Year wheels, title "Select Start Date", helper "Minimum date: 01 Dec 2026", Cancel and Apply Date; default 01 Dec 2026.
 11. WHEN the amount, contribution, tenure, start date or account changes and all inputs are valid THE SYSTEM SHALL recompute the preview within the same frame; IF an input is invalid THEN THE SYSTEM SHALL keep the last valid preview visible.
@@ -174,7 +174,7 @@ flowchart LR
     Hub --> Exp[Explore: SfSegmentedControl + product bands]
     Exp --> Cmp[Comparison: SfPopup/Sheet + SfDataGrid]
     Shell --> Open[OpenDepositPage: SfStepProgressBar + SfRadioButton]
-    Open --> Plan[PlannerPage: SfDataForm + SfSlider + SfDatePicker]
+    Open --> Plan[PlannerPage: SfDataForm + SfNumericEntry + SfDatePicker]
     Plan --> Rev[Review: SfPopup / Sheet]
     Rev --> Done[Deposit Created]
   end
@@ -321,11 +321,10 @@ Entering the planner sets these defaults, then the preview is computed.
 | Start Date | 01 Dec 2026 (DemoToday) | Allowed range DemoToday to DemoToday + 90 days; later date shows "Start date cannot be later than 01 Mar 2027." |
 | Deposit Name | Empty (placeholder, for example "Secure 12 - Dec 2026") | Trimmed; empty means the placeholder text is used at creation; month and year come from the start date |
 
-Slider and entry rules:
-- The slider and the numeric entry are two views of one value. Moving the slider sets the entry to the snapped value. Typing in the entry sets the value as typed; the slider thumb shows the nearest snapped value inside its range and the entry is not altered.
-- Fixed slider: minimum = product minimum, step $1,000, maximum = available balance rounded down to the nearest $1,000. Labels: minimum, then every $10,000 that is at least one step below the maximum, then the maximum. If the maximum is below the minimum the slider is disabled and the amount shows the minimum-amount error.
-- Recurring slider: minimum = product minimum, maximum $5,000, step $100 (step $50 when the product minimum is not a multiple of 100). Labels: minimum, $1,000, $2,500, $4,000, $5,000 (labels at or below the minimum are omitted).
-- Changing the funding account recomputes the slider maximum, the "Available Balance" helper, "Available Before" and "Remaining After Opening". If the amount now exceeds the new balance the balance error appears and the last valid preview stays.
+Amount entry rules (the slider was removed by customer decision; the numeric entry is the only input):
+- Typing sets the amount as typed (two decimals) and the planner recalculates at once. The entry allows 0.00 to 1,000,000.00 (Fixed) or 0.00 to 10,000.00 (Recurring); product rules are shown as validation messages.
+- An empty entry is treated as 0 and shows the minimum-amount message; the last valid preview stays.
+- Changing the funding account recomputes the helper text, the "Available Balance" helper, "Available Before" and "Remaining After Opening". If the amount now exceeds the new balance the balance error appears and the last valid preview stays.
 - Changing the start date or tenure recomputes Maturity Date and the projected values. Maturity Date = Start Date + tenure months (`AddMonths`).
 - Preview rows hold the last valid value while any input is invalid; the preview header shows no extra error text (errors are under the fields).
 - "Change Product" (and mobile "Change") returns to step 1 with the plan kept. If the product type changes the amount resets to the new defaults; otherwise the amount, account, name and start date are kept and revalidated against the new product.
@@ -370,10 +369,9 @@ Property names are confirmed from each control's user guide when it is added; th
 | `SfRadioButton` | Step 1 product list | One group per type; one row per product; row tap selects; checked color Primary; 20 dp glyph in a 44 dp hit area |
 | `SfCheckBox` | Product bands, confirmations | 20 dp glyph in a 44 dp hit area; checked color Primary; label text beside it is part of the hit area |
 | `SfStepProgressBar` | Planner flow header | Horizontal, 3 steps with the labels given; step status Completed / InProgress / NotStarted driven by the flow state; completed shows a check, current shows the number with a 2 px Primary ring, upcoming shows the number with a Border outline; completed connector Primary, others Border; no animation under Reduce Motion |
-| `SfDataForm` | Planner | Groups Product, Funding, Deposit Setup; labels above fields; custom editors for `SfComboBox` (funding account, tenure), `SfNumericEntry` + `SfSlider` (amount or contribution), `SfDatePicker` field (start date) and a text entry (deposit name); validation messages come from `DepositValidationService`, shown under the field with the error icon, not from data annotations |
+| `SfDataForm` | Planner | Groups Product, Funding, Deposit Setup; labels above fields; custom editors for `SfComboBox` (funding account, tenure), `SfNumericEntry` (amount or contribution), `SfDatePicker` field (start date) and a text entry (deposit name); validation messages come from `DepositValidationService`, shown under the field with the error icon, not from data annotations |
 | `SfComboBox` | Funding account, tenure | Non-editable, drop-down, item text "Everyday Savings · •••• 1042", min height 48 |
-| `SfNumericEntry` | Amount, contribution | Currency format `$#,##0.00` (en-US), 2 decimals, `ShowClearButton` off, spin buttons hidden, right-aligned text, value change updates the slider live |
-| `SfSlider` | Amount, contribution | Track 4 dp, thumb 20 dp, Primary active track, Border inactive track, min/max/step as in Planner behavior rules, labels shown, tooltip shown while dragging |
+| `SfNumericEntry` | Amount, contribution | Currency format `$#,##0.00` (en-US), 2 decimals, `ShowClearButton` off, spin buttons hidden, right-aligned text, `ValueChangeMode` `OnKeyFocus` so the planner recalculates while typing, `AllowNull` on so an empty entry is reported as below the minimum, `Minimum` 0 and `Maximum` 1,000,000 (Fixed) or 10,000 (Recurring) |
 | `SfDatePicker` | Start date | Day, Month, Year columns; minimum date DemoToday, maximum DemoToday + 90 days; desktop relative dialog under the field, mobile bottom sheet; header title "Select Start Date"; Cancel and Apply Date footer; value is applied only on Apply Date |
 | `SfPopup` | Desktop modals, confirmation banner | `ShowHeader` off (custom header), overlay black 40%, radius 16, centered, 200 ms fade and scale (0 under Reduce Motion), dismisses on Esc, does not dismiss on outside tap for review and closure modals |
 | `SfBottomSheet` | Mobile modals | Rounded top 16 dp, drag handle, full-width, opens half or full according to content (review, comparison and details: full height; rename and closure: content height), swipe-down or Back closes (except Review while Create is busy) |
@@ -530,7 +528,7 @@ Local persistence: `Preferences` keys `theme`, `maskBalances` only. Deposits and
 - Platforms: all MAUI targets (customer decision).
 - No AI: this is not an AI sample (customer decision). No AI AssistView, no AI services, no AI credentials; the README AI Workflow section states this.
 - Currency: US dollars ($, en-US formatting, thousands separators, 2 decimals) everywhere (customer decision).
-- The planner screens, not the Syncfusion mapping table, define the planner's fields; `SfDataForm` is used with custom editors for `SfComboBox`, `SfNumericEntry`, `SfSlider` and `SfDatePicker`.
+- The planner screens, not the Syncfusion mapping table, define the planner's fields; `SfDataForm` is used with custom editors for `SfComboBox`, `SfNumericEntry` and `SfDatePicker`.
 - The servicing actions (View Activity, Rename, Close Account, Request Early Closure) are in scope because reference screens exist for them; they are simulated.
 - The deposit-created, review and comparison modals follow the design-system popup rules (centered desktop, bottom sheet mobile).
 - Desktop width threshold is 768 dp; content max width is 1280 dp.

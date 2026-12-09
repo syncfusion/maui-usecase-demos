@@ -86,6 +86,7 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - Decision: validation messages come from `DepositValidationService` through the planner view model, not from the DataForm validation pipeline. R10.7 says the rules live in the service, so routing them through DataForm attributes would duplicate them. Recorded as an accepted deviation in `design/design-validation.md`.
   - _Requirements: R6.6, R6.9, R6.13, R10.6_
 - [x] 23. Amount, slider and date picker
+  - Changed (customer decision): the `SfSlider` was removed. The amount and contribution are `SfNumericEntry` only, with helper text, live recalculation and validation. The notes below describe the earlier slider build.
   - Done: `SfNumericEntry`, `SfSlider` (`StepSize`), `SfDatePicker` (`SelectedDate`) in an `SfPopup` with Cancel and Apply Date (the value changes only on Apply). Mobile sheet done (see step 15). Calendar icon (`calendar_month`) on the start-date field, drawn as a non-touch overlay on the button. Slider labels per spec: `Interval` is 500 (Fixed) or 50 (Recurring), so the labels fall on the grid from the minimum; `LabelCreated` forwards each label to `DepositPlannerViewModel.FilterSliderLabel`, which keeps Fixed (minimum, every $10,000 one step below the maximum, maximum) and Recurring ($100, $1,000, $2,500, $4,000, $5,000). Tooltip: `SfSlider.Tooltip` with `SliderTooltip` (shows while dragging). Caveats: not compiled; the label filter and tooltip need a device check
   - _Requirements: R6.7, R6.8, R6.10_
 - [x] 24. Planner preview and layouts
