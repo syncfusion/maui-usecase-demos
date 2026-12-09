@@ -29,8 +29,9 @@
                                 <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
                                 <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
                             </VerticalStackLayout>
-                            <buttons:SfButton Grid.Column="2" Text="Change Product" Style="{StaticResource TextButton}"
-                                              VerticalOptions="Center" Command="{Binding ChangeProductCommand}" />
+                            <!-- Top right corner of the card, labelled "Change" (spec R6: "Change Product" / "Change") -->
+                            <buttons:SfButton Grid.Column="2" Text="Change" Style="{StaticResource TextButton}"
+                                              VerticalOptions="Start" Command="{Binding ChangeProductCommand}" />
                         </Grid>
                         <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
                         <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}">

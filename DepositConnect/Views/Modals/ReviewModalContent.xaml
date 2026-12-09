@@ -41,11 +41,17 @@
         <!-- Mobile title bar: back arrow, context, name and amount with rate -->
         <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}"
               Padding="{StaticResource Inset_SpaceMD_SpaceSM}" IsVisible="{Binding IsMobile}">
-            <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
-                              Style="{StaticResource IconButton}"
-                              TextColor="{DynamicResource TextPrimary}"
-                              Command="{Binding CloseReviewCommand}"
-                              SemanticProperties.Description="Back to Planner" />
+            <!-- Compact back arrow: plain icon, no outline, no pressed background -->
+            <Label Text="{x:Static ico:Icons.ArrowBack}" FontFamily="{StaticResource FontIcons}" FontSize="22"
+                   TextColor="{DynamicResource TextPrimary}"
+                   WidthRequest="36" HeightRequest="36"
+                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+                   VerticalOptions="Center"
+                   SemanticProperties.Description="Back to Planner">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CloseReviewCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
             <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                 <Label Text="Configure Deposit" Style="{StaticResource CaptionText}" />
                 <Label Text="{Binding ReviewDepositName}" Style="{StaticResource SectionHeading}" LineBreakMode="TailTruncation" />
@@ -149,6 +155,7 @@
               Padding="{StaticResource Inset_SpaceMD_SpaceSM}" IsVisible="{Binding IsMobile}"
               BackgroundColor="{DynamicResource Surface}">
             <buttons:SfButton Grid.Column="0" Text="Back to Planner" Style="{StaticResource SecondaryButton}"
+                              FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" LineBreakMode="WordWrap"
                               HorizontalOptions="Fill" Command="{Binding CloseReviewCommand}" />
             <buttons:SfButton Grid.Column="1" Text="{Binding MobileCreateText}" Style="{StaticResource PrimaryButton}"
                               HorizontalOptions="Fill" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
