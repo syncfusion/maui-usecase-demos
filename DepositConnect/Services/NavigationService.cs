@@ -6,7 +6,6 @@ public static class Routes
     public const string OpenChoose = "open/choose";
     public const string OpenPlan = "open/plan";
     public const string OpenCreated = "open/created";
-    public const string Details = "details";
 }
 
 public interface INavigationService
