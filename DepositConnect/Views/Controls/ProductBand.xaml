@@ -45,15 +45,21 @@
         <!-- Mobile card: identity with chevron, then rate, tenure and minimum -->
         <VerticalStackLayout Spacing="{StaticResource SpaceMD}"
                              IsVisible="{Binding IsDesktop, Source={x:Reference Root}, Converter={StaticResource InverseBool}}">
-            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
                 <sb:SfCheckBox Grid.Column="0"
                                IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                CheckedColor="{DynamicResource Primary}" />
-                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                <Border Grid.Column="1" WidthRequest="32" HeightRequest="32" Padding="0"
+                        BackgroundColor="{DynamicResource SurfaceSecondary}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 6" VerticalOptions="Center">
+                    <Label Text="{Binding Icon}" FontFamily="{StaticResource FontIcons}" FontSize="18"
+                           TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
                     <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
                     <Label Text="{Binding Purpose}" Style="{StaticResource CaptionText}" />
                 </VerticalStackLayout>
-                <Label Grid.Column="2"
+                <Label Grid.Column="3"
                        Text="{x:Static ico:Icons.ChevronRight}"
                        FontFamily="{StaticResource FontIcons}"
                        FontSize="24"
@@ -62,7 +68,7 @@
             </Grid>
             <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding RateText}" />
             <ctrl:LabelValue Label="Tenure" Value="{Binding TenureText}" />
-            <ctrl:LabelValue Label="Minimum" Value="{Binding MinAmountText}" />
+            <ctrl:LabelValue Label="Minimum Opening Amount" Value="{Binding MinAmountText}" />
         </VerticalStackLayout>
     </Grid>
 </ContentView>

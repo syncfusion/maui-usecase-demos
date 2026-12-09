@@ -12,8 +12,8 @@
         <!-- Header -->
         <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                <Label Text="Compare Products" Style="{StaticResource SectionHeading}" />
-                <Label Text="Review key differences and select one product to continue." Style="{StaticResource CaptionText}" />
+                <Label Text="{Binding Explore.ComparisonTitle}" Style="{StaticResource SectionHeading}" />
+                <Label Text="{Binding Explore.ComparisonHint}" Style="{StaticResource CaptionText}" />
             </VerticalStackLayout>
             <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
                               Style="{StaticResource IconButton}"
@@ -43,10 +43,6 @@
                               Command="{Binding Explore.PageComparisonForwardCommand}"
                               SemanticProperties.Description="Show next products" />
         </Grid>
-        <Label Text="Swipe or switch columns to compare all 3 products."
-               Style="{StaticResource CaptionText}"
-               Margin="{StaticResource Inset_SpaceLG_0}"
-               IsVisible="{Binding Explore.ShowComparisonPager}" />
 
         <!-- Table (design): bordered card, tinted header row, product columns centred. Each row is a FlexLayout:
              the Feature column takes 34%, and the product columns share the rest. A hidden product column is skipped

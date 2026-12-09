@@ -18,6 +18,7 @@ public sealed partial class ExploreProductsViewModel(
     private IReadOnlyList<DepositProduct> _comparedProducts = [];
     private bool _revertingSelection;
     private string? _pendingProductId;
+    private DepositType _comparedType = DepositType.Fixed;
 
     [ObservableProperty]
     private int _categoryIndex;
@@ -82,6 +83,15 @@ public sealed partial class ExploreProductsViewModel(
 
     public string ComparisonPageText => ComparisonPage == 0 ? "1–2 of 3" : "2–3 of 3";
 
+    /// <summary>Mobile sheet title (design): "Compare Fixed Deposits"; desktop keeps "Compare Products".</summary>
+    public string ComparisonTitle => IsMobile
+        ? (_comparedType == DepositType.Fixed ? "Compare Fixed Deposits" : "Compare Recurring Deposits")
+        : "Compare Products";
+
+    public string ComparisonHint => ShowComparisonPager
+        ? "Swipe or switch columns to compare all 3 products."
+        : "Review key differences and select one product to continue.";
+
     public bool CanContinueComparison => SelectedComparisonIndex >= 0;
 
     public string DetailsOpenLabel => DetailsRow?.Product.Type == DepositType.Recurring
@@ -143,6 +153,7 @@ public sealed partial class ExploreProductsViewModel(
         }
 
         _comparedProducts = selected;
+        _comparedType = selected[0].Type;
         var rows = selected.Select(p => new ProductRowViewModel(p, Us)).ToList();
         for (var i = 0; i < ComparisonHeaders.Length; i++)
         {
@@ -225,6 +236,8 @@ public sealed partial class ExploreProductsViewModel(
         OnPropertyChanged(nameof(CanPageBack));
         OnPropertyChanged(nameof(CanPageForward));
         OnPropertyChanged(nameof(ComparisonPageText));
+        OnPropertyChanged(nameof(ComparisonTitle));
+        OnPropertyChanged(nameof(ComparisonHint));
     }
 
     private static string Cell(IReadOnlyList<ProductRowViewModel> rows, int index, Func<ProductRowViewModel, string> pick) =>
@@ -406,10 +419,9 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
     public string Purpose => Product.Purpose;
     public string Icon => Product.Type == DepositType.Fixed ? Icons.LockClock : Icons.Autorenew;
     public string RateText => $"{(Product.Rate * 100m):0.00}% p.a.";
-    public string SheetTitle => $"{Name} · {RateText}";
     public string TenureText => Product.HasTenureRange
-        ? $"{Product.TenureMonths.Min()}–{Product.TenureMonths.Max()} months"
-        : $"{Product.DefaultTenureMonths} months";
+        ? $"{Product.TenureMonths.Min()}–{Product.TenureMonths.Max()} Months"
+        : $"{Product.DefaultTenureMonths} Months";
     public string MinAmountText => Product.MinAmount.ToString("$#,##0", culture);
     public string MinimumLabelText => $"Min: {MinAmountText}";
     public string Liquidity => Product.Liquidity;
@@ -419,6 +431,36 @@ public sealed partial class ProductRowViewModel(DepositProduct product, CultureI
     public string RateRangeText => Product.RateMin == Product.RateMax
         ? $"{(Product.RateMin * 100m):0.00}% p.a."
         : $"{(Product.RateMin * 100m):0.00}% – {(Product.RateMax * 100m):0.00}% p.a.";
+
+    /// <summary>Mobile details sheet rows (design): the rate and tenure are in the panel above them.</summary>
+    public IReadOnlyList<SummaryRow> SheetRows
+    {
+        get
+        {
+            if (Product.Type == DepositType.Fixed)
+            {
+                return
+                [
+                    new("Minimum Opening Amount", MinAmountText),
+                    new("Contribution Method", Product.ContributionMethod),
+                    new("Liquidity", Product.Liquidity),
+                    new("Interest Payout", Product.InterestPayout),
+                    new("Early-Closure Adjustment", EarlyClosureText),
+                    new("Automatic Renewal", Product.AutomaticRenewal),
+                ];
+            }
+
+            return
+            [
+                new("Minimum Monthly Contribution", MinAmountText),
+                new("Contribution Frequency", Product.ContributionFrequency),
+                new("Contribution Flexibility", Product.ContributionFlexibility),
+                new("Liquidity", Product.Liquidity),
+                new("Early-Closure Adjustment", EarlyClosureText),
+                new("Auto-Debit", Product.AutoDebit),
+            ];
+        }
+    }
 
     public IReadOnlyList<SummaryRow> DetailRows
     {
