@@ -147,7 +147,7 @@
                    LineBreakMode="TailTruncation" VerticalOptions="Center" />
             <Label Grid.Column="2" Text="{x:Static ico:Icons.ChevronRight}"
                    FontFamily="{StaticResource FontIcons}" FontSize="24"
-                   TextColor="{DynamicResource TextSecondary}" VerticalOptions="Center" />
+                   TextColor="{DynamicResource TextSecondary}" HorizontalOptions="End" VerticalOptions="Center" />
             <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding MaskedReference}"
                    Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
             <HorizontalStackLayout Grid.Row="1" Grid.Column="2" Spacing="{StaticResource SpaceXS}" HorizontalOptions="End">
