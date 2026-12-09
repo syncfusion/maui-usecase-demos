@@ -58,11 +58,14 @@
 
                         <!-- Design: two equal buttons across the width (also on mobile) -->
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <!-- Labels wrap onto a second line instead of clipping ("Open Another De") -->
                             <buttons:SfButton Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
-                                    HorizontalOptions="Fill" Padding="8,8"
+                                    HorizontalOptions="Fill" Padding="12,8" FontSize="{StaticResource FontSizeBodySm}"
+                                    LineBreakMode="WordWrap"
                                     Command="{Binding OpenAnotherCommand}" />
                             <buttons:SfButton Grid.Column="1" Text="View My Deposits" Style="{StaticResource PrimaryButton}"
-                                    HorizontalOptions="Fill" Padding="8,8"
+                                    HorizontalOptions="Fill" Padding="12,8" FontSize="{StaticResource FontSizeBodySm}"
+                                    LineBreakMode="WordWrap"
                                     Command="{Binding ViewDepositsCommand}" />
                         </Grid>
                     </VerticalStackLayout>

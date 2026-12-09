@@ -11,10 +11,18 @@
           Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
           ColumnSpacing="{StaticResource SpaceMD}"
           MinimumHeightRequest="56">
-        <buttons:SfButton Text="{x:Static ico:Icons.ArrowBack}"
-                          Command="{Binding BackCommand, Source={x:Reference Root}}"
-                          Style="{StaticResource IconButton}"
-                          SemanticProperties.Description="{Binding BackDescription, Source={x:Reference Root}}" />
+        <!-- Compact back arrow at the left edge: a plain icon with no outline and no pressed background (design). -->
+        <Label Text="{x:Static ico:Icons.ArrowBack}"
+               FontFamily="{StaticResource FontIcons}" FontSize="24"
+               TextColor="{DynamicResource OnDeepNavy}"
+               WidthRequest="40" HeightRequest="40"
+               HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+               VerticalOptions="Center" HorizontalOptions="Start"
+               SemanticProperties.Description="{Binding BackDescription, Source={x:Reference Root}}">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding BackCommand, Source={x:Reference Root}}" />
+            </Label.GestureRecognizers>
+        </Label>
         <Label Grid.Column="1"
                Text="{Binding PageTitle, Source={x:Reference Root}}"
                FontFamily="{StaticResource FontSemiBold}"

@@ -8,22 +8,31 @@
              x:Name="Root"
              BackgroundColor="{DynamicResource Surface}">
     <!-- No x:DataType on the page: the header cells bind through Root, which needs runtime bindings. -->
-    <VerticalStackLayout Spacing="0">
+    <!-- Header, scrolling body, footer. The footer is pinned so Continue stays in view on a short phone sheet. -->
+    <Grid RowDefinitions="Auto,*,Auto">
         <!-- Header -->
         <Grid ColumnDefinitions="*,44" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
                 <Label Text="{Binding Explore.ComparisonTitle}" Style="{StaticResource SectionHeading}" />
                 <Label Text="{Binding Explore.ComparisonHint}" Style="{StaticResource CaptionText}" />
             </VerticalStackLayout>
-            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource CloseButton}"
-                              TextColor="{DynamicResource TextPrimary}"
-                              Command="{Binding Explore.CloseComparisonCommand}"
-                              SemanticProperties.Description="Close comparison" />
+            <!-- Design: a plain 44 x 44 icon, no outline. An SfButton's stroke was drawn partly outside the popup's rounded
+                 corner on desktop, so this is a Border with a tap gesture. -->
+            <Border Grid.Column="1" WidthRequest="44" HeightRequest="44" VerticalOptions="Start"
+                    BackgroundColor="Transparent" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                    SemanticProperties.Description="Close comparison">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Explore.CloseComparisonCommand}" />
+                </Border.GestureRecognizers>
+                <Label Text="{x:Static ico:Icons.Close}" FontFamily="{StaticResource FontIcons}" FontSize="24"
+                       TextColor="{DynamicResource TextPrimary}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
         </Grid>
 
         <!-- Mobile (design): product chips, a page switch, radio tiles to select a product, then each detail as
              a caption over the two visible values in tinted tiles. -->
+        <ScrollView Grid.Row="1">
+        <VerticalStackLayout>
         <VerticalStackLayout IsVisible="{Binding Explore.IsMobile}" Spacing="0">
             <!-- Chips: the products on screen are filled Surface Selected -->
             <FlexLayout Direction="Row" Wrap="NoWrap" Padding="{StaticResource Inset_SpaceLG_SpaceMD}" IsVisible="{Binding Explore.ShowComparisonPager}">
@@ -312,10 +321,12 @@
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </Border>
+        </VerticalStackLayout>
+        </ScrollView>
 
         <!-- Footer. Mobile (design): Close on the left, Continue filling the rest, grey until a product is selected.
              Desktop closes with Close only. -->
-        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
               IsVisible="{Binding Explore.IsMobile}">
             <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" FontSize="{StaticResource FontSizeBodySm}"
                               Padding="20,8" LineBreakMode="WordWrap"
@@ -325,10 +336,10 @@
                               IsEnabled="{Binding Explore.CanContinueComparison}"
                               Command="{Binding Explore.ContinueComparisonCommand}" />
         </Grid>
-        <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
                                IsVisible="{Binding Explore.IsDesktop}">
             <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}"
                               Command="{Binding Explore.CloseComparisonCommand}" />
         </HorizontalStackLayout>
-    </VerticalStackLayout>
+    </Grid>
 </ContentView>
