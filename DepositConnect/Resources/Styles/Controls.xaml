@@ -69,6 +69,16 @@
         <Setter Property="Stroke" Value="{DynamicResource Error}" />
     </Style>
 
+    <!-- Sheet and popup close button: 36 dp, so it does not stretch in its grid cell -->
+    <Style x:Key="CloseButton" TargetType="buttons:SfButton" BasedOn="{StaticResource IconButton}">
+        <Setter Property="WidthRequest" Value="36" />
+        <Setter Property="HeightRequest" Value="36" />
+        <Setter Property="MinimumWidthRequest" Value="36" />
+        <Setter Property="MinimumHeightRequest" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalOptions" Value="End" />
+    </Style>
+
     <Style x:Key="TextButton" TargetType="buttons:SfButton">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="TextColor" Value="{DynamicResource Primary}" />

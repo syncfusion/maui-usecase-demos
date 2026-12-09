@@ -66,9 +66,10 @@
                        TextColor="{DynamicResource TextSecondary}"
                        VerticalOptions="Center" />
             </Grid>
-            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding RateText}" />
-            <ctrl:LabelValue Label="Tenure" Value="{Binding TenureText}" />
-            <ctrl:LabelValue Label="Minimum Opening Amount" Value="{Binding MinAmountText}" />
+            <!-- Design: each detail is a horizontal row (label left, value right) with a divider -->
+            <ctrl:DetailRow Label="Annual Interest Rate" Value="{Binding RateText}" />
+            <ctrl:DetailRow Label="Tenure" Value="{Binding TenureText}" />
+            <ctrl:DetailRow Label="Minimum Opening Amount" Value="{Binding MinAmountText}" />
         </VerticalStackLayout>
     </Grid>
 </ContentView>
