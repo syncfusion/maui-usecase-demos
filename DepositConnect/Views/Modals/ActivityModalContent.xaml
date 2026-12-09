@@ -62,8 +62,8 @@
         <!-- Footer actions: Close in the left half, Download Statement filling the right half.
              Download is disabled only when the filters leave no rows to export. -->
         <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
-            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill" FontSize="{StaticResource FontSizeBodySm}" Command="{Binding CloseModalCommand}" />
-            <buttons:SfButton Grid.Column="1" Text="Download Statement" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill" FontSize="{StaticResource FontSizeBodySm}"
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill" FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" Command="{Binding CloseModalCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="Download Statement" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill" FontSize="{StaticResource FontSizeBodySm}" Padding="12,8"
                               Command="{Binding DownloadStatementCommand}"
                               IsEnabled="{Binding HasActivityRows}" />
         </Grid>

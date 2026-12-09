@@ -54,9 +54,9 @@
         <!-- Design: Cancel in the left half, the closure action filling the right half (grey while disabled) -->
         <Grid ColumnDefinitions="2*,3*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" HorizontalOptions="Fill" Command="{Binding CloseModalCommand}" />
-            <!-- Design: the wider action button keeps "Request Early Closure" on one line -->
+            <!-- Design: the wider action button, with 12 dp side padding, keeps "Request Early Closure" on one line -->
             <buttons:SfButton Grid.Column="1" Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
-                              FontSize="{StaticResource FontSizeBodySm}" LineBreakMode="NoWrap"
+                              FontSize="{StaticResource FontSizeBodySm}" Padding="12,8"
                               IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
         </Grid>
     </VerticalStackLayout>

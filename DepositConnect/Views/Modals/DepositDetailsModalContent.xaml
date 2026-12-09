@@ -120,7 +120,7 @@
         </ScrollView>
 
         <!-- Actions: Rename, then Close (destructive where the deposit can be closed) -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+        <Grid Grid.Row="2" ColumnDefinitions="2*,3*" ColumnSpacing="{StaticResource SpaceMD}"
               Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Rename Deposit"
                               Style="{StaticResource SecondaryButton}"

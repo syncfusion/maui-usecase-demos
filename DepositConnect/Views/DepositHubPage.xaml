@@ -341,7 +341,7 @@
                         <!-- Mobile sticky action bar -->
                         <Grid Grid.Row="1"
                               IsVisible="{Binding Explore.IsMobile}"
-                              ColumnDefinitions="*,*"
+                              ColumnDefinitions="3*,4*"
                               ColumnSpacing="{StaticResource SpaceMD}"
                               BackgroundColor="{DynamicResource Surface}"
                               Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
@@ -404,7 +404,7 @@
                                    ShowGrabber="True"
                                    CornerRadius="16,16,0,0"
                                    AllowedState="HalfExpanded"
-                                   HalfExpandedRatio="0.6">
+                                   HalfExpandedRatio="0.575">
             <bottomSheet:SfBottomSheet.BottomSheetContent>
                 <modals:ActivityModalContent x:Name="ActivitySheetContent" />
             </bottomSheet:SfBottomSheet.BottomSheetContent>
