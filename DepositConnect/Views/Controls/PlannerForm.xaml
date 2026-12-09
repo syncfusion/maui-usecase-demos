@@ -61,7 +61,9 @@
 
                 <dataForm:DataFormGroupItem Name="Funding" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
-                        <dataForm:DataFormCustomItem FieldName="FundingAccount" ShowLabel="False">
+                        <!-- EditorHeight is a floor for the row. DataForm measures a custom view once and does not
+                             re-measure when the hidden FieldError appears, so each row reserves its error line. -->
+                        <dataForm:DataFormCustomItem FieldName="FundingAccount" ShowLabel="False" EditorHeight="100">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <inp:SfComboBox ItemsSource="{Binding Accounts}"
@@ -79,7 +81,7 @@
 
                 <dataForm:DataFormGroupItem Name="Deposit Setup" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
-                        <dataForm:DataFormCustomItem FieldName="DepositName" ShowLabel="False">
+                        <dataForm:DataFormCustomItem FieldName="DepositName" ShowLabel="False" EditorHeight="100">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Label Text="DEPOSIT NAME" Style="{StaticResource CaptionText}" />
@@ -93,18 +95,25 @@
                             </dataForm:DataFormCustomItem.EditorView>
                         </dataForm:DataFormCustomItem>
 
-                        <dataForm:DataFormCustomItem FieldName="Amount" ShowLabel="False">
+                        <dataForm:DataFormCustomItem FieldName="Amount" ShowLabel="False" EditorHeight="176">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Label Text="{Binding AmountLabel}" Style="{StaticResource BodyText}" />
+                                    <!-- Entry and slider are one group with no gap: the slider already reserves room above its track for the tooltip. -->
+                                    <VerticalStackLayout Spacing="0">
                                     <ne:SfNumericEntry Value="{Binding AmountSlider, Mode=TwoWay}"
                                                        Minimum="{Binding SliderMinimum}"
                                                        Maximum="{Binding SliderMaximum}"
+                                                       CustomFormat="$#,##0.00"
+                                                       MaximumNumberDecimalDigits="2"
+                                                       ShowClearButton="False"
+                                                       HorizontalTextAlignment="End"
                                                        MinimumHeightRequest="48" />
-                                    <!-- Spec: track 4 dp, thumb 20 dp, Primary active track, Border inactive track, labels below. -->
+                                    <!-- Spec: track 4 dp, thumb 20 dp, Primary active track, Border inactive track, labels below.
+                                         No HeightRequest: SfSlider positions its track from the height it measures for itself
+                                         (tooltip room + thumb + labels), so a different fixed height shifts the track out of its bounds. -->
                                     <sl:SfSlider Minimum="{Binding SliderMinimum}"
                                                  Maximum="{Binding SliderMaximum}"
-                                                 HeightRequest="60"
                                                  HorizontalOptions="Fill"
                                                  Value="{Binding AmountSlider, Mode=TwoWay}"
                                                  StepSize="{Binding SliderStep}"
@@ -136,19 +145,22 @@
                                                                  Offset="6" />
                                         </sl:SfSlider.LabelStyle>
                                         <sl:SfSlider.Tooltip>
+                                            <!-- Padding defaults to 15 on every side, which adds about 30 dp of empty space above the track. -->
                                             <sl:SliderTooltip NumberFormat="$#,##0"
+                                                              Padding="8,4"
                                                               Fill="{DynamicResource DeepNavy}"
                                                               TextColor="{DynamicResource OnDeepNavy}"
                                                               FontSize="{StaticResource FontSizeCaption}"
                                                               FontFamily="{StaticResource FontSemiBold}" />
                                         </sl:SfSlider.Tooltip>
                                     </sl:SfSlider>
+                                    </VerticalStackLayout>
                                     <ctrl:FieldError Text="{Binding AmountError}" />
                                 </VerticalStackLayout>
                             </dataForm:DataFormCustomItem.EditorView>
                         </dataForm:DataFormCustomItem>
 
-                        <dataForm:DataFormCustomItem FieldName="TenureAndStart" ShowLabel="False">
+                        <dataForm:DataFormCustomItem FieldName="TenureAndStart" ShowLabel="False" EditorHeight="96">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
@@ -163,21 +175,21 @@
                                         </VerticalStackLayout>
                                         <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXS}">
                                             <Label Text="START DATE" Style="{StaticResource CaptionText}" />
-                                            <Grid>
-                                                <buttons:SfButton Text="{Binding StartDateText}"
-                                                                  Style="{StaticResource SecondaryButton}"
-                                                                  HorizontalOptions="Fill"
-                                                                  Command="{Binding OpenDatePickerCommand}"
-                                                                  SemanticProperties.Description="Start date, opens date picker" />
-                                                <Label Text="{x:Static ico:Icons.CalendarMonth}"
-                                                       FontFamily="MaterialIcons"
-                                                       FontSize="20"
-                                                       TextColor="{DynamicResource TextSecondary}"
-                                                       HorizontalOptions="End"
-                                                       VerticalOptions="Center"
-                                                       Margin="{StaticResource Inset_0_0_16_0}"
-                                                       InputTransparent="True" />
-                                            </Grid>
+                                            <!-- Same look as the other inputs (InputBorder, 48 dp): date on the left, calendar icon on the right. -->
+                                            <Border Style="{StaticResource InputBorder}"
+                                                    SemanticProperties.Description="Start date, opens date picker">
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding OpenDatePickerCommand}" />
+                                                </Border.GestureRecognizers>
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}">
+                                                    <Label Text="{Binding StartDateText}" Style="{StaticResource BodyText}"
+                                                           VerticalOptions="Center" />
+                                                    <Label Grid.Column="1" Text="{x:Static ico:Icons.CalendarMonth}"
+                                                           FontFamily="{StaticResource FontIcons}" FontSize="20"
+                                                           TextColor="{DynamicResource TextSecondary}"
+                                                           VerticalOptions="Center" />
+                                                </Grid>
+                                            </Border>
                                         </VerticalStackLayout>
                                     </Grid>
                                     <ctrl:FieldError Text="{Binding DateError}" />
