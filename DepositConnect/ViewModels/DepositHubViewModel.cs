@@ -27,6 +27,7 @@ public sealed partial class DepositHubViewModel(
     ISettingsService settings,
     IThemeService themeService,
     TimeProvider timeProvider,
+    IStatementExportService statements,
     ExploreProductsViewModel explore,
     ILogger<DepositHubViewModel> logger) : ObservableObject
 {
@@ -44,6 +45,7 @@ public sealed partial class DepositHubViewModel(
     /// <summary>Identifies the banner on screen, so a timer from an earlier banner cannot dismiss a newer one.</summary>
     private int _bannerId;
     private decimal _closureSettlement;
+    private readonly List<DepositActivity> _activityRecords = [];
 
     [ObservableProperty]
     private bool _isLoading;
@@ -560,9 +562,33 @@ public sealed partial class DepositHubViewModel(
     private ExistingDeposit? FindDeposit(string? id) =>
         session.Deposits.FirstOrDefault(d => d.Id == id);
 
+    /// <summary>Exports the rows shown in the activity sheet (after the date and type filters) as a CSV statement.</summary>
+    [RelayCommand]
+    private Task DownloadStatementAsync()
+    {
+        if (!HasActivityRows)
+        {
+            return Task.CompletedTask;
+        }
+
+        // Statements carry the real amounts, even when the balances are masked on screen.
+        var rows = _activityRecords.Select(a => new[]
+        {
+            a.Date.ToString("dd MMM yyyy", Us),
+            a.Description,
+            a.Amount.ToString("+$#,##0.00;-$#,##0.00", Us),
+            "Completed"
+        }).ToList();
+        var title = ActivityDepositTitle ?? string.Empty;
+        var account = new string(title.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
+        var fileName = $"Statement_{account}_{timeProvider.GetUtcNow():yyyyMMdd}.csv";
+        return statements.ShareStatementAsync(fileName, $"{title} statement", rows);
+    }
+
     private void RebuildActivityRows()
     {
         ActivityRows.Clear();
+        _activityRecords.Clear();
         if (ModalDeposit is null)
         {
             HasActivityRows = false;
@@ -588,6 +614,7 @@ public sealed partial class DepositHubViewModel(
                 continue;
             }
 
+            _activityRecords.Add(activity);
             ActivityRows.Add(new ActivityRowViewModel(activity, MaskBalances));
         }
 
@@ -790,6 +817,12 @@ public sealed class ActivityRowViewModel(DepositActivity activity, bool maskValu
         : "−" + Math.Abs(activity.Amount).ToString("$#,##0.00", Us);
 
     public string Status => "Completed";
+
+    /// <summary>Design: "30 Nov 2026 · Completed" under each description.</summary>
+    public string DateAndStatus => $"{Date} · {Status}";
+
+    /// <summary>Credits show in the success colour; debits keep the text colour.</summary>
+    public bool IsCredit => activity.Amount >= 0;
 }
 
 public sealed record SummaryRow(string Label, string Value);
