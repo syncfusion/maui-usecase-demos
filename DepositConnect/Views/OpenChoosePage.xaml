@@ -19,10 +19,38 @@
         <buttons:SfRadioGroupKey x:Key="ProductGroup" />
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*">
-        <!-- Flow header: back arrow and status instead of Open New Deposit -->
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Desktop: the flow header with the non-interactive status (spec R3.3) -->
         <ctrl:PageTopBar Grid.Row="0" PageTitle="Deposit Setup in Progress"
-                         BackCommand="{Binding BackToHubCommand}" BackDescription="Back to Deposit Hub" />
+                         BackCommand="{Binding BackToHubCommand}" BackDescription="Back to Deposit Hub"
+                         IsVisible="{Binding IsDesktop}" />
+
+        <!-- Mobile: navy top bar with the wordmark, theme toggle and static AR initials (design) -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}"
+              BackgroundColor="{DynamicResource DeepNavy}" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+              MinimumHeightRequest="56" IsVisible="{Binding IsMobile}">
+            <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <Label Text="{x:Static ico:Icons.AccountBalance}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                       TextColor="{DynamicResource Primary}" />
+                <Label Text="Deposit Connect" FontFamily="{StaticResource FontSemiBold}" FontSize="18"
+                       TextColor="{DynamicResource OnDeepNavy}" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <buttons:SfButton Text="{Binding ThemeIcon}" FontFamily="{StaticResource FontIcons}"
+                                  Command="{Binding ToggleThemeCommand}" Style="{StaticResource IconButton}"
+                                  WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                                  SemanticProperties.Description="Toggle light and dark theme" />
+                <!-- Static customer initials: not a button, opens no menu -->
+                <Border WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                        BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                        SemanticProperties.Description="Alex Rivera">
+                    <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                           TextColor="{DynamicResource OnPrimary}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </HorizontalStackLayout>
+        </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
@@ -36,28 +64,41 @@
                                            MaximumWidthRequest="720"
                                            HeightRequest="88" />
 
-                <VerticalStackLayout Spacing="4">
+                <!-- Desktop heading -->
+                <VerticalStackLayout Spacing="4" IsVisible="{Binding IsDesktop}">
                     <Label Text="Choose Your Deposit" Style="{StaticResource PageTitle}" />
                     <Label Text="Choose a product to configure." Style="{StaticResource CaptionText}" />
                 </VerticalStackLayout>
 
-                <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}"
-                                        HorizontalOptions="Start"
-                                        SegmentHeight="40"
-                                        SegmentBackground="{DynamicResource SurfaceSecondary}"
-                                        Stroke="{DynamicResource Border}"
-                                        StrokeThickness="1"
-                                        CornerRadius="10"
-                                        SegmentCornerRadius="6"
-                                        SegmentWidth="{OnIdiom Default=200, Phone=160}"
-                                        SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
-                                        TextStyle="{StaticResource SegmentText}">
-    <seg:SfSegmentedControl.ItemsSource>
-        <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
-    </seg:SfSegmentedControl.ItemsSource>
-</seg:SfSegmentedControl>
+                <!-- Mobile heading (design) -->
+                <Label Text="Open New Deposit" Style="{StaticResource PageTitle}" IsVisible="{Binding IsMobile}" />
 
-                <!-- One row per product: radio, name, rate and tenure side by side (design); the radio button chooses the product -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Label Text="DEPOSIT TYPE" Style="{StaticResource CaptionText}" IsVisible="{Binding IsMobile}" />
+                    <seg:SfSegmentedControl SelectedIndex="{Binding TypeIndex, Mode=TwoWay}"
+                                            HorizontalOptions="Start"
+                                            SegmentHeight="40"
+                                            SegmentBackground="{DynamicResource SurfaceSecondary}"
+                                            Stroke="{DynamicResource Border}"
+                                            StrokeThickness="1"
+                                            CornerRadius="10"
+                                            SegmentCornerRadius="6"
+                                            SegmentWidth="{OnIdiom Default=200, Phone=160}"
+                                            SelectionIndicatorSettings="{StaticResource SegmentIndicator}"
+                                            TextStyle="{StaticResource SegmentText}">
+                        <seg:SfSegmentedControl.ItemsSource>
+                            <x:Array Type="{x:Type x:String}"><x:String>Fixed Deposit</x:String><x:String>Recurring Deposit</x:String></x:Array>
+                        </seg:SfSegmentedControl.ItemsSource>
+                    </seg:SfSegmentedControl>
+                </VerticalStackLayout>
+
+                <!-- Mobile list heading with the product count (design) -->
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsMobile}">
+                    <Label Text="Select a Deposit Scheme" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding Products.Count, StringFormat='{0} products'}"
+                           Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                </Grid>
+
                 <CollectionView ItemsSource="{Binding Products}" SelectionMode="None"
                                 HorizontalOptions="Fill" ItemSizingStrategy="MeasureFirstItem">
                     <CollectionView.ItemsLayout>
@@ -67,7 +108,8 @@
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="vm:ProductRowViewModel">
-                            <!-- Compact card (design): tight padding and gaps so the whole name, rate and tenure fit on one line. -->
+                            <!-- One radio button for both layouts. Desktop: one line (name, rate, tenure).
+                                 Mobile (design): name and rate, then "Tenure: … Min: …". -->
                             <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource Inset_SpaceMDSM_SpaceSM}">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
@@ -75,30 +117,38 @@
                                         <Setter Property="Background" Value="{DynamicResource SurfaceSelected}" />
                                     </DataTrigger>
                                 </Border.Triggers>
-                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource SpaceSM}">
-                                    <buttons:SfRadioButton Grid.Column="0" GroupKey="{StaticResource ProductGroup}"
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto"
+                                      ColumnSpacing="{StaticResource SpaceSM}" RowSpacing="{StaticResource SpaceXS}">
+                                    <buttons:SfRadioButton Grid.Column="0" Grid.RowSpan="2" GroupKey="{StaticResource ProductGroup}"
                                                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                                            HorizontalOptions="Start" VerticalOptions="Center"
                                                            SemanticProperties.Description="{Binding Name}" />
-                                    <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource CardTitle}"
+                                    <Label Grid.Column="1" Grid.Row="0" Text="{Binding Name}" Style="{StaticResource CardTitle}"
                                            FontSize="{StaticResource FontSizeTitleSm}"
                                            VerticalOptions="Center" LineBreakMode="TailTruncation" />
-                                    <Label Grid.Column="2" Text="{Binding RateText}" Style="{StaticResource CardTitle}"
+                                    <Label Grid.Column="2" Grid.Row="0" Text="{Binding RateText}" Style="{StaticResource CardTitle}"
                                            FontSize="{StaticResource FontSizeTitleSm}"
                                            TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
-                                    <Label Grid.Column="3" Text="{Binding TenureText}" Style="{StaticResource CaptionText}"
-                                           VerticalOptions="Center" LineBreakMode="WordWrap" HorizontalTextAlignment="End" />
+                                    <Label Grid.Column="3" Grid.Row="0" Text="{Binding TenureText}" Style="{StaticResource CaptionText}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" HorizontalTextAlignment="End"
+                                           IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.IsDesktop}" />
+                                    <HorizontalStackLayout Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3" Spacing="{StaticResource SpaceMD}"
+                                                           IsVisible="{Binding Source={x:Reference Page}, Path=ViewModel.IsMobile}">
+                                        <Label Text="{Binding TenureText, StringFormat='Tenure: {0}'}" Style="{StaticResource CaptionText}" />
+                                        <Label Text="{Binding MinimumLabelText}" Style="{StaticResource CaptionText}" />
+                                    </HorizontalStackLayout>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
 
-                <!-- Selected product panel: navy header (icon, name, type, purpose, Selected) and the detail fields in a row -->
+                <!-- Selected product panel. Desktop: navy header with the detail fields. Mobile: light card (design). -->
                 <Border Style="{StaticResource LedgerContainer}" IsVisible="{Binding CanContinue}" Padding="0">
                     <VerticalStackLayout>
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}"
-                              BackgroundColor="{DynamicResource DeepNavy}" Padding="{StaticResource SpaceLG}">
+                              BackgroundColor="{DynamicResource DeepNavy}" Padding="{StaticResource SpaceLG}"
+                              IsVisible="{Binding IsDesktop}">
                             <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" StrokeThickness="0"
                                     BackgroundColor="{DynamicResource Surface}" StrokeShape="RoundRectangle 8"
                                     VerticalOptions="Center">
@@ -126,7 +176,8 @@
                             </HorizontalStackLayout>
                         </Grid>
                         <FlexLayout Padding="{StaticResource SpaceLG}" Direction="Row" Wrap="Wrap" AlignItems="Start"
-                                    BindableLayout.ItemsSource="{Binding SelectedDetailRows}">
+                                    BindableLayout.ItemsSource="{Binding SelectedDetailRows}"
+                                    IsVisible="{Binding IsDesktop}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:SummaryRow">
                                     <ctrl:LabelValue Label="{Binding Label}" Value="{Binding Value}"
@@ -134,10 +185,35 @@
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </FlexLayout>
+
+                        <!-- Mobile light header: type pill and rate, then tenure and minimum (design) -->
+                        <VerticalStackLayout IsVisible="{Binding IsMobile}" Spacing="0">
+                            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceSM}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}">
+                                    <Label Text="SELECTED PRODUCT" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                                    <Border Grid.Column="1" BackgroundColor="{DynamicResource SurfaceSelected}" StrokeThickness="0"
+                                            Padding="{StaticResource Inset_8_4}" StrokeShape="RoundRectangle 6" VerticalOptions="Center">
+                                        <Label Text="{Binding SelectedProductType}" Style="{StaticResource CaptionText}"
+                                               TextColor="{DynamicResource Primary}" />
+                                    </Border>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}">
+                                    <Label Text="{Binding SelectedProductName}" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding SelectedRateText}" Style="{StaticResource CardTitle}"
+                                           TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
+                                </Grid>
+                            </VerticalStackLayout>
+                            <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                            <Grid ColumnDefinitions="*,*" Padding="{StaticResource SpaceLG}" ColumnSpacing="{StaticResource SpaceMD}">
+                                <ctrl:LabelValue Label="{Binding SelectedTenureLabel}" Value="{Binding SelectedTenureText}" />
+                                <ctrl:LabelValue Grid.Column="1" Label="Minimum Opening" Value="{Binding SelectedMinimumText}" />
+                            </Grid>
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 
-                <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}">
+                <!-- Desktop actions -->
+                <HorizontalStackLayout HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" IsVisible="{Binding IsDesktop}">
                     <buttons:SfButton Text="Back to Deposit Hub" Style="{StaticResource TextButton}"
                                       Command="{Binding BackToHubCommand}" />
                     <buttons:SfButton Text="Continue to Deposit Planner" Style="{StaticResource PrimaryButton}"
@@ -145,5 +221,16 @@
                 </HorizontalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- Mobile sticky actions: Back and Continue, half width each (design) -->
+        <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsMobile}" Spacing="0" BackgroundColor="{DynamicResource Surface}">
+            <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                <buttons:SfButton Text="Back" Style="{StaticResource SecondaryButton}" Padding="12,8" HorizontalOptions="Fill"
+                                  Command="{Binding BackToHubCommand}" />
+                <buttons:SfButton Grid.Column="1" Text="Continue" Style="{StaticResource PrimaryButton}" Padding="12,8" HorizontalOptions="Fill"
+                                  IsEnabled="{Binding CanContinue}" Command="{Binding ContinueToPlannerCommand}" />
+            </Grid>
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>

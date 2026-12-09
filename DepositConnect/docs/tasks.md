@@ -79,6 +79,8 @@ Ticked = done in this repository, with the caveats listed under each step. Untic
   - _Requirements: R5.8, R5.9, R5.10_
 - [x] 21. Open New Deposit step 1
   - Done: `SfStepProgressBar` (`StepItems`/`ActiveStep` from `Controls/FlowSteps.cs`) with mobile labels "Choose", "Configure", "Review" (`FlowSteps.ApplyLabels`, applied from the 768 dp layout flag), `SfSegmentedControl` type, `SfRadioButton` with `SfRadioGroupKey`, mobile "Min: $…" line in each row, the selected-product panel (icon, name, type, check "Selected", rate/tenure/minimum and the product detail rows from R5.3). Entry points: Open, Continue from the comparison (mobile and desktop) and a band tap in the mobile Explore list all preselect the product (`TakePendingProductId`).
+  - Mobile design pass (choose page): navy wordmark/theme/AR top bar, "Open New Deposit" heading, "DEPOSIT TYPE" label, "Select a Deposit Scheme" with count, two-line product rows (`Tenure: …`, `Min: …`), light selected card with "Fixed Tenure" and "Minimum Opening", sticky Back and Continue. Desktop unchanged.
+  - Open: the step bar still shows check marks and the desktop-style labels; the design shows numbered steps. Left as is (shared with the planner step); needs a decision.
   - Caveat: not built or run here; the entry points and labels need a device check.
   - _Requirements: R3.3, R6.1, R6.2, R6.3, R6.4_
 - [x] 22. Planner form

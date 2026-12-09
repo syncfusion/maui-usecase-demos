@@ -12,7 +12,9 @@ namespace DepositConnect.ViewModels;
 public sealed partial class OpenDepositViewModel(
     ExploreProductsViewModel explore,
     DepositPlannerViewModel planner,
-    INavigationService navigation) : ObservableObject
+    INavigationService navigation,
+    IThemeService themes,
+    ISettingsService settings) : ObservableObject
 {
     private static readonly CultureInfo Us = CultureInfo.GetCultureInfo("en-US");
     private IReadOnlyList<DepositProduct> _allProducts = [];
@@ -52,6 +54,21 @@ public sealed partial class OpenDepositViewModel(
     [ObservableProperty]
     private IReadOnlyList<SummaryRow> _selectedDetailRows = [];
 
+    [ObservableProperty]
+    private string? _selectedRateText;
+
+    [ObservableProperty]
+    private string? _selectedTenureLabel;
+
+    [ObservableProperty]
+    private string? _selectedTenureText;
+
+    [ObservableProperty]
+    private string? _selectedMinimumText;
+
+    /// <summary>Mobile top bar theme icon: shows the icon for the theme the tap switches to.</summary>
+    public string ThemeIcon => themes.IsDarkActive ? Icons.LightMode : Icons.DarkMode;
+
     public ObservableCollection<ProductRowViewModel> Products { get; } = [];
 
     public bool IsDesktop => !IsMobile;
@@ -73,6 +90,7 @@ public sealed partial class OpenDepositViewModel(
         _allProducts = explore.AllProducts;
         var preselectedId = explore.TakePendingProductId();
         TypeIndex = explore.CategoryIndex;
+        OnPropertyChanged(nameof(ThemeIcon));
         RebuildList();
 
         if (preselectedId is not null)
@@ -119,6 +137,10 @@ public sealed partial class OpenDepositViewModel(
         SelectedProductIcon = row.Icon;
         SelectedProductPurpose = row.Purpose;
         SelectedProductType = row.Product.Type == DepositType.Fixed ? "Fixed Deposit" : "Recurring Deposit";
+        SelectedRateText = row.RateText;
+        SelectedTenureLabel = row.Product.Type == DepositType.Fixed ? "Fixed Tenure" : "Tenure";
+        SelectedTenureText = row.TenureText;
+        SelectedMinimumText = row.MinAmountText;
         SelectedDetailRows =
         [
             new("Annual Interest Rate", row.RateText),
@@ -127,6 +149,15 @@ public sealed partial class OpenDepositViewModel(
             .. row.DetailRows,
         ];
         CanContinue = true;
+    }
+
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        var choice = themes.IsDarkActive ? AppThemeChoice.Light : AppThemeChoice.Dark;
+        settings.Theme = choice;
+        themes.Apply(choice);
+        OnPropertyChanged(nameof(ThemeIcon));
     }
 
     [RelayCommand]
