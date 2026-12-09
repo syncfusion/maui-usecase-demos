@@ -1,6 +1,6 @@
 # Deposit Connect: .NET MAUI Use Case Sample
 
-![Deposit Connect Demo](DepositConnect-demo.gif)
+![Deposit Connect Demo](deposit-connect-demo.gif)
 
 ## Overview
 
