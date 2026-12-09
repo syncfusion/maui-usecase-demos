@@ -38,27 +38,39 @@
             <FlexLayout Direction="Row" Wrap="NoWrap" Padding="{StaticResource Inset_SpaceLG_SpaceMD}" IsVisible="{Binding Explore.ShowComparisonPager}">
                 <Border FlexLayout.Basis="auto" Margin="0,0,8,0" Padding="10,4" StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{DynamicResource Border}" BackgroundColor="{DynamicResource Surface}">
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsVisible}" Value="True">
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsSelected}" Value="True">
                             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSelected}" />
                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
                         </DataTrigger>
                     </Border.Triggers>
                     <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].Name}" Style="{StaticResource CaptionText}" FontFamily="{StaticResource FontSemiBold}" />
                 </Border>
                 <Border FlexLayout.Basis="auto" Margin="0,0,8,0" Padding="10,4" StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{DynamicResource Border}" BackgroundColor="{DynamicResource Surface}">
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsVisible}" Value="True">
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsSelected}" Value="True">
                             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSelected}" />
                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
                         </DataTrigger>
                     </Border.Triggers>
                     <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].Name}" Style="{StaticResource CaptionText}" FontFamily="{StaticResource FontSemiBold}" />
                 </Border>
                 <Border FlexLayout.Basis="auto" Margin="0,0,8,0" Padding="10,4" StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{DynamicResource Border}" BackgroundColor="{DynamicResource Surface}">
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsVisible}" Value="True">
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}" Value="True">
                             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSelected}" />
                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
                         </DataTrigger>
                     </Border.Triggers>
                     <Label Text="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].Name}" Style="{StaticResource CaptionText}" FontFamily="{StaticResource FontSemiBold}" />
@@ -97,6 +109,10 @@
                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
                             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSelected}" />
                         </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[0].IsSelected}" Value="False">
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+                        </DataTrigger>
                     </Border.Triggers>
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}" CommandParameter="0" />
@@ -122,6 +138,10 @@
                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
                             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSelected}" />
                         </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[1].IsSelected}" Value="False">
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+                        </DataTrigger>
                     </Border.Triggers>
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.SelectComparisonProductCommand}" CommandParameter="1" />
@@ -146,6 +166,10 @@
                         <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}" Value="True">
                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
                             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceSelected}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding Source={x:Reference Root}, Path=BindingContext.Explore.ComparisonHeaders[2].IsSelected}" Value="False">
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
                         </DataTrigger>
                     </Border.Triggers>
                     <Border.GestureRecognizers>
