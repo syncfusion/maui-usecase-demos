@@ -87,7 +87,7 @@
                                            FontSize="{StaticResource FontSizeTitleSm}"
                                            TextColor="{DynamicResource Primary}" VerticalOptions="Center" />
                                     <Label Grid.Column="3" Text="{Binding TenureText}" Style="{StaticResource CaptionText}"
-                                           VerticalOptions="Center" />
+                                           VerticalOptions="Center" LineBreakMode="WordWrap" HorizontalTextAlignment="End" />
                                 </Grid>
                             </Border>
                         </DataTemplate>

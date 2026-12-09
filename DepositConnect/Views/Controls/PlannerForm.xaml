@@ -28,7 +28,7 @@
 
                 <dataForm:DataFormGroupItem Name="Product" HeaderBackground="Transparent" HeaderTextStyle="{StaticResource PlannerGroupHeader}">
                     <dataForm:DataFormGroupItem.Items>
-                        <dataForm:DataFormCustomItem FieldName="ProductSummary" ShowLabel="False">
+                        <dataForm:DataFormCustomItem x:Name="ProductItem" FieldName="ProductSummary" ShowLabel="False">
                             <dataForm:DataFormCustomItem.EditorView>
                                 <Border Style="{StaticResource InputBorder}" Padding="{StaticResource SpaceMD}">
                                     <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
