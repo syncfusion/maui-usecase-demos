@@ -87,30 +87,35 @@
                 </Border>
 
                 <!-- Recent activity: the latest three rows, with the full list in the activity sheet -->
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Recent Activity" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
-                    <buttons:SfButton Grid.Column="1" Text="View Activity"
-                                      Style="{StaticResource TextButton}"
-                                      Command="{Binding DetailsActionCommand}"
-                                      CommandParameter="activity" />
-                </Grid>
-                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}"
-                        IsVisible="{Binding DetailsRow.HasActivities}">
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding DetailsRow.ActivityRows}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:ActivityRowViewModel">
-                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_6}">
-                                    <VerticalStackLayout Spacing="2">
-                                        <Label Text="{Binding Description}" Style="{StaticResource BodyText}" FontFamily="{StaticResource FontSemiBold}" />
-                                        <Label Text="{Binding Date}" Style="{StaticResource CaptionText}" />
-                                    </VerticalStackLayout>
-                                    <Label Grid.Column="1" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}"
-                                           TextColor="{DynamicResource Success}" VerticalOptions="Center" />
-                                </Grid>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </Border>
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource HitTarget}">
+                        <Label Text="Recent Activity" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                        <buttons:SfButton Grid.Column="1" Text="View Activity"
+                                          Style="{StaticResource TextButton}"
+                                          Padding="8,0"
+                                          HorizontalOptions="End"
+                                          VerticalOptions="Center"
+                                          Command="{Binding DetailsActionCommand}"
+                                          CommandParameter="activity" />
+                    </Grid>
+                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}"
+                            IsVisible="{Binding DetailsRow.HasActivities}">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding DetailsRow.ActivityRows}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_6}">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Description}" Style="{StaticResource BodyText}" FontFamily="{StaticResource FontSemiBold}" />
+                                            <Label Text="{Binding Date}" Style="{StaticResource CaptionText}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}"
+                                               TextColor="{DynamicResource Success}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
 
