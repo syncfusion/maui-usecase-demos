@@ -341,15 +341,17 @@
                         <!-- Mobile sticky action bar -->
                         <Grid Grid.Row="1"
                               IsVisible="{Binding Explore.IsMobile}"
-                              ColumnDefinitions="3*,4*"
+                              ColumnDefinitions="*,*"
                               ColumnSpacing="{StaticResource SpaceMD}"
                               BackgroundColor="{DynamicResource Surface}"
                               Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                            <!-- Equal halves; long labels wrap onto a second line instead of clipping -->
                             <buttons:SfButton Grid.Column="0"
                                     Text="Compare Products"
                                     Style="{StaticResource SecondaryButton}"
                                     FontSize="{StaticResource FontSizeBodySm}"
-                                    Padding="12,8"
+                                    Padding="8,8"
+                                    LineBreakMode="WordWrap"
                                     HorizontalOptions="Fill"
                                     IsEnabled="{Binding Explore.CanCompare}"
                                     Command="{Binding Explore.CompareCommand}" />
@@ -357,7 +359,8 @@
                                     Text="{Binding Explore.OpenActionLabel}"
                                     Style="{StaticResource PrimaryButton}"
                                     FontSize="{StaticResource FontSizeBodySm}"
-                                    Padding="12,8"
+                                    Padding="8,8"
+                                    LineBreakMode="WordWrap"
                                     HorizontalOptions="Fill"
                                     IsEnabled="{Binding Explore.CanOpen}"
                                     Command="{Binding Explore.OpenSelectedCommand}" />
