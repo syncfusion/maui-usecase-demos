@@ -16,7 +16,7 @@
                 <Label Text="{Binding Explore.ComparisonHint}" Style="{StaticResource CaptionText}" />
             </VerticalStackLayout>
             <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource IconButton}"
+                              Style="{StaticResource CloseButton}"
                               TextColor="{DynamicResource TextPrimary}"
                               Command="{Binding Explore.CloseComparisonCommand}"
                               SemanticProperties.Description="Close comparison" />

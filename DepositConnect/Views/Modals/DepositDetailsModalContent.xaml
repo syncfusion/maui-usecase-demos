@@ -44,7 +44,7 @@
                 <Label Text="{Binding DetailsRow.Status}" Style="{StaticResource SheetStatus}" />
             </VerticalStackLayout>
             <buttons:SfButton Grid.Column="2" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource IconButton}"
+                              Style="{StaticResource CloseButton}"
                               TextColor="{DynamicResource TextPrimary}"
                               VerticalOptions="Center"
                               Command="{Binding CloseDetailsCommand}"
@@ -124,12 +124,14 @@
               Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <buttons:SfButton Text="Rename Deposit"
                               Style="{StaticResource SecondaryButton}"
+                              FontSize="{StaticResource FontSizeBodySm}"
                               Padding="12,8"
                               HorizontalOptions="Fill"
                               Command="{Binding DetailsActionCommand}"
                               CommandParameter="rename" />
             <buttons:SfButton Grid.Column="1" Text="{Binding DetailsRow.CloseActionLabel}"
                               Style="{StaticResource DestructiveButton}"
+                              FontSize="{StaticResource FontSizeBodySm}"
                               Padding="12,8"
                               HorizontalOptions="Fill"
                               IsEnabled="{Binding DetailsRow.CanClose}"

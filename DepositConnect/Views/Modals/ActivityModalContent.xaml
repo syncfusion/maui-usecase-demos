@@ -12,15 +12,14 @@
         <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <Label Text="{Binding ActivityDepositTitle}" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
             <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource IconButton}"
+                              Style="{StaticResource CloseButton}"
                               TextColor="{DynamicResource TextPrimary}"
                               Command="{Binding CloseModalCommand}"
                               SemanticProperties.Description="Close" />
         </Grid>
 
-        <!-- Body -->
-        <!-- Min height keeps the popup the same size when a filter leaves few rows; max height scrolls long lists. -->
-        <ScrollView MinimumHeightRequest="320" MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+        <!-- Body: sized to its rows; the max height scrolls long lists. -->
+        <ScrollView MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
                 <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">

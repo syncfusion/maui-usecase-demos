@@ -13,7 +13,7 @@
         <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
             <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
             <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
-                              Style="{StaticResource IconButton}"
+                              Style="{StaticResource CloseButton}"
                               TextColor="{DynamicResource TextPrimary}"
                               Command="{Binding CloseModalCommand}"
                               SemanticProperties.Description="Close" />
