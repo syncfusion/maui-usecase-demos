@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:pk="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.StartDateModalContent"
+             x:DataType="vm:DepositPlannerViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <!-- Rows: header, wheels (take the remaining height), footer. The footer stays at the bottom of the sheet. -->
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header band (design): title and chosen date on one line, minimum date below -->
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="{DynamicResource DeepNavy}" Spacing="{StaticResource SpaceXS}"
+                             Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                <Label Text="Select Start Date" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleSm}"
+                       TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding PendingStartDateText}" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeBodySm}" TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+            </Grid>
+            <Label Text="{Binding MinStartDateText}" FontSize="{StaticResource FontSizeCaption}"
+                   TextColor="{DynamicResource OnDeepNavy}" />
+        </VerticalStackLayout>
+
+        <!-- Wheels sit flush under the header. Colours follow the design (members verified in Syncfusion.Maui.Picker 35.2.17):
+             the selected row is the Surface Selected band with Primary edges and Primary text; the other rows use the
+             secondary text colour. Format dd_MMM_yyyy gives the Day, Month, Year column order of the design. -->
+        <pk:SfDatePicker Grid.Row="1"
+                         SelectedDate="{Binding PendingStartDateValue, Mode=TwoWay}"
+                         MinimumDate="{Binding MinStartDate}"
+                         MaximumDate="{Binding MaxStartDate}"
+                         Format="dd_MMM_yyyy"
+                         ColumnDividerColor="{DynamicResource Border}"
+                         HeightRequest="200">
+            <pk:SfDatePicker.TextStyle>
+                <pk:PickerTextStyle TextColor="{DynamicResource TextSecondary}"
+                                    FontSize="{StaticResource FontSizeBody}"
+                                    FontFamily="{StaticResource FontRegular}" />
+            </pk:SfDatePicker.TextStyle>
+            <pk:SfDatePicker.SelectedTextStyle>
+                <pk:PickerTextStyle TextColor="{DynamicResource Primary}"
+                                    FontSize="{StaticResource FontSizeTitleSm}"
+                                    FontFamily="{StaticResource FontSemiBold}" />
+            </pk:SfDatePicker.SelectedTextStyle>
+            <pk:SfDatePicker.SelectionView>
+                <pk:PickerSelectionView Background="{DynamicResource SurfaceSelected}"
+                                        Stroke="{DynamicResource Primary}"
+                                        CornerRadius="0" />
+            </pk:SfDatePicker.SelectionView>
+            <pk:SfDatePicker.ColumnHeaderView>
+                <pk:DatePickerColumnHeaderView Background="{DynamicResource Surface}"
+                                               DividerColor="{DynamicResource Border}"
+                                               Height="32">
+                    <pk:DatePickerColumnHeaderView.TextStyle>
+                        <pk:PickerTextStyle TextColor="{DynamicResource TextSecondary}"
+                                            FontSize="{StaticResource FontSizeCaption}"
+                                            FontFamily="{StaticResource FontSemiBold}" />
+                    </pk:DatePickerColumnHeaderView.TextStyle>
+                </pk:DatePickerColumnHeaderView>
+            </pk:SfDatePicker.ColumnHeaderView>
+        </pk:SfDatePicker>
+
+        <!-- Footer (design): Cancel and Apply Date side by side, equal width -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceSM}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill"
+                              Command="{Binding CancelDatePickerCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="Apply Date" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
+                              Command="{Binding ApplyDateCommand}" />
+        </Grid>
+    </Grid>
+</ContentView>

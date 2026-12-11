@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DepositConnect.Views.Controls.DetailRow"
+             x:Name="Root">
+    <!-- One detail line (design): the label on the left, the value on the right, a divider underneath.
+         Accent shows the value in Primary (interest rate), Gold in WarmGold (maturity value), Emphasis in semibold for both. -->
+    <VerticalStackLayout Spacing="0">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_10}">
+            <Label Text="{Binding Label, Source={x:Reference Root}}"
+                   FontFamily="{StaticResource FontRegular}" FontSize="{StaticResource FontSizeBodySm}"
+                   TextColor="{DynamicResource TextSecondary}" VerticalOptions="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding Emphasis, Source={x:Reference Root}}" Value="True">
+                        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <Label Grid.Column="1" Text="{Binding Value, Source={x:Reference Root}}"
+                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeBodySm}"
+                   TextColor="{DynamicResource TextPrimary}" HorizontalTextAlignment="End" VerticalOptions="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding Accent, Source={x:Reference Root}}" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Gold, Source={x:Reference Root}}" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource WarmGold}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </Grid>
+        <BoxView HeightRequest="1" Color="{DynamicResource Border}"
+                 IsVisible="{Binding ShowDivider, Source={x:Reference Root}}" />
+    </VerticalStackLayout>
+</ContentView>

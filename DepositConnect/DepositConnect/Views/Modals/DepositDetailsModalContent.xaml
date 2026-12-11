@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.DepositDetailsModalContent"
+             BackgroundColor="{DynamicResource Surface}">
+    <ContentView.Resources>
+        <!-- Status text colour by kind, as on the ledger band. The trigger path is relative to the hub view model. -->
+        <Style x:Key="SheetStatus" TargetType="Label" BasedOn="{StaticResource CaptionText}">
+            <Setter Property="TextColor" Value="{DynamicResource Success}" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding DetailsRow.Deposit.StatusKind}" Value="locked">
+                    <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                </DataTrigger>
+                <DataTrigger TargetType="Label" Binding="{Binding DetailsRow.Deposit.StatusKind}" Value="payout">
+                    <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                </DataTrigger>
+                <DataTrigger TargetType="Label" Binding="{Binding DetailsRow.Deposit.StatusKind}" Value="closure">
+                    <Setter Property="TextColor" Value="{DynamicResource Warning}" />
+                </DataTrigger>
+                <DataTrigger TargetType="Label" Binding="{Binding DetailsRow.Deposit.StatusKind}" Value="closed">
+                    <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </ContentView.Resources>
+
+    <!-- Mobile deposit details (design). Header, scrolling body, then Rename and Close side by side. BindingContext is the hub view model. -->
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}"
+              Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" Padding="0"
+                    BackgroundColor="{DynamicResource SurfaceSecondary}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 8" VerticalOptions="Center">
+                <Label Text="{Binding DetailsRow.Icon}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                       TextColor="{Binding DetailsRow.CategoryColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding DetailsRow.Name}" Style="{StaticResource SectionHeading}" LineBreakMode="TailTruncation" />
+                <Label Text="{Binding DetailsRow.MaskedReference}" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
+                <Label Text="{Binding DetailsRow.Status}" Style="{StaticResource SheetStatus}" />
+            </VerticalStackLayout>
+            <buttons:SfButton Grid.Column="2" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource CloseButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              VerticalOptions="Center"
+                              Command="{Binding CloseDetailsCommand}"
+                              SemanticProperties.Description="Close deposit details" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceLG}">
+                <!-- Available balance, rate and next date -->
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                            <Label Text="{Binding DetailsRow.ValueLabel}" Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding DetailsRow.Value}"
+                                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeHeadlineLg}"
+                                   TextColor="{DynamicResource TextPrimary}" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" />
+                                <Label Text="{Binding DetailsRow.Rate}" Style="{StaticResource FinancialValue}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding DetailsRow.DateLabel}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                                <Label Text="{Binding DetailsRow.Date}" Style="{StaticResource FinancialValue}" HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Account details: label on the left, value on the right -->
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding DetailsRow.DetailRows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SummaryRow">
+                                <ctrl:DetailRow Label="{Binding Label}" Value="{Binding Value}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Recent activity: the latest three rows, with the full list in the activity sheet -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource HitTarget}">
+                        <Label Text="Recent Activity" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                        <buttons:SfButton Grid.Column="1" Text="View Activity"
+                                          Style="{StaticResource TextButton}"
+                                          Padding="8,0"
+                                          HorizontalOptions="End"
+                                          VerticalOptions="Center"
+                                          Command="{Binding DetailsActionCommand}"
+                                          CommandParameter="activity" />
+                    </Grid>
+                    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceMD}"
+                            IsVisible="{Binding DetailsRow.HasActivities}">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding DetailsRow.ActivityRows}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_0_6}">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Description}" Style="{StaticResource BodyText}" FontFamily="{StaticResource FontSemiBold}" />
+                                            <Label Text="{Binding Date}" Style="{StaticResource CaptionText}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding Amount}" FontFamily="{StaticResource FontSemiBold}"
+                                               TextColor="{DynamicResource Success}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Actions: Rename, then Close (destructive where the deposit can be closed) -->
+        <Grid Grid.Row="2" ColumnDefinitions="2*,3*" ColumnSpacing="{StaticResource SpaceMD}"
+              Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Rename Deposit"
+                              Style="{StaticResource SecondaryButton}"
+                              FontSize="{StaticResource FontSizeBodySm}"
+                              Padding="12,8"
+                              LineBreakMode="WordWrap"
+                              HorizontalOptions="Fill"
+                              Command="{Binding DetailsActionCommand}"
+                              CommandParameter="rename" />
+            <buttons:SfButton Grid.Column="1" Text="{Binding DetailsRow.CloseActionLabel}"
+                              Style="{StaticResource DestructiveButton}"
+                              FontSize="{StaticResource FontSizeBodySm}"
+                              Padding="12,8"
+                              LineBreakMode="WordWrap"
+                              HorizontalOptions="Fill"
+                              IsEnabled="{Binding DetailsRow.CanClose}"
+                              Command="{Binding DetailsActionCommand}"
+                              CommandParameter="closure" />
+        </Grid>
+    </Grid>
+</ContentView>

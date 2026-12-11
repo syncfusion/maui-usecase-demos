@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- Font families: Inter (bundled), icon font for Material Icons -->
+    <x:String x:Key="FontRegular">InterRegular</x:String>
+    <x:String x:Key="FontMedium">InterMedium</x:String>
+    <x:String x:Key="FontSemiBold">InterSemiBold</x:String>
+    <x:String x:Key="FontIcons">MaterialIcons</x:String>
+
+    <!-- Sizes (dp) -->
+    <!-- Phones use a smaller scale (design: mobile screens); tablets and desktop keep the larger one. -->
+    <x:Double x:Key="FontSizeCaption">12</x:Double>
+    <OnIdiom x:Key="FontSizeLabelSm" x:TypeArguments="x:Double" Default="13" Phone="12" />
+    <OnIdiom x:Key="FontSizeBodySm" x:TypeArguments="x:Double" Default="14" Phone="13" />
+    <OnIdiom x:Key="FontSizeBody" x:TypeArguments="x:Double" Default="15" Phone="14" />
+    <OnIdiom x:Key="FontSizeButton" x:TypeArguments="x:Double" Default="15" Phone="14" />
+    <OnIdiom x:Key="FontSizeTitleSm" x:TypeArguments="x:Double" Default="16" Phone="15" />
+    <OnIdiom x:Key="FontSizeTitleMd" x:TypeArguments="x:Double" Default="18" Phone="16" />
+    <OnIdiom x:Key="FontSizeTitleLg" x:TypeArguments="x:Double" Default="20" Phone="18" />
+    <OnIdiom x:Key="FontSizeHeadline" x:TypeArguments="x:Double" Default="20" Phone="18" />
+    <OnIdiom x:Key="FontSizeHeadlineLg" x:TypeArguments="x:Double" Default="28" Phone="22" />
+    <OnIdiom x:Key="FontSizeDisplay" x:TypeArguments="x:Double" Default="28" Phone="24" />
+
+    <Style x:Key="CaptionText" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FontRegular}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+    </Style>
+
+    <Style x:Key="BodyText" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FontRegular}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <Style x:Key="CardTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeTitleMd}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level3" />
+    </Style>
+
+    <Style x:Key="SectionHeading" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeTitleLg}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
+    </Style>
+
+    <Style x:Key="PageTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeHeadlineLg}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
+    </Style>
+
+    <Style x:Key="FinancialValue" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeTitleSm}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+    </Style>
+</ResourceDictionary>

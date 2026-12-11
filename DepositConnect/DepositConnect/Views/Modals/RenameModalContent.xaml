@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.RenameModalContent"
+             x:DataType="vm:DepositHubViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <Label Text="Rename Deposit" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource CloseButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding CloseModalCommand}"
+                              SemanticProperties.Description="Close" />
+        </Grid>
+
+        <!-- Body -->
+        <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceMD}">
+            <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
+            <Entry x:Name="RenameEntry" Text="{Binding RenameText, Mode=TwoWay}" MaxLength="40" ClearButtonVisibility="WhileEditing" />
+            <Grid ColumnDefinitions="*,Auto">
+                <ctrl:FieldError Text="{Binding RenameError}" />
+                <Label Grid.Column="1" Text="{Binding RenameCounter}" Style="{StaticResource CaptionText}" />
+            </Grid>
+            <Label Text="This name is visible only in Deposit Connect." Style="{StaticResource CaptionText}" />
+        </VerticalStackLayout>
+
+        <!-- Footer actions -->
+        <!-- Design: Cancel in the left half, Save Name filling the right half -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" HorizontalOptions="Fill" Command="{Binding CloseModalCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="Save Name" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
+                              IsEnabled="{Binding CanSaveRename}" Command="{Binding SaveRenameCommand}" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

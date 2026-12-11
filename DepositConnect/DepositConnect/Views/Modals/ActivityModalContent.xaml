@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ActivityModalContent"
+             x:DataType="vm:DepositHubViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Spacing="0">
+        <!-- Header: deposit name, then the type and masked reference (design: "Account Activity" sheet) -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}" ColumnSpacing="{StaticResource SpaceSM}">
+            <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                <Label Text="Account Activity" Style="{StaticResource CaptionText}" />
+                <Label Text="{Binding ActivityDepositTitle}" Style="{StaticResource SectionHeading}" />
+                <Label Text="{Binding ActivityDepositSubtitle}" Style="{StaticResource CaptionText}" />
+            </VerticalStackLayout>
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource CloseButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding CloseModalCommand}"
+                              SemanticProperties.Description="Close" />
+        </Grid>
+
+        <!-- Body: sized to its rows; the max height scrolls long lists. -->
+        <ScrollView MaximumHeightRequest="640" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                    <Picker Title="Date Range" TitleColor="{DynamicResource TextSecondary}" TextColor="{DynamicResource TextPrimary}"
+                            ItemsSource="{Binding DateRangeLabels}" SelectedIndex="{Binding ActivityRangeIndex, Mode=TwoWay}" />
+                    <Picker Grid.Column="1" Title="Activity Type" TitleColor="{DynamicResource TextSecondary}" TextColor="{DynamicResource TextPrimary}"
+                            ItemsSource="{Binding ActivityTypes}" SelectedIndex="{Binding ActivityTypeIndex, Mode=TwoWay}" />
+                </Grid>
+                <Label Text="No activity for the selected filters."
+                       IsVisible="{Binding HasActivityRows, Converter={StaticResource InverseBool}}"
+                       Style="{StaticResource CaptionText}" />
+                <!-- BindableLayout builds every row when it binds, so the popup measures the full list on its first open.
+                     A CollectionView realizes its rows after layout, which is too late for an auto-height popup. -->
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ActivityRows}" IsVisible="{Binding HasActivityRows}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ActivityRowViewModel">
+                            <!-- Design: description with "date · status" beneath, signed amount on the right; 1 px divider between rows -->
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_10}" ColumnSpacing="{StaticResource SpaceMD}">
+                                <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                                    <Label Text="{Binding DateAndStatus}" Style="{StaticResource CaptionText}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Amount}" VerticalOptions="Center"
+                                       FontFamily="{StaticResource FontSemiBold}"
+                                       TextColor="{DynamicResource TextPrimary}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsCredit}" Value="True">
+                                            <Setter Property="TextColor" Value="{DynamicResource Success}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer actions: Close in the left half, Download Statement filling the right half.
+             Download is disabled only when the filters leave no rows to export. -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill" FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" LineBreakMode="WordWrap" Command="{Binding CloseModalCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="Download Statement" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill" FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" LineBreakMode="WordWrap"
+                              Command="{Binding DownloadStatementCommand}"
+                              IsEnabled="{Binding HasActivityRows}" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

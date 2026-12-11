@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             x:Class="DepositConnect.Views.Controls.CommandBar">
+    <Grid>
+        <!-- Desktop command bar (width 768 dp and above) -->
+        <Grid ColumnDefinitions="*,Auto"
+              IsVisible="{Binding IsDesktop}"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource Inset_SpaceXL_SpaceMDSM}"
+              ColumnSpacing="{StaticResource SpaceMD}">
+            <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <Label Text="{x:Static ico:Icons.AccountBalance}"
+                       FontFamily="{StaticResource FontIcons}"
+                       FontSize="20"
+                       TextColor="{DynamicResource Primary}"
+                       SemanticProperties.Description="Deposit Connect" />
+                <Label Text="Deposit Connect"
+                       FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="20"
+                       TextColor="{DynamicResource OnDeepNavy}" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+                <buttons:SfButton Text="+ Open New Deposit"
+                        Command="{Binding OpenNewDepositCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        SemanticProperties.Hint="Starts a new deposit" />
+                <buttons:SfButton Text="{Binding MaskIcon}"
+                        FontFamily="{StaticResource FontIcons}"
+                        Command="{Binding ToggleBalancesCommand}"
+                        Style="{StaticResource IconButton}"
+                        WidthRequest="{StaticResource HitTarget}"
+                        HeightRequest="{StaticResource HitTarget}"
+                        SemanticProperties.Description="Show or hide balances" />
+                <buttons:SfButton Text="{Binding ThemeIcon}"
+                        FontFamily="{StaticResource FontIcons}"
+                        Command="{Binding ToggleThemeCommand}"
+                        Style="{StaticResource IconButton}"
+                        WidthRequest="{StaticResource HitTarget}"
+                        HeightRequest="{StaticResource HitTarget}"
+                        SemanticProperties.Description="Toggle light and dark theme" />
+                <!-- Static customer initials: not a button, opens no menu -->
+                <Border WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                        BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                        SemanticProperties.Description="Alex Rivera">
+                    <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                           TextColor="{DynamicResource OnPrimary}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Mobile top bar (below 768 dp) -->
+        <ctrl:MobileTopBar IsVisible="{Binding IsDesktop, Converter={StaticResource InverseBool}}" />
+    </Grid>
+</ContentView>

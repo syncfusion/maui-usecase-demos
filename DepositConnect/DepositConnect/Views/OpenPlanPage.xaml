@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:stepBar="clr-namespace:Syncfusion.Maui.ProgressBar;assembly=Syncfusion.Maui.ProgressBar"
+             xmlns:popup="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:bottomSheet="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:modals="clr-namespace:DepositConnect.Views.Modals"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.OpenPlanPage"
+             x:DataType="vm:DepositPlannerViewModel"
+             Title="Deposit Planner"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}"
+             SizeChanged="OnPageSizeChanged">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <ctrl:PageTopBar Grid.Row="0" PageTitle="Deposit Setup in Progress"
+                         BackCommand="{Binding BackToChooseCommand}" BackDescription="Back to Choose Product" />
+
+        <!-- The form scrolls in its own cell; the preview scrolls in its own column. -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="{StaticResource SpaceLG}"
+              Padding="{StaticResource SpaceLG}"
+              MaximumWidthRequest="{StaticResource MaxContentWidth}" HorizontalOptions="Center">
+
+            <stepBar:SfStepProgressBar Grid.Row="0" ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
+                                       ProgressAnimationDuration="{Binding PopupDuration}"
+                                       HorizontalOptions="Center" MaximumWidthRequest="720" HeightRequest="88" />
+
+            <!-- Desktop: form left, live preview right -->
+            <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource SpaceLG}"
+                  IsVisible="{Binding IsDesktop}">
+                <ScrollView>
+                    <ctrl:PlannerForm x:Name="DesktopPlannerForm" />
+                </ScrollView>
+                <ScrollView Grid.Column="1">
+                    <ctrl:DepositPreview VerticalOptions="Start" />
+                </ScrollView>
+            </Grid>
+
+            <!-- Mobile: one column; the preview expands from the bottom bar -->
+            <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="{StaticResource SpaceMD}"
+                  IsVisible="{Binding IsMobile}">
+                <ScrollView>
+                    <ctrl:PlannerForm />
+                </ScrollView>
+                <ScrollView Grid.Row="1" MaximumHeightRequest="280" IsVisible="{Binding IsPreviewExpanded}">
+                    <ctrl:DepositPreview VerticalOptions="Start" />
+                </ScrollView>
+            </Grid>
+        </Grid>
+
+        <!-- Desktop footer -->
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="{StaticResource SpaceMD}"
+                               Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                               IsVisible="{Binding IsDesktop}">
+            <buttons:SfButton Text="Back to Choose Product" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding BackToChooseCommand}" />
+            <buttons:SfButton Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
+                    IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
+        </HorizontalStackLayout>
+
+        <!-- Mobile sticky bottom: collapsed preview bar and Back / Review & Create -->
+        <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsMobile}"
+                             BackgroundColor="{DynamicResource Surface}">
+            <!-- Design: navy bar, small caps title over the projected maturity -->
+            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+                  BackgroundColor="{DynamicResource DeepNavy}"
+                  SemanticProperties.Description="Show or hide the deposit certificate preview">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding TogglePreviewCommand}" />
+                </Grid.GestureRecognizers>
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="DEPOSIT CERTIFICATE PREVIEW" FontFamily="{StaticResource FontSemiBold}" FontSize="11"
+                           TextColor="{DynamicResource OnDeepNavy}" Opacity="0.8" />
+                    <Label Text="{Binding MaturityValueText, StringFormat='Projected Maturity: {0}'}"
+                           FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleSm}"
+                           TextColor="{DynamicResource OnDeepNavy}" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="{Binding PreviewToggleIcon}"
+                       FontFamily="{StaticResource FontIcons}" FontSize="24"
+                       TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+                  Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                <buttons:SfButton Grid.Column="0" Text="Back" Style="{StaticResource SecondaryButton}"
+                        HorizontalOptions="Fill" Command="{Binding BackToChooseCommand}" />
+                <buttons:SfButton Grid.Column="1" Text="Review &amp; Create" Style="{StaticResource PrimaryButton}"
+                        HorizontalOptions="Fill" IsEnabled="{Binding IsValid}" Command="{Binding OpenReviewCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Start date picker and review: popup on desktop, bottom sheet on mobile -->
+        <popup:SfPopup Grid.RowSpan="3" x:Name="DatePopup" IsOpen="{Binding IsDatePickerDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              RelativePosition="AlignBottomLeft"
+                              WidthRequest="{StaticResource PopupDateWidth}" AutoSizeMode="Height">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:DepositPlannerViewModel">
+                    <modals:StartDateModalContent />
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="DateSheet"
+                                   IsVisible="{Binding IsDatePickerSheetOpen}"
+                                   IsOpen="{Binding IsDatePickerSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="HalfExpanded"
+                                   HalfExpandedRatio="0.5">
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
+                <modals:StartDateModalContent x:Name="StartDateSheetContent" />
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
+        </bottomSheet:SfBottomSheet>
+
+        <popup:SfPopup Grid.RowSpan="3" x:Name="ReviewPopup" IsOpen="{Binding IsReviewDesktopOpen}" AnimationDuration="{Binding PopupDuration}" ShowHeader="False" ShowFooter="False" ShowCloseButton="False"
+                              WidthRequest="{StaticResource PopupReviewWidth}" AutoSizeMode="Height">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:DepositPlannerViewModel">
+                    <modals:ReviewModalContent />
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+        <bottomSheet:SfBottomSheet Grid.RowSpan="3"
+                                   x:Name="ReviewSheet"
+                                   IsVisible="{Binding IsReviewSheetOpen}"
+                                   IsOpen="{Binding IsReviewSheetOpen}"
+                                   IsModal="True"
+                                   EnableSwiping="False"
+                                   CollapseOnOverlayTap="False"
+                                   ShowGrabber="True"
+                                   CornerRadius="16,16,0,0"
+                                   AllowedState="FullExpanded"
+                                   FullExpandedRatio="0.9">
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
+                <modals:ReviewModalContent x:Name="ReviewSheetContent" />
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
+        </bottomSheet:SfBottomSheet>
+    </Grid>
+</ContentPage>

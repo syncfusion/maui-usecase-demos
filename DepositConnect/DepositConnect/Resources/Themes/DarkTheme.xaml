@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="DepositConnect.Resources.Themes.DarkTheme">
+    <Color x:Key="Primary">#35B9A1</Color>
+    <Color x:Key="PrimaryHover">#4CC9B3</Color>
+    <Color x:Key="PrimaryPressed">#2A9C87</Color>
+    <Color x:Key="OnPrimary">#07111D</Color>
+    <Color x:Key="DeepNavy">#07111D</Color>
+    <Color x:Key="DeepNavyHover">#0D1D2E</Color>
+    <Color x:Key="OnDeepNavy">#F2F6F8</Color>
+    <Color x:Key="WarmGold">#E0B64B</Color>
+    <Color x:Key="Background">#091522</Color>
+    <Color x:Key="Surface">#122538</Color>
+    <Color x:Key="SurfaceSecondary">#183149</Color>
+    <Color x:Key="SurfaceHover">#99183149</Color>
+    <Color x:Key="SurfaceSelected">#173D3A</Color>
+    <Color x:Key="TextPrimary">#F2F6F8</Color>
+    <Color x:Key="TextSecondary">#B3C1CC</Color>
+    <Color x:Key="TextMuted">#8496A5</Color>
+    <Color x:Key="Border">#294257</Color>
+    <Color x:Key="StrongDivider">#38546A</Color>
+    <Color x:Key="Success">#46BE8A</Color>
+    <Color x:Key="Warning">#E0A64B</Color>
+    <Color x:Key="Error">#F0717E</Color>
+    <Color x:Key="CategorySavings">#2B6CB0</Color>
+    <Color x:Key="CategoryFixed">#087F6D</Color>
+    <Color x:Key="CategoryRecurring">#6B5B95</Color>
+</ResourceDictionary>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:exp="clr-namespace:Syncfusion.Maui.Toolkit.Expander;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ReviewModalContent"
+             x:DataType="vm:DepositPlannerViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <ContentView.Resources>
+        <!-- Plan rows sit in a wrapping FlexLayout: two columns (48% each) on desktop, one full-width column on mobile. -->
+        <Style TargetType="ctrl:DetailRow">
+            <Setter Property="FlexLayout.Basis" Value="48%" />
+            <Style.Triggers>
+                <DataTrigger x:DataType="vm:DepositPlannerViewModel" TargetType="ctrl:DetailRow" Binding="{Binding IsDesktop}" Value="False">
+                    <Setter Property="FlexLayout.Basis" Value="100%" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </ContentView.Resources>
+
+    <!-- One body for both hosts: the desktop popup or the mobile sheet. Each host shows only its own header and footer. -->
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Desktop header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+              IsVisible="{Binding IsDesktop}">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding ReviewTitle}" Style="{StaticResource SectionHeading}" />
+                <Label Text="Verify the final details before creating this synthetic deposit." Style="{StaticResource CaptionText}" />
+            </VerticalStackLayout>
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource CloseButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding CloseReviewCommand}"
+                              SemanticProperties.Description="Back to Planner" />
+        </Grid>
+
+        <!-- Mobile title bar: back arrow, context, name and amount with rate -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceSM}" IsVisible="{Binding IsMobile}">
+            <!-- Compact back arrow: plain icon, no outline, no pressed background -->
+            <Label Text="{x:Static ico:Icons.ArrowBack}" FontFamily="{StaticResource FontIcons}" FontSize="22"
+                   TextColor="{DynamicResource TextPrimary}"
+                   WidthRequest="36" HeightRequest="36"
+                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+                   VerticalOptions="Center"
+                   SemanticProperties.Description="Back to Planner">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CloseReviewCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="Configure Deposit" Style="{StaticResource CaptionText}" />
+                <Label Text="{Binding ReviewDepositName}" Style="{StaticResource SectionHeading}" LineBreakMode="TailTruncation" />
+                <Label Text="{Binding ReviewContextText}" Style="{StaticResource CaptionText}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Body -->
+        <ScrollView Grid.Row="1" MaximumHeightRequest="{Binding ReviewBodyMaxHeight}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+
+                <!-- Summary strip -->
+                <!-- Design: name, scheme, type and status side by side; they wrap on a narrow sheet -->
+                <Border Style="{StaticResource LedgerContainer}" BackgroundColor="{DynamicResource SurfaceSecondary}"
+                        Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                    <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Start">
+                        <VerticalStackLayout FlexLayout.Grow="1" Spacing="2" Margin="{StaticResource Inset_0_0_32_16}">
+                            <Label Text="Deposit Name" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding ReviewDepositName}" Style="{StaticResource CardTitle}" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                        <ctrl:LabelValue Label="Scheme" Value="{Binding ProductName}" Margin="{StaticResource Inset_0_0_32_16}" />
+                        <ctrl:LabelValue Label="Deposit Type" Value="{Binding ProductTypeText}" Margin="{StaticResource Inset_0_0_32_16}" />
+                        <VerticalStackLayout Spacing="2" Margin="{StaticResource Inset_0_0_32_16}">
+                            <Label Text="Status" Style="{StaticResource CaptionText}" />
+                            <Border BackgroundColor="{DynamicResource SurfaceSelected}" StrokeThickness="0" StrokeShape="RoundRectangle 4"
+                                    Padding="{StaticResource Inset_8_4}" HorizontalOptions="Start">
+                                <Label Text="Ready to Create" Style="{StaticResource CaptionText}" TextColor="{DynamicResource Success}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </FlexLayout>
+                </Border>
+
+                <!-- Plan values (design): label on the left, value on the right; two columns on desktop, one on mobile.
+                     Rows that do not apply to the product are invisible, and FlexLayout skips them. -->
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                    <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Start">
+                        <ctrl:DetailRow Label="Funding Account" Value="{Binding SelectedAccount.DisplayName}" />
+                        <ctrl:DetailRow Label="{Binding ReviewAmountLabel}" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
+                        <ctrl:DetailRow Label="Annual Interest Rate" Value="{Binding ProductRateText}" Accent="True" />
+                        <ctrl:DetailRow Label="Contribution Frequency" Value="{Binding ContributionFrequencyText}" IsVisible="{Binding IsRecurring}" />
+                        <ctrl:DetailRow Label="Fixed Tenure" Value="{Binding TenureMonths, StringFormat='{0} Months'}" />
+                        <ctrl:DetailRow Label="Start Date" Value="{Binding StartDateText}" />
+                        <ctrl:DetailRow Label="Maturity Date" Value="{Binding MaturityDateText}" />
+                        <ctrl:DetailRow Label="Total Principal" Value="{Binding TotalPrincipalText}" IsVisible="{Binding IsRecurring}" />
+                        <ctrl:DetailRow Label="Estimated Interest" Value="{Binding EstimatedInterestText}" />
+                        <ctrl:DetailRow Label="Projected Maturity Value" Value="{Binding MaturityValueText}" Gold="True" Emphasis="True" />
+                    </FlexLayout>
+                </Border>
+
+                <!-- Funding block: the balance after is the emphasised last line -->
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource Inset_SpaceMD_SpaceSM}">
+                    <VerticalStackLayout>
+                        <ctrl:DetailRow Label="Funding Balance Before" Value="{Binding ReviewFundingBeforeText}" ShowDivider="False" />
+                        <ctrl:DetailRow Label="{Binding ReviewDebitLabel}" Value="{Binding ReviewDebitText}" />
+                        <ctrl:DetailRow Label="Funding Balance After" Value="{Binding RemainingAfterText}" Emphasis="True" ShowDivider="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource LedgerContainer}" Padding="0">
+                    <exp:SfExpander AnimationDuration="{Binding PopupDuration}" BackgroundColor="{DynamicResource SurfaceSecondary}">
+                        <exp:SfExpander.Header>
+                            <Label Text="Calculation Details" Style="{StaticResource CardTitle}" FontSize="{StaticResource FontSizeBodySm}"
+                                   Padding="{StaticResource Inset_SpaceMD_SpaceSM}" />
+                        </exp:SfExpander.Header>
+                        <exp:SfExpander.Content>
+                            <VerticalStackLayout Padding="{StaticResource Inset_SpaceMD_SpaceSM}" BackgroundColor="{DynamicResource Surface}"
+                                                 BindableLayout.ItemsSource="{Binding CalculationRows}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SummaryRow">
+                                        <ctrl:DetailRow Label="{Binding Label}" Value="{Binding Value}" />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </exp:SfExpander.Content>
+                    </exp:SfExpander>
+                </Border>
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}">
+                    <buttons:SfCheckBox IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}"
+                                        CheckedColor="{DynamicResource Primary}"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="I reviewed the deposit details and confirm creation of this synthetic deposit" />
+                    <Label Grid.Column="1" Text="I reviewed the deposit details and confirm creation of this synthetic deposit."
+                           Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer rule (design: a line separates the footer from the body) -->
+        <BoxView Grid.Row="2" HeightRequest="1" VerticalOptions="Start" Color="{DynamicResource Border}" />
+
+        <!-- Desktop footer -->
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}"
+                               IsVisible="{Binding IsDesktop}">
+            <buttons:SfButton Text="Back to Planner" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReviewCommand}" />
+            <buttons:SfButton Text="{Binding ReviewCreateText}" Style="{StaticResource PrimaryButton}" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
+        </HorizontalStackLayout>
+
+        <!-- Mobile footer: side by side, full width -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceSM}" IsVisible="{Binding IsMobile}"
+              BackgroundColor="{DynamicResource Surface}">
+            <buttons:SfButton Grid.Column="0" Text="Back to Planner" Style="{StaticResource SecondaryButton}"
+                              FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" LineBreakMode="WordWrap"
+                              HorizontalOptions="Fill" Command="{Binding CloseReviewCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="{Binding MobileCreateText}" Style="{StaticResource PrimaryButton}"
+                              HorizontalOptions="Fill" IsEnabled="{Binding CanCreate}" Command="{Binding CreateDepositCommand}" />
+        </Grid>
+    </Grid>
+</ContentView>
