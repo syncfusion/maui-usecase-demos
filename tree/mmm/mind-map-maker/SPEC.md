@@ -511,7 +511,7 @@ The session list shows all maps created or opened in this run. The user can swit
 
 **Samples:** Software Development, Project Planning, Product Roadmap, Learning Roadmap, Business Strategy.
 **Behavior:** Each sample is a fixed definition in code. Opening a sample creates a new copy in the session. Editing the copy never changes the definition.
-**Count limit:** A session may open each sample more than once. Each copy gets a new ID.
+**Repeat opens:** A session may open the same sample more than once. Each copy gets a new ID.
 
 ### FR-18: Export
 
