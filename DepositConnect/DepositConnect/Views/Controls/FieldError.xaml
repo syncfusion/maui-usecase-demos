@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             x:Class="DepositConnect.Views.Controls.FieldError"
+             x:Name="Root"
+             IsVisible="False">
+    <!-- Field error: error icon and the specific message directly under the field (R10.6). Hidden when the message is empty. -->
+    <HorizontalStackLayout Spacing="{StaticResource SpaceXS}">
+        <Label Text="{x:Static ico:Icons.Error}" FontFamily="{StaticResource FontIcons}" FontSize="16"
+               TextColor="{DynamicResource Error}" VerticalOptions="Start" />
+        <Label Text="{Binding Text, Source={x:Reference Root}}" Style="{StaticResource CaptionText}"
+               TextColor="{DynamicResource Error}" VerticalOptions="Center" />
+    </HorizontalStackLayout>
+</ContentView>

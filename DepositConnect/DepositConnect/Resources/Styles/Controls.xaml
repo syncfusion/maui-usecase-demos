@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                    xmlns:seg="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit">
+
+    <!-- Segmented control: selected segment Primary with OnPrimary text; unselected text TextSecondary (design: segmented control) -->
+    <seg:SelectionIndicatorSettings x:Key="SegmentIndicator" Background="{DynamicResource Primary}" TextColor="{DynamicResource OnPrimary}" />
+    <seg:SegmentTextStyle x:Key="SegmentText" TextColor="{DynamicResource TextSecondary}" FontSize="{OnIdiom Default=15, Phone=14}" FontFamily="InterSemiBold" />
+
+    <!-- Buttons: Primary (emerald teal), Secondary (outlined), Icon (command bar) -->
+    <Style x:Key="PrimaryButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="{DynamicResource Primary}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusStandard}" />
+        <Setter Property="Padding" Value="24,8" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Background" Value="{DynamicResource PrimaryPressed}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Background" Value="{DynamicResource Border}" />
+                            <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SecondaryButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="{DynamicResource Surface}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusStandard}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="Padding" Value="24,8" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Background" Value="{DynamicResource Border}" />
+                            <Setter Property="Stroke" Value="{DynamicResource Border}" />
+                            <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <!-- Destructive outline (Close Account / early closure in the expanded deposit band): Error red text and border -->
+    <Style x:Key="DestructiveButton" TargetType="buttons:SfButton" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="TextColor" Value="{DynamicResource Error}" />
+        <Setter Property="Stroke" Value="{DynamicResource Error}" />
+    </Style>
+
+    <Style x:Key="TextButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <Style x:Key="IconButton" TargetType="buttons:SfButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource OnDeepNavy}" />
+        <Setter Property="FontFamily" Value="MaterialIcons" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusStandard}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{DynamicResource DeepNavyHover}" />
+        <Setter Property="Padding" Value="8,0" />
+    </Style>
+
+    <!-- Sheet and popup close button: the 44 dp design target, centred in its grid cell. A cell sized to the button
+         (Auto) and an End-aligned 36 dp button clipped the stroke and corner on the right in the comparison popup.
+         Defined after IconButton, which it extends. -->
+    <Style x:Key="CloseButton" TargetType="buttons:SfButton" BasedOn="{StaticResource IconButton}">
+        <Setter Property="WidthRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="HeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource HitTarget}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Ledger container: one connected surface with 1 px border -->
+    <Style x:Key="LedgerContainer" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource Border}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style x:Key="InputBorder" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource Border}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource InputHeight}" />
+        <Setter Property="Padding" Value="16,0" />
+    </Style>
+</ResourceDictionary>

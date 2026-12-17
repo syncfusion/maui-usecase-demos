@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:stepBar="clr-namespace:Syncfusion.Maui.ProgressBar;assembly=Syncfusion.Maui.ProgressBar"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.OpenCreatedPage"
+             x:DataType="vm:DepositPlannerViewModel"
+             Title="Deposit Created"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto"
+              BackgroundColor="{DynamicResource DeepNavy}"
+              Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}">
+            <Label Text="Deposit Setup Complete"
+                   FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeTitleLg}"
+                   TextColor="{DynamicResource OnDeepNavy}" VerticalOptions="Center" />
+            <!-- Static customer initials: not a button, opens no menu -->
+            <Border Grid.Column="1" WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                    BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                    SemanticProperties.Description="Alex Rivera">
+                <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                       TextColor="{DynamicResource OnPrimary}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{StaticResource SpaceLG}" Spacing="{StaticResource SpaceLG}"
+                                 MaximumWidthRequest="672" HorizontalOptions="Center">
+                <stepBar:SfStepProgressBar ItemsSource="{Binding StepItems}" Orientation="Horizontal" ActiveStepIndex="{Binding ActiveStep}"
+                                           ProgressAnimationDuration="{Binding PopupDuration}"
+                                           HorizontalOptions="Center" MaximumWidthRequest="672" HeightRequest="88" />
+
+                <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceXL}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceLG}">
+                        <Label Text="{Binding CheckIcon}" FontFamily="{StaticResource FontIcons}" FontSize="56"
+                               TextColor="{DynamicResource Success}" HorizontalOptions="Center" SemanticProperties.Description="Created" />
+                        <Label Text="{Binding CreatedTitle}" Style="{StaticResource PageTitle}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                        <Label Text="The synthetic deposit was created and added to My Deposits."
+                               Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}" RowSpacing="{StaticResource SpaceMD}" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                            <ctrl:LabelValue Label="Deposit Name" Value="{Binding CreatedDeposit.Name}" />
+                            <ctrl:LabelValue Grid.Column="1" Label="Generated Deposit ID" Value="{Binding CreatedDeposit.MaskedReference}" />
+                            <ctrl:LabelValue Grid.Row="1" Label="Deposit Type" Value="{Binding CreatedTypeText}" />
+                            <ctrl:LabelValue Grid.Row="1" Grid.Column="1" Label="Status" Value="{Binding CreatedDeposit.Status}" />
+                            <ctrl:LabelValue Grid.Row="2" Label="Principal" Value="{Binding CreatedDeposit.Principal, StringFormat='{0:$#,##0.00}'}" />
+                            <ctrl:LabelValue Grid.Row="2" Grid.Column="1" Label="Annual Interest Rate" Value="{Binding CreatedRateText}" />
+                            <ctrl:LabelValue Grid.Row="3" Label="Start Date" Value="{Binding CreatedDeposit.OpeningDate, StringFormat='{0:dd MMM yyyy}'}" />
+                            <ctrl:LabelValue Grid.Row="3" Grid.Column="1" Label="Maturity Date" Value="{Binding CreatedDeposit.Date, StringFormat='{0:dd MMM yyyy}'}" />
+                        </Grid>
+
+                        <!-- Design: two equal buttons across the width (also on mobile) -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <!-- Labels wrap onto a second line instead of clipping ("Open Another De") -->
+                            <buttons:SfButton Text="Open Another Deposit" Style="{StaticResource SecondaryButton}"
+                                    HorizontalOptions="Fill" Padding="12,8" FontSize="{StaticResource FontSizeBodySm}"
+                                    LineBreakMode="WordWrap"
+                                    Command="{Binding OpenAnotherCommand}" />
+                            <buttons:SfButton Grid.Column="1" Text="View My Deposits" Style="{StaticResource PrimaryButton}"
+                                    HorizontalOptions="Fill" Padding="12,8" FontSize="{StaticResource FontSizeBodySm}"
+                                    LineBreakMode="WordWrap"
+                                    Command="{Binding ViewDepositsCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

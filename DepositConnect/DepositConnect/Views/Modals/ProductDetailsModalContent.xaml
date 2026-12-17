@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ProductDetailsModalContent"
+             BackgroundColor="{DynamicResource Surface}">
+    <!-- Mobile product details (design): header with icon, name, purpose and close; a tinted rate and tenure panel;
+         label-over-value rows; then Close and the open action side by side. BindingContext is the hub view model. -->
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}"
+              Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" Padding="0"
+                    BackgroundColor="{DynamicResource SurfaceSelected}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 8" VerticalOptions="Center">
+                <Label Text="{Binding Explore.DetailsRow.Icon}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                       TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding Explore.DetailsRow.Name}" Style="{StaticResource SectionHeading}" LineBreakMode="TailTruncation" />
+                <Label Text="{Binding Explore.DetailsRow.Purpose}" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+            <buttons:SfButton Grid.Column="2" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource CloseButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              VerticalOptions="Center"
+                              Command="{Binding Explore.CloseDetailsCommand}"
+                              SemanticProperties.Description="Close product details" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceLG}">
+                <!-- Rate and tenure panel -->
+                <Border BackgroundColor="{DynamicResource SurfaceSelected}" Stroke="Transparent" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10" Padding="{StaticResource SpaceLG}">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Annual Interest Rate" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding Explore.DetailsRow.RateText}" Style="{StaticResource FinancialValue}"
+                                   TextColor="{DynamicResource Primary}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Tenure" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding Explore.DetailsRow.TenureText}" Style="{StaticResource FinancialValue}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Detail rows: horizontal (label left, value right), each with a divider -->
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Explore.DetailsRow.SheetRows}" Spacing="0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SummaryRow">
+                            <ctrl:DetailRow Label="{Binding Label}" Value="{Binding Value}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Actions: Close and the open action, half width each -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+              Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Close" Style="{StaticResource SecondaryButton}" Padding="12,8" HorizontalOptions="Fill"
+                              Command="{Binding Explore.CloseDetailsCommand}" />
+            <buttons:SfButton Grid.Column="1" Text="{Binding Explore.DetailsOpenLabel}" Style="{StaticResource PrimaryButton}"
+                              Padding="12,8" HorizontalOptions="Fill"
+                              Command="{Binding Explore.OpenDetailsProductCommand}" />
+        </Grid>
+    </Grid>
+</ContentView>

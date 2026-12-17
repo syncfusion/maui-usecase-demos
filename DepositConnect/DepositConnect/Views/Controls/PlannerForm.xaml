@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:inp="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             xmlns:ne="clr-namespace:Syncfusion.Maui.Toolkit.NumericEntry;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             x:Class="DepositConnect.Views.Controls.PlannerForm">
+
+    <!-- Deposit form shared by the desktop two-column layout and the mobile single column. Bound to the planner.
+         Plain layout, not SfDataForm: each field is sized by its own content, so nothing needs measuring. -->
+    <Border Style="{StaticResource LedgerContainer}" Padding="{StaticResource SpaceLG}">
+        <VerticalStackLayout Spacing="{StaticResource SpaceLG}">
+
+            <Label Text="Deposit Instruction" Style="{StaticResource SectionHeading}" />
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                <Label Text="PRODUCT" Style="{StaticResource CaptionText}" />
+                <Border Style="{StaticResource InputBorder}" Padding="{StaticResource SpaceMD}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                            <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
+                                    BackgroundColor="{DynamicResource SurfaceSelected}" StrokeShape="RoundRectangle 8">
+                                <Label Text="{x:Static ico:Icons.Savings}" FontFamily="{StaticResource FontIcons}" FontSize="20"
+                                       TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding ProductName}" Style="{StaticResource CardTitle}" />
+                                <Label Text="{Binding ProductTypeText}" Style="{StaticResource CaptionText}" />
+                            </VerticalStackLayout>
+                            <!-- Top right corner of the card, labelled "Change" (spec R6: "Change Product" / "Change") -->
+                            <buttons:SfButton Grid.Column="2" Text="Change" Style="{StaticResource TextButton}"
+                                              VerticalOptions="Start" Command="{Binding ChangeProductCommand}" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{DynamicResource Border}" />
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceMD}">
+                            <ctrl:LabelValue Label="Annual Interest Rate" Value="{Binding ProductRateText}" />
+                            <ctrl:LabelValue Grid.Column="1" Label="Tenure" Value="{Binding TenureMonths, StringFormat='{0} months'}" />
+                            <ctrl:LabelValue Grid.Column="2" Label="{Binding ProductMinimumLabel}" Value="{Binding ProductMinimumText}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                <Label Text="FUNDING" Style="{StaticResource CaptionText}" />
+                <Label Text="Funding Account" Style="{StaticResource BodyText}" />
+                <!-- Required, pick-only: not editable and no clear button, so the box cannot be emptied. -->
+                <inp:SfComboBox ItemsSource="{Binding Accounts}"
+                                SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
+                                DisplayMemberPath="DisplayName"
+                                IsEditable="False"
+                                IsClearButtonVisible="False"
+                                Placeholder="Select a funding account"
+                                MinimumHeightRequest="48" />
+                <Label Text="{Binding AvailableBalanceText}" Style="{StaticResource CaptionText}" />
+                <ctrl:FieldError Text="{Binding AccountError}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceLG}">
+                <Label Text="DEPOSIT SETUP" Style="{StaticResource CaptionText}" />
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Label Text="Deposit Name (Optional)" Style="{StaticResource BodyText}" />
+                    <Entry Text="{Binding DepositName, Mode=TwoWay}" MaxLength="40"
+                           Placeholder="{Binding DefaultDepositNamePlaceholder}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <ctrl:FieldError Text="{Binding NameError}" />
+                        <Label Grid.Column="1" Text="{Binding DepositName.Length, StringFormat='{0} / 40'}" Style="{StaticResource CaptionText}" />
+                    </Grid>
+                    <Label Text="Used to identify this deposit in My Deposits." Style="{StaticResource CaptionText}" />
+                </VerticalStackLayout>
+
+                <!-- Amount is a typed value: the entry updates the planner as the user types (OnKeyFocus), and validation reports the rules. -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Label Text="{Binding AmountLabel}" Style="{StaticResource BodyText}" />
+                    <ne:SfNumericEntry Value="{Binding AmountInput, Mode=TwoWay}"
+                                       AllowNull="True"
+                                       ValueChangeMode="OnKeyFocus"
+                                       Minimum="0"
+                                       Maximum="{Binding AmountEntryMaximum}"
+                                       CustomFormat="$#,##0.00"
+                                       MaximumNumberDecimalDigits="2"
+                                       ShowClearButton="False"
+                                       HorizontalTextAlignment="End"
+                                       MinimumHeightRequest="48"
+                                       SemanticProperties.Description="Deposit amount" />
+                    <Label Text="{Binding AmountHelperText}" Style="{StaticResource CaptionText}" />
+                    <ctrl:FieldError Text="{Binding AmountError}" />
+                </VerticalStackLayout>
+
+                <!-- Design: tenure and start date side by side on desktop; Recurring adds Contribution Frequency first.
+                     PlannerForm.xaml.cs sets the columns, or stacks one field per row on a narrow form. -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceSM}">
+                    <Grid x:Name="FieldGrid" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceMD}"
+                          RowSpacing="{StaticResource SpaceMD}">
+                        <VerticalStackLayout x:Name="FrequencyField" Spacing="{StaticResource SpaceXS}" IsVisible="False">
+                            <Label Text="Contribution Frequency" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
+                            <Border Style="{StaticResource InputBorder}" BackgroundColor="{DynamicResource SurfaceSecondary}">
+                                <Label Text="{Binding ContributionFrequencyText}" Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout x:Name="TenureField" Spacing="{StaticResource SpaceXS}">
+                            <Label Text="{Binding TenureFieldLabel}" Style="{StaticResource CaptionText}" />
+                            <inp:SfComboBox IsVisible="{Binding HasTenureChoice}"
+                                            ItemsSource="{Binding TenureOptions}"
+                                            SelectedItem="{Binding TenureMonths, Mode=TwoWay}"
+                                            IsEditable="False"
+                                            IsClearButtonVisible="False"
+                                            MinimumHeightRequest="48" />
+                            <Border IsVisible="{Binding HasTenureChoice, Converter={StaticResource InverseBool}}"
+                                    Style="{StaticResource InputBorder}" BackgroundColor="{DynamicResource SurfaceSecondary}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}">
+                                    <Label Text="{Binding TenureMonths, StringFormat='{0} Months'}" Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="Fixed" Style="{StaticResource CaptionText}" VerticalOptions="Center"
+                                           IsVisible="{Binding IsRecurring, Converter={StaticResource InverseBool}}" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout x:Name="DateField" Spacing="{StaticResource SpaceXS}">
+                            <Label Text="Start Date" Style="{StaticResource CaptionText}" />
+                            <!-- Same look as the other inputs (InputBorder, 48 dp): date on the left, calendar icon on the right. -->
+                            <Border Style="{StaticResource InputBorder}"
+                                    SemanticProperties.Description="Start date, opens date picker">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenDatePickerCommand}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSM}">
+                                    <Label Text="{Binding StartDateText}" Style="{StaticResource BodyText}"
+                                           VerticalOptions="Center" LineBreakMode="NoWrap" />
+                                    <Label Grid.Column="1" Text="{x:Static ico:Icons.CalendarMonth}"
+                                           FontFamily="{StaticResource FontIcons}" FontSize="20"
+                                           TextColor="{DynamicResource TextSecondary}"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <ctrl:FieldError Text="{Binding DateError}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

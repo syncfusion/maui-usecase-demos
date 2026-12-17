@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             xmlns:vm="clr-namespace:DepositConnect.ViewModels"
+             x:Class="DepositConnect.Views.Modals.ClosureModalContent"
+             x:DataType="vm:DepositHubViewModel"
+             BackgroundColor="{DynamicResource Surface}">
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <Label Text="{Binding ClosureTitle}" Style="{StaticResource SectionHeading}" VerticalOptions="Center" />
+            <buttons:SfButton Grid.Column="1" Text="{x:Static ico:Icons.Close}"
+                              Style="{StaticResource CloseButton}"
+                              TextColor="{DynamicResource TextPrimary}"
+                              Command="{Binding CloseModalCommand}"
+                              SemanticProperties.Description="Close" />
+        </Grid>
+
+        <!-- Body: scrolls when the sheet or popup is short -->
+        <ScrollView MaximumHeightRequest="420" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <VerticalStackLayout Spacing="{StaticResource SpaceMD}">
+                <CollectionView ItemsSource="{Binding ClosureRows}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SummaryRow">
+                            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_8}">
+                                <Label Text="{Binding Label}" Style="{StaticResource CaptionText}" />
+                                <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource BodyText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_0_8}">
+                    <Label Text="Estimated Settlement Amount" Style="{StaticResource CardTitle}" />
+                    <Label Grid.Column="1" Text="{Binding ClosureSettlementText}" Style="{StaticResource FinancialValue}" />
+                </Grid>
+
+                <Label Text="Closing this deposit before maturity changes the expected return and applies the displayed adjustment. Simulated in this sample."
+                       Style="{StaticResource CaptionText}" />
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceSM}">
+                    <buttons:SfCheckBox IsChecked="{Binding IsClosureAcknowledged, Mode=TwoWay}"
+                                        CheckedColor="{DynamicResource Primary}"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="I understand the effect of this request" />
+                    <Label Grid.Column="1" Text="I understand the effect of this request." Style="{StaticResource BodyText}" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer actions -->
+        <!-- Design: Cancel in the left half, the closure action filling the right half (grey while disabled) -->
+        <Grid ColumnDefinitions="2*,3*" ColumnSpacing="{StaticResource SpaceMD}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+            <buttons:SfButton Text="Cancel" Style="{StaticResource TextButton}" HorizontalOptions="Fill" Command="{Binding CloseModalCommand}" />
+            <!-- Design: the wider action button, with 12 dp side padding, keeps "Request Early Closure" on one line -->
+            <buttons:SfButton Grid.Column="1" Text="{Binding ClosureActionLabel}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Fill"
+                              FontSize="{StaticResource FontSizeBodySm}" Padding="12,8" LineBreakMode="WordWrap"
+                              IsEnabled="{Binding CanSubmitClosure}" Command="{Binding SubmitClosureCommand}" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             x:Class="DepositConnect.Views.Controls.MobileTopBar">
+    <!-- Mobile top bar (below 768 dp, R3.2). Inherits the hub's binding context for the balance and theme commands. -->
+    <Grid ColumnDefinitions="*,Auto"
+          BackgroundColor="{DynamicResource DeepNavy}"
+          Padding="{StaticResource Inset_SpaceMD_SpaceSM}"
+          ColumnSpacing="{StaticResource SpaceSM}"
+          MinimumHeightRequest="56">
+        <HorizontalStackLayout Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+            <Label Text="{x:Static ico:Icons.AccountBalance}"
+                   FontFamily="{StaticResource FontIcons}"
+                   FontSize="20"
+                   TextColor="{DynamicResource Primary}" />
+            <Label Text="Deposit Connect"
+                   FontFamily="{StaticResource FontSemiBold}"
+                   FontSize="18"
+                   TextColor="{DynamicResource OnDeepNavy}" />
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceSM}" VerticalOptions="Center">
+            <buttons:SfButton Text="{Binding MaskIcon}"
+                    FontFamily="{StaticResource FontIcons}"
+                    Command="{Binding ToggleBalancesCommand}"
+                    Style="{StaticResource IconButton}"
+                    WidthRequest="{StaticResource HitTarget}"
+                    HeightRequest="{StaticResource HitTarget}"
+                    SemanticProperties.Description="Show or hide balances" />
+            <buttons:SfButton Text="{Binding ThemeIcon}"
+                    FontFamily="{StaticResource FontIcons}"
+                    Command="{Binding ToggleThemeCommand}"
+                    Style="{StaticResource IconButton}"
+                    WidthRequest="{StaticResource HitTarget}"
+                    HeightRequest="{StaticResource HitTarget}"
+                    SemanticProperties.Description="Toggle light and dark theme" />
+            <!-- Static customer initials: not a button, opens no menu -->
+            <Border WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                    BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                    SemanticProperties.Description="Alex Rivera">
+                <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                       TextColor="{DynamicResource OnPrimary}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentView>

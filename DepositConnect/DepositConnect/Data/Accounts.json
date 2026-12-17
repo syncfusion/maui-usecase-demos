@@ -1,0 +1,18 @@
+{
+  "customer": {
+    "name": "Alex Rivera",
+    "initials": "AR",
+    "reference": "Customer •••• 2048",
+    "currency": "USD",
+    "region": "United States"
+  },
+  "fundingAccounts": [
+    { "id": "acc-1042", "name": "Everyday Savings", "maskedReference": "•••• 1042", "balance": 42850.65 },
+    { "id": "acc-8814", "name": "Reserve Checking", "maskedReference": "•••• 8814", "balance": 12400.00 }
+  ],
+  "settlementAccounts": {
+    "depositClosure": "Linked Settlement Account •••• 3807",
+    "savingsClosure": "External Account •••• 3807"
+  },
+  "pendingInterest": 123.18
+}

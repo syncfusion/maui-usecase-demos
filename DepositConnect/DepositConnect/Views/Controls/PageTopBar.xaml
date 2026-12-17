@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+             xmlns:ico="clr-namespace:DepositConnect.Controls"
+             x:Class="DepositConnect.Views.Controls.PageTopBar"
+             x:Name="Root">
+    <!-- Back-arrow top bar for pages other than the hub (R3.2). -->
+    <Grid ColumnDefinitions="Auto,*,Auto"
+          BackgroundColor="{DynamicResource DeepNavy}"
+          Padding="{StaticResource Inset_SpaceMD_SpaceMDSM}"
+          ColumnSpacing="{StaticResource SpaceMD}"
+          MinimumHeightRequest="56">
+        <!-- Compact back arrow at the left edge: a plain icon with no outline and no pressed background (design). -->
+        <Label Text="{x:Static ico:Icons.ArrowBack}"
+               FontFamily="{StaticResource FontIcons}" FontSize="24"
+               TextColor="{DynamicResource OnDeepNavy}"
+               WidthRequest="40" HeightRequest="40"
+               HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+               VerticalOptions="Center" HorizontalOptions="Start"
+               SemanticProperties.Description="{Binding BackDescription, Source={x:Reference Root}}">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding BackCommand, Source={x:Reference Root}}" />
+            </Label.GestureRecognizers>
+        </Label>
+        <Label Grid.Column="1"
+               Text="{Binding PageTitle, Source={x:Reference Root}}"
+               FontFamily="{StaticResource FontSemiBold}"
+               FontSize="{StaticResource FontSizeTitleLg}"
+               TextColor="{DynamicResource OnDeepNavy}"
+               VerticalOptions="Center" />
+        <!-- Static customer initials: not a button, opens no menu -->
+        <Border Grid.Column="2" WidthRequest="{StaticResource HitTarget}" HeightRequest="{StaticResource HitTarget}"
+                BackgroundColor="{DynamicResource Primary}" StrokeThickness="0"
+                StrokeShape="RoundRectangle 22" VerticalOptions="Center"
+                SemanticProperties.Description="Alex Rivera">
+            <Label Text="AR" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                   TextColor="{DynamicResource OnPrimary}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </Border>
+    </Grid>
+</ContentView>

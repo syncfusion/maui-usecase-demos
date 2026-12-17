@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- Spacing (dp) -->
+    <x:Double x:Key="SpaceXS">4</x:Double>
+    <x:Double x:Key="SpaceSM">8</x:Double>
+    <x:Double x:Key="SpaceMDSM">12</x:Double>
+    <x:Double x:Key="SpaceMD">16</x:Double>
+    <x:Double x:Key="SpaceLG">24</x:Double>
+    <x:Double x:Key="SpaceXL">32</x:Double>
+    <x:Double x:Key="SpaceXXL">40</x:Double>
+    <x:Double x:Key="SpaceMAX">48</x:Double>
+
+    <!-- Corner radius (dp) -->
+    <x:Double x:Key="RadiusSmall">6</x:Double>
+    <x:Double x:Key="RadiusStandard">10</x:Double>
+    <x:Double x:Key="RadiusLarge">14</x:Double>
+    <x:Double x:Key="RadiusPopup">16</x:Double>
+
+    <!-- Sizes -->
+    <x:Double x:Key="HitTarget">44</x:Double>
+    <x:Double x:Key="InputHeight">48</x:Double>
+    <x:Double x:Key="CategoryEdgeWidth">4</x:Double>
+    <x:Double x:Key="MaxContentWidth">1280</x:Double>
+    <!-- One width for every desktop popup, so modals match in size. -->
+    <x:Double x:Key="PopupWidth">720</x:Double>
+    <!-- Wide desktop popups: View Activity and Compare Products tables. -->
+    <x:Double x:Key="PopupWideWidth">1000</x:Double>
+    <!-- Start date picker popup, sized to the three wheel columns. -->
+    <x:Double x:Key="PopupDateWidth">320</x:Double>
+    <x:Double x:Key="PopupReviewWidth">750</x:Double>
+    <x:Double x:Key="DesktopBreakpoint">768</x:Double>
+
+    <!-- Motion (ms) -->
+    <x:Int32 x:Key="MotionTabMs">180</x:Int32>
+    <x:Int32 x:Key="MotionDepositExpandMs">220</x:Int32>
+    <x:Int32 x:Key="MotionProductExpandMs">200</x:Int32>
+    <x:Int32 x:Key="MotionPopupMs">200</x:Int32>
+    <x:Int32 x:Key="MotionSuccessMs">250</x:Int32>
+    <!-- Composite insets used by views -->
+    <Thickness x:Key="Inset_0_0_0_8">0,0,0,8</Thickness>
+    <Thickness x:Key="Inset_0_0_16_0">0,0,16,0</Thickness>
+    <Thickness x:Key="Inset_0_0_16_8">0,0,16,8</Thickness>
+    <Thickness x:Key="Inset_0_0_32_16">0,0,32,16</Thickness>
+    <Thickness x:Key="Inset_0_10">0,10</Thickness>
+    <Thickness x:Key="Inset_0_6">0,6</Thickness>
+    <Thickness x:Key="Inset_0_8">0,8</Thickness>
+    <Thickness x:Key="Inset_0_8_0_0">0,8,0,0</Thickness>
+    <Thickness x:Key="Inset_0_SpaceMD">0,16</Thickness>
+    <Thickness x:Key="Inset_8_4">8,4</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_0">24,0</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_SpaceMD">24,16</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_SpaceMD_SpaceLG_0">24,16,24,0</Thickness>
+    <Thickness x:Key="Inset_SpaceLG_SpaceSM">24,8</Thickness>
+    <Thickness x:Key="Inset_SpaceMD_SpaceMDSM">16,12</Thickness>
+    <Thickness x:Key="Inset_SpaceMDSM_SpaceSM">12,8</Thickness>
+    <Thickness x:Key="Inset_SpaceMD_SpaceSM">16,8</Thickness>
+    <Thickness x:Key="Inset_SpaceXL_SpaceMDSM">32,12</Thickness>
+</ResourceDictionary>

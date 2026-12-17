@@ -1,0 +1,19 @@
+[
+  { "id": "act-e1", "depositId": "dep-everyday", "description": "Interest Credited", "date": "2026-11-30", "amount": 123.18, "kind": "Interest Credited" },
+  { "id": "act-e2", "depositId": "dep-everyday", "description": "Funds Added", "date": "2026-11-24", "amount": 750.00, "kind": "Funds Added" },
+  { "id": "act-e3", "depositId": "dep-everyday", "description": "Interest Credited", "date": "2026-10-31", "amount": 119.46, "kind": "Interest Credited" },
+  { "id": "act-e4", "depositId": "dep-everyday", "description": "Funds Added", "date": "2026-10-18", "amount": 500.00, "kind": "Funds Added" },
+  { "id": "act-e5", "depositId": "dep-everyday", "description": "Interest Credited", "date": "2026-09-30", "amount": 116.72, "kind": "Interest Credited" },
+  { "id": "act-f1", "depositId": "dep-education", "description": "Deposit Opened", "date": "2025-11-18", "amount": 25000.00, "kind": "Deposit Opened" },
+  { "id": "act-f2", "depositId": "dep-education", "description": "Interest Accrued", "date": "2026-05-18", "amount": 571.23, "kind": "Interest Accrued" },
+  { "id": "act-f3", "depositId": "dep-education", "description": "Interest Accrued", "date": "2026-11-18", "amount": 1162.50, "kind": "Interest Accrued" },
+  { "id": "act-i1", "depositId": "dep-income", "description": "Deposit Opened", "date": "2025-12-15", "amount": 18000.00, "kind": "Deposit Opened" },
+  { "id": "act-i2", "depositId": "dep-income", "description": "Interest Paid", "date": "2026-09-15", "amount": 195.75, "kind": "Interest Paid" },
+  { "id": "act-i3", "depositId": "dep-income", "description": "Interest Paid", "date": "2026-06-15", "amount": 195.75, "kind": "Interest Paid" },
+  { "id": "act-h1", "depositId": "dep-home", "description": "Monthly Contribution", "date": "2026-11-01", "amount": 700.00, "kind": "Monthly Contribution" },
+  { "id": "act-h2", "depositId": "dep-home", "description": "Monthly Contribution", "date": "2026-10-01", "amount": 700.00, "kind": "Monthly Contribution" },
+  { "id": "act-h3", "depositId": "dep-home", "description": "Monthly Contribution", "date": "2026-09-01", "amount": 700.00, "kind": "Monthly Contribution" },
+  { "id": "act-t1", "depositId": "dep-travel", "description": "Monthly Contribution", "date": "2026-11-12", "amount": 400.00, "kind": "Monthly Contribution" },
+  { "id": "act-t2", "depositId": "dep-travel", "description": "Monthly Contribution", "date": "2026-10-12", "amount": 400.00, "kind": "Monthly Contribution" },
+  { "id": "act-t3", "depositId": "dep-travel", "description": "Monthly Contribution", "date": "2026-09-12", "amount": 400.00, "kind": "Monthly Contribution" }
+]

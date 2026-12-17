@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:DepositConnect.Views.Controls"
+             x:Class="DepositConnect.Views.Controls.DepositPreview">
+    <!-- Deposit Certificate Preview, bound to the planner. Shared by the desktop aside and the mobile expandable bar.
+         Design: navy header (title, status, name, identity, reference), label/value rows with dividers, a maturity
+         highlight band, then the funding balance rows. Recurring adds Contribution Frequency and Total Principal. -->
+    <Border Style="{StaticResource LedgerContainer}" VerticalOptions="Start" Padding="0">
+        <VerticalStackLayout>
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="{StaticResource SpaceXS}"
+                  BackgroundColor="{DynamicResource DeepNavy}" Padding="{StaticResource Inset_SpaceLG_SpaceMD}">
+                <Label Text="DEPOSIT CERTIFICATE PREVIEW" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeCaption}" TextColor="{DynamicResource OnDeepNavy}"
+                       VerticalOptions="Center" />
+                <Border Grid.Column="1" StrokeThickness="1" Stroke="{DynamicResource OnDeepNavy}"
+                        StrokeShape="RoundRectangle 4" Padding="{StaticResource Inset_8_4}" BackgroundColor="Transparent">
+                    <Label Text="{Binding PreviewStatusText}" FontFamily="{StaticResource FontSemiBold}"
+                           FontSize="{StaticResource FontSizeCaption}" TextColor="{DynamicResource OnDeepNavy}" />
+                </Border>
+                <Label Grid.Row="1" Text="{Binding ReviewDepositName}" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeTitleMd}" TextColor="{DynamicResource OnDeepNavy}"
+                       LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding PreviewMaskedReference}" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeCaption}" TextColor="{DynamicResource OnDeepNavy}"
+                       HorizontalTextAlignment="End" VerticalOptions="Center" />
+                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding PreviewIdentityText}"
+                       FontFamily="{StaticResource FontRegular}" FontSize="{StaticResource FontSizeCaption}"
+                       TextColor="{DynamicResource OnDeepNavy}" />
+            </Grid>
+
+            <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_0}">
+                <ctrl:DetailRow Label="{Binding ReviewAmountLabel}" Value="{Binding Amount, StringFormat='{0:$#,##0.00}'}" />
+                <ctrl:DetailRow Label="Annual Interest Rate" Value="{Binding ProductRateText}" Accent="True" />
+                <ctrl:DetailRow Label="Contribution Frequency" Value="{Binding ContributionFrequencyText}" IsVisible="{Binding IsRecurring}" />
+                <ctrl:DetailRow Label="Fixed Tenure" Value="{Binding TenureMonths, StringFormat='{0} Months'}" />
+                <ctrl:DetailRow Label="Start Date" Value="{Binding StartDateText}" />
+                <ctrl:DetailRow Label="Maturity Date" Value="{Binding MaturityDateText}" />
+                <ctrl:DetailRow Label="Total Principal" Value="{Binding TotalPrincipalText}" IsVisible="{Binding IsRecurring}" />
+                <ctrl:DetailRow Label="Estimated Interest" Value="{Binding EstimatedInterestText}" ShowDivider="False" />
+            </VerticalStackLayout>
+
+            <!-- Maturity highlight band, with a rule above and below -->
+            <BoxView HeightRequest="1" Color="{DynamicResource StrongDivider}" />
+            <Grid ColumnDefinitions="*,Auto" Padding="{StaticResource Inset_SpaceLG_SpaceMD}" ColumnSpacing="{StaticResource SpaceMD}">
+                <Label Text="Projected Maturity Value" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeBodySm}" TextColor="{DynamicResource TextPrimary}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding MaturityValueText}" FontFamily="{StaticResource FontSemiBold}"
+                       FontSize="{StaticResource FontSizeDisplay}" TextColor="{DynamicResource WarmGold}"
+                       HorizontalTextAlignment="End" VerticalOptions="Center" />
+            </Grid>
+            <BoxView HeightRequest="1" Color="{DynamicResource StrongDivider}" />
+
+            <VerticalStackLayout Padding="{StaticResource Inset_SpaceLG_SpaceMD}" Spacing="{StaticResource SpaceSM}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                    <Label Text="{Binding PreviewBeforeLabel}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding PreviewAvailableBeforeText}" FontFamily="{StaticResource FontRegular}"
+                           FontSize="{StaticResource FontSizeBodySm}" TextColor="{DynamicResource TextPrimary}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMD}">
+                    <Label Text="{Binding PreviewAfterLabel}" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding RemainingAfterText}" Style="{StaticResource FinancialValue}"
+                           FontSize="{StaticResource FontSizeBodySm}" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>
