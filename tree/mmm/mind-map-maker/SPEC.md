@@ -2,772 +2,676 @@
 
 ## .NET MAUI Application Specification
 
-**Version:** 1.0
+**Version:** 1.1
+**Status:** Revised. Approved for spike work. Not yet approved for full implementation (see Section 12).
 **Application Name:** Mind Map Maker
 **Application Type:** Interactive Visual Brainstorming Showcase
 **Platform:** .NET MAUI
 **Primary Control:** Syncfusion SfDiagram
-**Primary Capability:** Interactive Mind Map Creation and Editing
 **Architecture:** MVVM
-**Data Storage:** In-Memory Collections
+**Data Storage:** In-memory only
 **Target Platforms:** Windows, Android, iOS, and Mac Catalyst
 **Target Audience:** Students, Educators, Business Analysts, Product Managers, Software Architects, and Project Managers
 
 ---
 
+## 0. Changes From Version 1.0
+
+| Area | Version 1.0 | Version 1.1 |
+|---|---|---|
+| SfDiagram layout | Assumed a native MindMap layout | Mind map layout is calculated by the app (MindMapLayoutService). Native layout is not assumed. |
+| Bidirectional branches | Assumed native support | Built in the app layout logic. |
+| Drag and drop | Mentioned without rules | Dragging does not change relationships in v1. Reordering uses explicit commands. |
+| Export | PNG, SVG, PDF required | PNG required. SVG and PDF optional, each validated separately. |
+| Undo and redo | Listed as a feature | Command history owned by the app, synchronized with the model. |
+| Expand and collapse | Listed as a feature | Collapsed topics stay in the model. Only visibility and layout change. |
+| Text view | Full view | Read-only in v1. |
+| Node styling | Ten properties | Three properties in v1: fill color, shape, font size. Text color is included for contrast. |
+| Multiple maps | Full document management | Session list with create, switch, and delete. No rename, duplicate, or other document tools in v1. |
+| Supporting controls | Controls assigned to many operations | Each control has a stated reason. Native MAUI controls are used where they are simpler. |
+
+---
+
 ## 1. Solution Overview
 
-### Purpose
+### 1.1 Purpose
 
-Mind Map Maker is an interactive visual brainstorming application that allows users to create, organize, and visualize ideas through hierarchical mind maps.
+Mind Map Maker is an interactive visual brainstorming application. Users create a central topic, add branches and subtopics, arrange them in a readable layout, and explore the map.
 
-The application is inspired by the Syncfusion React Mind Map Maker showcase and adapted for .NET MAUI using Syncfusion controls.
+The app is inspired by the Syncfusion React Mind Map Maker showcase. It is not a feature copy. The React showcase is a reference only. Each feature in this spec is checked against the .NET MAUI Syncfusion Diagram before it is built.
 
-Users can create a central topic, add related branches, organize subtopics, customize their appearance, and navigate the complete mind map.
+SfDiagram is the workspace. The diagram shows the map. The topic model holds the data.
 
-The application focuses on the visual representation and interactive management of mind map structures.
+### 1.2 Core Capabilities (Version 1)
 
-The entire experience is centered around **Syncfusion SfDiagram**, which serves as the primary workspace for creating and editing mind maps.
+- Create a mind map with one central topic.
+- Add main topics, subtopics, and sibling topics.
+- Edit topic text, fill color, shape, and font size.
+- Delete a topic and, after confirmation, its descendants.
+- Lay out the map automatically, with main branches on the left and right.
+- Expand and collapse branches.
+- Zoom, pan, and fit the map to the screen.
+- Undo and redo editing commands.
+- Search topics and jump to a result.
+- View the map as a read-only hierarchical list.
+- Open predefined sample maps.
+- Keep several maps in memory during one app session.
+- Export the diagram as PNG.
 
-### Core Capabilities
+### 1.3 Data Management
 
-The application should support:
+All data lives in memory. The app uses:
 
-- Creating mind maps.
-- Adding central topics.
-- Adding main topics.
-- Adding subtopics.
-- Adding sibling topics.
-- Editing topic text.
-- Deleting topics.
-- Organizing hierarchical relationships.
-- Automatic mind map layout.
-- Left and right branch positioning.
-- Expanding and collapsing branches.
-- Customizing node appearance.
-- Customizing connectors.
-- Zooming and panning.
-- Undo and redo.
-- Switching between diagram and text views.
-- Searching topics.
-- Exporting mind maps.
-- Working with predefined sample mind maps.
+- `ObservableCollection<T>` for lists that the UI shows.
+- Observable properties (CommunityToolkit.Mvvm) for values the UI binds to.
+- One application-level session service.
+- MVVM data binding.
 
-### Data Management
-
-All mind map data must be maintained in memory.
-
-Use:
-
-- ObservableCollection
-- Observable properties
-- Application-level state management
-- MVVM data binding
-
-No database or persistent file storage is required.
-
-Mind maps should remain available while the application is running.
-
-Data is cleared when the application process terminates.
+No database, no local files for maps, and no restore after restart. Data is lost when the process ends. Exported files are the only files the app writes, and they are created only when the user asks for them.
 
 ---
 
 ## 2. Business Problem
 
-### Problem Statement
+### 2.1 Problem Statement
 
-Brainstorming sessions often involve multiple ideas, topics, and relationships.
+Brainstorming sessions produce many ideas and many links between them. Plain notes make these links hard to see. Users cannot easily:
 
-Traditional note-taking methods make it difficult to:
+- See how ideas relate to each other.
+- Sort topics into levels of importance.
+- Turn a loose list into a clear structure.
+- Change the structure without rewriting everything.
 
-- Understand relationships between ideas.
-- Organize topics hierarchically.
-- Visualize complex information.
-- Identify major and supporting concepts.
-- Rearrange ideas dynamically.
-- Present information clearly.
+### 2.2 Example
 
-### Example
+A software architect plans a mobile application.
 
-A software architect wants to organize the structure of a mobile application.
+**Central topic:** Mobile Application
 
-**Central Topic:** Mobile Application
-
-**Main Topics:**
-
-1. UI Design
-2. Architecture
-3. Data Management
-4. Testing
-5. Deployment
+**Main topics:** UI Design, Architecture, Data Management, Testing, Deployment
 
 **Subtopics:**
 
-- **UI Design:** Navigation, Themes, Accessibility
-- **Architecture:** MVVM, Services, Dependency Injection
-- **Data Management:** Models, Collections, Data Binding
-- **Testing:** Unit Testing, UI Testing, Platform Testing
-- **Deployment:** Windows, Android, iOS, Mac Catalyst
+- UI Design: Navigation, Themes, Accessibility
+- Architecture: MVVM, Services, Dependency Injection
+- Data Management: Models, Collections, Data Binding
+- Testing: Unit Testing, UI Testing, Platform Testing
+- Deployment: Windows, Android, iOS, Mac Catalyst
 
-The application displays these relationships through connected nodes in an interactive diagram.
-
----
-
-## 3. Solution Objectives
-
-The application should enable users to:
-
-1. Create a mind map from a central topic.
-2. Add unlimited logical branches, subject to practical performance limits.
-3. Add multiple levels of subtopics.
-4. Edit and rename topics.
-5. Delete topics and their associated branches.
-6. Organize topics using automatic layouts.
-7. Customize node colors, shapes, and text.
-8. Customize connector appearance.
-9. Expand and collapse branches.
-10. Navigate large mind maps.
-11. Undo and redo editing operations.
-12. Switch between visual and hierarchical text views.
-13. Search and locate topics.
-14. Export diagrams.
-15. Explore predefined sample mind maps.
-
-### Primary Objective
-
-Build a fully interactive mind map editor using Syncfusion .NET MAUI Diagram.
-
-### Out of Scope
-
-The following features must not be implemented:
-
-- AI integration.
-- AI-generated mind maps.
-- AI prompts.
-- Azure OpenAI.
-- SQLite.
-- Database integration.
-- Cloud storage.
-- Local JSON persistence.
-- File-based mind map saving and loading.
-- User authentication.
-- Real-time collaboration.
-- Online synchronization.
-- User account management.
-
-The solution must remain focused on mind map creation and visualization.
+The app shows these links as connected nodes. The architect can add a branch, move the view, and change a color without losing the structure.
 
 ---
 
-## 4. Hero Control Strategy
+## 3. Objectives
 
-### Primary Control
+The user can:
 
-**Syncfusion SfDiagram**
+1. Create a map from a central topic.
+2. Build a structure with several levels of subtopics.
+3. Edit topic text and basic style.
+4. Delete topics safely, with undo.
+5. Let the layout place topics without manual positioning.
+6. Collapse and expand branches to manage large maps.
+7. Move around a large map and search it.
+8. Undo and redo changes.
+9. Read the map as a text outline.
+10. Export the diagram as an image.
+11. Open sample maps and edit them without changing the originals.
 
-SfDiagram is the core component of the application.
+### 3.1 Primary Objective
 
-It is responsible for:
+Build an interactive mind map editor on Syncfusion .NET MAUI SfDiagram. The app must show clearly which parts use SfDiagram features and which parts the app builds itself.
 
-- Rendering the mind map.
-- Displaying topics as nodes.
-- Connecting topics through connectors.
-- Managing diagram selection.
-- Supporting topic interactions.
-- Applying automatic layouts.
-- Supporting zoom and pan.
-- Displaying customized topic styles.
+### 3.2 Out of Scope (Version 1)
 
-### Mind Map Layout
-
-Use the Syncfusion MindMap layout.
-
-Recommended configuration:
-
-- Layout Type: MindMap
-- Default Orientation: Horizontal
-- Root Topic: Central Position
-- Main Branches: Left and Right
-- Child Topics: Hierarchical
-- Automatic Layout: Enabled
-
-### Supporting Syncfusion Controls
-
-**SfButton**
-
-Use for: New Mind Map, Add Topic, Add Subtopic, Add Sibling, Delete, Undo, Redo, Zoom In, Zoom Out, Fit to Screen, Expand All, Collapse All, Export.
-
-**SfListView**
-
-Use for: Sample mind map selection; hierarchical text representation where suitable; topic search results; current-session mind map selection.
-
-**SfTextInputLayout**
-
-Use for: Mind map name; central topic name; topic editing; topic search.
-
-**SfComboBox**
-
-Use for: Layout orientation; topic shape; connector type; font size; branch direction.
-
-**SfPopup**
-
-Use for: Creating a new mind map; editing topic properties; deletion confirmation; export options.
-
-Use standard .NET MAUI layout elements where necessary for positioning and arranging Syncfusion controls.
+- AI features of any kind, including AI-generated maps, prompts, and Azure OpenAI.
+- Database, SQLite, cloud storage, and local JSON persistence.
+- Saving or loading maps as files. Only image export is allowed.
+- User accounts and authentication.
+- Real-time collaboration and sync.
+- Drag-to-reparent (moving a topic to a new parent by dragging). This is an optional later feature.
+- Rename, duplicate, and reorder of whole maps.
+- Vertical (top and bottom) branch layout.
+- Print.
 
 ---
 
-## 5. Core Mind Map Structure
+## 4. Technology Decisions
 
-### Objective
+### 4.1 SfDiagram Capabilities
 
-Represent ideas through a hierarchical structure consisting of topics and their relationships.
+The .NET MAUI Diagram documentation describes nodes, connectors, labels, ports, symbol palettes, zoom and pan support, selection, and export. The documentation lists flowchart and organization chart use cases. It does not list a mind map layout.
 
-### Structure Components
+The repository sample `DiagramBuilder` uses the `Syncfusion.Maui.Diagram` package with:
 
-Every mind map contains:
+- `Node` and `Connector` collections bound to `SfDiagram`.
+- Connector kinds for straight, orthogonal, and Bezier connectors.
+- An export pipeline with PNG, JPEG, PDF, and SVG format options.
+- Mind map templates that are created in code.
 
-1. Central Topic
-2. Main Topics
-3. Subtopics
-4. Topic Relationships
-5. Connectors
+The `DiagramBuilder` sample shows these APIs in use. It does not prove that every export format works on every platform. The layout documentation page could not be read during this review, so the layout API is not confirmed.
 
-### 5.1 Central Topic
+**Decision:** The app calculates topic positions itself. The app does not depend on a native mind map layout. Each SfDiagram feature used in v1 must be confirmed in a spike before the feature is built (see Section 12).
 
-The central topic represents the main idea.
+### 4.2 Verification Status
 
-Example: **Project Planning**
+| Capability | Status | Evidence | Action |
+|---|---|---|---|
+| Node and connector collections | Confirmed | `DiagramBuilder` sample | Use. |
+| Straight and orthogonal connectors | Confirmed | `DiagramBuilder` sample | Use. |
+| Bezier connectors | Probable | `DiagramBuilder` sample uses them | Confirm in spike. Fall back to orthogonal. |
+| Native mind map layout | Not confirmed | Not in documentation read | Do not use. App layout is used. |
+| Automatic layout API | Not confirmed | Layout page not readable | Use app layout. Set node positions directly. |
+| Pan and zoom | Probable | Documented as a diagram feature | Confirm zoom range and touch support in spike. |
+| Inline text editing on node | Not confirmed | Not in documentation read | Use the properties panel for text edits in v1. Add inline editing only if the spike confirms it. |
+| Node visibility (for collapse) | Not confirmed | Not in documentation read | Confirm in spike. If missing, remove collapsed nodes and connectors from the diagram collections and keep them in the model. |
+| Selection events | Confirmed | `DiagramBuilder` uses `SelectionChanged` | Use. |
+| PNG export | Confirmed | `DiagramBuilder` export pipeline | Use. Priority. |
+| JPEG export | Confirmed | `DiagramBuilder` export pipeline | Not required. |
+| PDF export | Probable | Format listed in sample | Validate per platform. Optional. |
+| SVG export | Probable | Format listed in sample | Validate per platform. Optional. |
 
-Properties:
+### 4.3 Supporting Controls
 
-- Unique ID
-- Title
-- Description
-- Background Color
-- Text Color
-- Shape
-- Font Size
+Use Syncfusion controls where they add value. Use native MAUI controls where they are simpler.
 
-Rules:
+| Control | Use in v1 | Reason |
+|---|---|---|
+| SfDiagram | Mind map canvas, selection, zoom, pan, export | Primary control. |
+| SfButton | Primary toolbar actions (Add Topic, Add Subtopic, Add Sibling, Delete, Undo, Redo, Zoom, Fit, Export) | Consistent styling. |
+| SfListView | Sample map list, current session map list, search results, text view | Grouped and styled lists. Text view uses indentation by depth. |
+| SfTextInputLayout | Map name, central topic, topic title, search box | Labels and validation messages. |
+| SfComboBox | Shape, connector type, font size | Fixed choices with search not needed. |
+| SfPopup | New map dialog, delete confirmation, export options | Modal dialogs. |
+| Native `Picker` or `Button` | Branch direction (Left, Right, Auto), expand and collapse toggles | Two or three fixed options. Simpler than a Syncfusion control. |
+| Native `ScrollView`, `Grid`, `VerticalStackLayout` | Page layout | Standard layout. |
 
-- Each mind map contains exactly one central topic.
-- The central topic has no parent.
-- All other topics must be connected directly or indirectly to it.
-- The central topic cannot be deleted independently.
+---
 
-### 5.2 Main Topics
+## 5. Layout Strategy
 
-Main topics are directly connected to the central topic.
+### 5.1 Principle
 
-Example (Project Planning): Requirements, Design, Development, Testing, Deployment.
+The app owns the layout. `MindMapLayoutService` calculates a position for every visible topic. SfDiagram draws the nodes at those positions. Connectors follow the source and target nodes.
 
-Properties:
+The layout is recalculated after each structural change, expand or collapse, branch direction change, or sample load.
 
-- Unique ID
-- Parent ID
-- Title
-- Branch Direction
-- Style
+### 5.2 Rules
 
-Main topics may be positioned on either side of the central topic.
+1. The central topic sits at the center of the layout area.
+2. Each main topic belongs to the left side or the right side.
+3. Each subtopic belongs to the same side as its main topic. It inherits the side.
+4. Within one side, main topics are placed in sibling order from top to bottom.
+5. Each topic's children are placed to the right of it (on the right side) or to the left of it (on the left side).
+6. The vertical position of a parent is the middle of its visible children. A leaf takes the next free row.
+7. The space between sibling rows depends on the number of visible leaves below each sibling. This prevents overlaps.
+8. Layout uses `SortOrder` only. It never changes `SortOrder`. User order is kept.
+9. Collapsed topics have no visible children. Their subtree takes one row.
 
-### 5.3 Subtopics
+### 5.3 Side Assignment
 
-Subtopics represent additional information under a parent topic.
+- When a new main topic is added, it goes to the side with fewer main topics. On a tie, it goes to the right.
+- The user can change a main topic's side to Left, Right, or Auto. Auto means the app assigns the side by the rule above.
+- Changing the side of a main topic moves its whole subtree.
 
-Example (Development):
+### 5.4 Output
 
-- Frontend
-  - UI Components
-  - Navigation
-  - Styling
-- Backend
-  - API
-  - Services
-  - Data Models
+The layout service returns a position for each visible topic. The `DiagramAdapter` writes those positions to the nodes. The layout service does not touch the topic model except for reading it.
 
-Subtopics may contain additional child topics.
+---
 
-### 5.4 Hierarchy Rules
+## 6. Core Mind Map Structure
 
-- Every topic must have a unique identifier.
-- Every topic except the root must have a parent.
-- One parent can contain multiple children.
+### 6.1 Structure Components
+
+Every map contains:
+
+1. One central topic.
+2. Main topics, directly connected to the central topic.
+3. Subtopics, connected to their parent topic at any depth.
+4. Connectors, one for each parent-child link.
+
+### 6.2 Central Topic
+
+- Has an ID, title, fill color, text color, shape, and font size.
+- Has no parent.
+- Is always visible.
+- Cannot be deleted. The delete command is disabled for it.
+- Cannot be a sibling target. Add Sibling is disabled for it.
+
+### 6.3 Main Topics
+
+- Have a parent ID that points to the central topic.
+- Have a side (Left, Right, or Auto).
+- Are placed by the layout rules in Section 5.
+
+### 6.4 Subtopics
+
+- Have a parent ID that points to a main topic or another subtopic.
+- Inherit the side of their main topic.
+- Can be nested as deep as the user needs. The layout handles depth. Very deep maps may need horizontal scrolling. Performance targets are in Section 11.
+
+### 6.5 Hierarchy Rules
+
+- Every topic has a unique ID.
+- Every topic except the central topic has a parent ID.
 - A topic cannot be its own parent.
-- Circular relationships are not permitted.
-- Deleting a parent also deletes its descendants after confirmation.
-- Moving topics must preserve valid parent-child relationships.
+- A topic cannot become a descendant of itself. The app checks this before any change.
+- Deleting a topic deletes its descendants too, after confirmation when there are descendants.
+- Expanding or collapsing never deletes data.
 
-### 5.5 Topic Ordering
+### 6.6 Sibling Order
 
-Each topic should maintain a sibling order.
-
-The application must support:
-
-- Adding a topic after an existing sibling.
-- Reordering sibling topics.
-- Maintaining topic order during layout updates.
-- Preserving the logical hierarchy after rearrangement.
+- Each topic has a `SortOrder` among its siblings. Values are integers starting at 0.
+- Add Sibling inserts the new topic directly after the selected topic.
+- Move Up and Move Down swap a topic with its previous or next sibling. These commands are undoable.
+- Layout and the text view use `SortOrder`. Changing layout never changes `SortOrder`.
 
 ---
 
-## 6. User Workflow
+## 7. Interaction Rules
 
-### Step 1: Launch Application
+### 7.1 Selection
 
-When the application starts:
+- A single tap on a node selects it. The properties panel shows that node.
+- A tap on empty canvas clears the selection. The properties panel shows the map summary.
+- Add Topic, Add Subtopic, and Add Sibling select the new topic.
+- Selection in SfDiagram and selection in the view model must stay the same. The view model is the source. The diagram follows it.
+- Only one topic is selected at a time in v1.
 
-- Display the Mind Map Maker workspace.
-- Initialize the diagram.
-- Load a predefined sample mind map into memory.
-- Display the toolbar.
-- Display the diagram canvas.
-- Enable topic selection.
+### 7.2 Text Editing
 
-### Step 2: Create Mind Map
+- v1 edits text in the properties panel (SfTextInputLayout). Changes apply when the user presses Enter or leaves the field.
+- If the spike confirms inline editing on the node, double-tap opens inline editing. The inline editor writes to the same model property.
+- A blank title is not allowed. The app restores the previous title and shows a message.
 
-User selects **New Mind Map**.
+### 7.3 Dragging Nodes
 
-Display a popup with: Mind Map Name, Central Topic, Orientation, Create, Cancel.
+Dragging a node does not change any relationship in v1.
 
-After selecting Create:
+- Under automatic layout, a dragged node snaps back to its layout position when the layout next runs.
+- The app may disable dragging for nodes. If the spike shows that dragging cannot be turned off per node, the drag result is discarded and the layout runs again.
+- Reordering is done with Move Up and Move Down. Each move is one undoable command.
+- Drag-to-reparent (dropping a topic under a different parent) is out of v1.
 
-- Create a new in-memory mind map.
-- Generate the root topic.
-- Initialize the topic collection.
-- Render the central node.
-- Center the diagram.
+### 7.4 Branch Direction
 
-### Step 3: Add Main Topic
+- Main topics alternate sides as they are added (Section 5.3).
+- The user can set a main topic to Left, Right, or Auto.
+- A subtopic cannot have its own side. It follows its main topic.
+- Changing side moves the whole subtree. The layout runs again.
 
-User selects the central topic and chooses **Add Topic**.
+### 7.5 Expand and Collapse
 
-Expected behavior:
+- Each topic has an `IsExpanded` value. Collapsed means the children are hidden.
+- Collapsing a topic hides its descendants and their connectors. The descendants stay in the model.
+- Expanding a topic shows its children again, with the same state they had before.
+- The central topic is always visible.
+- Expand All and Collapse All change `IsExpanded` for every topic that has children.
 
-- Create a new topic.
-- Assign the root as its parent.
-- Generate a connector.
-- Update the diagram.
-- Apply automatic layout.
-- Enter topic editing mode.
+### 7.6 Deletion
 
-### Step 4: Add Subtopic
+- Deleting a leaf topic (no children) needs no confirmation.
+- Deleting a topic with descendants opens an SfPopup confirmation. The popup shows the count of topics that will be removed.
+- Deleting the central topic is disabled.
+- Every deletion is one undoable command. Undo restores the topic, its descendants, their order, and their connectors.
 
-User selects an existing topic and chooses **Add Subtopic**.
+### 7.7 Zoom and Pan
 
-Expected behavior:
+- Zoom In and Zoom Out change the zoom by a fixed step.
+- Zoom is limited to 25% to 300%.
+- Fit to Screen sets the zoom so that the whole visible map fits.
+- Pan works with mouse drag and touch drag, as the platform allows.
+- The zoom level is saved with the map in session memory, so switching maps restores it.
 
-- Create a child topic.
-- Assign the selected topic as its parent.
-- Update the hierarchy.
-- Create the connector.
-- Refresh the layout.
+### 7.8 Selection With Empty Map
 
-### Step 5: Edit Topic
-
-User selects or double-taps a topic.
-
-Allow editing: Title, Description, Color, Shape, Font Size, Branch Direction.
-
-Changes must immediately update the diagram.
-
-### Step 6: Organize Mind Map
-
-Users can:
-
-- Rearrange topics.
-- Change branch direction.
-- Expand branches.
-- Collapse branches.
-- Change layout orientation.
-- Adjust spacing.
-
-### Step 7: Navigate Mind Map
-
-Users can:
-
-- Zoom in.
-- Zoom out.
-- Pan.
-- Fit the complete diagram to the viewport.
-- Search topics.
-- Navigate to selected topics.
-
-### Step 8: Export Mind Map
-
-User selects **Export**.
-
-Supported formats: PNG, SVG, PDF.
-
-Exporting creates an output document without introducing persistent application storage.
-
-### Step 9: Create Another Mind Map
-
-Users can create multiple mind maps during the same application session.
-
-The application maintains these maps in memory.
-
-Users can switch between current-session maps.
-
-No maps are restored after application termination.
+- A new map has one central topic and nothing else. The central topic is selected.
+- Delete, Add Sibling, Move Up, and Move Down are disabled when they do not apply.
 
 ---
 
-## 7. Functional Requirements
+## 8. User Workflow
 
-### FR-01: Mind Map Creation
+### Step 1: Launch
 
-**Description:** Create a new mind map.
+- Load the sample maps into memory. Open the first sample map.
+- Show the header, toolbar, diagram canvas, and properties panel.
+- Show the status bar with zoom, topic count, and the selected topic.
 
-**Inputs:** Mind Map Name, Central Topic, Layout Orientation.
+### Step 2: Create a Map
 
-**Expected Behavior:**
+The user chooses **New Mind Map**. An SfPopup asks for:
 
-- Generate unique map ID.
-- Create root topic.
-- Initialize topic collection.
-- Initialize diagram.
-- Display root topic.
+- Map name (required).
+- Central topic title (required).
+- Layout orientation (Horizontal only in v1, shown as read-only).
 
-**Validation:**
+On **Create**:
 
-- Mind map name is required.
-- Central topic name is required.
-- Empty names are not permitted.
+- A new map is added to the session list and becomes the active map.
+- The central topic is created and selected.
+- The diagram is centered.
+
+On **Cancel**, nothing changes.
+
+### Step 3: Add a Main Topic
+
+The user selects the central topic and chooses **Add Topic**.
+
+- A new main topic is created. It is placed on the side chosen by Section 5.3.
+- A connector is created.
+- The layout runs.
+- The new topic is selected. The title field in the properties panel gets focus.
+
+### Step 4: Add a Subtopic
+
+The user selects a topic and chooses **Add Subtopic**.
+
+- The new topic is the last child of the selected topic.
+- The selected topic is expanded if it was collapsed.
+- The layout runs. The new topic is selected.
+
+### Step 5: Add a Sibling
+
+The user selects a non-central topic and chooses **Add Sibling**.
+
+- The new topic has the same parent and is inserted after the selected topic.
+- The layout runs. The new topic is selected.
+
+### Step 6: Edit a Topic
+
+The user edits the title, fill color, text color, shape, font size, or branch side in the properties panel. Each change is one undoable command where the change is discrete. Text changes that happen within one editing session are merged into one command.
+
+### Step 7: Organize
+
+- Move Up and Move Down change sibling order.
+- Expand and Collapse show or hide branches.
+- Branch side changes move subtrees.
+
+### Step 8: Navigate
+
+- Zoom In, Zoom Out, Fit to Screen, and pan.
+- Search (Section 9.2) selects a topic. Its ancestors are expanded and the view moves to it.
+
+### Step 9: Export
+
+The user chooses **Export**, then PNG. SVG and PDF appear only if the spike confirms them on the platform. The app saves the file through the platform's share or save flow. Export does not store anything in the session.
+
+### Step 10: Switch Maps
+
+The session list shows all maps created or opened in this run. The user can switch maps or delete a map. Switching restores that map's topics, expansion state, side settings, and zoom.
+
+---
+
+## 9. Functional Requirements
+
+### FR-01: Create Map
+
+**Inputs:** Map name, central topic title.
+**Behavior:** Create a map with a unique ID, a central topic, and an empty undo history. Add it to the session. Make it active.
+**Validation:** Map name and central topic title are required. Blank or whitespace-only values are rejected.
 
 ### FR-02: Add Main Topic
 
-**Description:** Add a topic directly connected to the central topic.
-
-**Expected Behavior:**
-
-- Create a unique topic ID.
-- Set root topic as parent.
-- Add topic to collection.
-- Create diagram node.
-- Create connector.
-- Refresh layout.
+**Behavior:** Create a topic whose parent is the central topic. Assign a side (Section 5.3). Set `SortOrder` to the end of the list. Create a connector. Run the layout. Select the topic.
 
 ### FR-03: Add Subtopic
 
-**Description:** Add a child topic under a selected topic.
+**Behavior:** Create a topic whose parent is the selected topic. Set `SortOrder` to the end of its children. Expand the parent if it was collapsed. Create a connector. Run the layout. Select the topic.
 
-**Expected Behavior:**
+### FR-04: Add Sibling
 
-- Identify selected topic.
-- Generate child topic.
-- Assign parent ID.
-- Update hierarchy.
-- Create connector.
-- Recalculate layout.
-
-### FR-04: Add Sibling Topic
-
-**Description:** Create a topic at the same hierarchy level as the selected topic.
-
-**Expected Behavior:**
-
-- Identify selected topic's parent.
-- Create a new topic with the same parent.
-- Insert it after the selected topic.
-- Update the diagram.
-
-The root topic must not support sibling creation.
+**Behavior:** Create a topic with the same parent as the selected topic. Insert it after the selected topic. Renumber `SortOrder` for later siblings. Run the layout.
+**Restriction:** Not allowed for the central topic.
 
 ### FR-05: Edit Topic
 
-**Description:** Modify an existing topic.
+**Editable properties in v1:**
 
-**Editable Properties:** Title, Description, Background Color, Text Color, Border Color, Shape, Font Size, Font Weight.
+- Title (required, not blank).
+- Fill color (from a fixed palette of 8 colors).
+- Text color (from the same palette).
+- Shape (Rounded Rectangle, Rectangle, Ellipse).
+- Font size (12, 14, 16, 20, 24).
+- Branch side (main topics only).
 
-**Expected Behavior:**
-
-- Changes update the in-memory model.
-- Diagram reflects changes immediately.
-- Editing does not alter topic relationships.
+**Behavior:** Update the model. The adapter updates the node. Editing never changes parent or sibling order.
 
 ### FR-06: Delete Topic
 
-**Description:** Remove a topic.
-
-**Expected Behavior:**
-
-- Select topic.
-- Choose Delete.
-- Confirm when descendants exist.
-- Remove topic and descendants.
-- Remove associated connectors.
-- Refresh layout.
-
-**Restriction:** The central topic cannot be deleted independently.
+**Behavior:** Remove the topic, its descendants, and their connectors from the model and diagram. Run the layout. Add an undo entry.
+**Confirmation:** Required when there are descendants. Not required for leaves.
+**Restriction:** Central topic cannot be deleted.
 
 ### FR-07: Automatic Layout
 
-**Description:** Arrange topics automatically.
+**Behavior:** Run `MindMapLayoutService` after every structural change, expand or collapse, side change, or sample load. Positions follow Section 5.
+**Quality target:** No two visible nodes overlap. Connectors do not pass through nodes where a simple route exists. Connector routing quality is checked in the spike.
 
-**Supported Orientations:** Horizontal, Vertical.
+### FR-08: Branch Side
 
-**Expected Behavior:**
-
-- Topics follow the hierarchy.
-- Branches are arranged consistently.
-- Connectors remain attached.
-- Overlapping is minimized.
-- Layout updates after structural changes.
-
-### FR-08: Branch Direction
-
-**Description:** Control the direction of main branches.
-
-**Options:** Left, Right, Automatic.
-
-**Expected Behavior:**
-
-- Update selected branch direction.
-- Recalculate the layout.
-- Preserve the hierarchy.
-- Keep descendants associated with their parent.
+**Options:** Left, Right, Auto (for main topics).
+**Behavior:** Update the side. Move the subtree. Run the layout.
 
 ### FR-09: Expand and Collapse
 
-**Description:** Control branch visibility.
+**Operations:** Expand Selected, Collapse Selected, Expand All, Collapse All.
+**Behavior:** Change `IsExpanded`. Hide or show descendants and connectors. Run the layout. Keep all data.
 
-**Operations:** Expand Selected Branch, Collapse Selected Branch, Expand All, Collapse All.
+### FR-10: Node Style
 
-**Expected Behavior:**
+**Properties in v1:** Fill color, text color, shape, font size.
+**Behavior:** The change is shown on the node at once.
+**Deferred:** Border color, border thickness, opacity, font weight. These are not in v1.
 
-- Collapsed branches hide descendants without deleting them.
-- Expanded branches restore their descendants.
-- The central topic must remain visible.
+### FR-11: Connector Style
 
-### FR-10: Node Styling
-
-**Description:** Customize the appearance of topics.
-
-**Properties:** Background Color, Border Color, Border Thickness, Text Color, Font Size, Font Weight, Shape, Opacity.
-
-**Expected Behavior:** Styling changes must be reflected immediately.
-
-### FR-11: Connector Styling
-
-**Description:** Customize relationships between topics.
-
-**Connector Types:** Straight, Orthogonal, Bezier (when supported).
-
-**Properties:** Stroke Color, Stroke Thickness, Connector Type.
-
-Connectors must remain synchronized with their source and target topics.
+**Properties in v1:** Connector type (Straight, Orthogonal, and Bezier if the spike confirms it).
+**Deferred:** Stroke color and stroke thickness. Add them only if the spike shows they are easy to set.
+**Behavior:** Connectors follow their source and target nodes. Changing the type updates all connectors.
 
 ### FR-12: Zoom and Pan
 
-**Description:** Navigate large mind maps.
-
-**Operations:** Zoom In, Zoom Out, Reset Zoom, Fit to Screen, Pan.
-
-**Recommended Zoom Range:** 25%–300%
-
-Support mouse and touch interactions according to platform capabilities.
+**Operations:** Zoom In, Zoom Out, Reset Zoom (100%), Fit to Screen, pan.
+**Range:** 25% to 300%.
+**Behavior:** Mouse and touch as the platform allows.
 
 ### FR-13: Undo and Redo
 
-**Description:** Reverse or reapply editing operations.
+**Commands covered:**
 
-**Supported Operations:** Add Topic, Delete Topic, Rename Topic, Change Style, Change Branch Direction, Reorder Topic.
+- Add topic (main, subtopic, sibling).
+- Delete topic (with descendants).
+- Edit topic property (title, color, shape, font size).
+- Change branch side.
+- Move Up and Move Down.
 
-Undo and redo must update both the in-memory model and diagram.
+**Not undoable:** Expand, collapse, zoom, pan, selection. These are view state. They are saved per map but not in the history.
+
+**Behavior:** Undo and redo change the model first. Then the layout runs and the adapter updates the diagram. See Section 10.4.
 
 ### FR-14: Diagram View
 
-**Description:** Display the visual mind map.
-
-**Primary Control:** Syncfusion SfDiagram
-
-**Features:** Nodes, Connectors, Selection, Editing, Layout, Zoom, Pan, Expand/Collapse.
+**Behavior:** SfDiagram shows the active map. It shows nodes, connectors, selection, zoom, and pan. The diagram is a view of the model. It does not store data.
 
 ### FR-15: Text View
 
-**Description:** Display the mind map as a hierarchical topic list.
+**Behavior:** Show the active map as an outline in an SfListView. Each row shows a topic title, indented by depth. Collapsed topics show their children as hidden.
+**Read-only:** No editing in v1. Tapping a row selects the topic in the diagram and in the properties panel.
+**Sync:** Reads the same model. Updates when the model changes.
 
-Example (Project Planning):
+### FR-16: Search
 
-1. Requirements
-   - Functional Requirements
-   - Non-Functional Requirements
-2. Design
-   - UI Design
-   - Architecture
-3. Development
-   - Frontend
-   - Backend
-4. Testing
-   - Unit Testing
-   - Integration Testing
+**Fields:** Title and description. (The description is not editable in v1, so it is empty for most topics. Search still checks it.)
+**Behavior:** Matches are listed in an SfListView. Tapping a result expands its ancestors, selects the topic, and centers the view on it.
+**Empty result:** Show "No topics match your search."
 
-**Expected Behavior:**
+### FR-17: Sample Maps
 
-- Uses the same in-memory topic collection.
-- Displays hierarchy accurately.
-- Updates when topics change.
-- Does not duplicate data.
-- Switching views preserves current state.
+**Samples:** Software Development, Project Planning, Product Roadmap, Learning Roadmap, Business Strategy.
+**Behavior:** Each sample is a fixed definition in code. Opening a sample creates a new copy in the session. Editing the copy never changes the definition.
+**Count limit:** A session may open each sample more than once. Each copy gets a new ID.
 
-### FR-16: Search Topics
+### FR-18: Export
 
-**Description:** Search topics in the current mind map.
+**Formats:**
 
-**Search Fields:** Topic Title, Description.
+| Format | Status | Rule |
+|---|---|---|
+| PNG | Required | Ship in v1. |
+| SVG | Optional | Ship only if the spike shows a correct export on all four platforms. |
+| PDF | Optional | Ship only if the spike shows a correct export on all four platforms. |
 
-**Expected Behavior:**
+**Fallback:** If SVG or PDF is not confirmed, the option is hidden. The app does not build its own renderer.
+**Content:** The full diagram, not only the visible area. Colors, connectors, and labels must appear in the file.
+**Output:** The file goes through the platform save or share flow. Nothing is saved in app storage.
 
-- Filter matching topics.
-- Display search results.
-- Select a matching topic.
-- Expand ancestors when required.
-- Navigate to the selected topic.
+### FR-19: Session Maps
 
-### FR-17: Sample Mind Maps
+**Operations:** Create, select (switch), delete.
+**Not in v1:** Rename, duplicate.
+**Behavior:**
 
-**Description:** Provide predefined mind maps.
-
-**Templates:**
-
-1. Software Development
-2. Project Planning
-3. Product Roadmap
-4. Learning Roadmap
-5. Business Strategy
-
-**Expected Behavior:**
-
-- Display sample templates.
-- Allow users to select a template.
-- Load template data into memory.
-- Render the mind map.
-- Allow editing.
-
-Editing a sample must not modify the original template definition.
-
-### FR-18: Export Mind Map
-
-**Description:** Export the current diagram.
-
-**Formats:** PNG, SVG, PDF.
-
-**Expected Behavior:**
-
-- Export complete diagram content.
-- Preserve colors.
-- Preserve connectors.
-- Preserve visible topic labels.
-- Generate a valid output.
-- Allow users to save or share the exported file.
-
-Export files are standalone outputs and are not used to persist or restore application editing state.
-
-### FR-19: In-Memory Mind Map Management
-
-**Description:** Manage mind maps during the current application session.
-
-**Operations:** Create, Select, Rename, Duplicate, Delete, Switch Between Maps.
-
-**Expected Behavior:**
-
-- All maps are stored in memory.
-- Changes update the active map.
-- Switching maps preserves current-session changes.
-- No database operations occur.
-- No automatic file persistence occurs.
+- Creating a map never changes existing maps.
+- Switching restores that map's data, expansion state, sides, zoom, and undo history.
+- Deleting a map asks for confirmation and removes it from the session. Its undo history is removed too.
+- Samples can be opened again as new copies.
 
 ---
 
-## 8. Data Model
+## 10. Architecture
 
-### MindMapDocument
+### 10.1 Principle
 
-Represents a complete mind map.
+The topic model is the only source of truth. The diagram is a view. Every change starts in the model. The adapter then updates the diagram.
 
-| Property | Type | Description |
-|---|---|---|
-| Id | string | Unique map ID |
-| Name | string | Mind map name |
-| RootTopicId | string | Central topic ID |
-| Topics | ObservableCollection | Topic collection |
-| LayoutSettings | MindMapLayoutSettings | Layout configuration |
+### 10.2 Components
 
-### MindMapTopic
-
-Represents a topic.
-
-| Property | Type | Description |
-|---|---|---|
-| Id | string | Unique topic ID |
-| ParentId | string? | Parent topic ID |
-| Title | string | Topic name |
-| Description | string | Topic description |
-| BranchDirection | enum | Left, Right, Automatic |
-| IsExpanded | bool | Branch visibility |
-| SortOrder | int | Sibling order |
-| Style | TopicStyle | Visual properties |
-
-### TopicStyle
-
-| Property | Type |
+| Component | Responsibility |
 |---|---|
-| BackgroundColor | string |
-| TextColor | string |
-| BorderColor | string |
-| BorderThickness | double |
-| FontSize | double |
-| IsBold | bool |
-| Shape | string |
-| Opacity | double |
+| `MindMapDocument` | One map: ID, name, root topic ID, topics, layout settings, zoom, and undo history reference. |
+| `MindMapTopic` | One topic: ID, parent ID, title, description, side, `IsExpanded`, `SortOrder`, style. |
+| `TopicStyle` | Fill color, text color, shape, font size. |
+| `MindMapLayoutSettings` | Orientation (Horizontal in v1), connector type, spacing values. |
+| `MindMapSessionService` | Holds the list of session maps and the active map. Singleton. |
+| `MindMapEditorViewModel` | Runs commands for the active map. Holds the selected topic. Exposes bindable state. |
+| `DiagramAdapter` | Turns topics into SfDiagram nodes and connectors. Writes positions. Reads selection and zoom changes back to the view model. |
+| `MindMapLayoutService` | Calculates positions for visible topics (Section 5). |
+| `UndoRedoService` | Keeps the command history for one map. |
+| `MindMapExportService` | Exports the diagram to the supported formats and calls the platform save or share flow. |
+| `SampleMapCatalog` | Holds the five sample definitions in code. Returns new copies. |
 
-### MindMapLayoutSettings
+### 10.3 Data Flow
 
-| Property | Type |
-|---|---|
-| Orientation | enum |
-| HorizontalSpacing | double |
-| VerticalSpacing | double |
-| ConnectorType | enum |
-| ZoomLevel | double |
+1. User action (for example, Add Subtopic) calls a command in `MindMapEditorViewModel`.
+2. The command changes the model and records an undo entry.
+3. `MindMapLayoutService` runs over the visible topics.
+4. `DiagramAdapter` adds, removes, or updates nodes and connectors to match the model.
+5. Selection and zoom changes in SfDiagram go back to the view model through events.
 
-### In-Memory Repository
+### 10.4 Undo and Redo
 
-Use an application-level service containing:
+- Each command stores enough data to reverse itself. For delete, the command stores the removed topic subtree and each topic's `SortOrder`.
+- Undo applies the reverse action to the model. Then the layout runs and the adapter syncs.
+- Redo applies the original action again.
+- A new command after an undo clears the redo stack.
+- Text edits within one editing session form one command. The session ends when the field loses focus or Enter is pressed.
+- The history is capped at 100 commands per map.
 
-- ObservableCollection of mind map documents.
-- Active mind map reference.
-- Selected topic reference.
-- Current editing state.
+### 10.5 Adapter Rules
 
-The service should remain available throughout the application session.
-
-### Data Management Rules
-
-1. Models are the source of truth.
-2. Diagram nodes are generated from topic models.
-3. Changes update observable properties.
-4. Topic relationships use IDs.
-5. Multiple maps are supported in memory.
-6. No SQLite.
-7. No database.
-8. No file persistence.
-9. No automatic restoration after restart.
+- Nodes are keyed by topic ID. The adapter never creates a node without a topic.
+- Connectors are keyed by parent and child ID. A connector is removed when either end is removed.
+- The adapter does not store business data. It reads from the model.
 
 ---
 
-## 9. Application Screens
+## 11. Non-Functional Requirements
 
-### Screen 1: Mind Map Editor (Hero Screen)
+| Area | Target |
+|---|---|
+| Map size | Smooth editing up to about 300 visible topics. Behavior above that is not guaranteed in v1. |
+| Layout time | Under 100 ms for 300 visible topics on a mid-range desktop. Measured in the spike. |
+| Memory | Sessions hold only what the user opens. No background save. |
+| Platforms | Windows, Android, iOS, Mac Catalyst. Each platform is tested in the spike. |
+| Accessibility | Every button has a label for screen readers. Colors have enough contrast for text (WCAG AA target). Keyboard use on desktop for main commands. |
+| Privacy | No data leaves the device. No analytics. |
 
-**Purpose:** Provide the primary interactive workspace.
+---
 
-**Desktop Layout:**
+## 12. Open Decisions and Spike Plan
 
-- **Header:** Application Name, Mind Map Name, New Mind Map, Sample Maps, Export.
-- **Toolbar:** Add Topic, Add Subtopic, Add Sibling, Delete, Undo, Redo, Expand, Collapse, Zoom In, Zoom Out, Fit to Screen.
-- **Main Canvas:** Syncfusion SfDiagram.
-- **Properties Panel:** Topic Title, Description, Shape, Background Color, Text Color, Border Color, Font Size, Branch Direction, Connector Type.
-- **Bottom Status Bar:** Current Zoom, Total Topics, Selected.
+Before full implementation, run a short spike. It confirms the items marked "Not confirmed" or "Probable" in Section 4.2. Each spike result is recorded in a short note in this folder.
+
+| Spike | Question | Pass condition | If it fails |
+|---|---|---|---|
+| S1 | Can SfDiagram show nodes at set positions and update them on each layout run? | Positions update without flicker on all four platforms. | Rebuild the diagram on each layout. Check speed. |
+| S2 | Can node visibility or removal be used for collapse? | Collapsed topics disappear with connectors. Expand restores them. | Remove and re-add nodes from the model. |
+| S3 | Are Bezier connectors available and correct? | Connectors draw and follow nodes. | Use orthogonal only. Remove Bezier from the connector list. |
+| S4 | Can the user drag nodes, and can dragging be turned off per node? | Drag behavior matches Section 7.3. | Discard drag results and run layout again. |
+| S5 | Does inline text editing exist on nodes? | Works on all platforms. | Keep the properties panel editor only. |
+| S6 | Does PNG export include the full diagram and all colors and connectors? | Image matches the diagram on all platforms. | Escalate. PNG is required. |
+| S7 | Do SVG and PDF export work correctly? | Each format passes on all platforms. | Hide the option. Remove from v1. |
+| S8 | Zoom range, pan, and touch behavior | 25% to 300%, pan works with mouse and touch. | Use the platform default and state the range that works. |
+| S9 | Layout speed with 300 topics | Section 11 target met. | Reduce spacing work or limit the visible depth. |
+
+### Open Decisions for the Product Owner
+
+1. Confirm that dragging does not reparent topics in v1 (Section 7.3).
+2. Confirm that Horizontal is the only orientation in v1.
+3. Confirm that text editing is in the properties panel in v1, with inline editing added only if S5 passes.
+4. Confirm the export scope: PNG required, SVG and PDF optional.
+5. Confirm that map rename and duplicate are out of v1.
+
+---
+
+## 13. Application Screens
+
+### 13.1 Desktop Layout
+
+- **Header:** App name, active map name, New Mind Map, Sample Maps, Export.
+- **Compact toolbar:** Add Topic, Add Subtopic, Add Sibling, Delete, Undo, Redo, Move Up, Move Down, Expand, Collapse, Zoom In, Zoom Out, Fit to Screen.
+- **Main canvas:** SfDiagram, large, central.
+- **Properties panel (collapsible):** Title, fill color, text color, shape, font size, branch side, connector type. Shows map summary when nothing is selected.
+- **Session list:** Lists the maps in this session. Used to switch maps.
+- **Text view:** Toggled from the header. Shows the read-only outline.
+- **Status bar:** Zoom, total topics, selected topic title.
+
+### 13.2 Mobile Layout
+
+Mobile does not show the full desktop workspace.
+
+- **Compact header:** Map name and an overflow menu (New Mind Map, Sample Maps, Session Maps, Export, Text View).
+- **SfDiagram:** Occupies most of the screen.
+- **Contextual bottom toolbar:** Shows Add Subtopic, Add Sibling, Delete, Undo, Redo for the selected topic.
+- **Floating action button:** Add Topic.
+- **Properties:** Bottom sheet (SfPopup in bottom position) for the selected topic.
+- **Text view and search:** Full-page views.
+
+### 13.3 Screen States
+
+| State | What the user sees |
+|---|---|
+| Empty session | Sample map opens on launch. A banner offers New Mind Map. |
+| No selection | Properties panel shows map summary. Selection-only commands are disabled. |
+| Topic selected | Properties panel shows the topic. |
+| Central topic selected | Delete and Add Sibling are disabled. |
+| Confirmation | SfPopup asks before deleting a topic with descendants. |
+| Export in progress | Export button shows busy. The diagram stays usable. |
+| Search with no match | "No topics match your search." |
+
+---
+
+## 14. Glossary
+
+| Term | Meaning |
+|---|---|
+| Map | One mind map in the session. |
+| Central topic | The root topic. It has no parent. |
+| Topic | One node in a map. |
+| Main topic | A topic whose parent is the central topic. |
+| Subtopic | A topic whose parent is not the central topic. |
+| Side | Left or Right of the central topic. Main topics have a side. Subtopics inherit it. |
+| Visible topic | A topic whose ancestors are all expanded. |
+| Session | The period from app start to app exit. |
