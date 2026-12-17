@@ -68,6 +68,18 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="*" />
+		<!-- Syncfusion: Diagram (SfDiagram), Core (ConfigureSyncfusionCore), Buttons, Inputs, Popup, ListView -->
+		<PackageReference Include="Syncfusion.Maui.Diagram" Version="*" />
+		<PackageReference Include="Syncfusion.Maui.Core" Version="*" />
+		<PackageReference Include="Syncfusion.Maui.Buttons" Version="*" />
+		<PackageReference Include="Syncfusion.Maui.Inputs" Version="*" />
+		<PackageReference Include="Syncfusion.Maui.Popup" Version="*" />
+		<PackageReference Include="Syncfusion.Maui.ListView" Version="*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MindMap.Core\MindMap.Core.csproj" />
 	</ItemGroup>
 
 </Project>
