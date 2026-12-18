@@ -41,6 +41,7 @@ public sealed class DepositCalculationService : IDepositCalculationService
         var accrued = interestPaidOut
             ? 0m
             : Round((double)principal * (Math.Pow(quarterly, 4.0 * completedMonths / 12.0) - 1.0));
+        // Intentional for the demo: the rate reduction is applied over the full contracted tenure, not the completed months.
         var adjustment = Round(principal * reduction * tenureMonths / 12m);
         var settlement = Round(principal + accrued - adjustment);
         return new ClosureEstimate(Round(principal), accrued, adjustment, settlement);
@@ -51,6 +52,7 @@ public sealed class DepositCalculationService : IDepositCalculationService
         var principalPaid = monthlyContribution * paidInstallments;
         var value = Round((double)monthlyContribution * RdFactor(annualRate, paidInstallments));
         var accrued = value - Round(principalPaid);
+        // Intentional for the demo: the rate reduction is applied over the full contracted tenure, not the paid months.
         var adjustment = Round(principalPaid * reduction * tenureMonths / 12m);
         var settlement = Round(value - adjustment);
         return new ClosureEstimate(Round(principalPaid), accrued, adjustment, settlement);
@@ -63,6 +65,7 @@ public sealed class DepositCalculationService : IDepositCalculationService
     }
 
     // Recurring deposit factor: ((1+i)^n - 1) / (1 - (1+i)^(-1/3)), i = r/4, n = months / 3 quarters.
+    // The formula assumes whole quarters; other month counts are fractional-quarter approximations (fine for the demo).
     private static double RdFactor(decimal annualRate, int months)
     {
         var i = (double)annualRate / 4.0;

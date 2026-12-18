@@ -291,7 +291,8 @@ public sealed partial class DepositPlannerViewModel(
 
     public void SetProduct(DepositProduct product)
     {
-        if (product.Id == _product.Id && HasProduct)
+        // Keep the draft when stepping back and forward, but start fresh once the previous flow created a deposit.
+        if (product.Id == _product.Id && HasProduct && CreatedDeposit is null)
         {
             return;
         }
