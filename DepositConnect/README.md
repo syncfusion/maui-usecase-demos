@@ -38,7 +38,13 @@ The sample uses synthetic data only. It does not call a bank, payment or account
 | `SfShimmer` | Loading placeholder on the hub page |
 | `SfButton` | Actions across the pages and sheets |
 
-- The project also references `Syncfusion.Maui.DataGrid`. The hub page declares its XAML namespace, but no `SfDataGrid` is used.
+- The sample mixes the `Syncfusion.Maui.Toolkit` controls (for example `SfSegmentedControl`, `SfExpander`, `SfShimmer`, `SfBottomSheet`) with standalone packages (Buttons, Inputs, ListView, Picker, ProgressBar) for the controls the Toolkit does not provide.
+
+## Calculation notes
+
+- Fixed deposits use quarterly compounding. Recurring deposits use a standard bank formula that assumes whole quarters (3-month steps); other month counts are a fractional-quarter approximation, which is fine for a demo.
+- Early-closure adjustments apply the rate reduction over the full contracted tenure, not the months completed. This is a deliberate simplification for the demo.
+- Statement CSV fields that start with `=`, `+`, `-` or `@` (other than signed amounts) are prefixed with `'` so spreadsheets do not run them as formulas.
 
 ## Platforms
 

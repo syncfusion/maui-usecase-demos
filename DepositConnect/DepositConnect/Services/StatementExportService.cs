@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Maui.ApplicationModel.DataTransfer;
 using Microsoft.Maui.Storage;
 
@@ -14,7 +15,7 @@ public interface IStatementExportService
 /// Exports an account statement as CSV. CSV opens in any spreadsheet app and needs no PDF library;
 /// the header row is Date, Description, Amount, Status.
 /// </summary>
-public sealed class StatementExportService : IStatementExportService
+public sealed partial class StatementExportService : IStatementExportService
 {
     private static readonly string[] Header = ["Date", "Description", "Amount", "Status"];
 
@@ -43,7 +44,21 @@ public sealed class StatementExportService : IStatementExportService
         builder.Append("\r\n");
     }
 
-    /// <summary>Quotes a field that contains a comma, quote or line break, doubling any quotes inside it.</summary>
-    private static string Escape(string field) =>
-        field.IndexOfAny([',', '"', '\r', '\n']) >= 0 ? $"\"{field.Replace("\"", "\"\"")}\"" : field;
+    // Signed currency amounts such as +$1,200.00 or -$50.00 are plain numbers, so they stay unprefixed.
+    [GeneratedRegex(@"^[+-]\$?[\d,]+(\.\d+)?$")]
+    private static partial Regex SignedAmount();
+
+    /// <summary>
+    /// Prefixes fields that a spreadsheet would run as a formula (starting with =, +, - or @) with a single quote,
+    /// then quotes a field that contains a comma, quote or line break, doubling any quotes inside it.
+    /// </summary>
+    private static string Escape(string field)
+    {
+        if (field.Length > 0 && field[0] is '=' or '+' or '-' or '@' && !SignedAmount().IsMatch(field))
+        {
+            field = "'" + field;
+        }
+
+        return field.IndexOfAny([',', '"', '\r', '\n']) >= 0 ? $"\"{field.Replace("\"", "\"\"")}\"" : field;
+    }
 }
