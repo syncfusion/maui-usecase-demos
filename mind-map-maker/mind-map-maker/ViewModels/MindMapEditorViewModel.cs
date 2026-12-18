@@ -442,7 +442,68 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     public bool IsSelectionTool => !IsPanTool;
 
-    partial void OnIsPanToolChanged(bool value) => OnPropertyChanged(nameof(IsSelectionTool));
+    public Color SelectToolFill => IsPanTool ? Colors.Transparent : Color.FromArgb("#0869DC");
+
+    public Color SelectToolText => IsPanTool ? Color.FromArgb("#424242") : Colors.White;
+
+    public Color PanToolFill => IsPanTool ? Color.FromArgb("#0869DC") : Colors.Transparent;
+
+    public Color PanToolText => IsPanTool ? Colors.White : Color.FromArgb("#424242");
+
+    public string DiagramViewMark => IsTextView ? string.Empty : "✓";
+
+    public string TextViewMark => IsTextView ? "✓" : string.Empty;
+
+    public IReadOnlyList<MapLayoutStyle> ArrangementOptions { get; } = Enum.GetValues<MapLayoutStyle>();
+
+    public MapLayoutStyle ArrangementStyle
+    {
+        get => LayoutStyle;
+        set
+        {
+            if (Document is not null && Document.LayoutStyle != value)
+            {
+                ChangeDocument(d => d.LayoutStyle = value);
+            }
+        }
+    }
+
+    partial void OnIsPanToolChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsSelectionTool));
+        OnPropertyChanged(nameof(SelectToolFill));
+        OnPropertyChanged(nameof(SelectToolText));
+        OnPropertyChanged(nameof(PanToolFill));
+        OnPropertyChanged(nameof(PanToolText));
+    }
+
+    partial void OnIsTextViewChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsDiagramView));
+        OnPropertyChanged(nameof(DiagramViewMark));
+        OnPropertyChanged(nameof(TextViewMark));
+    }
+
+    [RelayCommand]
+    private void ShowDiagramView() => IsTextView = false;
+
+    [RelayCommand]
+    private void ShowTextView() => IsTextView = true;
+
+    /// <summary>Returns the window to its starting arrangement: Properties shown, diagram view, 100% zoom.</summary>
+    [RelayCommand]
+    private void ResetWorkspaceLayout()
+    {
+        IsPropertiesVisible = true;
+        IsTextView = false;
+        IsPanTool = false;
+        if (Document is not null && Math.Abs(Document.ZoomLevel - 1) >= 0.001)
+        {
+            Document.SetZoom(1);
+            ZoomChanged?.Invoke(this, EventArgs.Empty);
+            RefreshStatus();
+        }
+    }
 
     [RelayCommand]
     private void SelectTool() => IsPanTool = false;
@@ -468,7 +529,6 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     [RelayCommand]
     private void CloseTopicEdit() => IsTopicEditOpen = false;
 
-    partial void OnIsTextViewChanged(bool value) => OnPropertyChanged(nameof(IsDiagramView));
 
     partial void OnSearchTextChanged(string value) => UpdateSearchResults();
 

@@ -8,43 +8,91 @@
              xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
              xmlns:listview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
              xmlns:vm="clr-namespace:mind_map_maker.ViewModels"
+             xmlns:controls="clr-namespace:mind_map_maker.Controls"
              xmlns:models="clr-namespace:MindMapMaker.Models"
              x:Class="mind_map_maker.MainPage"
-             Title="Mind Map Maker"
+             Shell.NavBarIsVisible="False"
              BackgroundColor="White">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <controls:EnabledOpacityConverter x:Key="EnabledOpacity" />
 
-        <!-- Header: title, menus, product credit -->
-        <Grid Grid.Row="0"
-              ColumnDefinitions="Auto,Auto,*,Auto"
-              BackgroundColor="#0668D9"
-              Padding="12,6"
-              ColumnSpacing="8">
-            <Label Grid.Column="0"
-                   Text="{Binding MapTitle}"
+            <Style x:Key="MenuRow" TargetType="Grid">
+                <Setter Property="Padding" Value="10,6" />
+                <Setter Property="ColumnSpacing" Value="6" />
+            </Style>
+            <Style x:Key="MenuIcon" TargetType="Label">
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="#424242" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+            <Style x:Key="MenuText" TargetType="Label">
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="#212121" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+            <Style x:Key="MenuShortcut" TargetType="Label">
+                <Setter Property="Grid.Column" Value="2" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="TextColor" Value="#7A7A7A" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="35,45,60,*,Auto">
+
+        <!-- Row 1: diagram title -->
+        <Grid Grid.Row="0" BackgroundColor="#0668D9">
+            <Label Text="{Binding MapTitle}"
                    TextColor="White"
-                   FontSize="16"
-                   FontAttributes="Bold"
+                   FontSize="14"
+                   Margin="24,0,0,0"
                    VerticalOptions="Center"
+                   HorizontalOptions="Start"
                    SemanticProperties.HeadingLevel="Level1" />
-
-            <HorizontalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                <Button Text="File" Clicked="OnFileMenuClicked" BackgroundColor="Transparent" TextColor="White" Padding="10,4" SemanticProperties.Description="File menu" />
-                <Button Text="Edit" Clicked="OnEditMenuClicked" BackgroundColor="Transparent" TextColor="White" Padding="10,4" SemanticProperties.Description="Edit menu" />
-                <Button Text="View" Clicked="OnViewMenuClicked" BackgroundColor="Transparent" TextColor="White" Padding="10,4" SemanticProperties.Description="View menu" />
-                <Button Text="Window" Clicked="OnWindowMenuClicked" BackgroundColor="Transparent" TextColor="White" Padding="10,4" SemanticProperties.Description="Window menu" />
-            </HorizontalStackLayout>
-
-            <Label Grid.Column="3"
-                   Text="Powered by Syncfusion Diagram Component"
-                   TextColor="White"
-                   FontSize="12"
-                   VerticalOptions="Center" />
         </Grid>
 
-        <!-- Toolbar: tools, topic commands, arrangement, view mode, zoom, properties toggle -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" BackgroundColor="#E7E7E7" Padding="8,6" ColumnSpacing="8">
+        <!-- Row 2: menu bar on the left, Syncfusion branding on the right -->
+        <Grid Grid.Row="1" BackgroundColor="#0668D9" ColumnDefinitions="Auto,*,Auto">
+            <HorizontalStackLayout Grid.Column="0" Padding="24,0,0,0" Spacing="0">
+                <buttons:SfButton x:Name="FileMenuButton" Text="File" WidthRequest="56" HeightRequest="45"
+                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Clicked="OnFileMenuClicked" SemanticProperties.Description="File menu" />
+                <buttons:SfButton x:Name="EditMenuButton" Text="Edit" WidthRequest="56" HeightRequest="45"
+                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Clicked="OnEditMenuClicked" SemanticProperties.Description="Edit menu" />
+                <buttons:SfButton x:Name="ViewMenuButton" Text="View" WidthRequest="60" HeightRequest="45"
+                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Clicked="OnViewMenuClicked" SemanticProperties.Description="View menu" />
+                <buttons:SfButton x:Name="WindowMenuButton" Text="Window" WidthRequest="84" HeightRequest="45"
+                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Clicked="OnWindowMenuClicked" SemanticProperties.Description="Window menu" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="2" Margin="0,0,28,0" Spacing="8" VerticalOptions="Center">
+                <GraphicsView WidthRequest="20" HeightRequest="20" VerticalOptions="Center">
+                    <GraphicsView.Drawable>
+                        <controls:DiagramIconDrawable />
+                    </GraphicsView.Drawable>
+                </GraphicsView>
+                <Label TextColor="White" FontSize="13" FontAttributes="Bold" VerticalOptions="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Powered by " TextColor="White" />
+                            <Span Text="Syncfusion Diagram Component" TextColor="#FFC83D" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Row 3: toolbar, tools, topic commands, arrangement, view mode, zoom, properties toggle -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E7E7E7" Padding="8,6" ColumnSpacing="8">
             <ScrollView Orientation="Horizontal" Grid.Column="0">
                 <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
                     <buttons:SfButton Text="Select" IsCheckable="True" IsChecked="{Binding IsSelectionTool, Mode=OneWay}" Command="{Binding SelectToolCommand}" SemanticProperties.Description="Selection tool" />
@@ -79,7 +127,7 @@
         </Grid>
 
         <!-- Body: canvas with rulers on the left, Properties panel on the right -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
 
             <Grid Grid.Column="0" RowDefinitions="24,*" ColumnDefinitions="24,*" BackgroundColor="White">
                 <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#F2F2F2" StrokeThickness="0" />
@@ -336,7 +384,7 @@
         </Grid>
 
         <!-- Status bar -->
-        <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto" Padding="16,6" BackgroundColor="#E7E7E7" ColumnSpacing="24">
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,Auto,*,Auto" Padding="16,6" BackgroundColor="#E7E7E7" ColumnSpacing="24">
             <Label Grid.Column="0" Text="{Binding ZoomText, StringFormat='Zoom {0}'}" />
             <Label Grid.Column="1" Text="{Binding TopicCountText}" />
             <Label Grid.Column="2" Text="{Binding StatusMessage}" TextColor="#5F6368" LineBreakMode="TailTruncation" />
@@ -344,6 +392,232 @@
         </Grid>
 
         <!-- Dialogs -->
+        <!-- Header dropdowns. Non-modal: the scrims close the open menu when the user taps outside it. -->
+        <BoxView x:Name="MenuScrimTop" Grid.Row="0" Color="Transparent" IsVisible="False">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnScrimTapped" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+        <BoxView x:Name="MenuScrimBody" Grid.Row="2" Grid.RowSpan="3" Color="Transparent" IsVisible="False">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnScrimTapped" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border x:Name="MenuDropdown"
+                Grid.Row="0" Grid.RowSpan="5"
+                VerticalOptions="Start"
+                HorizontalOptions="Start"
+                Margin="0,80,0,0"
+                WidthRequest="175"
+                BackgroundColor="White"
+                Stroke="#D0D0D0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 6"
+                Padding="0,4"
+                IsVisible="False">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.18" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+
+            <Grid>
+                <!-- File -->
+                <VerticalStackLayout x:Name="FileMenuPanel" IsVisible="False">
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="＋" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="New" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Shift + N" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenNewMapCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto" Opacity="0.4" IsEnabled="False">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="▤" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Open" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Ctrl + O" />
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto" Opacity="0.4" IsEnabled="False">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="▣" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Save" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Ctrl + S" />
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="⇪" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Export" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenExportCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto" Opacity="0.4" IsEnabled="False">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="⎙" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Print" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Ctrl + P" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E6E6E6" Margin="0,4" />
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="◫" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Sample Maps" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenSamplesCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="✕" TextColor="#C62828" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Delete This Map" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding DeleteMapCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Edit -->
+                <VerticalStackLayout x:Name="EditMenuPanel" IsVisible="False">
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding CanUndo}" Opacity="{Binding CanUndo, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="↶" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Undo" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Ctrl + Z" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding UndoCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding CanRedo}" Opacity="{Binding CanRedo, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="↷" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Redo" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Ctrl + Y" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RedoCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E6E6E6" Margin="0,4" />
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="＋" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Add Topic" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AddTopicCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding HasSelection}" Opacity="{Binding HasSelection, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="⤷" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Add Subtopic" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AddSubtopicCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding HasNonCentralSelection}" Opacity="{Binding HasNonCentralSelection, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="↓" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Add Sibling Topic" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AddSiblingCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding HasNonCentralSelection}" Opacity="{Binding HasNonCentralSelection, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="✕" TextColor="#C62828" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Delete Topic" />
+                        <Label Grid.Column="2" Style="{StaticResource MenuShortcut}" Text="Del" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding DeleteSelectedCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E6E6E6" Margin="0,4" />
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding HasNonCentralSelection}" Opacity="{Binding HasNonCentralSelection, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="↑" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Move Up" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MoveUpCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto"
+                          IsEnabled="{Binding HasNonCentralSelection}" Opacity="{Binding HasNonCentralSelection, Converter={StaticResource EnabledOpacity}}">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="↓" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Move Down" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MoveDownCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- View -->
+                <VerticalStackLayout x:Name="ViewMenuPanel" IsVisible="False">
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="{Binding DiagramViewMark}" TextColor="#0869DC" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Diagram View" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowDiagramViewCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="{Binding TextViewMark}" TextColor="#0869DC" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Text View" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowTextViewCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E6E6E6" Margin="0,4" />
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="+" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Zoom In" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ZoomInCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="−" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Zoom Out" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ZoomOutCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="⛶" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Fit to Screen" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding FitToScreenCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E6E6E6" Margin="0,4" />
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="⊞" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Expand All" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ExpandAllCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="⊟" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Collapse All" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CollapseAllCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Window -->
+                <VerticalStackLayout x:Name="WindowMenuPanel" IsVisible="False">
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="◧" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Show / Hide Properties Panel" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding TogglePropertiesCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E6E6E6" Margin="0,4" />
+                    <Grid Style="{StaticResource MenuRow}" ColumnDefinitions="28,*,Auto">
+                        <Label Grid.Column="0" Style="{StaticResource MenuIcon}" Text="↺" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Reset Workspace Layout" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ResetWorkspaceLayoutCommand}" Tapped="OnMenuItemTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
         <popup:SfPopup x:Name="NewMapPopup"
                        IsOpen="{Binding IsNewMapOpen, Mode=TwoWay}"
                        HeaderTitle="New Mind Map"

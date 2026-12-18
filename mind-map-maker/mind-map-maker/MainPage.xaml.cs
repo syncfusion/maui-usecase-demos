@@ -13,6 +13,8 @@ public partial class MainPage : ContentPage
     private const double CornerRadius = 12;
 
     private readonly MindMapEditorViewModel _viewModel;
+    private Syncfusion.Maui.Buttons.SfButton? _openMenuButton;
+    private VisualElement? _openMenuPanel;
 
     // SfDiagram.Zoom scales relatively, so track the zoom already applied to the canvas.
     private double _appliedZoom = 1;
@@ -252,56 +254,57 @@ public partial class MainPage : ContentPage
         }
     }
 
-    private async void OnFileMenuClicked(object? sender, EventArgs e)
+    private void OnFileMenuClicked(object? sender, EventArgs e) => ToggleMenu((Syncfusion.Maui.Buttons.SfButton)sender!, FileMenuPanel);
+
+    private void OnEditMenuClicked(object? sender, EventArgs e) => ToggleMenu((Syncfusion.Maui.Buttons.SfButton)sender!, EditMenuPanel);
+
+    private void OnViewMenuClicked(object? sender, EventArgs e) => ToggleMenu((Syncfusion.Maui.Buttons.SfButton)sender!, ViewMenuPanel);
+
+    private void OnWindowMenuClicked(object? sender, EventArgs e) => ToggleMenu((Syncfusion.Maui.Buttons.SfButton)sender!, WindowMenuPanel);
+
+    /// <summary>Opens the dropdown under the menu item, or closes it when that item is already open.</summary>
+    private void ToggleMenu(Syncfusion.Maui.Buttons.SfButton anchor, VisualElement panel)
     {
-        var choice = await DisplayActionSheetAsync("File", "Cancel", null,
-            "New Mind Map", "Sample Maps", "Export as PNG", "Delete This Map");
-        switch (choice)
+        var wasOpen = _openMenuButton == anchor;
+        CloseMenu();
+        if (wasOpen)
         {
-            case "New Mind Map": Run(_viewModel.OpenNewMapCommand); break;
-            case "Sample Maps": Run(_viewModel.OpenSamplesCommand); break;
-            case "Export as PNG": Run(_viewModel.OpenExportCommand); break;
-            case "Delete This Map": Run(_viewModel.DeleteMapCommand); break;
+            return;
         }
+
+        _openMenuButton = anchor;
+        _openMenuPanel = panel;
+        anchor.BackgroundColor = Color.FromArgb("#E7E7E7");
+        anchor.TextColor = Color.FromArgb("#0869DC");
+        // The header is 35 + 45 logical pixels tall, so the dropdown starts under the menu row.
+        MenuDropdown.Margin = new Thickness(anchor.X, 80, 0, 0);
+        panel.IsVisible = true;
+        MenuDropdown.IsVisible = true;
+        MenuScrimTop.IsVisible = true;
+        MenuScrimBody.IsVisible = true;
     }
 
-    private async void OnEditMenuClicked(object? sender, EventArgs e)
+    private void CloseMenu()
     {
-        var choice = await DisplayActionSheetAsync("Edit", "Cancel", null,
-            "Undo", "Redo", "Add Sibling", "Delete Topic", "Move Up", "Move Down");
-        switch (choice)
+        if (_openMenuButton is not null)
         {
-            case "Undo": Run(_viewModel.UndoCommand); break;
-            case "Redo": Run(_viewModel.RedoCommand); break;
-            case "Add Sibling": Run(_viewModel.AddSiblingCommand); break;
-            case "Delete Topic": Run(_viewModel.DeleteSelectedCommand); break;
-            case "Move Up": Run(_viewModel.MoveUpCommand); break;
-            case "Move Down": Run(_viewModel.MoveDownCommand); break;
+            _openMenuButton.BackgroundColor = Colors.Transparent;
+            _openMenuButton.TextColor = Colors.White;
         }
+        if (_openMenuPanel is not null)
+        {
+            _openMenuPanel.IsVisible = false;
+        }
+        _openMenuButton = null;
+        _openMenuPanel = null;
+        MenuDropdown.IsVisible = false;
+        MenuScrimTop.IsVisible = false;
+        MenuScrimBody.IsVisible = false;
     }
 
-    private async void OnViewMenuClicked(object? sender, EventArgs e)
-    {
-        var choice = await DisplayActionSheetAsync("View", "Cancel", null,
-            "Zoom In", "Zoom Out", "Fit To Screen", "Expand All", "Collapse All");
-        switch (choice)
-        {
-            case "Zoom In": Run(_viewModel.ZoomInCommand); break;
-            case "Zoom Out": Run(_viewModel.ZoomOutCommand); break;
-            case "Fit To Screen": Run(_viewModel.FitToScreenCommand); break;
-            case "Expand All": Run(_viewModel.ExpandAllCommand); break;
-            case "Collapse All": Run(_viewModel.CollapseAllCommand); break;
-        }
-    }
+    private void OnScrimTapped(object? sender, TappedEventArgs e) => CloseMenu();
 
-    private async void OnWindowMenuClicked(object? sender, EventArgs e)
-    {
-        var choice = await DisplayActionSheetAsync("Window", "Cancel", null, "Toggle Properties");
-        if (choice == "Toggle Properties")
-        {
-            Run(_viewModel.TogglePropertiesCommand);
-        }
-    }
+    private void OnMenuItemTapped(object? sender, TappedEventArgs e) => CloseMenu();
 
     private void OnAddLeftBranchClicked(object? sender, EventArgs e) => _viewModel.AddBranch(BranchSide.Left);
 
