@@ -11,12 +11,14 @@ public sealed record MindMapLayoutResult(
 /// <summary>
 /// Calculates a center position for every visible topic (Section 5). Main topics alternate sides,
 /// children sit one column further out, and each parent is centred on its visible children.
-/// The model is read only. SortOrder is never changed.
+/// Orientation chooses the axis of growth; the layout style chooses the sides. The model is read only.
 /// </summary>
 public static class MindMapLayoutService
 {
     public const double NodeWidth = 140;
     public const double NodeHeight = 50;
+    public const double RootWidth = 180;
+    public const double RootHeight = 90;
 
     public static MindMapLayoutResult Calculate(MindMapDocument document)
     {
@@ -25,17 +27,37 @@ public static class MindMapLayoutService
         var root = document.Root;
         positions[root.Id] = new LayoutPoint(0, 0);
 
+        var vertical = document.Orientation == MapOrientation.Vertical;
+        var scale = document.LayoutStyle == MapLayoutStyle.Compact ? 0.5 : 1;
+        var horizontalGap = document.HorizontalSpacing * scale;
+        var verticalGap = document.VerticalSpacing * scale;
+
+        // Depth runs along the growth axis; rows run across it.
+        var depthStep = vertical ? NodeHeight + verticalGap : NodeWidth + horizontalGap;
+        var rowStep = vertical ? NodeWidth + horizontalGap : NodeHeight + verticalGap;
+
         var mains = document.Children(root.Id).ToList();
-        PlaceSide(document, mains.Where(t => t.Side == BranchSide.Left), -1, positions, links);
-        PlaceSide(document, mains.Where(t => t.Side != BranchSide.Left), 1, positions, links);
+        PlaceSide(document, mains.Where(t => SideOf(document, t) == BranchSide.Left), -1, depthStep, rowStep, vertical, positions, links);
+        PlaceSide(document, mains.Where(t => SideOf(document, t) != BranchSide.Left), 1, depthStep, rowStep, vertical, positions, links);
 
         return new MindMapLayoutResult(positions, links);
     }
+
+    /// <summary>The side a main topic is drawn on. The Left and Right styles override the topic's own side.</summary>
+    private static BranchSide SideOf(MindMapDocument document, MindMapTopic main) => document.LayoutStyle switch
+    {
+        MapLayoutStyle.Left => BranchSide.Left,
+        MapLayoutStyle.Right => BranchSide.Right,
+        _ => main.Side,
+    };
 
     private static void PlaceSide(
         MindMapDocument document,
         IEnumerable<MindMapTopic> mains,
         int sign,
+        double depthStep,
+        double rowStep,
+        bool vertical,
         Dictionary<string, LayoutPoint> positions,
         List<(string, string)> links)
     {
@@ -47,13 +69,15 @@ public static class MindMapLayoutService
             Place(document, main, 1, rows, ref nextRow, links);
         }
 
-        // Centre the whole side vertically around the central topic.
-        var rowStep = NodeHeight + document.VerticalSpacing;
-        var columnStep = NodeWidth + document.HorizontalSpacing;
+        // Centre the whole side around the central topic.
         var centre = (nextRow - 1) / 2.0;
         foreach (var (id, (row, depth)) in rows)
         {
-            positions[id] = new LayoutPoint(sign * depth * columnStep, (row - centre) * rowStep);
+            var depthOffset = sign * depth * depthStep;
+            var rowOffset = (row - centre) * rowStep;
+            positions[id] = vertical
+                ? new LayoutPoint(rowOffset, depthOffset)
+                : new LayoutPoint(depthOffset, rowOffset);
         }
     }
 

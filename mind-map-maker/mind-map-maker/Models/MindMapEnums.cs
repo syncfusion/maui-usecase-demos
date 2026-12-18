@@ -15,9 +15,31 @@ public enum BranchSide
     Right,
 }
 
-/// <summary>Bezier is not offered: the spike (S3) found no Bezier segment in SfDiagram, so Section 12 falls back to Orthogonal.</summary>
 public enum ConnectorKind
 {
     Straight,
-    Orthogonal,
+    Bezier,
+}
+
+public enum StrokePattern
+{
+    Solid,
+    Dashed,
+    Dotted,
+}
+
+/// <summary>Horizontal grows the map left and right; Vertical grows it up and down.</summary>
+public enum MapOrientation
+{
+    Horizontal,
+    Vertical,
+}
+
+/// <summary>Arrangement of the main topics around the central topic.</summary>
+public enum MapLayoutStyle
+{
+    Balanced,
+    Right,
+    Left,
+    Compact,
 }

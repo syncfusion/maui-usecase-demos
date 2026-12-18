@@ -14,9 +14,16 @@ public sealed record SampleOption(string Key, string Name);
 
 public sealed record OutlineRow(string TopicId, string Title, Thickness Indent);
 
-public sealed record ColorSwatch(string Hex)
+public sealed record ColorOption(string Name, string Hex)
 {
     public Color Color => Color.FromArgb(Hex);
+}
+
+public sealed record LevelOption(int Level, string Name);
+
+public sealed record ZoomOption(double Scale)
+{
+    public string Text => $"{Scale:P0}";
 }
 
 /// <summary>
@@ -37,6 +44,17 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     private readonly MindMapSessionService _session;
     private Action? _pendingConfirm;
+
+    private LevelOption _selectedLevel = new(0, "Root");
+
+    [ObservableProperty]
+    private bool _isPropertiesVisible = true;
+
+    [ObservableProperty]
+    private bool _isPanTool;
+
+    [ObservableProperty]
+    private bool _isTopicEditOpen;
 
     public MindMapEditorViewModel(MindMapSessionService session)
     {
@@ -62,16 +80,45 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     public event EventHandler? TitleFocusRequested;
 
+    /// <summary>The selection changed. The diagram adapter refreshes the branch buttons around the root.</summary>
+    public event EventHandler? SelectionUpdated;
+
     public IReadOnlyList<ShapeOption> Shapes => ShapeOptions;
 
-    public IReadOnlyList<int> FontSizes => TopicStyle.FontSizes;
+    public IReadOnlyList<ColorOption> ColorOptions { get; } =
+    [
+        new("Light Blue", "#75BDF1"),
+        new("Pale Blue", "#D3EBFC"),
+        new("Royal Blue", "#0668D9"),
+        new("Blue", "#1E63D6"),
+        new("Green", "#2E7D32"),
+        new("Red", "#C62828"),
+        new("Orange", "#EF6C00"),
+        new("Purple", "#6A1B9A"),
+        new("Teal", "#00838F"),
+        new("Gray", "#757575"),
+        new("Light Gray", "#F2F2F2"),
+        new("Black", "#000000"),
+        new("White", "#FFFFFF"),
+    ];
 
-    public IReadOnlyList<ColorSwatch> Palette { get; } =
-        TopicStyle.Palette.Select(hex => new ColorSwatch(hex)).ToList();
+    public IReadOnlyList<string> FontFamilies { get; } =
+        ["Arial", "Calibri", "Georgia", "Times New Roman", "Verdana", "Courier New", "OpenSansRegular"];
 
-    public IReadOnlyList<BranchSide> Sides { get; } = [BranchSide.Left, BranchSide.Right, BranchSide.Auto];
+    public IReadOnlyList<StrokePattern> StrokePatterns { get; } = Enum.GetValues<StrokePattern>();
 
-    public IReadOnlyList<ConnectorKind> ConnectorKinds { get; } = [ConnectorKind.Straight, ConnectorKind.Orthogonal];
+    public IReadOnlyList<LevelOption> LevelOptions { get; } =
+    [
+        new(0, "Root"),
+        new(1, "Level 1"),
+        new(2, "Level 2"),
+        new(3, "Level 3"),
+        new(4, "Level 4"),
+        new(5, "Level 5"),
+    ];
+
+    public IReadOnlyList<ZoomOption> ZoomOptions { get; } =
+        new double[] { 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0 }.Select(scale => new ZoomOption(scale)).ToList();
 
     public ObservableCollection<MindMapDocument> SessionMaps { get; } = [];
 
@@ -126,6 +173,10 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     public bool IsDiagramView => !IsTextView;
 
+    public string MapTitle => Document?.Name is { Length: > 0 } name ? name : "Untitled Diagram";
+
+    public bool IsRootSelected => Document is not null && SelectedTopic?.Id == Document.RootId;
+
     public bool HasSelection => SelectedTopic is not null;
 
     public bool HasNonCentralSelection => SelectedTopic is not null && Document is not null && !Document.IsCentral(SelectedTopic);
@@ -158,48 +209,264 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         set => RunWithSelection(id => MindMapEditor.SetSide(Document!, id, value));
     }
 
-    public ConnectorKind SelectedConnectorKind
+    /// <summary>The hierarchy level whose style the Properties panel edits.</summary>
+    public LevelOption SelectedLevel
     {
-        get => Document?.ConnectorKind ?? ConnectorKind.Straight;
+        get => _selectedLevel;
         set
         {
-            if (Document is not null && Document.ConnectorKind != value)
+            if (value is not null && SetProperty(ref _selectedLevel, value))
             {
-                Document.ConnectorKind = value;
-                DiagramChanged?.Invoke(this, EventArgs.Empty);
+                RefreshStyleProperties();
             }
         }
     }
 
+    private TopicStyle LevelStyle => Document is null
+        ? TopicStyle.ForLevel(SelectedLevel.Level)
+        : Document.StyleForLevel(SelectedLevel.Level);
+
     public ShapeOption? SelectedShape
     {
-        get => ShapeOptions.FirstOrDefault(o => o.Shape == SelectedTopic?.Style.Shape);
+        get => ShapeOptions.FirstOrDefault(o => o.Shape == LevelStyle.Shape);
         set
         {
             if (value is not null)
             {
-                ApplyStyle(style => style with { Shape = value.Shape });
+                ApplyLevelStyle(style => style with { Shape = value.Shape });
             }
         }
     }
 
-    public int SelectedFontSize
+    public ColorOption? SelectedFill
     {
-        get => SelectedTopic?.Style.FontSize ?? TopicStyle.FontSizes[2];
-        set => ApplyStyle(style => style with { FontSize = value });
+        get => FindColor(LevelStyle.FillColor);
+        set
+        {
+            if (value is not null)
+            {
+                ApplyLevelStyle(style => style with { FillColor = value.Hex });
+            }
+        }
     }
 
-    public string SelectedFill
+    public ColorOption? SelectedStrokeColor
     {
-        get => SelectedTopic?.Style.FillColor ?? string.Empty;
-        set => ApplyStyle(style => style with { FillColor = value });
+        get => FindColor(LevelStyle.StrokeColor);
+        set
+        {
+            if (value is not null)
+            {
+                ApplyLevelStyle(style => style with { StrokeColor = value.Hex });
+            }
+        }
     }
 
-    public string SelectedText
+    public StrokePattern SelectedStrokePattern
     {
-        get => SelectedTopic?.Style.TextColor ?? string.Empty;
-        set => ApplyStyle(style => style with { TextColor = value });
+        get => LevelStyle.StrokePattern;
+        set => ApplyLevelStyle(style => style with { StrokePattern = value });
     }
+
+    public double StrokeThickness
+    {
+        get => LevelStyle.StrokeThickness;
+        set
+        {
+            if (value >= 0)
+            {
+                ApplyLevelStyle(style => style with { StrokeThickness = value });
+            }
+        }
+    }
+
+    public double NodeOpacity
+    {
+        get => LevelStyle.Opacity;
+        set => ApplyLevelStyle(style => style with { Opacity = Math.Clamp(value, 0, 1) });
+    }
+
+    public string NodeOpacityText => $"{Math.Round(NodeOpacity * 100):0}%";
+
+    public ColorOption? SelectedTextColor
+    {
+        get => FindColor(LevelStyle.TextColor);
+        set
+        {
+            if (value is not null)
+            {
+                ApplyLevelStyle(style => style with { TextColor = value.Hex });
+            }
+        }
+    }
+
+    public double TextOpacity
+    {
+        get => LevelStyle.TextOpacity;
+        set => ApplyLevelStyle(style => style with { TextOpacity = Math.Clamp(value, 0, 1) });
+    }
+
+    public string TextOpacityText => $"{Math.Round(TextOpacity * 100):0}%";
+
+    public string FontFamily
+    {
+        get => LevelStyle.FontFamily;
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                ApplyLevelStyle(style => style with { FontFamily = value });
+            }
+        }
+    }
+
+    public double FontSize
+    {
+        get => LevelStyle.FontSize;
+        set
+        {
+            if (value is >= 6 and <= 72)
+            {
+                ApplyLevelStyle(style => style with { FontSize = (int)Math.Round(value) });
+            }
+        }
+    }
+
+    public bool IsBold => LevelStyle.IsBold;
+
+    public bool IsItalic => LevelStyle.IsItalic;
+
+    public bool IsUnderline => LevelStyle.IsUnderline;
+
+    [RelayCommand]
+    private void ToggleBold() => ApplyLevelStyle(style => style with { IsBold = !style.IsBold });
+
+    [RelayCommand]
+    private void ToggleItalic() => ApplyLevelStyle(style => style with { IsItalic = !style.IsItalic });
+
+    [RelayCommand]
+    private void ToggleUnderline() => ApplyLevelStyle(style => style with { IsUnderline = !style.IsUnderline });
+
+    public bool IsBezierConnector
+    {
+        get => Document?.ConnectorKind == ConnectorKind.Bezier;
+        set
+        {
+            if (value)
+            {
+                ChangeDocument(d => d.ConnectorKind = ConnectorKind.Bezier);
+            }
+        }
+    }
+
+    public bool IsStraightConnector
+    {
+        get => Document?.ConnectorKind == ConnectorKind.Straight;
+        set
+        {
+            if (value)
+            {
+                ChangeDocument(d => d.ConnectorKind = ConnectorKind.Straight);
+            }
+        }
+    }
+
+    public bool IsHorizontalOrientation
+    {
+        get => Document?.Orientation == MapOrientation.Horizontal;
+        set
+        {
+            if (value)
+            {
+                ChangeDocument(d => d.Orientation = MapOrientation.Horizontal);
+            }
+        }
+    }
+
+    public bool IsVerticalOrientation
+    {
+        get => Document?.Orientation == MapOrientation.Vertical;
+        set
+        {
+            if (value)
+            {
+                ChangeDocument(d => d.Orientation = MapOrientation.Vertical);
+            }
+        }
+    }
+
+    public MapLayoutStyle LayoutStyle => Document?.LayoutStyle ?? MapLayoutStyle.Balanced;
+
+    public Brush BalancedBorder => StyleBorder(MapLayoutStyle.Balanced);
+
+    public Brush RightBorder => StyleBorder(MapLayoutStyle.Right);
+
+    public Brush LeftBorder => StyleBorder(MapLayoutStyle.Left);
+
+    public Brush CompactBorder => StyleBorder(MapLayoutStyle.Compact);
+
+    private Brush StyleBorder(MapLayoutStyle style) =>
+        new SolidColorBrush(LayoutStyle == style ? Color.FromArgb("#0668D9") : Color.FromArgb("#D0D0D0"));
+
+    public bool IsExpandable
+    {
+        get => Document?.IsExpandable == true;
+        set => ChangeDocument(d => d.IsExpandable = value);
+    }
+
+    public double HorizontalSpacing
+    {
+        get => Document?.HorizontalSpacing ?? 0;
+        set => ChangeSpacing(value, d => d.HorizontalSpacing = value);
+    }
+
+    public double VerticalSpacing
+    {
+        get => Document?.VerticalSpacing ?? 0;
+        set => ChangeSpacing(value, d => d.VerticalSpacing = value);
+    }
+
+    public ZoomOption? SelectedZoom
+    {
+        get => ZoomOptions.FirstOrDefault(z => Math.Abs(z.Scale - (Document?.ZoomLevel ?? 1)) < 0.001);
+        set
+        {
+            if (value is not null && Document is not null && Math.Abs(value.Scale - Document.ZoomLevel) >= 0.001)
+            {
+                Document.SetZoom(value.Scale);
+                ZoomChanged?.Invoke(this, EventArgs.Empty);
+                RefreshStatus();
+            }
+        }
+    }
+
+    public bool IsSelectionTool => !IsPanTool;
+
+    partial void OnIsPanToolChanged(bool value) => OnPropertyChanged(nameof(IsSelectionTool));
+
+    [RelayCommand]
+    private void SelectTool() => IsPanTool = false;
+
+    [RelayCommand]
+    private void PanTool() => IsPanTool = true;
+
+    [RelayCommand]
+    private void ToggleProperties() => IsPropertiesVisible = !IsPropertiesVisible;
+
+    [RelayCommand]
+    private void SelectLayoutStyle(MapLayoutStyle style) => ChangeDocument(d => d.LayoutStyle = style);
+
+    [RelayCommand]
+    private void OpenTopicEdit()
+    {
+        if (HasSelection)
+        {
+            IsTopicEditOpen = true;
+        }
+    }
+
+    [RelayCommand]
+    private void CloseTopicEdit() => IsTopicEditOpen = false;
 
     partial void OnIsTextViewChanged(bool value) => OnPropertyChanged(nameof(IsDiagramView));
 
@@ -210,6 +477,37 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     {
         SelectedTopic = topicId is null || Document is null ? null : Document.Find(topicId);
         RefreshSelection();
+        SelectionUpdated?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Adds a main topic on the given side of the central topic, from the root's branch buttons.</summary>
+    public void AddBranch(BranchSide side) => Execute(() =>
+    {
+        var topic = MindMapEditor.AddMainTopic(Document!, "New topic", side);
+        SelectTopic(topic.Id);
+        TitleFocusRequested?.Invoke(this, EventArgs.Empty);
+    }, "Branch added.");
+
+    /// <summary>Expands or collapses a topic from its indicator on the diagram. Children stay in the model.</summary>
+    public void ToggleExpand(string topicId)
+    {
+        var topic = Document?.Find(topicId);
+        if (topic is null)
+        {
+            return;
+        }
+
+        Execute(() =>
+        {
+            if (topic.IsExpanded)
+            {
+                MindMapEditor.Collapse(Document!, topicId);
+            }
+            else
+            {
+                MindMapEditor.Expand(Document!, topicId);
+            }
+        });
     }
 
     [RelayCommand]
@@ -466,8 +764,49 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         }
     }
 
-    private void ApplyStyle(Func<TopicStyle, TopicStyle> change) =>
-        RunWithSelection(id => MindMapEditor.SetStyle(Document!, id, change(Document!.Find(id)!.Style)));
+    private void ApplyLevelStyle(Func<TopicStyle, TopicStyle> change)
+    {
+        var document = Document;
+        if (document is null)
+        {
+            return;
+        }
+
+        var level = SelectedLevel.Level;
+        Execute(() => MindMapEditor.SetLevelStyle(document, level, change));
+    }
+
+    private void ChangeDocument(Action<MindMapDocument> change)
+    {
+        if (Document is null)
+        {
+            return;
+        }
+
+        change(Document);
+        RefreshStatus();
+        DiagramChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void ChangeSpacing(double value, Action<MindMapDocument> change)
+    {
+        if (Document is null)
+        {
+            return;
+        }
+
+        if (double.IsNaN(value) || value < 0)
+        {
+            StatusMessage = "Spacing must be 0 or more.";
+            RefreshStatus();
+            return;
+        }
+
+        ChangeDocument(change);
+    }
+
+    private ColorOption? FindColor(string hex) =>
+        ColorOptions.FirstOrDefault(c => string.Equals(c.Hex, hex, StringComparison.OrdinalIgnoreCase));
 
     private void DeleteTopic(string id)
     {
@@ -536,11 +875,44 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectionText));
         OnPropertyChanged(nameof(SelectedTitle));
         OnPropertyChanged(nameof(SelectedSide));
-        OnPropertyChanged(nameof(SelectedShape));
-        OnPropertyChanged(nameof(SelectedFontSize));
-        OnPropertyChanged(nameof(SelectedFill));
-        OnPropertyChanged(nameof(SelectedText));
+        OnPropertyChanged(nameof(IsRootSelected));
+        RefreshStyleProperties();
         RefreshStatus();
+    }
+
+    private void RefreshStyleProperties()
+    {
+        OnPropertyChanged(nameof(SelectedShape));
+        OnPropertyChanged(nameof(SelectedFill));
+        OnPropertyChanged(nameof(SelectedStrokeColor));
+        OnPropertyChanged(nameof(SelectedStrokePattern));
+        OnPropertyChanged(nameof(StrokeThickness));
+        OnPropertyChanged(nameof(NodeOpacity));
+        OnPropertyChanged(nameof(NodeOpacityText));
+        OnPropertyChanged(nameof(SelectedTextColor));
+        OnPropertyChanged(nameof(TextOpacity));
+        OnPropertyChanged(nameof(TextOpacityText));
+        OnPropertyChanged(nameof(FontFamily));
+        OnPropertyChanged(nameof(FontSize));
+        OnPropertyChanged(nameof(IsBold));
+        OnPropertyChanged(nameof(IsItalic));
+        OnPropertyChanged(nameof(IsUnderline));
+    }
+
+    private void RefreshDocumentSettings()
+    {
+        OnPropertyChanged(nameof(IsBezierConnector));
+        OnPropertyChanged(nameof(IsStraightConnector));
+        OnPropertyChanged(nameof(IsHorizontalOrientation));
+        OnPropertyChanged(nameof(IsVerticalOrientation));
+        OnPropertyChanged(nameof(LayoutStyle));
+        OnPropertyChanged(nameof(BalancedBorder));
+        OnPropertyChanged(nameof(RightBorder));
+        OnPropertyChanged(nameof(LeftBorder));
+        OnPropertyChanged(nameof(CompactBorder));
+        OnPropertyChanged(nameof(IsExpandable));
+        OnPropertyChanged(nameof(HorizontalSpacing));
+        OnPropertyChanged(nameof(VerticalSpacing));
     }
 
     private void RefreshStatus()
@@ -550,7 +922,9 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectionText));
         OnPropertyChanged(nameof(CanUndo));
         OnPropertyChanged(nameof(CanRedo));
-        OnPropertyChanged(nameof(SelectedConnectorKind));
+        OnPropertyChanged(nameof(SelectedZoom));
+        OnPropertyChanged(nameof(MapTitle));
+        RefreshDocumentSettings();
     }
 
     private void UpdateSearchResults()

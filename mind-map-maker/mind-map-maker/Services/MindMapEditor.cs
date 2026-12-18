@@ -8,12 +8,12 @@ namespace MindMapMaker.Services;
 /// </summary>
 public static class MindMapEditor
 {
-    public static MindMapTopic AddMainTopic(MindMapDocument document, string title)
+    public static MindMapTopic AddMainTopic(MindMapDocument document, string title, BranchSide? side = null)
     {
         return Undoable(document, "Add topic", () =>
         {
-            var side = PreferredSide(document);
-            return document.AddTopic(document.RootId, title, side);
+            var resolved = side ?? PreferredSide(document);
+            return document.AddTopic(document.RootId, title, resolved);
         });
     }
 
@@ -95,6 +95,24 @@ public static class MindMapEditor
         Undoable(document, "Edit style", () =>
         {
             topic.Style = style;
+        });
+    }
+
+    /// <summary>Applies a style change to every topic on one hierarchy level. Topics on other levels are not changed.</summary>
+    public static void SetLevelStyle(MindMapDocument document, int level, Func<TopicStyle, TopicStyle> change)
+    {
+        var topics = document.Topics.Where(t => document.LevelOf(t) == level).ToList();
+        if (topics.All(t => change(t.Style) == t.Style))
+        {
+            return;
+        }
+
+        Undoable(document, "Edit style", () =>
+        {
+            foreach (var topic in topics)
+            {
+                topic.Style = change(topic.Style);
+            }
         });
     }
 

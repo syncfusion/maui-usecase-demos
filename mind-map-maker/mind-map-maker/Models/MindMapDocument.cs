@@ -33,7 +33,14 @@ public sealed class MindMapDocument
 
     public MindMapTopic Root => Find(RootId)!;
 
-    public ConnectorKind ConnectorKind { get; set; } = ConnectorKind.Straight;
+    public ConnectorKind ConnectorKind { get; set; } = ConnectorKind.Bezier;
+
+    public MapOrientation Orientation { get; set; } = MapOrientation.Horizontal;
+
+    public MapLayoutStyle LayoutStyle { get; set; } = MapLayoutStyle.Balanced;
+
+    /// <summary>When true, topics with children show expand and collapse indicators.</summary>
+    public bool IsExpandable { get; set; }
 
     public double HorizontalSpacing { get; set; } = 50;
 
@@ -93,7 +100,7 @@ public sealed class MindMapDocument
             Title = RequireText(title, "Topic title"),
             Side = side,
             SortOrder = sortOrder ?? siblings.Count,
-            Style = TopicStyle.ForLevel(level),
+            Style = StyleForLevel(level),
         };
         _topics.Add(topic);
         return topic;
@@ -117,6 +124,10 @@ public sealed class MindMapDocument
 
         return level;
     }
+
+    /// <summary>The style of a level, taken from an existing topic on that level so new topics match it.</summary>
+    public TopicStyle StyleForLevel(int level) =>
+        _topics.FirstOrDefault(t => LevelOf(t) == level)?.Style ?? TopicStyle.ForLevel(level);
 
     internal List<MindMapTopic> Snapshot() => _topics.Select(t => t.Clone()).ToList();
 
