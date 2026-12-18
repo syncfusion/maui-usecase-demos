@@ -44,10 +44,10 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="35,45,60,*,Auto">
+    <Grid RowDefinitions="35,45,48,*,Auto">
 
         <!-- Row 1: diagram title -->
-        <Grid Grid.Row="0" BackgroundColor="#0668D9">
+        <Grid Grid.Row="0" BackgroundColor="#046AE5">
             <Label Text="{Binding MapTitle}"
                    TextColor="White"
                    FontSize="14"
@@ -58,7 +58,7 @@
         </Grid>
 
         <!-- Row 2: menu bar on the left, Syncfusion branding on the right -->
-        <Grid Grid.Row="1" BackgroundColor="#0668D9" ColumnDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="1" BackgroundColor="#046AE5" ColumnDefinitions="Auto,*,Auto">
             <HorizontalStackLayout Grid.Column="0" Padding="24,0,0,0" Spacing="0">
                 <buttons:SfButton x:Name="FileMenuButton" Text="File" WidthRequest="56" HeightRequest="45"
                                   BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
@@ -92,7 +92,7 @@
         </Grid>
 
         <!-- Row 3: toolbar, tools, topic commands, arrangement, view mode, zoom, properties toggle -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E7E7E7" Padding="8,6" ColumnSpacing="8">
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E3E3E3" Padding="8,6" ColumnSpacing="8">
             <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
                 <buttons:SfButton Text="↖" ToolTipProperties.Text="Selection tool"
                                   WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
@@ -198,7 +198,7 @@
             <!-- Properties panel -->
             <Border Grid.Column="1"
                     IsVisible="{Binding IsPropertiesVisible}"
-                    WidthRequest="310"
+                    WidthRequest="270"
                     BackgroundColor="#F2F2F2"
                     StrokeThickness="0">
                 <ScrollView>
@@ -301,7 +301,7 @@
                                 SemanticProperties.Description="Stroke type" />
                         <Label Text="Thickness" />
                         <inputs:SfNumericEntry Value="{Binding StrokeThickness, Mode=TwoWay}"
-                                               Minimum="0"
+                                               Minimum="0.5"
                                                Maximum="10"
                                                SemanticProperties.Description="Stroke thickness" />
 
@@ -362,9 +362,9 @@
                         </HorizontalStackLayout>
 
                         <Label Text="Horizontal Spacing" />
-                        <inputs:SfNumericEntry Value="{Binding HorizontalSpacing, Mode=TwoWay}" Minimum="0" Maximum="300" SemanticProperties.Description="Horizontal spacing" />
+                        <inputs:SfNumericEntry Value="{Binding HorizontalSpacing, Mode=TwoWay}" Minimum="30" Maximum="200" SemanticProperties.Description="Horizontal spacing" />
                         <Label Text="Vertical Spacing" />
-                        <inputs:SfNumericEntry Value="{Binding VerticalSpacing, Mode=TwoWay}" Minimum="0" Maximum="300" SemanticProperties.Description="Vertical spacing" />
+                        <inputs:SfNumericEntry Value="{Binding VerticalSpacing, Mode=TwoWay}" Minimum="30" Maximum="200" SemanticProperties.Description="Vertical spacing" />
 
                         <CheckBox IsChecked="{Binding IsExpandable, Mode=TwoWay}" SemanticProperties.Description="Show expand and collapse indicators" />
                         <Label Text="Expandable" VerticalOptions="Center" />

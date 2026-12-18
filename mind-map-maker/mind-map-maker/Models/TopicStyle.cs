@@ -27,7 +27,7 @@ public sealed record TopicStyle(string FillColor, string TextColor, TopicShape S
 
     public static TopicStyle ForLevel(int level) => level switch
     {
-        0 => new TopicStyle("#D3EBFC", "#000000", TopicShape.Ellipse, 12),
+        0 => new TopicStyle("#D0ECFF", "#000000", TopicShape.Ellipse, 12) { StrokeColor = "#80BFEA" },
         1 => new TopicStyle("#D3EBFC", "#000000", TopicShape.RoundedRectangle, 16),
         _ => new TopicStyle("#F2F2F2", "#000000", TopicShape.Rectangle, 14),
     };

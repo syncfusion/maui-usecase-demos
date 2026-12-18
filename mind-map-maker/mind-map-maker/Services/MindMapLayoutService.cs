@@ -17,8 +17,8 @@ public static class MindMapLayoutService
 {
     public const double NodeWidth = 140;
     public const double NodeHeight = 50;
-    public const double RootWidth = 180;
-    public const double RootHeight = 90;
+    public const double RootWidth = 150;
+    public const double RootHeight = 75;
 
     public static MindMapLayoutResult Calculate(MindMapDocument document)
     {

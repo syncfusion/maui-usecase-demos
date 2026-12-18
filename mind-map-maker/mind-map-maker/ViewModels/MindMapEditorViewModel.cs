@@ -37,9 +37,9 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     private static readonly IReadOnlyList<ShapeOption> ShapeOptions =
     [
-        new(TopicShape.RoundedRectangle, "Rounded Rectangle"),
-        new(TopicShape.Rectangle, "Rectangle"),
         new(TopicShape.Ellipse, "Ellipse"),
+        new(TopicShape.Rectangle, "Rectangle"),
+        new(TopicShape.RoundedRectangle, "Rounded Rectangle"),
     ];
 
     private readonly MindMapSessionService _session;
@@ -103,7 +103,7 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     ];
 
     public IReadOnlyList<string> FontFamilies { get; } =
-        ["Arial", "Calibri", "Georgia", "Times New Roman", "Verdana", "Courier New", "OpenSansRegular"];
+        ["Arial", "Aharoni", "Bell MT", "Fantasy", "Times New Roman", "Segoe UI", "Verdana"];
 
     public IReadOnlyList<StrokePattern> StrokePatterns { get; } = Enum.GetValues<StrokePattern>();
 
@@ -118,7 +118,7 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     ];
 
     public IReadOnlyList<ZoomOption> ZoomOptions { get; } =
-        new double[] { 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0 }.Select(scale => new ZoomOption(scale)).ToList();
+        new double[] { 0.5, 1.0, 2.0 }.Select(scale => new ZoomOption(scale)).ToList();
 
     public ObservableCollection<MindMapDocument> SessionMaps { get; } = [];
 
