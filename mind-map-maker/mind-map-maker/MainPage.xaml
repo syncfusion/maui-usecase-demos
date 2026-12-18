@@ -93,22 +93,36 @@
 
         <!-- Row 3: toolbar, tools, topic commands, arrangement, view mode, zoom, properties toggle -->
         <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E7E7E7" Padding="8,6" ColumnSpacing="8">
-            <ScrollView Orientation="Horizontal" Grid.Column="0">
-                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
-                    <buttons:SfButton Text="Select" IsCheckable="True" IsChecked="{Binding IsSelectionTool, Mode=OneWay}" Command="{Binding SelectToolCommand}" SemanticProperties.Description="Selection tool" />
-                    <buttons:SfButton Text="Pan" IsCheckable="True" IsChecked="{Binding IsPanTool, Mode=OneWay}" Command="{Binding PanToolCommand}" SemanticProperties.Description="Pan tool" />
-                    <BoxView WidthRequest="1" Color="#B0B0B0" Margin="4,0" />
-                    <buttons:SfButton Text="Add Topic" Command="{Binding AddTopicCommand}" SemanticProperties.Description="Add a main topic" />
-                    <buttons:SfButton Text="Add Subtopic" Command="{Binding AddSubtopicCommand}" IsEnabled="{Binding HasSelection}" SemanticProperties.Description="Add a subtopic to the selected topic" />
-                    <BoxView WidthRequest="1" Color="#B0B0B0" Margin="4,0" />
-                    <buttons:SfButton Text="Balanced" Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Balanced}" SemanticProperties.Description="Arrange topics on both sides" />
-                    <buttons:SfButton Text="Right" Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Right}" SemanticProperties.Description="Arrange all topics to the right" />
-                    <buttons:SfButton Text="Left" Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Left}" SemanticProperties.Description="Arrange all topics to the left" />
-                    <buttons:SfButton Text="Compact" Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Compact}" SemanticProperties.Description="Arrange topics with tighter spacing" />
-                </HorizontalStackLayout>
-            </ScrollView>
+            <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                <buttons:SfButton Text="↖" ToolTipProperties.Text="Selection tool"
+                                  WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
+                                  BackgroundColor="{Binding SelectToolFill}" TextColor="{Binding SelectToolText}"
+                                  Command="{Binding SelectToolCommand}" SemanticProperties.Description="Selection tool" />
+                <buttons:SfButton Text="✥" ToolTipProperties.Text="Pan tool"
+                                  WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
+                                  BackgroundColor="{Binding PanToolFill}" TextColor="{Binding PanToolText}"
+                                  Command="{Binding PanToolCommand}" SemanticProperties.Description="Pan tool" />
+                <BoxView WidthRequest="1" HeightRequest="26" Color="#B0B0B0" Margin="4,0" VerticalOptions="Center" />
+                <buttons:SfButton Text="＋" ToolTipProperties.Text="Add topic"
+                                  WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="18"
+                                  BackgroundColor="Transparent" TextColor="#424242"
+                                  Command="{Binding AddTopicCommand}" SemanticProperties.Description="Add a main topic" />
+                <buttons:SfButton Text="⤷" ToolTipProperties.Text="Add subtopic"
+                                  WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
+                                  BackgroundColor="Transparent" TextColor="#424242"
+                                  IsEnabled="{Binding HasSelection}"
+                                  Opacity="{Binding HasSelection, Converter={StaticResource EnabledOpacity}}"
+                                  Command="{Binding AddSubtopicCommand}" SemanticProperties.Description="Add a subtopic to the selected topic" />
+                <BoxView WidthRequest="1" HeightRequest="26" Color="#B0B0B0" Margin="4,0" VerticalOptions="Center" />
+                <inputs:SfComboBox ItemsSource="{Binding ArrangementOptions}"
+                                   SelectedItem="{Binding ArrangementStyle, Mode=TwoWay}"
+                                   IsEditable="False"
+                                   WidthRequest="130"
+                                   HeightRequest="36"
+                                   SemanticProperties.Description="Topic arrangement" />
+            </HorizontalStackLayout>
 
-            <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+            <HorizontalStackLayout Grid.Column="1" Margin="0,0,20,0" Spacing="14" VerticalOptions="Center">
                 <RadioButton GroupName="ViewMode"
                              Content="Diagram View"
                              IsChecked="{Binding IsDiagramView, Mode=OneWay}"
@@ -122,8 +136,14 @@
                         SelectedItem="{Binding SelectedZoom, Mode=TwoWay}"
                         WidthRequest="96"
                         SemanticProperties.Description="Zoom level" />
-                <buttons:SfButton Text="Properties" IsCheckable="True" IsChecked="{Binding IsPropertiesVisible, Mode=OneWay}" Command="{Binding TogglePropertiesCommand}" SemanticProperties.Description="Show or hide the Properties panel" />
+                <buttons:SfButton Text="⚙" ToolTipProperties.Text="Show or hide Properties"
+                                  WidthRequest="40" HeightRequest="40" CornerRadius="4" Padding="0" FontSize="18"
+                                  BackgroundColor="#0869DC" TextColor="White"
+                                  Command="{Binding TogglePropertiesCommand}"
+                                  SemanticProperties.Description="Show or hide the Properties panel" />
             </HorizontalStackLayout>
+
+            <BoxView Grid.ColumnSpan="2" HeightRequest="1" Color="#C4C4C4" VerticalOptions="End" />
         </Grid>
 
         <!-- Body: canvas with rulers on the left, Properties panel on the right -->
