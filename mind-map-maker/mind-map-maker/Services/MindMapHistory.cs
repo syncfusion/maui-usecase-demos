@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Models;
+using MindMapMaker.Models;
 
-namespace MindMapMaker.Core.Services;
+namespace MindMapMaker.Services;
 
 /// <summary>
 /// Undo and redo for one map. Each command keeps the topic list before and after the change.

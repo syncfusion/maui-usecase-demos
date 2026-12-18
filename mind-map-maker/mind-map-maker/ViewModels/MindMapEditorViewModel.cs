@@ -3,8 +3,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui;
 using Microsoft.Maui.Graphics;
-using MindMapMaker.Core.Models;
-using MindMapMaker.Core.Services;
+using MindMapMaker.Models;
+using MindMapMaker.Services;
 
 namespace mind_map_maker.ViewModels;
 

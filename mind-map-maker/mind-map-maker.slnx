@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="MindMap.Core/MindMap.Core.csproj" />
-  <Project Path="MindMap.Core.Tests/MindMap.Core.Tests.csproj" />
-  <Project Path="mind-map-maker/mind-map-maker.csproj" />
+  <Project Path="mind-map-maker/mind-map-maker.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

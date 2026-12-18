@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Models;
+using MindMapMaker.Models;
 
-namespace MindMapMaker.Core.Services;
+namespace MindMapMaker.Services;
 
 /// <summary>Read-only views of a map: the text outline (FR-15) and search (FR-16).</summary>
 public static class MindMapQueries

@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Models;
+using MindMapMaker.Models;
 
-namespace MindMapMaker.Core.Services;
+namespace MindMapMaker.Services;
 
 public readonly record struct LayoutPoint(double X, double Y);
 

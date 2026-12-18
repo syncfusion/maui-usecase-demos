@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Models;
+using MindMapMaker.Models;
 
-namespace MindMapMaker.Core.Services;
+namespace MindMapMaker.Services;
 
 /// <summary>
 /// Commands that change a map. Each undoable command records one history entry. View state

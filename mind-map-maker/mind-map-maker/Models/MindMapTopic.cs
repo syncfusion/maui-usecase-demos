@@ -1,4 +1,4 @@
-namespace MindMapMaker.Core.Models;
+namespace MindMapMaker.Models;
 
 /// <summary>One topic in a map. The model is the source of truth for the diagram.</summary>
 public sealed class MindMapTopic

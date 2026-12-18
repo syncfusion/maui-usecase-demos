@@ -1,4 +1,4 @@
-namespace MindMapMaker.Core.Models;
+namespace MindMapMaker.Models;
 
 public enum TopicShape
 {

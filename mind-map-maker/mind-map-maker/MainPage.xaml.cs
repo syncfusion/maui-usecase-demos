@@ -1,6 +1,6 @@
 using Microsoft.Maui.Graphics;
-using MindMapMaker.Core.Models;
-using MindMapMaker.Core.Services;
+using MindMapMaker.Models;
+using MindMapMaker.Services;
 using Syncfusion.Maui.Diagram;
 using mind_map_maker.ViewModels;
 

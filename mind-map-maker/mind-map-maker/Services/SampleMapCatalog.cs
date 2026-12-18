@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Models;
+using MindMapMaker.Models;
 
-namespace MindMapMaker.Core.Services;
+namespace MindMapMaker.Services;
 
 /// <summary>
 /// Five fixed sample maps defined in code (FR-17). Opening one creates a new copy; the

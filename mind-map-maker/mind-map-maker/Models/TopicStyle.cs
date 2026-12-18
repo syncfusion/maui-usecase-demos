@@ -1,4 +1,4 @@
-namespace MindMapMaker.Core.Models;
+namespace MindMapMaker.Models;
 
 /// <summary>Visual style of one topic. Immutable; replace it to change a style.</summary>
 public sealed record TopicStyle(string FillColor, string TextColor, TopicShape Shape, int FontSize)

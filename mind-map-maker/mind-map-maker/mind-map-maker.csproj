@@ -78,8 +78,4 @@
 		<PackageReference Include="Syncfusion.Maui.ListView" Version="*" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\MindMap.Core\MindMap.Core.csproj" />
-	</ItemGroup>
-
 </Project>

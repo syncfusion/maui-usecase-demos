@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Models;
+using MindMapMaker.Models;
 
-namespace MindMapMaker.Core.Services;
+namespace MindMapMaker.Services;
 
 /// <summary>
 /// Holds the maps opened in this app run (in memory only, Section 9 FR-19). Singleton in the app.

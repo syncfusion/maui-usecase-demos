@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Logging;
-using MindMapMaker.Core.Services;
+using MindMapMaker.Services;
 using mind_map_maker.ViewModels;
 using Syncfusion.Licensing;
 using Syncfusion.Maui.Core.Hosting;

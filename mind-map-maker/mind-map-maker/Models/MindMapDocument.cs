@@ -1,6 +1,6 @@
-using MindMapMaker.Core.Services;
+using MindMapMaker.Services;
 
-namespace MindMapMaker.Core.Models;
+namespace MindMapMaker.Models;
 
 /// <summary>One map in the session: its topics, layout settings, zoom and undo history.</summary>
 public sealed class MindMapDocument
