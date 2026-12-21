@@ -137,7 +137,7 @@ public partial class MainPage : ContentPage
 		{
 			var on = button == selected;
 			button.Background = on
-				? new SolidColorBrush(Color.FromArgb(dark ? "#232734" : "#EEF1F8"))
+				? new SolidColorBrush(Color.FromArgb(dark ? "#2A2D36" : "#F0F0F0"))
 				: new SolidColorBrush(Colors.Transparent);
 			button.Stroke = Color.FromArgb(dark ? "#818CF8" : "#1F2937");
 			button.StrokeThickness = on ? 1 : 0;
