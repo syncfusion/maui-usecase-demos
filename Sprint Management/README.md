@@ -12,7 +12,7 @@ This sample demonstrates how multiple Syncfusion .NET MAUI controls can work tog
 
 ## What the Sample Does
 
-- Displays tasks in Kanban, Scheduler, and DataGrid views
+- Displays tasks in Kanban, Scheduler, Gantt, and DataGrid views
 - Filters tasks by project and date range
 - Creates tasks with assignees, statuses, and schedule information
 - Synchronizes updates across multiple task-management views
@@ -31,7 +31,7 @@ Users get a practical sprint management workspace that works seamlessly across d
 
 ## Key Features
 
-- Three synchronized task views: Kanban, Timeline Scheduler, and DataGrid
+- Four synchronized task views: Kanban, Timeline Scheduler, Gantt, and DataGrid
 - Project and date-range filtering
 - Task creation with assignee, status, dates, and progress
 - Status summary cards for To Do, In Progress, Testing, and Done work
@@ -189,6 +189,7 @@ The application displays a responsive sprint management workspace featuring:
 - Project and date filters
 - Kanban board
 - Timeline scheduler
+- Gantt chart of each team member's tasks, with progress and date range
 - DataGrid task view
 
 ## Demo

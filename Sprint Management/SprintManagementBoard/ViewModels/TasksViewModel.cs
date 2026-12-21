@@ -70,6 +70,22 @@ public class TasksViewModel : INotifyPropertyChanged
         }
     }
 
+    private ObservableCollection<GanttTaskModel> _ganttTasks = new();
+
+    /// <summary>
+    /// Gets the collection of parent and child rows for the Gantt chart, built from the filtered tasks.
+    /// </summary>
+    public ObservableCollection<GanttTaskModel> GanttTasks
+    {
+        get => _ganttTasks;
+        private set
+        {
+            if (ReferenceEquals(_ganttTasks, value)) return;
+            _ganttTasks = value;
+            OnPropertyChanged(nameof(GanttTasks));
+        }
+    }
+
     /// <summary>
     /// Gets or sets the collection of SchedulerResource items representing users for the scheduler view.
     /// </summary>
@@ -351,6 +367,8 @@ public class TasksViewModel : INotifyPropertyChanged
                 }
             }
 
+            GanttTasks = BuildGanttTasks(filteredList);
+
             // Populate users (fetch all users and keep both all-users and project-scoped lists)
             var allUsers = await _taskService.GetUsersAsync();
 
@@ -409,6 +427,44 @@ public class TasksViewModel : INotifyPropertyChanged
             Palette.Length;
 
         return Color.FromArgb(Palette[index]);
+    }
+
+    /// <summary>
+    /// Builds Gantt rows grouped by team member, the same grouping the DataGrid uses. Tasks without dates are skipped because they cannot be placed on the timeline.
+    /// </summary>
+    private static ObservableCollection<GanttTaskModel> BuildGanttTasks(IEnumerable<TaskModel> tasks)
+    {
+        var rows = new ObservableCollection<GanttTaskModel>();
+        var nextId = 1;
+        var dated = tasks.Where(t => t.StartDate.HasValue && t.EndDate.HasValue);
+
+        foreach (var member in dated.GroupBy(t => t.Name))
+        {
+            var parent = new GanttTaskModel
+            {
+                Id = nextId++,
+                Name = member.Key,
+                StartDate = member.Min(t => t.StartDate!.Value),
+                EndDate = member.Max(t => t.EndDate!.Value),
+                Progress = (int)Math.Round(member.Average(t => t.Progress))
+            };
+
+            foreach (var t in member)
+            {
+                parent.Children.Add(new GanttTaskModel
+                {
+                    Id = nextId++,
+                    Name = t.Title,
+                    StartDate = t.StartDate!.Value,
+                    EndDate = t.EndDate!.Value,
+                    Progress = t.Progress
+                });
+            }
+
+            rows.Add(parent);
+        }
+
+        return rows;
     }
 
     /// <summary>

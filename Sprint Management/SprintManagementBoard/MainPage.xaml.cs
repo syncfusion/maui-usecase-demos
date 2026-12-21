@@ -116,6 +116,7 @@ public partial class MainPage : ContentPage
 	private void ShowKanban_Clicked(object? sender, EventArgs e) => ShowView("kanban");
 	private void ShowScheduler_Clicked(object? sender, EventArgs e) => ShowView("scheduler");
 	private void ShowDataGrid_Clicked(object? sender, EventArgs e) => ShowView("datagrid");
+	private void ShowGantt_Clicked(object? sender, EventArgs e) => ShowView("gantt");
 
 	private void ShowView(string view)
 	{
@@ -123,6 +124,7 @@ public partial class MainPage : ContentPage
 		kanbanView.IsVisible = view == "kanban";
 		schedulerView.IsVisible = view == "scheduler";
 		dataGridView.IsVisible = view == "datagrid";
+		ganttView.IsVisible = view == "gantt";
 		SetSelectedSidebar(view);
 	}
 
@@ -131,6 +133,7 @@ public partial class MainPage : ContentPage
 		Apply(KanbanFrame, KanbanIcon, KanbanLabel, selected == "kanban");
 		Apply(SchedulerFrame, SchedulerIcon, SchedulerLabel, selected == "scheduler");
 		Apply(DataGridFrame, DataGridIcon, DataGridLabel, selected == "datagrid");
+		Apply(GanttFrame, GanttIcon, GanttLabel, selected == "gantt");
 
 		static void Apply(Border frame, Microsoft.Maui.Controls.Shapes.Path icon, Label label, bool active)
 		{
