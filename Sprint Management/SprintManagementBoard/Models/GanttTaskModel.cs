@@ -31,6 +31,11 @@ public class GanttTaskModel
     public int Progress { get; set; }
 
     /// <summary>
+    /// Gets or sets the predecessor row ids, comma separated, in the format expected by the Gantt dependency mapping.
+    /// </summary>
+    public string? Predecessors { get; set; }
+
+    /// <summary>
     /// Gets or sets the child rows (the tasks of a team member).
     /// </summary>
     public List<GanttTaskModel> Children { get; set; } = new();

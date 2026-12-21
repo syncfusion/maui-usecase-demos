@@ -69,4 +69,9 @@ public class TaskModel
     /// Gets or sets a list of tags associated with the task for categorization and filtering purposes.
     /// </summary>
     public List<string> Tags { get; set; } = new();
+
+    /// <summary>
+    /// Gets or sets the identifiers of the tasks that must finish before this task starts (its predecessors).
+    /// </summary>
+    public List<string> PredecessorIds { get; set; } = new();
 }

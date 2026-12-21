@@ -387,14 +387,61 @@
                         </Grid>
 
                         <!-- GANTT -->
-                        <Grid x:Name="ganttView" IsVisible="False">
+                        <Grid x:Name="ganttView" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="8">
+                            <HorizontalStackLayout Spacing="8" Margin="2,0,0,0">
+                                <Border x:Name="CollapseAllFrame"
+                                        Style="{StaticResource FieldBorder}"
+                                        HeightRequest="36"
+                                        Padding="12,0"
+                                        SemanticProperties.Description="Collapse all tasks">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="CollapseAll_Clicked" />
+                                    </Border.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                        <Path Data="M4,4 H20 V20 H4 Z M8,12 H16"
+                                              Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                              StrokeThickness="1.8"
+                                              StrokeLineJoin="Round"
+                                              StrokeLineCap="Round"
+                                              Aspect="Uniform"
+                                              HeightRequest="16"
+                                              WidthRequest="16"
+                                              VerticalOptions="Center" />
+                                        <Label Text="Collapse all" FontSize="13" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+
+                                <Border x:Name="ExpandAllFrame"
+                                        Style="{StaticResource FieldBorder}"
+                                        HeightRequest="36"
+                                        Padding="12,0"
+                                        SemanticProperties.Description="Expand all tasks">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="ExpandAll_Clicked" />
+                                    </Border.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                        <Path Data="M4,4 H20 V20 H4 Z M12,8 V16 M8,12 H16"
+                                              Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                              StrokeThickness="1.8"
+                                              StrokeLineJoin="Round"
+                                              StrokeLineCap="Round"
+                                              Aspect="Uniform"
+                                              HeightRequest="16"
+                                              WidthRequest="16"
+                                              VerticalOptions="Center" />
+                                        <Label Text="Expand all" FontSize="13" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </HorizontalStackLayout>
+
                             <gantt:SfGantt x:Name="GanttChart"
+                                           Grid.Row="1"
                                            DataSource="{Binding GanttTasks}"
                                            DateFormat="dd MMM yy"
-                                           DayWidth="36"
-                                           TaskbarHeight="22"
+                                           DayWidth="40"
+                                           TaskbarHeight="24"
                                            RowHeight="{OnIdiom Phone=48, Default=52}"
-                                           TaskbarBackground="{StaticResource PrimaryBrush}"
+                                           AutoCalculateDateScheduling="False"
                                            VerticalOptions="Fill">
                                 <gantt:SfGantt.Columns>
                                     <gantt:GanttColumn MappingName="Name" HeaderText="Subject" MinimumWidth="200" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
@@ -405,6 +452,12 @@
                                 <gantt:SfGantt.LabelSettings>
                                     <gantt:GanttLabelSettings TaskLabel="Progress" />
                                 </gantt:SfGantt.LabelSettings>
+                                <gantt:SfGantt.ParentNodeSettings>
+                                    <gantt:GanttParentNodeSettings TaskbarBackground="#CBD5E1" ProgressBackground="#64748B" />
+                                </gantt:SfGantt.ParentNodeSettings>
+                                <gantt:SfGantt.ChildNodeSettings>
+                                    <gantt:GanttChildNodeSettings TaskbarBackground="#C7D2FE" ProgressBackground="#4F46E5" />
+                                </gantt:SfGantt.ChildNodeSettings>
                                 <gantt:SfGantt.TimelineSettings>
                                     <gantt:GanttTimelineSettings>
                                         <gantt:GanttTimelineSettings.TopTier>
@@ -421,7 +474,8 @@
                                                            StartDate="StartDate"
                                                            EndDate="EndDate"
                                                            Progress="Progress"
-                                                           Child="Children" />
+                                                           Child="Children"
+                                                           Dependency="Predecessors" />
                                 </gantt:SfGantt.GanttTaskFields>
                             </gantt:SfGantt>
                         </Grid>
