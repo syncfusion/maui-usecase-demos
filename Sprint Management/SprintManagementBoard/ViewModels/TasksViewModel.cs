@@ -437,6 +437,8 @@ public class TasksViewModel : INotifyPropertyChanged
         var rows = new ObservableCollection<GanttTaskModel>();
         var nextId = 1;
         var dated = tasks.Where(t => t.StartDate.HasValue && t.EndDate.HasValue);
+        var rowIdByTaskId = new Dictionary<string, int>();
+        var childTasks = new List<(GanttTaskModel Row, TaskModel Task)>();
 
         foreach (var member in dated.GroupBy(t => t.Name))
         {
@@ -451,17 +453,30 @@ public class TasksViewModel : INotifyPropertyChanged
 
             foreach (var t in member)
             {
-                parent.Children.Add(new GanttTaskModel
+                var child = new GanttTaskModel
                 {
                     Id = nextId++,
                     Name = t.Title,
                     StartDate = t.StartDate!.Value,
                     EndDate = t.EndDate!.Value,
                     Progress = t.Progress
-                });
+                };
+                parent.Children.Add(child);
+                rowIdByTaskId[t.Id] = child.Id;
+                childTasks.Add((child, t));
             }
 
             rows.Add(parent);
+        }
+
+        // Predecessors are resolved after every row has an id. Links to tasks outside the filtered set are dropped.
+        foreach (var (row, task) in childTasks)
+        {
+            var predecessors = task.PredecessorIds
+                .Where(rowIdByTaskId.ContainsKey)
+                .Select(id => rowIdByTaskId[id].ToString())
+                .ToList();
+            row.Predecessors = predecessors.Count > 0 ? string.Join(",", predecessors) : null;
         }
 
         return rows;

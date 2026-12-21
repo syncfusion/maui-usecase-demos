@@ -117,6 +117,8 @@ public partial class MainPage : ContentPage
 	private void ShowScheduler_Clicked(object? sender, EventArgs e) => ShowView("scheduler");
 	private void ShowDataGrid_Clicked(object? sender, EventArgs e) => ShowView("datagrid");
 	private void ShowGantt_Clicked(object? sender, EventArgs e) => ShowView("gantt");
+	private void ExpandAll_Clicked(object? sender, EventArgs e) => GanttChart.ExpandAll();
+	private void CollapseAll_Clicked(object? sender, EventArgs e) => GanttChart.CollapseAll();
 
 	private void ShowView(string view)
 	{
