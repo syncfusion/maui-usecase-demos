@@ -117,8 +117,32 @@ public partial class MainPage : ContentPage
 	private void ShowScheduler_Clicked(object? sender, EventArgs e) => ShowView("scheduler");
 	private void ShowDataGrid_Clicked(object? sender, EventArgs e) => ShowView("datagrid");
 	private void ShowGantt_Clicked(object? sender, EventArgs e) => ShowView("gantt");
-	private void ExpandAll_Clicked(object? sender, EventArgs e) => GanttChart.ExpandAll();
-	private void CollapseAll_Clicked(object? sender, EventArgs e) => GanttChart.CollapseAll();
+	private void ExpandAll_Clicked(object? sender, EventArgs e)
+	{
+		GanttChart.ExpandAll();
+		SelectGanttAction(ExpandAllButton);
+	}
+
+	private void CollapseAll_Clicked(object? sender, EventArgs e)
+	{
+		GanttChart.CollapseAll();
+		SelectGanttAction(CollapseAllButton);
+	}
+
+	// The last used toolbar action stays highlighted until the other one is used.
+	private void SelectGanttAction(Syncfusion.Maui.Toolkit.Buttons.SfButton selected)
+	{
+		var dark = Application.Current?.RequestedTheme == AppTheme.Dark;
+		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
+		{
+			var on = button == selected;
+			button.Background = on
+				? new SolidColorBrush(Color.FromArgb(dark ? "#232734" : "#EEF1F8"))
+				: new SolidColorBrush(Colors.Transparent);
+			button.Stroke = Color.FromArgb(dark ? "#818CF8" : "#1F2937");
+			button.StrokeThickness = on ? 1 : 0;
+		}
+	}
 
 	private void ShowView(string view)
 	{
