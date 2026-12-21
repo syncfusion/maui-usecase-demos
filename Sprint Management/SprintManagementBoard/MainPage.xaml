@@ -7,6 +7,7 @@
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
              xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+             xmlns:gantt="clr-namespace:Syncfusion.Maui.Gantt;assembly=Syncfusion.Maui.Gantt"
              xmlns:converters="clr-namespace:SprintManagementBoard;assembly=SprintManagementBoard"
              xmlns:controls="clr-namespace:SprintManagementBoard.Controls;assembly=SprintManagementBoard"
              x:Class="SprintManagementBoard.MainPage"
@@ -385,6 +386,46 @@
                             </scheduler:SfScheduler>
                         </Grid>
 
+                        <!-- GANTT -->
+                        <Grid x:Name="ganttView" IsVisible="False">
+                            <gantt:SfGantt x:Name="GanttChart"
+                                           DataSource="{Binding GanttTasks}"
+                                           DateFormat="dd MMM yy"
+                                           DayWidth="36"
+                                           TaskbarHeight="22"
+                                           RowHeight="{OnIdiom Phone=48, Default=52}"
+                                           TaskbarBackground="{StaticResource PrimaryBrush}"
+                                           VerticalOptions="Fill">
+                                <gantt:SfGantt.Columns>
+                                    <gantt:GanttColumn MappingName="Name" HeaderText="Subject" MinimumWidth="200" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                                    <gantt:GanttColumn MappingName="StartDate" HeaderText="Start Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                                    <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                                    <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" MinimumWidth="90" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                                </gantt:SfGantt.Columns>
+                                <gantt:SfGantt.LabelSettings>
+                                    <gantt:GanttLabelSettings TaskLabel="Progress" />
+                                </gantt:SfGantt.LabelSettings>
+                                <gantt:SfGantt.TimelineSettings>
+                                    <gantt:GanttTimelineSettings>
+                                        <gantt:GanttTimelineSettings.TopTier>
+                                            <gantt:GanttTimelineTierSettings Mode="Week" Format="MMM dd, yyyy" />
+                                        </gantt:GanttTimelineSettings.TopTier>
+                                        <gantt:GanttTimelineSettings.BottomTier>
+                                            <gantt:GanttTimelineTierSettings Mode="Day" Format="ddd" />
+                                        </gantt:GanttTimelineSettings.BottomTier>
+                                    </gantt:GanttTimelineSettings>
+                                </gantt:SfGantt.TimelineSettings>
+                                <gantt:SfGantt.GanttTaskFields>
+                                    <gantt:GanttTaskFields Id="Id"
+                                                           Name="Name"
+                                                           StartDate="StartDate"
+                                                           EndDate="EndDate"
+                                                           Progress="Progress"
+                                                           Child="Children" />
+                                </gantt:SfGantt.GanttTaskFields>
+                            </gantt:SfGantt>
+                        </Grid>
+
                         <!-- DATAGRID -->
                         <Grid x:Name="dataGridView" IsVisible="False">
                             <datagrid:SfDataGrid ItemsSource="{Binding GridUsers}"
@@ -455,14 +496,14 @@
               Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
               Grid.RowSpan="{OnIdiom Phone=1, Default=2}"
               BackgroundColor="{AppThemeBinding Light={StaticResource NavBgLight}, Dark={StaticResource NavBgDark}}"
-              ColumnDefinitions="*,*,*"
-              RowDefinitions="Auto,Auto,Auto,Auto"
+              ColumnDefinitions="*,*,*,*"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto"
               Padding="{OnIdiom Phone='8,6', Default='10,20'}"
               RowSpacing="8"
               WidthRequest="{OnIdiom Phone=-1, Default=84}">
 
             <!-- Logo (rail only) -->
-            <Border Grid.ColumnSpan="3"
+            <Border Grid.ColumnSpan="4"
                     IsVisible="{OnIdiom Phone=False, Default=True}"
                     HeightRequest="40"
                     WidthRequest="40"
@@ -485,7 +526,7 @@
             <Border x:Name="KanbanFrame"
                     Grid.Row="{OnIdiom Phone=0, Default=1}"
                     Grid.Column="{OnIdiom Phone=0, Default=0}"
-                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=3}"
+                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=4}"
                     Style="{StaticResource NavItem}"
                     SemanticProperties.Description="Kanban board">
                 <Border.GestureRecognizers>
@@ -502,7 +543,7 @@
             <Border x:Name="SchedulerFrame"
                     Grid.Row="{OnIdiom Phone=0, Default=2}"
                     Grid.Column="{OnIdiom Phone=1, Default=0}"
-                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=3}"
+                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=4}"
                     Style="{StaticResource NavItem}"
                     SemanticProperties.Description="Scheduler">
                 <Border.GestureRecognizers>
@@ -519,7 +560,7 @@
             <Border x:Name="DataGridFrame"
                     Grid.Row="{OnIdiom Phone=0, Default=3}"
                     Grid.Column="{OnIdiom Phone=2, Default=0}"
-                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=3}"
+                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=4}"
                     Style="{StaticResource NavItem}"
                     SemanticProperties.Description="Task grid">
                 <Border.GestureRecognizers>
@@ -530,6 +571,23 @@
                           Data="M4,4 H20 V20 H4 Z M4,10 H20 M4,15 H20 M10,4 V20"
                           Style="{StaticResource NavIcon}" />
                     <Label x:Name="DataGridLabel" Text="Grid" Style="{StaticResource NavLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="GanttFrame"
+                    Grid.Row="{OnIdiom Phone=0, Default=4}"
+                    Grid.Column="{OnIdiom Phone=3, Default=0}"
+                    Grid.ColumnSpan="{OnIdiom Phone=1, Default=4}"
+                    Style="{StaticResource NavItem}"
+                    SemanticProperties.Description="Gantt chart">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="ShowGantt_Clicked" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                    <Path x:Name="GanttIcon"
+                          Data="M4,4 H12 V8 H4 Z M9,10 H20 V14 H9 Z M6,16 H16 V20 H6 Z"
+                          Style="{StaticResource NavIcon}" />
+                    <Label x:Name="GanttLabel" Text="Gantt" Style="{StaticResource NavLabel}" />
                 </VerticalStackLayout>
             </Border>
         </Grid>
