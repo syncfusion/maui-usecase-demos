@@ -388,15 +388,15 @@
 
                         <!-- GANTT -->
                         <Grid x:Name="ganttView" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="8">
-                            <HorizontalStackLayout Spacing="24"
-                                                   Padding="8,6"
+                            <HorizontalStackLayout Spacing="16"
+                                                   Padding="12,10"
                                                    HorizontalOptions="Fill">
                                 <buttons:SfButton x:Name="CollapseAllButton"
                                                   Background="Transparent"
                                                   StrokeThickness="0"
-                                                  CornerRadius="8"
-                                                  HeightRequest="36"
-                                                  Padding="10,0"
+                                                  CornerRadius="0"
+                                                  HeightRequest="38"
+                                                  Padding="18,0"
                                                   TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
                                                   Clicked="CollapseAll_Clicked"
                                                   SemanticProperties.Description="Collapse all tasks">
@@ -421,9 +421,9 @@
                                 <buttons:SfButton x:Name="ExpandAllButton"
                                                   Background="Transparent"
                                                   StrokeThickness="0"
-                                                  CornerRadius="8"
-                                                  HeightRequest="36"
-                                                  Padding="10,0"
+                                                  CornerRadius="0"
+                                                  HeightRequest="38"
+                                                  Padding="18,0"
                                                   TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
                                                   Clicked="ExpandAll_Clicked"
                                                   SemanticProperties.Description="Expand all tasks">
@@ -465,10 +465,10 @@
                                     <gantt:GanttLabelSettings TaskLabel="Progress" />
                                 </gantt:SfGantt.LabelSettings>
                                 <gantt:SfGantt.ParentNodeSettings>
-                                    <gantt:GanttParentNodeSettings TaskbarBackground="#C9D1DE" ProgressBackground="#7B8699" />
+                                    <gantt:GanttParentNodeSettings TaskbarBackground="#E8E8E8" ProgressBackground="#C3C3C3" />
                                 </gantt:SfGantt.ParentNodeSettings>
                                 <gantt:SfGantt.ChildNodeSettings>
-                                    <gantt:GanttChildNodeSettings TaskbarBackground="#C4B5FD" ProgressBackground="#7C3AED" />
+                                    <gantt:GanttChildNodeSettings TaskbarBackground="#EEE5FD" ProgressBackground="#DECCFB" />
                                 </gantt:SfGantt.ChildNodeSettings>
                                 <gantt:SfGantt.TimelineSettings>
                                     <gantt:GanttTimelineSettings>
