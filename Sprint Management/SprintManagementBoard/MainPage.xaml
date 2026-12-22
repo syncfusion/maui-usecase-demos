@@ -185,7 +185,8 @@
                           ColumnSpacing="12"
                           RowSpacing="{OnIdiom Phone=12, Default=0}">
 
-                        <editors:SfComboBox Grid.Row="0"
+                        <editors:SfComboBox x:Name="ProjectComboBox"
+                                            Grid.Row="0"
                                             Grid.Column="0"
                                             Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
                                             WidthRequest="{OnIdiom Phone=-1, Default=240}"
@@ -411,7 +412,7 @@
                                                       HeightRequest="16"
                                                       WidthRequest="16"
                                                       VerticalOptions="Center" />
-                                                <Label Text="Collapse all" FontSize="14" VerticalOptions="Center" />
+                                                <Label Text="Collapse all" FontSize="14" VerticalOptions="Center" TextColor="{Binding TextColor, Source={x:Reference CollapseAllButton}}" />
                                             </HorizontalStackLayout>
                                         </DataTemplate>
                                     </buttons:SfButton.Content>
@@ -437,7 +438,7 @@
                                                       HeightRequest="16"
                                                       WidthRequest="16"
                                                       VerticalOptions="Center" />
-                                                <Label Text="Expand all" FontSize="14" VerticalOptions="Center" />
+                                                <Label Text="Expand all" FontSize="14" VerticalOptions="Center" TextColor="{Binding TextColor, Source={x:Reference ExpandAllButton}}" />
                                             </HorizontalStackLayout>
                                         </DataTemplate>
                                     </buttons:SfButton.Content>

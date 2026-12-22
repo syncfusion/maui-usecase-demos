@@ -1,3 +1,5 @@
+using Syncfusion.Maui.Toolkit.Buttons;
+
 namespace SprintManagementBoard;
 
 /// <summary>
@@ -8,6 +10,9 @@ public partial class MainPage : ContentPage
 	private readonly TasksViewModel _viewModel;
 	private readonly ITaskService _taskService;
 	private string _selectedView = "kanban";
+	private SfButton? _selectedGanttButton;
+	private SfButton? _hoveredGanttButton;
+	private bool _expandOnGanttRefresh;
 
 	public MainPage()
 	{
@@ -17,6 +22,7 @@ public partial class MainPage : ContentPage
 		BindingContext = _viewModel;
 		RequestedThemeChanged();
 		Application.Current!.RequestedThemeChanged += (_, _) => RequestedThemeChanged();
+		WireGanttActions();
 	}
 
 	protected override void OnAppearing()
@@ -120,29 +126,72 @@ public partial class MainPage : ContentPage
 	private void ExpandAll_Clicked(object? sender, EventArgs e)
 	{
 		GanttChart.ExpandAll();
-		SelectGanttAction(ExpandAllButton);
+		SetSelectedGanttButton(ExpandAllButton);
 	}
 
 	private void CollapseAll_Clicked(object? sender, EventArgs e)
 	{
 		GanttChart.CollapseAll();
-		SelectGanttAction(CollapseAllButton);
+		SetSelectedGanttButton(CollapseAllButton);
 	}
 
-	// The last used toolbar action stays highlighted until the other one is used.
-	private void SelectGanttAction(Syncfusion.Maui.Toolkit.Buttons.SfButton selected)
+	// The selection is explicit: it stays until another action, a project change or a tap on the chart clears it.
+	private void SetSelectedGanttButton(SfButton? selected)
 	{
-		var dark = Application.Current?.RequestedTheme == AppTheme.Dark;
+		_selectedGanttButton = selected;
+		UpdateGanttButtons();
+	}
+
+	// One place decides the look of both buttons from the selected, hovered and theme state.
+	private void UpdateGanttButtons()
+	{
+		var dark = IsDarkTheme();
+		var idleText = (Color)Application.Current!.Resources[dark ? "TextPrimaryDark" : "TextPrimaryLight"];
+		var hoverText = Color.FromArgb(dark ? "#60A5FA" : "#0F6CBD");
 		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
 		{
-			var on = button == selected;
-			button.Background = on
-				? new SolidColorBrush(Color.FromArgb(dark ? "#2A2D36" : "#F0F0F0"))
-				: new SolidColorBrush(Colors.Transparent);
+			var selected = button == _selectedGanttButton;
+			button.Background = new SolidColorBrush(selected ? Color.FromArgb(dark ? "#2A2D36" : "#F0F0F0") : Colors.Transparent);
 			button.Stroke = Color.FromArgb(dark ? "#818CF8" : "#1F2937");
-			button.StrokeThickness = on ? 1 : 0;
+			button.StrokeThickness = selected ? 1 : 0;
+			button.TextColor = button == _hoveredGanttButton ? hoverText : idleText;
 		}
 	}
+
+	private void WireGanttActions()
+	{
+		// A project change clears the highlight and returns the hierarchy to its default expanded state once the new rows are bound.
+		ProjectComboBox.SelectionChanged += (_, _) =>
+		{
+			_selectedGanttButton = null;
+			_expandOnGanttRefresh = true;
+			UpdateGanttButtons();
+		};
+		// RefreshAsync rebuilds the chart from the bound rows and completes after the rebuild, with every task expanded.
+		_viewModel.PropertyChanged += (_, e) =>
+		{
+			if (e.PropertyName == nameof(TasksViewModel.GanttTasks) && _expandOnGanttRefresh)
+			{
+				_expandOnGanttRefresh = false;
+				_ = GanttChart.RefreshAsync();
+			}
+		};
+
+		// Pointer recognizers do not consume the press, so rows, expanders and taskbars keep their own gestures.
+		var pressRecognizer = new PointerGestureRecognizer();
+		pressRecognizer.PointerPressed += (_, _) => SetSelectedGanttButton(null);
+		ganttView.GestureRecognizers.Add(pressRecognizer);
+
+		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
+		{
+			var pointer = new PointerGestureRecognizer();
+			pointer.PointerEntered += (_, _) => { _hoveredGanttButton = button; UpdateGanttButtons(); };
+			pointer.PointerExited += (_, _) => { _hoveredGanttButton = null; UpdateGanttButtons(); };
+			button.GestureRecognizers.Add(pointer);
+		}
+	}
+
+	private static bool IsDarkTheme() => Application.Current?.RequestedTheme == AppTheme.Dark;
 
 	private void ShowView(string view)
 	{
@@ -182,5 +231,9 @@ public partial class MainPage : ContentPage
 		KanbanBoard.ColumnWidth = width;
 	}
 
-	private void RequestedThemeChanged() => (Application.Current as App)?.ApplySyncfusionTheme();
+	private void RequestedThemeChanged()
+	{
+		(Application.Current as App)?.ApplySyncfusionTheme();
+		UpdateGanttButtons();
+	}
 }
