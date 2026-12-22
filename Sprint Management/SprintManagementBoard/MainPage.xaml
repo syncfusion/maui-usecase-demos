@@ -362,6 +362,7 @@
                         <!-- SCHEDULER -->
                         <Grid x:Name="schedulerView" IsVisible="False">
                             <scheduler:SfScheduler View="TimelineWeek"
+                                                    AppointmentStyle="Indented" 
                                                    AllowedViews="TimelineDay,TimelineMonth,TimelineWeek,TimelineWorkWeek"
                                                    AppointmentsSource="{Binding Appointments}">
 
@@ -399,13 +400,12 @@
                                                   StrokeThickness="0"
                                                   CornerRadius="0"
                                                   HeightRequest="38"
-                                                  Padding="18,0"
                                                   TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
                                                   Clicked="CollapseAll_Clicked"
                                                   SemanticProperties.Description="Collapse all tasks">
                                     <buttons:SfButton.Content>
                                         <DataTemplate>
-                                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                            <HorizontalStackLayout Spacing="8" Padding="10,0,10,0" VerticalOptions="Center">
                                                 <Path Data="M4,4 H20 V20 H4 Z M8,12 H16"
                                                       Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
                                                       StrokeThickness="1.8"
@@ -426,13 +426,12 @@
                                                   StrokeThickness="0"
                                                   CornerRadius="0"
                                                   HeightRequest="38"
-                                                  Padding="18,0"
                                                   TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
                                                   Clicked="ExpandAll_Clicked"
                                                   SemanticProperties.Description="Expand all tasks">
                                     <buttons:SfButton.Content>
                                         <DataTemplate>
-                                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                            <HorizontalStackLayout Spacing="8" Padding="10,0,10,0" VerticalOptions="Center">
                                                 <Path Data="M4,4 H20 V20 H4 Z M12,8 V16 M8,12 H16"
                                                       Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
                                                       StrokeThickness="1.8"
@@ -464,14 +463,11 @@
                                     <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" MinimumWidth="90" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                 </gantt:SfGantt.Columns>
-                                <gantt:SfGantt.LabelSettings>
-                                    <gantt:GanttLabelSettings TaskLabel="Progress" />
-                                </gantt:SfGantt.LabelSettings>
                                 <gantt:SfGantt.ParentNodeSettings>
-                                    <gantt:GanttParentNodeSettings TaskbarBackground="#E8E8E8" ProgressBackground="#C3C3C3" />
+                                    <gantt:GanttParentNodeSettings TaskbarBackground="#C9D1DE" ProgressBackground="#7B8699" />
                                 </gantt:SfGantt.ParentNodeSettings>
                                 <gantt:SfGantt.ChildNodeSettings>
-                                    <gantt:GanttChildNodeSettings TaskbarBackground="#EEE5FD" ProgressBackground="#DECCFB" />
+                                    <gantt:GanttChildNodeSettings TaskbarBackground="#C4B5FD" ProgressBackground="#7C3AED" />
                                 </gantt:SfGantt.ChildNodeSettings>
                                 <gantt:SfGantt.TimelineSettings>
                                     <gantt:GanttTimelineSettings>
