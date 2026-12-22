@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Collections.ObjectModel;
+using Syncfusion.Maui.Calendar;
 using Syncfusion.Maui.Kanban;
 using Syncfusion.Maui.Scheduler;
 
@@ -147,6 +148,50 @@ public class TasksViewModel : INotifyPropertyChanged
     /// <summary>
     /// Gets or sets the start date filter for tasks.
     /// </summary>
+    private CalendarDateRange? _pendingDateRange;
+    private DateTime _pendingDisplayDate = DateTime.Today;
+
+    /// <summary>
+    /// The range chosen in the date popup. It becomes the filter only when Apply is pressed.
+    /// </summary>
+    public CalendarDateRange? PendingDateRange
+    {
+        get => _pendingDateRange;
+        set
+        {
+            _pendingDateRange = value;
+            OnPropertyChanged(nameof(PendingDateRange));
+            OnPropertyChanged(nameof(PendingStartText));
+            OnPropertyChanged(nameof(PendingEndText));
+            OnPropertyChanged(nameof(PendingDaysText));
+        }
+    }
+
+    /// <summary>
+    /// The first month shown in the date popup; the second calendar shows the month after it.
+    /// </summary>
+    public DateTime PendingDisplayDate
+    {
+        get => _pendingDisplayDate;
+        set
+        {
+            if (_pendingDisplayDate == value) return;
+            _pendingDisplayDate = value;
+            OnPropertyChanged(nameof(PendingDisplayDate));
+            OnPropertyChanged(nameof(PendingNextMonthDate));
+        }
+    }
+
+    public DateTime PendingNextMonthDate => PendingDisplayDate.AddMonths(1);
+
+    public string PendingStartText => PendingDateRange?.StartDate is DateTime start ? start.ToString("MMM dd, yyyy") : "Select start";
+
+    public string PendingEndText => PendingDateRange?.EndDate is DateTime end ? end.ToString("MMM dd, yyyy") : "Select end";
+
+    public string PendingDaysText => PendingDateRange?.StartDate is DateTime start && PendingDateRange.EndDate is DateTime end
+        ? $"{(end - start).Days + 1} Days"
+        : string.Empty;
+
     public DateTime? StartDateFilter
     {
         get => _startDateFilter;

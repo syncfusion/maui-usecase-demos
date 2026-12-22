@@ -1,3 +1,5 @@
+using Syncfusion.Maui.Calendar;
+using Syncfusion.Maui.Popup;
 using Syncfusion.Maui.Toolkit.Buttons;
 
 namespace SprintManagementBoard;
@@ -50,30 +52,38 @@ public partial class MainPage : ContentPage
 
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
-		RangeStartPicker.SelectedDate = _viewModel.StartDateFilter ?? DateTime.Today;
-		RangeEndPicker.SelectedDate = _viewModel.EndDateFilter ?? DateTime.Today.AddDays(7);
-		dateRangePopup.IsVisible = true;
+		var start = _viewModel.StartDateFilter ?? DateTime.Today;
+		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
+		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
+		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
+		dateRangePopup.IsOpen = true;
+	}
+
+	private void StartMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
+	{
+		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
+		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
+	}
+
+	private void EndMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
+	{
+		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
+		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth.AddMonths(-1);
 	}
 
 	private async void ApplyRange_Clicked(object? sender, EventArgs e)
 	{
-		_viewModel.StartDateFilter = RangeStartPicker.SelectedDate;
-		_viewModel.EndDateFilter = RangeEndPicker.SelectedDate;
-		DateRangeLabel.Text = $"{RangeStartPicker.SelectedDate:dd MMM} - {RangeEndPicker.SelectedDate:dd MMM yyyy}";
+		var range = _viewModel.PendingDateRange;
+		if (range?.StartDate is not DateTime start || range.EndDate is not DateTime end) return;
+		if (end < start) (start, end) = (end, start);
+		_viewModel.StartDateFilter = start;
+		_viewModel.EndDateFilter = end;
+		DateRangeLabel.Text = $"{start:dd MMM} - {end:dd MMM yyyy}";
+		dateRangePopup.IsOpen = false;
 		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
-		dateRangePopup.IsVisible = false;
 	}
 
-	private async void ClearRange_Clicked(object? sender, EventArgs e)
-	{
-		_viewModel.StartDateFilter = null;
-		_viewModel.EndDateFilter = null;
-		DateRangeLabel.Text = "All dates";
-		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
-		dateRangePopup.IsVisible = false;
-	}
-
-	private void CancelRange_Clicked(object? sender, EventArgs e) => dateRangePopup.IsVisible = false;
+	private void CancelRange_Clicked(object? sender, EventArgs e) => dateRangePopup.IsOpen = false;
 
 	// ---------- Task popup ----------
 
