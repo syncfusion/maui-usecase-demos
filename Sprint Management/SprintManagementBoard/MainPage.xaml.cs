@@ -167,19 +167,20 @@ public partial class MainPage : ContentPage
 			_expandOnGanttRefresh = true;
 			UpdateGanttButtons();
 		};
+		// RefreshAsync rebuilds the chart from the bound rows and completes after the rebuild, with every task expanded.
 		_viewModel.PropertyChanged += (_, e) =>
 		{
 			if (e.PropertyName == nameof(TasksViewModel.GanttTasks) && _expandOnGanttRefresh)
 			{
 				_expandOnGanttRefresh = false;
-				GanttChart.ExpandAll();
+				_ = GanttChart.RefreshAsync();
 			}
 		};
 
-		GanttChart.GestureRecognizers.Add(new TapGestureRecognizer
-		{
-			Command = new Command(() => SetSelectedGanttButton(null))
-		});
+		// Pointer recognizers do not consume the press, so rows, expanders and taskbars keep their own gestures.
+		var pressRecognizer = new PointerGestureRecognizer();
+		pressRecognizer.PointerPressed += (_, _) => SetSelectedGanttButton(null);
+		ganttView.GestureRecognizers.Add(pressRecognizer);
 
 		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
 		{
