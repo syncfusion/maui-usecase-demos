@@ -664,8 +664,8 @@
                        ShowHeader="False"
                        ShowFooter="False"
                        ShowCloseButton="False"
-                       PopupWidth="{OnIdiom Phone=340, Default=640}"
-                       PopupHeight="{OnIdiom Phone=600, Default=520}"
+                       WidthRequest="{OnIdiom Phone=340, Default=640}"
+                       HeightRequest="{OnIdiom Phone=600, Default=520}"
                        AbsoluteY="8"
                        Grid.RowSpan="2"
                        Grid.ColumnSpan="2">
@@ -705,9 +705,7 @@
                                                      View="Month"
                                                      MinimumDisplayMode="Month"
                                                      MaximumDisplayMode="Month"
-                                                     ShowNavigationArrows="True"
                                                      ShowTrailingAndLeadingDates="True"
-                                                     ShowActionButtons="False"
                                                      SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
                                                      DisplayDate="{Binding PendingDisplayDate}"
                                                      SelectionBackground="#B4D6FA"
@@ -718,9 +716,13 @@
                                     <calendar:SfCalendar.HeaderView>
                                         <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
-                                    <calendar:SfCalendar.SelectionTextStyle>
-                                        <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
-                                    </calendar:SfCalendar.SelectionTextStyle>
+                                    <calendar:SfCalendar.MonthView>
+                                        <calendar:CalendarMonthView>
+                                            <calendar:CalendarMonthView.SelectionTextStyle>
+                                                <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
+                                            </calendar:CalendarMonthView.SelectionTextStyle>
+                                        </calendar:CalendarMonthView>
+                                    </calendar:SfCalendar.MonthView>
                                 </calendar:SfCalendar>
                                 <calendar:SfCalendar
                                                      Grid.Column="1"
@@ -729,9 +731,7 @@
                                                      View="Month"
                                                      MinimumDisplayMode="Month"
                                                      MaximumDisplayMode="Month"
-                                                     ShowNavigationArrows="True"
                                                      ShowTrailingAndLeadingDates="True"
-                                                     ShowActionButtons="False"
                                                      SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
                                                      DisplayDate="{Binding PendingNextMonthDate}"
                                                      SelectionBackground="#B4D6FA"
@@ -742,9 +742,13 @@
                                     <calendar:SfCalendar.HeaderView>
                                         <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
-                                    <calendar:SfCalendar.SelectionTextStyle>
-                                        <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
-                                    </calendar:SfCalendar.SelectionTextStyle>
+                                    <calendar:SfCalendar.MonthView>
+                                        <calendar:CalendarMonthView>
+                                            <calendar:CalendarMonthView.SelectionTextStyle>
+                                                <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
+                                            </calendar:CalendarMonthView.SelectionTextStyle>
+                                        </calendar:CalendarMonthView>
+                                    </calendar:SfCalendar.MonthView>
                                 </calendar:SfCalendar>
                             </Grid>
                             <HorizontalStackLayout Grid.Row="3" Spacing="10" HorizontalOptions="End">
