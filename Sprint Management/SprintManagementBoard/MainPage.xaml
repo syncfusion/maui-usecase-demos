@@ -7,6 +7,8 @@
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
              xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+             xmlns:calendar="clr-namespace:Syncfusion.Maui.Calendar;assembly=Syncfusion.Maui.Calendar"
+             xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
              xmlns:gantt="clr-namespace:Syncfusion.Maui.Gantt;assembly=Syncfusion.Maui.Gantt"
              xmlns:converters="clr-namespace:SprintManagementBoard;assembly=SprintManagementBoard"
              xmlns:controls="clr-namespace:SprintManagementBoard.Controls;assembly=SprintManagementBoard"
@@ -246,7 +248,7 @@
                         </HorizontalStackLayout>
 
                         <!-- Date range chip -->
-                        <Border Grid.Row="{OnIdiom Phone=1, Default=0}"
+                        <Border x:Name="DateRangeChip" Grid.Row="{OnIdiom Phone=1, Default=0}"
                                 Grid.Column="2"
                                 Style="{StaticResource FieldBorder}"
                                 HeightRequest="44"
@@ -660,47 +662,57 @@
         </Grid>
 
         <!-- ================= POPUP : DATE RANGE ================= -->
-        <Grid x:Name="dateRangePopup"
-              Grid.RowSpan="2"
-              Grid.ColumnSpan="2"
-              IsVisible="False"
-              BackgroundColor="#99000000">
-            <Border Style="{StaticResource CardBorder}"
-                    Padding="{OnIdiom Phone=18, Default=24}"
-                    Margin="{OnIdiom Phone=16, Default=40}"
-                    WidthRequest="{OnIdiom Phone=-1, Default=440}"
-                    VerticalOptions="Center"
-                    HorizontalOptions="{OnIdiom Phone=Fill, Default=Center}">
-                <VerticalStackLayout Spacing="16">
-                    <Label Text="Select date range"
-                           Style="{StaticResource PageTitle}"
-                           FontSize="18" />
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="Start" Style="{StaticResource MutedLabel}" />
-                            <picker:SfDatePicker x:Name="RangeStartPicker" Background="Transparent" HeightRequest="120" WidthRequest="{OnIdiom Default=190, Phone=170}">
-                                <picker:SfDatePicker.SelectionView >
-                                    <picker:PickerSelectionView CornerRadius="10" Background="{StaticResource PrimaryBrush}" />
-                                </picker:SfDatePicker.SelectionView>
-                            </picker:SfDatePicker>
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="6">
-                            <Label Text="End" Style="{StaticResource MutedLabel}" />
-                            <picker:SfDatePicker x:Name="RangeEndPicker" Background="Transparent" HeightRequest="120" WidthRequest="{OnIdiom Default=190, Phone=170}">
-                                <picker:SfDatePicker.SelectionView >
-                                    <picker:PickerSelectionView CornerRadius="10" Background="{StaticResource PrimaryBrush}" />
-                                </picker:SfDatePicker.SelectionView>
-                            </picker:SfDatePicker>
-                        </VerticalStackLayout>
-                    </Grid>
-                    <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
-                        <Button Text="Clear" Style="{StaticResource SecondaryAction}" Clicked="ClearRange_Clicked" />
-                        <Button Text="Cancel" Style="{StaticResource SecondaryAction}" Clicked="CancelRange_Clicked" />
-                        <Button Text="Apply" Style="{StaticResource PrimaryAction}" Clicked="ApplyRange_Clicked" />
-                    </HorizontalStackLayout>
-                </VerticalStackLayout>
-            </Border>
-        </Grid>
+        <popup:SfPopup x:Name="dateRangePopup"
+                       RelativeView="{x:Reference DateRangeChip}"
+                       RelativePosition="AlignBottomRight"
+                       ShowHeader="False"
+                       ShowFooter="False"
+                       ShowCloseButton="False"
+                       PopupWidth="{OnIdiom Phone=340, Default=680}"
+                       PopupHeight="{OnIdiom Phone=520, Default=430}"
+                       AbsoluteX="0"
+                       AbsoluteY="8"
+                       Grid.RowSpan="2"
+                       Grid.ColumnSpan="2">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}" Padding="18">
+                        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding PendingStartText}" Style="{StaticResource PageTitle}" FontSize="16" />
+                                    <Label Text="{Binding PendingEndText}" Style="{StaticResource MutedLabel}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding PendingDaysText}"
+                                       Style="{StaticResource MutedLabel}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                            <calendar:SfCalendar Grid.Row="1"
+                                                 SelectionMode="Range"
+                                                 RangeSelectionDirection="Both"
+                                                 View="Month"
+                                                 MinimumDisplayMode="Month"
+                                                 MaximumDisplayMode="Month"
+                                                 ShowNavigationArrows="False"
+                                                 ShowTrailingAndLeadingDates="False"
+                                                 ShowActionButtons="False"
+                                                 SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
+                                                 DisplayDate="{Binding PendingDisplayDate}"
+                                                 SelectionBackground="#B4D6FA"
+                                                 StartRangeSelectionBackground="#0F6CBD"
+                                                 EndRangeSelectionBackground="#0F6CBD"
+                                                 Background="Transparent"
+                                                 SelectionChanged="PendingCalendar_SelectionChanged" />
+                            <HorizontalStackLayout Grid.Row="2" Spacing="10" HorizontalOptions="End">
+                                <Button Text="Cancel" Style="{StaticResource SecondaryAction}" Clicked="CancelRange_Clicked" />
+                                <Button Text="Apply" Style="{StaticResource PrimaryAction}" Clicked="ApplyRange_Clicked" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
 
         <!-- ================= POPUP : TASK DETAILS ================= -->
         <Grid x:Name="taskPopup"

@@ -1,3 +1,5 @@
+using Syncfusion.Maui.Calendar;
+using Syncfusion.Maui.Popup;
 using Syncfusion.Maui.Toolkit.Buttons;
 
 namespace SprintManagementBoard;
@@ -50,30 +52,31 @@ public partial class MainPage : ContentPage
 
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
-		RangeStartPicker.SelectedDate = _viewModel.StartDateFilter ?? DateTime.Today;
-		RangeEndPicker.SelectedDate = _viewModel.EndDateFilter ?? DateTime.Today.AddDays(7);
-		dateRangePopup.IsVisible = true;
+		var start = _viewModel.StartDateFilter ?? DateTime.Today;
+		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
+		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
+		_viewModel.PendingDisplayDate = start;
+		dateRangePopup.IsOpen = true;
+	}
+
+	private void PendingCalendar_SelectionChanged(object? sender, CalendarSelectionChangedEventArgs e)
+	{
+		if (e.NewValue is CalendarDateRange range)
+			_viewModel.PendingDateRange = range;
 	}
 
 	private async void ApplyRange_Clicked(object? sender, EventArgs e)
 	{
-		_viewModel.StartDateFilter = RangeStartPicker.SelectedDate;
-		_viewModel.EndDateFilter = RangeEndPicker.SelectedDate;
-		DateRangeLabel.Text = $"{RangeStartPicker.SelectedDate:dd MMM} - {RangeEndPicker.SelectedDate:dd MMM yyyy}";
+		var range = _viewModel.PendingDateRange;
+		if (range?.EndDate is not DateTime end) return;
+		_viewModel.StartDateFilter = range.StartDate;
+		_viewModel.EndDateFilter = end;
+		DateRangeLabel.Text = $"{range.StartDate:dd MMM} - {end:dd MMM yyyy}";
+		dateRangePopup.IsOpen = false;
 		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
-		dateRangePopup.IsVisible = false;
 	}
 
-	private async void ClearRange_Clicked(object? sender, EventArgs e)
-	{
-		_viewModel.StartDateFilter = null;
-		_viewModel.EndDateFilter = null;
-		DateRangeLabel.Text = "All dates";
-		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
-		dateRangePopup.IsVisible = false;
-	}
-
-	private void CancelRange_Clicked(object? sender, EventArgs e) => dateRangePopup.IsVisible = false;
+	private void CancelRange_Clicked(object? sender, EventArgs e) => dateRangePopup.IsOpen = false;
 
 	// ---------- Task popup ----------
 
