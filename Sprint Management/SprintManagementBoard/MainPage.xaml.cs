@@ -22,6 +22,10 @@ public partial class MainPage : ContentPage
 		_taskService = SprintManagementBoard.App.Services?.GetService(typeof(ITaskService)) as ITaskService ?? new MockTaskService();
 		_viewModel = SprintManagementBoard.App.Services?.GetService(typeof(TasksViewModel)) as TasksViewModel ?? new TasksViewModel(_taskService);
 		BindingContext = _viewModel;
+		SizeChanged += (_, _) =>
+		{
+			if (dateRangePopup.IsOpen) dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
+		};
 		RequestedThemeChanged();
 		Application.Current!.RequestedThemeChanged += (_, _) => RequestedThemeChanged();
 		WireGanttActions();
@@ -56,19 +60,13 @@ public partial class MainPage : ContentPage
 		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
 		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
 		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
-		dateRangePopup.IsOpen = true;
+		dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
 	}
 
 	private void StartMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
 	{
 		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
 		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
-	}
-
-	private void EndMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
-	{
-		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
-		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth.AddMonths(-1);
 	}
 
 	private async void ApplyRange_Clicked(object? sender, EventArgs e)

@@ -669,8 +669,7 @@
                        ShowFooter="False"
                        ShowCloseButton="False"
                        WidthRequest="{OnIdiom Phone=340, Default=640}"
-                       HeightRequest="{OnIdiom Phone=600, Default=520}"
-                       AbsoluteY="8"
+                       AutoSizeMode="Height"
                        Grid.RowSpan="2"
                        Grid.ColumnSpan="2">
             <popup:SfPopup.ContentTemplate>
@@ -741,10 +740,9 @@
                                                      SelectionBackground="#B4D6FA"
                                                      StartRangeSelectionBackground="#0F6CBD"
                                                      EndRangeSelectionBackground="#0F6CBD"
-                                                     Background="Transparent"
-                                                     ViewChanged="EndMonthCalendar_ViewChanged">
+                                                     Background="Transparent">
                                     <calendar:SfCalendar.HeaderView>
-                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
+                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="False" />
                                     </calendar:SfCalendar.HeaderView>
                                     <calendar:SfCalendar.MonthView>
                                         <calendar:CalendarMonthView>
