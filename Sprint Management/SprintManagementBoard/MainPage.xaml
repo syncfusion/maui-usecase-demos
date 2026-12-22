@@ -718,13 +718,9 @@
                                     <calendar:SfCalendar.HeaderView>
                                         <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
-                                    <calendar:SfCalendar.MonthView>
-                                        <calendar:CalendarMonthView>
-                                            <calendar:CalendarMonthView.SelectionTextStyle>
-                                                <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
-                                            </calendar:CalendarMonthView.SelectionTextStyle>
-                                        </calendar:CalendarMonthView>
-                                    </calendar:SfCalendar.MonthView>
+                                    <calendar:SfCalendar.SelectionTextStyle>
+                                        <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
+                                    </calendar:SfCalendar.SelectionTextStyle>
                                 </calendar:SfCalendar>
                                 <calendar:SfCalendar
                                                      Grid.Column="1"
@@ -746,13 +742,9 @@
                                     <calendar:SfCalendar.HeaderView>
                                         <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
-                                    <calendar:SfCalendar.MonthView>
-                                        <calendar:CalendarMonthView>
-                                            <calendar:CalendarMonthView.SelectionTextStyle>
-                                                <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
-                                            </calendar:CalendarMonthView.SelectionTextStyle>
-                                        </calendar:CalendarMonthView>
-                                    </calendar:SfCalendar.MonthView>
+                                    <calendar:SfCalendar.SelectionTextStyle>
+                                        <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
+                                    </calendar:SfCalendar.SelectionTextStyle>
                                 </calendar:SfCalendar>
                             </Grid>
                             <HorizontalStackLayout Grid.Row="3" Spacing="10" HorizontalOptions="End">
