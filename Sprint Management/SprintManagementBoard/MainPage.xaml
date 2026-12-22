@@ -497,7 +497,7 @@
                                                  VerticalScrollBarVisibility="Never"
                                                  AllowGroupExpandCollapse="True"
                                                  AutoGenerateColumnsMode="None"
-                                                 ColumnWidthMode="None"
+                                                 ColumnWidthMode="Fill"
                                                  HeaderRowHeight="44"
                                                  RowHeight="{OnIdiom Phone=48, Default=62}">
                                 <datagrid:SfDataGrid.Columns>
