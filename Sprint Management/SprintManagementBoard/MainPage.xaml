@@ -459,9 +459,6 @@
                                     <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" MinimumWidth="90" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                 </gantt:SfGantt.Columns>
-                                <gantt:SfGantt.LabelSettings>
-                                    <gantt:GanttLabelSettings TaskLabel="Progress" />
-                                </gantt:SfGantt.LabelSettings>
                                 <gantt:SfGantt.ParentNodeSettings>
                                     <gantt:GanttParentNodeSettings TaskbarBackground="#C9D1DE" ProgressBackground="#7B8699" />
                                 </gantt:SfGantt.ParentNodeSettings>
