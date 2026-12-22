@@ -665,7 +665,7 @@
                        ShowFooter="False"
                        ShowCloseButton="False"
                        WidthRequest="{OnIdiom Phone=340, Default=640}"
-                       AutoSizeMode="Height"
+                       HeightRequest="{OnIdiom Phone=460, Default=460}"
                        Grid.RowSpan="2"
                        Grid.ColumnSpan="2">
             <popup:SfPopup.ContentTemplate>
@@ -704,16 +704,18 @@
                                                      View="Month"
                                                      MinimumDisplayMode="Month"
                                                      MaximumDisplayMode="Month"
-                                                     ShowTrailingAndLeadingDates="True"
+                                                     ShowTrailingAndLeadingDates="False"
+                                                     HeightRequest="280"
                                                      SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
                                                      DisplayDate="{Binding PendingDisplayDate}"
                                                      SelectionBackground="#B4D6FA"
                                                      StartRangeSelectionBackground="#0F6CBD"
                                                      EndRangeSelectionBackground="#0F6CBD"
                                                      Background="Transparent"
-                                                     ViewChanged="StartMonthCalendar_ViewChanged">
+                                                     ViewChanged="OnCalendarViewChanged"
+                                                     SelectionChanged="OnCalendarSelectionChanged">
                                     <calendar:SfCalendar.HeaderView>
-                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
+                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="36" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
                                     <calendar:SfCalendar.MonthView>
                                         <calendar:CalendarMonthView>
@@ -730,15 +732,17 @@
                                                      View="Month"
                                                      MinimumDisplayMode="Month"
                                                      MaximumDisplayMode="Month"
-                                                     ShowTrailingAndLeadingDates="True"
+                                                     ShowTrailingAndLeadingDates="False"
+                                                     HeightRequest="280"
                                                      SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
                                                      DisplayDate="{Binding PendingNextMonthDate}"
                                                      SelectionBackground="#B4D6FA"
                                                      StartRangeSelectionBackground="#0F6CBD"
                                                      EndRangeSelectionBackground="#0F6CBD"
-                                                     Background="Transparent">
+                                                     Background="Transparent"
+                                                     SelectionChanged="OnCalendarSelectionChanged">
                                     <calendar:SfCalendar.HeaderView>
-                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="False" />
+                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="36" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
                                     <calendar:SfCalendar.MonthView>
                                         <calendar:CalendarMonthView>
