@@ -1,3 +1,5 @@
+using Syncfusion.Maui.Toolkit.Buttons;
+
 namespace SprintManagementBoard;
 
 /// <summary>
@@ -8,6 +10,9 @@ public partial class MainPage : ContentPage
 	private readonly TasksViewModel _viewModel;
 	private readonly ITaskService _taskService;
 	private string _selectedView = "kanban";
+	private SfButton? _selectedGanttButton;
+	private SfButton? _hoveredGanttButton;
+	private bool _expandOnGanttRefresh;
 
 	public MainPage()
 	{
@@ -121,41 +126,66 @@ public partial class MainPage : ContentPage
 	private void ExpandAll_Clicked(object? sender, EventArgs e)
 	{
 		GanttChart.ExpandAll();
-		SelectGanttAction(ExpandAllButton);
+		SetSelectedGanttButton(ExpandAllButton);
 	}
 
 	private void CollapseAll_Clicked(object? sender, EventArgs e)
 	{
 		GanttChart.CollapseAll();
-		SelectGanttAction(CollapseAllButton);
+		SetSelectedGanttButton(CollapseAllButton);
 	}
 
-	// The last used toolbar action stays highlighted until the project changes or the focus leaves the toolbar.
-	private void SelectGanttAction(Syncfusion.Maui.Toolkit.Buttons.SfButton? selected)
+	// The selection is explicit: it stays until another action, a project change or a tap on the chart clears it.
+	private void SetSelectedGanttButton(SfButton? selected)
+	{
+		_selectedGanttButton = selected;
+		UpdateGanttButtons();
+	}
+
+	// One place decides the look of both buttons from the selected, hovered and theme state.
+	private void UpdateGanttButtons()
 	{
 		var dark = IsDarkTheme();
+		var idleText = (Color)Application.Current!.Resources[dark ? "TextPrimaryDark" : "TextPrimaryLight"];
+		var hoverText = Color.FromArgb(dark ? "#60A5FA" : "#0F6CBD");
 		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
 		{
-			var on = button == selected;
-			button.Background = on
-				? new SolidColorBrush(Color.FromArgb(dark ? "#2A2D36" : "#F0F0F0"))
-				: new SolidColorBrush(Colors.Transparent);
+			var selected = button == _selectedGanttButton;
+			button.Background = new SolidColorBrush(selected ? Color.FromArgb(dark ? "#2A2D36" : "#F0F0F0") : Colors.Transparent);
 			button.Stroke = Color.FromArgb(dark ? "#818CF8" : "#1F2937");
-			button.StrokeThickness = on ? 1 : 0;
+			button.StrokeThickness = selected ? 1 : 0;
+			button.TextColor = button == _hoveredGanttButton ? hoverText : idleText;
 		}
 	}
 
 	private void WireGanttActions()
 	{
-		ProjectComboBox.SelectionChanged += (_, _) => SelectGanttAction(null);
+		// A project change clears the highlight and returns the hierarchy to its default expanded state once the new rows are bound.
+		ProjectComboBox.SelectionChanged += (_, _) =>
+		{
+			_selectedGanttButton = null;
+			_expandOnGanttRefresh = true;
+			UpdateGanttButtons();
+		};
+		_viewModel.PropertyChanged += (_, e) =>
+		{
+			if (e.PropertyName == nameof(TasksViewModel.GanttTasks) && _expandOnGanttRefresh)
+			{
+				_expandOnGanttRefresh = false;
+				GanttChart.ExpandAll();
+			}
+		};
+
+		GanttChart.GestureRecognizers.Add(new TapGestureRecognizer
+		{
+			Command = new Command(() => SetSelectedGanttButton(null))
+		});
 
 		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
 		{
-			button.Unfocused += (_, _) => SelectGanttAction(null);
-
 			var pointer = new PointerGestureRecognizer();
-			pointer.PointerEntered += (_, _) => button.TextColor = Color.FromArgb(IsDarkTheme() ? "#60A5FA" : "#0F6CBD");
-			pointer.PointerExited += (_, _) => button.TextColor = (Color)Application.Current!.Resources[IsDarkTheme() ? "TextPrimaryDark" : "TextPrimaryLight"];
+			pointer.PointerEntered += (_, _) => { _hoveredGanttButton = button; UpdateGanttButtons(); };
+			pointer.PointerExited += (_, _) => { _hoveredGanttButton = null; UpdateGanttButtons(); };
 			button.GestureRecognizers.Add(pointer);
 		}
 	}
@@ -200,5 +230,9 @@ public partial class MainPage : ContentPage
 		KanbanBoard.ColumnWidth = width;
 	}
 
-	private void RequestedThemeChanged() => (Application.Current as App)?.ApplySyncfusionTheme();
+	private void RequestedThemeChanged()
+	{
+		(Application.Current as App)?.ApplySyncfusionTheme();
+		UpdateGanttButtons();
+	}
 }
