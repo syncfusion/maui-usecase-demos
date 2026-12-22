@@ -17,6 +17,7 @@ public partial class MainPage : ContentPage
 		BindingContext = _viewModel;
 		RequestedThemeChanged();
 		Application.Current!.RequestedThemeChanged += (_, _) => RequestedThemeChanged();
+		WireGanttActions();
 	}
 
 	protected override void OnAppearing()
@@ -129,10 +130,10 @@ public partial class MainPage : ContentPage
 		SelectGanttAction(CollapseAllButton);
 	}
 
-	// The last used toolbar action stays highlighted until the other one is used.
-	private void SelectGanttAction(Syncfusion.Maui.Toolkit.Buttons.SfButton selected)
+	// The last used toolbar action stays highlighted until the project changes or the focus leaves the toolbar.
+	private void SelectGanttAction(Syncfusion.Maui.Toolkit.Buttons.SfButton? selected)
 	{
-		var dark = Application.Current?.RequestedTheme == AppTheme.Dark;
+		var dark = IsDarkTheme();
 		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
 		{
 			var on = button == selected;
@@ -143,6 +144,23 @@ public partial class MainPage : ContentPage
 			button.StrokeThickness = on ? 1 : 0;
 		}
 	}
+
+	private void WireGanttActions()
+	{
+		ProjectComboBox.SelectionChanged += (_, _) => SelectGanttAction(null);
+
+		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
+		{
+			button.Unfocused += (_, _) => SelectGanttAction(null);
+
+			var pointer = new PointerGestureRecognizer();
+			pointer.PointerEntered += (_, _) => button.TextColor = Color.FromArgb(IsDarkTheme() ? "#60A5FA" : "#0F6CBD");
+			pointer.PointerExited += (_, _) => button.TextColor = (Color)Application.Current!.Resources[IsDarkTheme() ? "TextPrimaryDark" : "TextPrimaryLight"];
+			button.GestureRecognizers.Add(pointer);
+		}
+	}
+
+	private static bool IsDarkTheme() => Application.Current?.RequestedTheme == AppTheme.Dark;
 
 	private void ShowView(string view)
 	{
