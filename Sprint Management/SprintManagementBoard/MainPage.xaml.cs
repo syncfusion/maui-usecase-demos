@@ -54,6 +54,8 @@ public partial class MainPage : ContentPage
 
 	// ---------- Date range ----------
 
+	private bool isSynchronizingDisplayDates;
+
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
 		var start = _viewModel.StartDateFilter ?? DateTime.Today;
@@ -63,10 +65,25 @@ public partial class MainPage : ContentPage
 		dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
 	}
 
-	private void StartMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
+	private void OnCalendarViewChanged(object? sender, CalendarViewChangedEventArgs e)
 	{
-		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
-		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
+		if (isSynchronizingDisplayDates) return;
+		isSynchronizingDisplayDates = true;
+		try
+		{
+			var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
+			if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
+		}
+		finally
+		{
+			isSynchronizingDisplayDates = false;
+		}
+	}
+
+	private void OnCalendarSelectionChanged(object? sender, CalendarSelectionChangedEventArgs e)
+	{
+		if (e.NewValue is CalendarDateRange range)
+			_viewModel.PendingDateRange = range;
 	}
 
 	private async void ApplyRange_Clicked(object? sender, EventArgs e)
