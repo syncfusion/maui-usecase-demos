@@ -1,0 +1,247 @@
+using Syncfusion.Maui.Calendar;
+using Syncfusion.Maui.Popup;
+using Syncfusion.Maui.Toolkit.Buttons;
+
+namespace SprintManagementBoard;
+
+/// <summary>
+/// Single page for all platforms. Layout differences are expressed in XAML with OnIdiom.
+/// </summary>
+public partial class MainPage : ContentPage
+{
+	private readonly TasksViewModel _viewModel;
+	private readonly ITaskService _taskService;
+	private string _selectedView = "kanban";
+	private SfButton? _selectedGanttButton;
+	private SfButton? _hoveredGanttButton;
+	private bool _expandOnGanttRefresh;
+
+	public MainPage()
+	{
+		InitializeComponent();
+		_taskService = SprintManagementBoard.App.Services?.GetService(typeof(ITaskService)) as ITaskService ?? new MockTaskService();
+		_viewModel = SprintManagementBoard.App.Services?.GetService(typeof(TasksViewModel)) as TasksViewModel ?? new TasksViewModel(_taskService);
+		BindingContext = _viewModel;
+		SizeChanged += (_, _) =>
+		{
+			if (dateRangePopup.IsOpen) dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
+		};
+		RequestedThemeChanged();
+		Application.Current!.RequestedThemeChanged += (_, _) => RequestedThemeChanged();
+		WireGanttActions();
+	}
+
+	protected override void OnAppearing()
+	{
+		base.OnAppearing();
+		_viewModel.LoadCommand?.Execute(null);
+		SetSelectedSidebar(_selectedView);
+#if DEBUG && WINDOWS
+		var start = "SPRINT_START_VIEW";
+		if (start == "scheduler" || start == "datagrid") Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(3), () => ShowView(start));
+		else if (start == "popup") Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(3), () => NewTask_Clicked(null, EventArgs.Empty));
+#endif
+	}
+
+	private static async Task SafeExecuteAsync(Func<Task> action)
+	{
+		try { await action(); }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+    }
+
+	// ---------- Date range ----------
+
+	private void ShowDateRange_Clicked(object? sender, EventArgs e)
+	{
+		var start = _viewModel.StartDateFilter ?? DateTime.Today;
+		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
+		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
+		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
+		dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
+	}
+
+	private void StartMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
+	{
+		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
+		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
+	}
+
+	private async void ApplyRange_Clicked(object? sender, EventArgs e)
+	{
+		var range = _viewModel.PendingDateRange;
+		if (range?.StartDate is not DateTime start || range.EndDate is not DateTime end) return;
+		if (end < start) (start, end) = (end, start);
+		_viewModel.StartDateFilter = start;
+		_viewModel.EndDateFilter = end;
+		DateRangeLabel.Text = $"{start:dd MMM} - {end:dd MMM yyyy}";
+		dateRangePopup.IsOpen = false;
+		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
+	}
+
+	private void CancelRange_Clicked(object? sender, EventArgs e) => dateRangePopup.IsOpen = false;
+
+	// ---------- Task popup ----------
+
+	private void NewTask_Clicked(object? sender, EventArgs e)
+	{
+		PopupTitleEntry.Text = string.Empty;
+		PopupDescriptionEditor.Text = string.Empty;
+		if (PopupUserPicker.ItemsSource != null) PopupUserPicker.SelectedIndex = 0;
+		PopupStatusPicker.SelectedIndex = 0;
+		PopupStartDatePicker.SelectedDate = DateTime.Today;
+		PopupEndDatePicker.SelectedDate = DateTime.Today.AddDays(1);
+		PopupProgressEntry.Text = "0";
+		taskPopup.IsVisible = true;
+	}
+
+	private async void SavePopup_Clicked(object? sender, EventArgs e)
+	{
+		if (string.IsNullOrWhiteSpace(PopupTitleEntry.Text))
+		{
+			await DisplayAlertAsync("Title required", "Please enter a task title.", "OK");
+			return;
+		}
+
+		var selectedUser = PopupUserPicker.SelectedItem as UserModel;
+		var task = new TaskModel
+		{
+			Title = PopupTitleEntry.Text.Trim(),
+			Description = PopupDescriptionEditor.Text,
+			AssigneeId = selectedUser?.Id,
+			ProjectId = selectedUser?.ProjectId ?? _viewModel.SelectedProject?.Id ?? "Project1",
+			Status = PopupStatusPicker.SelectedItem?.ToString() ?? "Todo",
+			StartDate = PopupStartDatePicker.SelectedDate,
+			EndDate = PopupEndDatePicker.SelectedDate,
+			Progress = int.TryParse(PopupProgressEntry.Text, out var p) ? Math.Clamp(p, 0, 100) : 0
+		};
+
+		await _taskService.CreateTaskAsync(task);
+		await SafeExecuteAsync(async () => { await _viewModel.LoadAsync(); await _viewModel.ApplyFilters(); });
+		taskPopup.IsVisible = false;
+	}
+
+	private void CancelPopup_Clicked(object? sender, EventArgs e) => taskPopup.IsVisible = false;
+
+	// ---------- View switching ----------
+
+	private void ShowKanban_Clicked(object? sender, EventArgs e) => ShowView("kanban");
+	private void ShowScheduler_Clicked(object? sender, EventArgs e) => ShowView("scheduler");
+	private void ShowDataGrid_Clicked(object? sender, EventArgs e) => ShowView("datagrid");
+	private void ShowGantt_Clicked(object? sender, EventArgs e) => ShowView("gantt");
+	private void ExpandAll_Clicked(object? sender, EventArgs e)
+	{
+		GanttChart.ExpandAll();
+		SetSelectedGanttButton(ExpandAllButton);
+	}
+
+	private void CollapseAll_Clicked(object? sender, EventArgs e)
+	{
+		GanttChart.CollapseAll();
+		SetSelectedGanttButton(CollapseAllButton);
+	}
+
+	// The selection is explicit: it stays until another action, a project change or a tap on the chart clears it.
+	private void SetSelectedGanttButton(SfButton? selected)
+	{
+		_selectedGanttButton = selected;
+		UpdateGanttButtons();
+	}
+
+	// One place decides the look of both buttons from the selected, hovered and theme state.
+	private void UpdateGanttButtons()
+	{
+		var dark = IsDarkTheme();
+		var idleText = (Color)Application.Current!.Resources[dark ? "TextPrimaryDark" : "TextPrimaryLight"];
+		var hoverText = Color.FromArgb(dark ? "#60A5FA" : "#0F6CBD");
+		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
+		{
+			var selected = button == _selectedGanttButton;
+			button.Background = new SolidColorBrush(selected ? Color.FromArgb(dark ? "#2A2D36" : "#F0F0F0") : Colors.Transparent);
+			button.Stroke = Color.FromArgb(dark ? "#818CF8" : "#1F2937");
+			button.StrokeThickness = selected ? 1 : 0;
+			button.TextColor = button == _hoveredGanttButton ? hoverText : idleText;
+		}
+	}
+
+	private void WireGanttActions()
+	{
+		// A project change clears the highlight and returns the hierarchy to its default expanded state once the new rows are bound.
+		ProjectComboBox.SelectionChanged += (_, _) =>
+		{
+			_selectedGanttButton = null;
+			_expandOnGanttRefresh = true;
+			UpdateGanttButtons();
+		};
+		// RefreshAsync rebuilds the chart from the bound rows and completes after the rebuild, with every task expanded.
+		_viewModel.PropertyChanged += (_, e) =>
+		{
+			if (e.PropertyName == nameof(TasksViewModel.GanttTasks) && _expandOnGanttRefresh)
+			{
+				_expandOnGanttRefresh = false;
+				_ = GanttChart.RefreshAsync();
+			}
+		};
+
+		// Pointer recognizers do not consume the press, so rows, expanders and taskbars keep their own gestures.
+		var pressRecognizer = new PointerGestureRecognizer();
+		pressRecognizer.PointerPressed += (_, _) => SetSelectedGanttButton(null);
+		ganttView.GestureRecognizers.Add(pressRecognizer);
+
+		foreach (var button in new[] { ExpandAllButton, CollapseAllButton })
+		{
+			var pointer = new PointerGestureRecognizer();
+			pointer.PointerEntered += (_, _) => { _hoveredGanttButton = button; UpdateGanttButtons(); };
+			pointer.PointerExited += (_, _) => { _hoveredGanttButton = null; UpdateGanttButtons(); };
+			button.GestureRecognizers.Add(pointer);
+		}
+	}
+
+	private static bool IsDarkTheme() => Application.Current?.RequestedTheme == AppTheme.Dark;
+
+	private void ShowView(string view)
+	{
+		_selectedView = view;
+		kanbanView.IsVisible = view == "kanban";
+		schedulerView.IsVisible = view == "scheduler";
+		dataGridView.IsVisible = view == "datagrid";
+		ganttView.IsVisible = view == "gantt";
+		SetSelectedSidebar(view);
+	}
+
+	private void SetSelectedSidebar(string selected)
+	{
+		Apply(KanbanFrame, KanbanIcon, KanbanLabel, selected == "kanban");
+		Apply(SchedulerFrame, SchedulerIcon, SchedulerLabel, selected == "scheduler");
+		Apply(DataGridFrame, DataGridIcon, DataGridLabel, selected == "datagrid");
+		Apply(GanttFrame, GanttIcon, GanttLabel, selected == "gantt");
+
+		static void Apply(Border frame, Microsoft.Maui.Controls.Shapes.Path icon, Label label, bool active)
+		{
+			var idle = (Brush)Application.Current!.Resources["NavIdleBrush"];
+			var on = (Brush)Application.Current!.Resources["NavActiveBrush"];
+			frame.BackgroundColor = active ? Color.FromArgb("#4F46E5") : Colors.Transparent;
+			icon.Stroke = active ? on : idle;
+			label.TextColor = active ? Colors.White : Color.FromArgb("#9CA3AF");
+		}
+	}
+
+	// Fit the four columns to the host width; below the minimum, the board scrolls horizontally inside SfKanban.
+	private void KanbanHost_SizeChanged(object? sender, EventArgs e)
+	{
+		if (kanbanView.Width <= 0) return;
+		var min = DeviceInfo.Idiom == DeviceIdiom.Phone ? 250 : 190;
+		var width = Math.Max(min, Math.Floor((kanbanView.Width - 24) / 4));
+		KanbanBoard.MinimumColumnWidth = min;
+		KanbanBoard.MaximumColumnWidth = width;
+		KanbanBoard.ColumnWidth = width;
+	}
+
+	private void RequestedThemeChanged()
+	{
+		(Application.Current as App)?.ApplySyncfusionTheme();
+		UpdateGanttButtons();
+	}
+}
