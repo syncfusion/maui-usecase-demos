@@ -360,6 +360,7 @@
                         <!-- SCHEDULER -->
                         <Grid x:Name="schedulerView" IsVisible="False">
                             <scheduler:SfScheduler View="TimelineWeek"
+                                                    AppointmentStyle="Indented" 
                                                    AllowedViews="TimelineDay,TimelineMonth,TimelineWeek,TimelineWorkWeek"
                                                    AppointmentsSource="{Binding Appointments}">
 
