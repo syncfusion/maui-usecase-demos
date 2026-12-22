@@ -175,6 +175,7 @@ public class TasksViewModel : INotifyPropertyChanged
         get => _pendingDisplayDate;
         set
         {
+            if (_pendingDisplayDate == value) return;
             _pendingDisplayDate = value;
             OnPropertyChanged(nameof(PendingDisplayDate));
             OnPropertyChanged(nameof(PendingNextMonthDate));

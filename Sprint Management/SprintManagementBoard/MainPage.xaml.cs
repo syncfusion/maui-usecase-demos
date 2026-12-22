@@ -55,23 +55,30 @@ public partial class MainPage : ContentPage
 		var start = _viewModel.StartDateFilter ?? DateTime.Today;
 		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
 		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
-		_viewModel.PendingDisplayDate = start;
+		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
 		dateRangePopup.IsOpen = true;
 	}
 
-	private void PendingCalendar_SelectionChanged(object? sender, CalendarSelectionChangedEventArgs e)
+	private void StartMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
 	{
-		if (e.NewValue is CalendarDateRange range)
-			_viewModel.PendingDateRange = range;
+		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
+		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
+	}
+
+	private void EndMonthCalendar_ViewChanged(object? sender, CalendarViewChangedEventArgs e)
+	{
+		var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
+		if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth.AddMonths(-1);
 	}
 
 	private async void ApplyRange_Clicked(object? sender, EventArgs e)
 	{
 		var range = _viewModel.PendingDateRange;
-		if (range?.EndDate is not DateTime end) return;
-		_viewModel.StartDateFilter = range.StartDate;
+		if (range?.StartDate is not DateTime start || range.EndDate is not DateTime end) return;
+		if (end < start) (start, end) = (end, start);
+		_viewModel.StartDateFilter = start;
 		_viewModel.EndDateFilter = end;
-		DateRangeLabel.Text = $"{range.StartDate:dd MMM} - {end:dd MMM yyyy}";
+		DateRangeLabel.Text = $"{start:dd MMM} - {end:dd MMM yyyy}";
 		dateRangePopup.IsOpen = false;
 		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
 	}

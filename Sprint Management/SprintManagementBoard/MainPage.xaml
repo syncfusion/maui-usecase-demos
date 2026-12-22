@@ -668,43 +668,98 @@
                        ShowHeader="False"
                        ShowFooter="False"
                        ShowCloseButton="False"
-                       PopupWidth="{OnIdiom Phone=340, Default=680}"
-                       PopupHeight="{OnIdiom Phone=520, Default=430}"
-                       AbsoluteX="0"
+                       PopupWidth="{OnIdiom Phone=340, Default=640}"
+                       PopupHeight="{OnIdiom Phone=600, Default=520}"
                        AbsoluteY="8"
                        Grid.RowSpan="2"
                        Grid.ColumnSpan="2">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate>
-                    <Border Style="{StaticResource CardBorder}" Padding="18">
-                        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
-                            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-                                <VerticalStackLayout Spacing="2">
-                                    <Label Text="{Binding PendingStartText}" Style="{StaticResource PageTitle}" FontSize="16" />
-                                    <Label Text="{Binding PendingEndText}" Style="{StaticResource MutedLabel}" />
-                                </VerticalStackLayout>
-                                <Label Grid.Column="1"
-                                       Text="{Binding PendingDaysText}"
-                                       Style="{StaticResource MutedLabel}"
-                                       VerticalOptions="Center" />
+                    <Border Style="{StaticResource CardBorder}" Padding="20,16">
+                        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+                            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                                <Label Text="{Binding PendingStartText}"
+                                       Style="{StaticResource PageTitle}"
+                                       FontSize="16"
+                                       HorizontalOptions="Center" />
+                                <Path Grid.Column="1"
+                                      Data="M2,8 H18 M13,3 L18,8 L13,13"
+                                      Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                      StrokeThickness="1.6"
+                                      StrokeLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      WidthRequest="20"
+                                      HeightRequest="16"
+                                      Aspect="Uniform"
+                                      VerticalOptions="Center" />
+                                <Label Grid.Column="2"
+                                       Text="{Binding PendingEndText}"
+                                       Style="{StaticResource PageTitle}"
+                                       FontSize="16"
+                                       HorizontalOptions="Center" />
                             </Grid>
-                            <calendar:SfCalendar Grid.Row="1"
-                                                 SelectionMode="Range"
-                                                 RangeSelectionDirection="Both"
-                                                 View="Month"
-                                                 MinimumDisplayMode="Month"
-                                                 MaximumDisplayMode="Month"
-                                                 ShowNavigationArrows="False"
-                                                 ShowTrailingAndLeadingDates="False"
-                                                 ShowActionButtons="False"
-                                                 SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
-                                                 DisplayDate="{Binding PendingDisplayDate}"
-                                                 SelectionBackground="#B4D6FA"
-                                                 StartRangeSelectionBackground="#0F6CBD"
-                                                 EndRangeSelectionBackground="#0F6CBD"
-                                                 Background="Transparent"
-                                                 SelectionChanged="PendingCalendar_SelectionChanged" />
-                            <HorizontalStackLayout Grid.Row="2" Spacing="10" HorizontalOptions="End">
+                            <Label Grid.Row="1"
+                                   Text="{Binding PendingDaysText}"
+                                   Style="{StaticResource MutedLabel}"
+                                   HorizontalOptions="Center" />
+                            <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
+                                <calendar:SfCalendar
+                                                     SelectionMode="Range"
+                                                     RangeSelectionDirection="Both"
+                                                     View="Month"
+                                                     MinimumDisplayMode="Month"
+                                                     MaximumDisplayMode="Month"
+                                                     ShowNavigationArrows="True"
+                                                     ShowTrailingAndLeadingDates="True"
+                                                     ShowActionButtons="False"
+                                                     SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
+                                                     DisplayDate="{Binding PendingDisplayDate}"
+                                                     SelectionBackground="#B4D6FA"
+                                                     StartRangeSelectionBackground="#0F6CBD"
+                                                     EndRangeSelectionBackground="#0F6CBD"
+                                                     Background="Transparent"
+                                                     ViewChanged="StartMonthCalendar_ViewChanged">
+                                    <calendar:SfCalendar.HeaderView>
+                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
+                                    </calendar:SfCalendar.HeaderView>
+                                    <calendar:SfCalendar.MonthView>
+                                        <calendar:CalendarMonthView>
+                                            <calendar:CalendarMonthView.SelectionTextStyle>
+                                                <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
+                                            </calendar:CalendarMonthView.SelectionTextStyle>
+                                        </calendar:CalendarMonthView>
+                                    </calendar:SfCalendar.MonthView>
+                                </calendar:SfCalendar>
+                                <calendar:SfCalendar
+                                                     Grid.Column="1"
+                                                     SelectionMode="Range"
+                                                     RangeSelectionDirection="Both"
+                                                     View="Month"
+                                                     MinimumDisplayMode="Month"
+                                                     MaximumDisplayMode="Month"
+                                                     ShowNavigationArrows="True"
+                                                     ShowTrailingAndLeadingDates="True"
+                                                     ShowActionButtons="False"
+                                                     SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
+                                                     DisplayDate="{Binding PendingNextMonthDate}"
+                                                     SelectionBackground="#B4D6FA"
+                                                     StartRangeSelectionBackground="#0F6CBD"
+                                                     EndRangeSelectionBackground="#0F6CBD"
+                                                     Background="Transparent"
+                                                     ViewChanged="EndMonthCalendar_ViewChanged">
+                                    <calendar:SfCalendar.HeaderView>
+                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" ShowNavigationArrows="True" />
+                                    </calendar:SfCalendar.HeaderView>
+                                    <calendar:SfCalendar.MonthView>
+                                        <calendar:CalendarMonthView>
+                                            <calendar:CalendarMonthView.SelectionTextStyle>
+                                                <calendar:CalendarTextStyle TextColor="White" FontAttributes="Bold" />
+                                            </calendar:CalendarMonthView.SelectionTextStyle>
+                                        </calendar:CalendarMonthView>
+                                    </calendar:SfCalendar.MonthView>
+                                </calendar:SfCalendar>
+                            </Grid>
+                            <HorizontalStackLayout Grid.Row="3" Spacing="10" HorizontalOptions="End">
                                 <Button Text="Cancel" Style="{StaticResource SecondaryAction}" Clicked="CancelRange_Clicked" />
                                 <Button Text="Apply" Style="{StaticResource PrimaryAction}" Clicked="ApplyRange_Clicked" />
                             </HorizontalStackLayout>
