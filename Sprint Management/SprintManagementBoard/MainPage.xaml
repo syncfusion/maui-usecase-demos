@@ -669,7 +669,7 @@
                        ShowFooter="False"
                        ShowCloseButton="False"
                        WidthRequest="{OnIdiom Phone=340, Default=640}"
-                       AutoSizeMode="Height"
+                       HeightRequest="{OnIdiom Phone=600, Default=520}"
                        Grid.RowSpan="2"
                        Grid.ColumnSpan="2">
             <popup:SfPopup.ContentTemplate>
