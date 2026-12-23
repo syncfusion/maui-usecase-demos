@@ -193,7 +193,7 @@ public partial class MainPage : ContentPage
 	private static void SetTaskDate(Label label, ref DateTime? field, DateTime value)
 	{
 		field = value;
-		label.Text = value.ToString("dd MM yyyy");
+		label.Text = value.ToString("dd/MM/yyyy");
 	}
 
 	private async void SavePopup_Clicked(object? sender, EventArgs e)
