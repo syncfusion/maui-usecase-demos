@@ -22,7 +22,8 @@ public partial class MainPage : ContentPage
 		_taskService = SprintManagementBoard.App.Services?.GetService(typeof(ITaskService)) as ITaskService ?? new MockTaskService();
 		_viewModel = SprintManagementBoard.App.Services?.GetService(typeof(TasksViewModel)) as TasksViewModel ?? new TasksViewModel(_taskService);
 		BindingContext = _viewModel;
-		SizeChanged += (_, _) =>
+        UpdateDateRangeLabel();
+        SizeChanged += (_, _) =>
 		{
 			if (dateRangePopup.IsOpen) ShowDateRangePopup();
 		};
@@ -97,10 +98,25 @@ public partial class MainPage : ContentPage
         dateRangePopup.ShowRelativeToView(
             DateRangeChip,
             PopupRelativePosition.AlignBottomRight,
-            -5,
+            -16,
             PopupGap);
     }
 
+    private void UpdateDateRangeLabel()
+    {
+        var start = _viewModel.StartDateFilter;
+        var end = _viewModel.EndDateFilter;
+
+        if (start.HasValue && end.HasValue)
+        {
+            DateRangeLabel.Text =
+                $"{start.Value:dd MMM yyyy} - {end.Value:dd MMM yyyy}";
+        }
+        else
+        {
+            DateRangeLabel.Text = "All dates";
+        }
+    }
 
     private static Point PointOnPage(VisualElement element)
 	{
@@ -127,8 +143,8 @@ public partial class MainPage : ContentPage
 		if (end < start) (start, end) = (end, start);
 		_viewModel.StartDateFilter = start;
 		_viewModel.EndDateFilter = end;
-		DateRangeLabel.Text = $"{start:dd MMM} - {end:dd MMM yyyy}";
-		dateRangePopup.IsOpen = false;
+        UpdateDateRangeLabel();
+        dateRangePopup.IsOpen = false;
 		await SafeExecuteAsync(() => _viewModel.ApplyFilters());
 	}
 

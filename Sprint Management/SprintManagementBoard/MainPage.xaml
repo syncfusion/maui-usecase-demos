@@ -248,9 +248,14 @@
                         </HorizontalStackLayout>
 
                         <!-- Date range chip -->
-                        <Border x:Name="DateRangeChip" Grid.Row="{OnIdiom Phone=1, Default=0}"
+                        <Border x:Name="DateRangeChip"
+                                Grid.Row="{OnIdiom Phone=1, Default=0}"
                                 Grid.Column="2"
-                                Style="{StaticResource FieldBorder}"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark=#252525}"
+                                Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                Padding="12,8"
                                 HeightRequest="44"
                                 HorizontalOptions="End"
                                 VerticalOptions="Center"
