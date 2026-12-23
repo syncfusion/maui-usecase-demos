@@ -66,10 +66,11 @@ public partial class MainPage : ContentPage
 
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
-		var start = _viewModel.StartDateFilter ?? DateTime.Today;
-		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
-		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
-		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
+		var start = _viewModel.StartDateFilter;
+		var end = _viewModel.EndDateFilter;
+		_viewModel.PendingDateRange = start is DateTime from ? new CalendarDateRange(from, end ?? from) : null;
+		var shown = start ?? DateTime.Today;
+		_viewModel.PendingDisplayDate = new DateTime(shown.Year, shown.Month, 1);
 		ShowDateRangePopup();
 	}
 
