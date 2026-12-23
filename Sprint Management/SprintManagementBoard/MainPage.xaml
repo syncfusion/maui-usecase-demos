@@ -472,7 +472,11 @@
                                            AutoCalculateDateScheduling="False"
                                            VerticalOptions="Fill">
                                 <gantt:SfGantt.LabelSettings>
-                                    <gantt:GanttLabelSettings TaskLabel="Progress" />
+                                    <gantt:GanttLabelSettings LeftLabel="Name" TaskLabel="Progress" >
+                                    <gantt:GanttLabelSettings.LeftLabelTextStyle>
+                                        <gantt:GanttTextStyle TextColor="#1C1B1F" FontSize="12" />
+                                    </gantt:GanttLabelSettings.LeftLabelTextStyle>
+                                    </gantt:GanttLabelSettings>
                                 </gantt:SfGantt.LabelSettings>
                                 <gantt:SfGantt.Columns>
                                     <gantt:GanttColumn MappingName="Name" HeaderText="Subject" MinimumWidth="200" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
@@ -480,12 +484,7 @@
                                     <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" MinimumWidth="90" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                 </gantt:SfGantt.Columns>
-                                <gantt:SfGantt.ParentNodeSettings>
-                                    <gantt:GanttParentNodeSettings TaskbarBackground="#C9D1DE" ProgressBackground="#7B8699" />
-                                </gantt:SfGantt.ParentNodeSettings>
-                                <gantt:SfGantt.ChildNodeSettings>
-                                    <gantt:GanttChildNodeSettings TaskbarBackground="#C4B5FD" ProgressBackground="#7C3AED" />
-                                </gantt:SfGantt.ChildNodeSettings>
+                               
                                 <gantt:SfGantt.TimelineSettings>
                                     <gantt:GanttTimelineSettings>
                                         <gantt:GanttTimelineSettings.TopTier>
