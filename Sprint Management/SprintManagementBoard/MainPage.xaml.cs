@@ -24,7 +24,7 @@ public partial class MainPage : ContentPage
 		BindingContext = _viewModel;
 		SizeChanged += (_, _) =>
 		{
-			if (dateRangePopup.IsOpen) dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
+			if (dateRangePopup.IsOpen) ShowDateRangePopup();
 		};
 		RequestedThemeChanged();
 		Application.Current!.RequestedThemeChanged += (_, _) => RequestedThemeChanged();
@@ -54,7 +54,10 @@ public partial class MainPage : ContentPage
 
 	// ---------- Date range ----------
 
-	private bool isSynchronizingDisplayDates;
+	private const double PopupMargin = 16;
+	private const double PopupGap = 8;
+	private const double MaxPopupWidth = 640;
+	private const double MaxPopupHeight = 460;
 
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
@@ -62,22 +65,36 @@ public partial class MainPage : ContentPage
 		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
 		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
 		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
-		dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomRight);
+		ShowDateRangePopup();
 	}
 
-	private void OnCalendarViewChanged(object? sender, CalendarViewChangedEventArgs e)
+	/// <summary>
+	/// Sizes the popup to the space left below the date chip and anchors it under the chip,
+	/// shifted sideways so it stays inside the window.
+	/// </summary>
+	private void ShowDateRangePopup()
 	{
-		if (isSynchronizingDisplayDates) return;
-		isSynchronizingDisplayDates = true;
-		try
+		if (Width <= 0 || Height <= 0) return;
+
+		var chipOrigin = PointOnPage(DateRangeChip);
+		var width = Math.Min(MaxPopupWidth, Width - 2 * PopupMargin);
+		var height = Math.Min(MaxPopupHeight, Height - chipOrigin.Y - DateRangeChip.Height - PopupGap - PopupMargin);
+		var left = Math.Clamp(chipOrigin.X, PopupMargin, Math.Max(PopupMargin, Width - PopupMargin - width));
+
+		dateRangePopup.WidthRequest = width;
+		dateRangePopup.HeightRequest = Math.Max(0, height);
+		dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomLeft, left - chipOrigin.X, PopupGap);
+	}
+
+	private static Point PointOnPage(VisualElement element)
+	{
+		double x = 0, y = 0;
+		for (Element? current = element; current is VisualElement visual; current = current.Parent)
 		{
-			var firstOfMonth = e.NewVisibleDates.FirstOrDefault(d => d.Day == 1);
-			if (firstOfMonth != default) _viewModel.PendingDisplayDate = firstOfMonth;
+			x += visual.X;
+			y += visual.Y;
 		}
-		finally
-		{
-			isSynchronizingDisplayDates = false;
-		}
+		return new Point(x, y);
 	}
 
 	private void OnCalendarSelectionChanged(object? sender, CalendarSelectionChangedEventArgs e)
@@ -89,7 +106,8 @@ public partial class MainPage : ContentPage
 	private async void ApplyRange_Clicked(object? sender, EventArgs e)
 	{
 		var range = _viewModel.PendingDateRange;
-		if (range?.StartDate is not DateTime start || range.EndDate is not DateTime end) return;
+		if (range?.StartDate is not DateTime start) return;
+		var end = range.EndDate ?? start;
 		if (end < start) (start, end) = (end, start);
 		_viewModel.StartDateFilter = start;
 		_viewModel.EndDateFilter = end;
