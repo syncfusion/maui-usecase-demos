@@ -199,8 +199,8 @@
                                             Placeholder="Select project"
                                             IsClearButtonVisible="False"
                                             Background="Transparent"
-                                            SelectedDropDownItemBackground="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource SurfaceAltLight}}"
-                                            DropDownBackground="{AppThemeBinding Light={StaticResource SurfaceAltLight}, Dark={StaticResource SurfaceAltDark}}"
+                                            DropDownBackground="{AppThemeBinding Light=#FFFFFF, Dark=#252525}"
+                                            SelectedDropDownItemBackground="{AppThemeBinding Light=#F2F2F2, Dark=#383838}"
                                             TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" 
                                             DropDownItemTextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
 
@@ -658,8 +658,7 @@
 
         <!-- ================= POPUP : DATE RANGE ================= -->
         <popup:SfPopup x:Name="dateRangePopup"
-                       RelativeView="{x:Reference DateRangeChip}"
-                       RelativePosition="AlignBottomRight"
+                       
                        ShowHeader="False"
                        ShowFooter="False"
                        ShowCloseButton="False"

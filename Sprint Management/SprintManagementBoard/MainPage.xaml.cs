@@ -68,26 +68,41 @@ public partial class MainPage : ContentPage
 		ShowDateRangePopup();
 	}
 
-	/// <summary>
-	/// Sizes the popup to the space left below the date chip and aligns its right edge with the chip,
-	/// shifted sideways so it stays inside the window.
-	/// </summary>
-	private void ShowDateRangePopup()
-	{
-		if (Width <= 0 || Height <= 0) return;
+    /// <summary>
+    /// Sizes the popup to the space left below the date chip and aligns its right edge with the chip,
+    /// shifted sideways so it stays inside the window.
+    /// </summary>
+    private void ShowDateRangePopup()
+    {
+        if (Width <= 0 || Height <= 0)
+            return;
 
-		var chipOrigin = PointOnPage(DateRangeChip);
-		var width = Math.Min(MaxPopupWidth, Width - 2 * PopupMargin);
-		var height = Math.Min(MaxPopupHeight, Height - chipOrigin.Y - DateRangeChip.Height - PopupGap - PopupMargin);
-		var rightAlignedLeft = chipOrigin.X + DateRangeChip.Width - width;
-		var left = Math.Clamp(rightAlignedLeft, PopupMargin, Math.Max(PopupMargin, Width - PopupMargin - width));
+        var chipOrigin = PointOnPage(DateRangeChip);
 
-		dateRangePopup.WidthRequest = width;
-		dateRangePopup.HeightRequest = Math.Max(0, height);
-		dateRangePopup.ShowRelativeToView(DateRangeChip, PopupRelativePosition.AlignBottomLeft, left - chipOrigin.X, PopupGap);
-	}
+        var width = Math.Min(MaxPopupWidth, Width - 2 * PopupMargin);
 
-	private static Point PointOnPage(VisualElement element)
+        var availableHeight = Height - chipOrigin.Y
+                              - DateRangeChip.Height
+                              - PopupGap
+                              - PopupMargin;
+
+        if (availableHeight <= 0)
+            return;
+
+        var height = Math.Min(MaxPopupHeight, availableHeight);
+
+        dateRangePopup.WidthRequest = width;
+        dateRangePopup.HeightRequest = height;
+
+        dateRangePopup.ShowRelativeToView(
+            DateRangeChip,
+            PopupRelativePosition.AlignBottomRight,
+            -5,
+            PopupGap);
+    }
+
+
+    private static Point PointOnPage(VisualElement element)
 	{
 		double x = 0, y = 0;
 		for (Element? current = element; current is VisualElement visual; current = current.Parent)
