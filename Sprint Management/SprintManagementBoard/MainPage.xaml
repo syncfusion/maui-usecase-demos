@@ -541,12 +541,12 @@
                                             </DataTemplate>
                                         </datagrid:DataGridTemplateColumn.CellTemplate>
                                     </datagrid:DataGridTemplateColumn>
-                                    <datagrid:DataGridTemplateColumn HeaderText="Priority" HeaderTextAlignment="Start" CellTextAlignment="End" Width="100">
+                                    <datagrid:DataGridTemplateColumn HeaderText="Priority" HeaderTextAlignment="Center" CellTextAlignment="Center" Width="100">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Padding="10,5,10,6"
                                                         StrokeThickness="0"
-                                                        HorizontalOptions="Start"
+                                                        HorizontalOptions="Center"
                                                         VerticalOptions="Center"
                                                         BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}">
                                                     <Border.StrokeShape>
