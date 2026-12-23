@@ -12,12 +12,7 @@ public sealed record ShapeOption(TopicShape Shape, string Label);
 
 public sealed record SampleOption(string Key, string Name);
 
-public sealed record OutlineRow(string TopicId, string Title, Thickness Indent);
-
-public sealed record ColorOption(string Name, string Hex)
-{
-    public Color Color => Color.FromArgb(Hex);
-}
+public sealed record OutlineRow(string TopicId, string Title, Thickness Indent, bool IsRoot);
 
 public sealed record LevelOption(int Level, string Name);
 
@@ -40,6 +35,9 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         new(TopicShape.Ellipse, "Ellipse"),
         new(TopicShape.Rectangle, "Rectangle"),
         new(TopicShape.RoundedRectangle, "Rounded Rectangle"),
+        new(TopicShape.Star, "Star"),
+        new(TopicShape.Decagon, "Decagon"),
+        new(TopicShape.Trapezoid, "Trapezoid"),
     ];
 
     private readonly MindMapSessionService _session;
@@ -64,6 +62,8 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         if (_session.Active is null)
         {
             _session.OpenSample(SampleMapCatalog.Catalog[0].Key);
+            // Start with the root topic only; its branches expand from the diagram or the outline.
+            MindMapEditor.Collapse(_session.Active!, _session.Active!.RootId);
         }
 
         Refresh();
@@ -84,23 +84,6 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     public event EventHandler? SelectionUpdated;
 
     public IReadOnlyList<ShapeOption> Shapes => ShapeOptions;
-
-    public IReadOnlyList<ColorOption> ColorOptions { get; } =
-    [
-        new("Light Blue", "#75BDF1"),
-        new("Pale Blue", "#D3EBFC"),
-        new("Royal Blue", "#0668D9"),
-        new("Blue", "#1E63D6"),
-        new("Green", "#2E7D32"),
-        new("Red", "#C62828"),
-        new("Orange", "#EF6C00"),
-        new("Purple", "#6A1B9A"),
-        new("Teal", "#00838F"),
-        new("Gray", "#757575"),
-        new("Light Gray", "#F2F2F2"),
-        new("Black", "#000000"),
-        new("White", "#FFFFFF"),
-    ];
 
     public IReadOnlyList<string> FontFamilies { get; } =
         ["Arial", "Aharoni", "Bell MT", "Fantasy", "Times New Roman", "Segoe UI", "Verdana"];
@@ -238,28 +221,16 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         }
     }
 
-    public ColorOption? SelectedFill
+    public Color FillColorValue
     {
-        get => FindColor(LevelStyle.FillColor);
-        set
-        {
-            if (value is not null)
-            {
-                ApplyLevelStyle(style => style with { FillColor = value.Hex });
-            }
-        }
+        get => Color.FromArgb(LevelStyle.FillColor);
+        set => ApplyLevelStyle(style => style with { FillColor = value.ToArgbHex() });
     }
 
-    public ColorOption? SelectedStrokeColor
+    public Color StrokeColorValue
     {
-        get => FindColor(LevelStyle.StrokeColor);
-        set
-        {
-            if (value is not null)
-            {
-                ApplyLevelStyle(style => style with { StrokeColor = value.Hex });
-            }
-        }
+        get => Color.FromArgb(LevelStyle.StrokeColor);
+        set => ApplyLevelStyle(style => style with { StrokeColor = value.ToArgbHex() });
     }
 
     public StrokePattern SelectedStrokePattern
@@ -288,16 +259,10 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     public string NodeOpacityText => $"{Math.Round(NodeOpacity * 100):0}%";
 
-    public ColorOption? SelectedTextColor
+    public Color TextColorValue
     {
-        get => FindColor(LevelStyle.TextColor);
-        set
-        {
-            if (value is not null)
-            {
-                ApplyLevelStyle(style => style with { TextColor = value.Hex });
-            }
-        }
+        get => Color.FromArgb(LevelStyle.TextColor);
+        set => ApplyLevelStyle(style => style with { TextColor = value.ToArgbHex() });
     }
 
     public double TextOpacity
@@ -306,7 +271,7 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         set => ApplyLevelStyle(style => style with { TextOpacity = Math.Clamp(value, 0, 1) });
     }
 
-    public string TextOpacityText => $"{Math.Round(TextOpacity * 100):0}%";
+    public string TextOpacityText => $"{Math.Round(TextOpacity * 100):0}";
 
     public string FontFamily
     {
@@ -442,13 +407,13 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     public bool IsSelectionTool => !IsPanTool;
 
-    public Color SelectToolFill => IsPanTool ? Colors.Transparent : Color.FromArgb("#0869DC");
+    public Color SelectToolFill => Color.FromArgb("#046AE5");
 
-    public Color SelectToolText => IsPanTool ? Color.FromArgb("#424242") : Colors.White;
+    public Color SelectToolText => Colors.White;
 
-    public Color PanToolFill => IsPanTool ? Color.FromArgb("#0869DC") : Colors.Transparent;
+    public Color PanToolFill => Color.FromArgb("#046AE5");
 
-    public Color PanToolText => IsPanTool ? Colors.White : Color.FromArgb("#424242");
+    public Color PanToolText => Colors.White;
 
     public string DiagramViewMark => IsTextView ? string.Empty : "✓";
 
@@ -536,17 +501,43 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     public void SelectTopic(string? topicId)
     {
         SelectedTopic = topicId is null || Document is null ? null : Document.Find(topicId);
+        if (SelectedTopic is not null)
+        {
+            SelectedLevel = LevelOptions[Math.Min(Document!.LevelOf(SelectedTopic), LevelOptions.Count - 1)];
+        }
+
         RefreshSelection();
         SelectionUpdated?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>Adds a main topic on the given side of the central topic, from the root's branch buttons.</summary>
+    /// <summary>Adds a subtopic under a topic and selects it. Used by the diagram's add handle.</summary>
+    public void AddChild(string topicId)
+    {
+        SelectTopic(topicId);
+        AddSubtopic();
+    }
+
+    /// <summary>Deletes a topic and its branch, with the usual confirmation. Used by the diagram's delete handle.</summary>
+    public void DeleteTopicById(string topicId)
+    {
+        SelectTopic(topicId);
+        DeleteSelected();
+    }
+
+    /// <summary>Adds a main topic on the given side of the central topic, from the root's add handles.</summary>
     public void AddBranch(BranchSide side) => Execute(() =>
     {
         var topic = MindMapEditor.AddMainTopic(Document!, "New topic", side);
         SelectTopic(topic.Id);
         TitleFocusRequested?.Invoke(this, EventArgs.Empty);
     }, "Branch added.");
+
+    /// <summary>Sets a topic's title from the diagram or the outline. A blank title is rejected and the old one kept.</summary>
+    public void RenameTopic(string topicId, string title)
+    {
+        SelectTopic(topicId);
+        CommitTitle(title);
+    }
 
     /// <summary>Expands or collapses a topic from its indicator on the diagram. Children stay in the model.</summary>
     public void ToggleExpand(string topicId)
@@ -834,6 +825,7 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
         var level = SelectedLevel.Level;
         Execute(() => MindMapEditor.SetLevelStyle(document, level, change));
+        DiagramChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void ChangeDocument(Action<MindMapDocument> change)
@@ -865,8 +857,45 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
         ChangeDocument(change);
     }
 
-    private ColorOption? FindColor(string hex) =>
-        ColorOptions.FirstOrDefault(c => string.Equals(c.Hex, hex, StringComparison.OrdinalIgnoreCase));
+    /// <summary>Raised when a row's context menu asks to rename its topic. The view asks for the new title.</summary>
+    public event EventHandler<OutlineRow>? RowRenameRequested;
+
+    [RelayCommand]
+    private void AddRowChild(OutlineRow? row)
+    {
+        if (row is not null)
+        {
+            AddChild(row.TopicId);
+        }
+    }
+
+    [RelayCommand]
+    private void RenameRow(OutlineRow? row)
+    {
+        if (row is not null)
+        {
+            RowRenameRequested?.Invoke(this, row);
+        }
+    }
+
+    /// <summary>Deletes the topic on one outline row. The central topic is kept.</summary>
+    [RelayCommand]
+    private void DeleteRow(OutlineRow? row)
+    {
+        if (row is null)
+        {
+            return;
+        }
+
+        SelectTopic(row.TopicId);
+        if (SelectedTopic is null || Document is null || Document.IsCentral(SelectedTopic))
+        {
+            StatusMessage = "The central topic cannot be deleted.";
+            return;
+        }
+
+        DeleteSelected();
+    }
 
     private void DeleteTopic(string id)
     {
@@ -943,13 +972,13 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     private void RefreshStyleProperties()
     {
         OnPropertyChanged(nameof(SelectedShape));
-        OnPropertyChanged(nameof(SelectedFill));
-        OnPropertyChanged(nameof(SelectedStrokeColor));
+        OnPropertyChanged(nameof(FillColorValue));
+        OnPropertyChanged(nameof(StrokeColorValue));
         OnPropertyChanged(nameof(SelectedStrokePattern));
         OnPropertyChanged(nameof(StrokeThickness));
         OnPropertyChanged(nameof(NodeOpacity));
         OnPropertyChanged(nameof(NodeOpacityText));
-        OnPropertyChanged(nameof(SelectedTextColor));
+        OnPropertyChanged(nameof(TextColorValue));
         OnPropertyChanged(nameof(TextOpacity));
         OnPropertyChanged(nameof(TextOpacityText));
         OnPropertyChanged(nameof(FontFamily));
@@ -1012,7 +1041,7 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
         foreach (var (topic, depth) in MindMapQueries.Outline(Document))
         {
-            Outline.Add(new OutlineRow(topic.Id, topic.Title, new Thickness(depth * 20, 0, 0, 0)));
+            Outline.Add(new OutlineRow(topic.Id, topic.Title, new Thickness(depth * 20, 0, 0, 0), topic.Id == Document.RootId));
         }
     }
 

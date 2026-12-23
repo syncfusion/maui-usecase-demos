@@ -44,7 +44,7 @@ public static class MindMapLayoutService
     }
 
     /// <summary>The side a main topic is drawn on. The Left and Right styles override the topic's own side.</summary>
-    private static BranchSide SideOf(MindMapDocument document, MindMapTopic main) => document.LayoutStyle switch
+    public static BranchSide SideOf(MindMapDocument document, MindMapTopic main) => document.LayoutStyle switch
     {
         MapLayoutStyle.Left => BranchSide.Left,
         MapLayoutStyle.Right => BranchSide.Right,

@@ -5,6 +5,16 @@ public enum TopicShape
     RoundedRectangle,
     Rectangle,
     Ellipse,
+    Diamond,
+    Hexagon,
+    Octagon,
+    Pentagon,
+    Triangle,
+    Star,
+    Parallelogram,
+    Cylinder,
+    Decagon,
+    Trapezoid,
 }
 
 /// <summary>Side of the central topic. Auto asks the app to choose the side by balance.</summary>

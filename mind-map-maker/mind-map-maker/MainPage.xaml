@@ -18,6 +18,52 @@
         <ResourceDictionary>
             <controls:EnabledOpacityConverter x:Key="EnabledOpacity" />
 
+            <controls:OutlineTemplateSelector x:Key="OutlineTemplates">
+                <controls:OutlineTemplateSelector.RowTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Title}"
+                               Margin="{Binding Indent}"
+                               Padding="8,10"
+                               FontSize="15"
+                               VerticalTextAlignment="Center">
+                            <FlyoutBase.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="Add New Item"
+                                                    Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.AddRowChildCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                    <MenuFlyoutItem Text="Rename Item"
+                                                    Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.RenameRowCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                    <MenuFlyoutItem Text="Remove Item"
+                                                    Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.DeleteRowCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                </MenuFlyout>
+                            </FlyoutBase.ContextFlyout>
+                        </Label>
+                    </DataTemplate>
+                </controls:OutlineTemplateSelector.RowTemplate>
+                <controls:OutlineTemplateSelector.RootTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Title}"
+                               Margin="{Binding Indent}"
+                               Padding="8,10"
+                               FontSize="15"
+                               VerticalTextAlignment="Center">
+                            <FlyoutBase.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="Add New Item"
+                                                    Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.AddRowChildCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                    <MenuFlyoutItem Text="Rename Item"
+                                                    Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.RenameRowCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                </MenuFlyout>
+                            </FlyoutBase.ContextFlyout>
+                        </Label>
+                    </DataTemplate>
+                </controls:OutlineTemplateSelector.RootTemplate>
+            </controls:OutlineTemplateSelector>
+
             <Style x:Key="MenuRow" TargetType="Grid">
                 <Setter Property="Padding" Value="10,6" />
                 <Setter Property="ColumnSpacing" Value="6" />
@@ -61,16 +107,16 @@
         <Grid Grid.Row="1" BackgroundColor="#046AE5" ColumnDefinitions="Auto,*,Auto">
             <HorizontalStackLayout Grid.Column="0" Padding="24,0,0,0" Spacing="0">
                 <buttons:SfButton x:Name="FileMenuButton" Text="File" WidthRequest="56" HeightRequest="45"
-                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Background="#046AE5" TextColor="White" FontSize="17" CornerRadius="0"
                                   Clicked="OnFileMenuClicked" SemanticProperties.Description="File menu" />
                 <buttons:SfButton x:Name="EditMenuButton" Text="Edit" WidthRequest="56" HeightRequest="45"
-                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Background="#046AE5" TextColor="White" FontSize="17" CornerRadius="0"
                                   Clicked="OnEditMenuClicked" SemanticProperties.Description="Edit menu" />
                 <buttons:SfButton x:Name="ViewMenuButton" Text="View" WidthRequest="60" HeightRequest="45"
-                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Background="#046AE5" TextColor="White" FontSize="17" CornerRadius="0"
                                   Clicked="OnViewMenuClicked" SemanticProperties.Description="View menu" />
                 <buttons:SfButton x:Name="WindowMenuButton" Text="Window" WidthRequest="84" HeightRequest="45"
-                                  BackgroundColor="Transparent" TextColor="White" FontSize="17" CornerRadius="0"
+                                  Background="#046AE5" TextColor="White" FontSize="17" CornerRadius="0"
                                   Clicked="OnWindowMenuClicked" SemanticProperties.Description="Window menu" />
             </HorizontalStackLayout>
 
@@ -92,55 +138,56 @@
         </Grid>
 
         <!-- Row 3: toolbar, tools, topic commands, arrangement, view mode, zoom, properties toggle -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E3E3E3" Padding="8,6" ColumnSpacing="8">
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E3E3E3" Padding="8,0" ColumnSpacing="8">
             <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
                 <buttons:SfButton Text="↖" ToolTipProperties.Text="Selection tool"
                                   WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
-                                  BackgroundColor="{Binding SelectToolFill}" TextColor="{Binding SelectToolText}"
+                                  VerticalOptions="Center"
+                                  Background="{Binding SelectToolFill}" TextColor="{Binding SelectToolText}"
                                   Command="{Binding SelectToolCommand}" SemanticProperties.Description="Selection tool" />
                 <buttons:SfButton Text="✥" ToolTipProperties.Text="Pan tool"
                                   WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
-                                  BackgroundColor="{Binding PanToolFill}" TextColor="{Binding PanToolText}"
+                                  VerticalOptions="Center"
+                                  Background="{Binding PanToolFill}" TextColor="{Binding PanToolText}"
                                   Command="{Binding PanToolCommand}" SemanticProperties.Description="Pan tool" />
-                <BoxView WidthRequest="1" HeightRequest="26" Color="#B0B0B0" Margin="4,0" VerticalOptions="Center" />
-                <buttons:SfButton Text="＋" ToolTipProperties.Text="Add topic"
-                                  WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="18"
-                                  BackgroundColor="Transparent" TextColor="#424242"
-                                  Command="{Binding AddTopicCommand}" SemanticProperties.Description="Add a main topic" />
-                <buttons:SfButton Text="⤷" ToolTipProperties.Text="Add subtopic"
-                                  WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
-                                  BackgroundColor="Transparent" TextColor="#424242"
-                                  IsEnabled="{Binding HasSelection}"
-                                  Opacity="{Binding HasSelection, Converter={StaticResource EnabledOpacity}}"
-                                  Command="{Binding AddSubtopicCommand}" SemanticProperties.Description="Add a subtopic to the selected topic" />
-                <BoxView WidthRequest="1" HeightRequest="26" Color="#B0B0B0" Margin="4,0" VerticalOptions="Center" />
-                <inputs:SfComboBox ItemsSource="{Binding ArrangementOptions}"
-                                   SelectedItem="{Binding ArrangementStyle, Mode=TwoWay}"
-                                   IsEditable="False"
-                                   WidthRequest="130"
-                                   HeightRequest="36"
-                                   SemanticProperties.Description="Topic arrangement" />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Grid.Column="1" Margin="0,0,20,0" Spacing="14" VerticalOptions="Center">
                 <RadioButton GroupName="ViewMode"
+                             VerticalOptions="Center"
                              Content="Diagram View"
                              IsChecked="{Binding IsDiagramView, Mode=OneWay}"
                              SemanticProperties.Description="Show the map as a diagram" />
                 <RadioButton GroupName="ViewMode"
-                             Content="Text View"
+                             VerticalOptions="Center"
+                             Content="Tree View"
                              IsChecked="{Binding IsTextView, Mode=TwoWay}"
                              SemanticProperties.Description="Show the map as a read-only outline" />
-                <Picker ItemsSource="{Binding ZoomOptions}"
-                        ItemDisplayBinding="{Binding Text}"
-                        SelectedItem="{Binding SelectedZoom, Mode=TwoWay}"
-                        WidthRequest="96"
-                        SemanticProperties.Description="Zoom level" />
-                <buttons:SfButton Text="⚙" ToolTipProperties.Text="Show or hide Properties"
-                                  WidthRequest="40" HeightRequest="40" CornerRadius="4" Padding="0" FontSize="18"
-                                  BackgroundColor="#0869DC" TextColor="White"
-                                  Command="{Binding TogglePropertiesCommand}"
-                                  SemanticProperties.Description="Show or hide the Properties panel" />
+                <Border WidthRequest="112" HeightRequest="36" VerticalOptions="Center"
+                        BackgroundColor="White" Stroke="#C8C8C8" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 4">
+                    <Picker ItemsSource="{Binding ZoomOptions}"
+                            ItemDisplayBinding="{Binding Text}"
+                            SelectedItem="{Binding SelectedZoom, Mode=TwoWay}"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="Zoom level" />
+                </Border>
+                <Border WidthRequest="40" HeightRequest="40" BackgroundColor="#046AE5"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 6" VerticalOptions="Center"
+                        ToolTipProperties.Text="Show or hide Properties"
+                        SemanticProperties.Description="Show or hide the Properties panel">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TogglePropertiesCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="&#xE748;"
+                           FontFamily="MauiMaterialAssets"
+                           FontSize="20"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
             </HorizontalStackLayout>
 
             <BoxView Grid.ColumnSpan="2" HeightRequest="1" Color="#C4C4C4" VerticalOptions="End" />
@@ -160,37 +207,14 @@
                                        SelectionChanged="OnDiagramSelectionChanged"
                                        SemanticProperties.Description="Mind map canvas" />
 
-                    <!-- Branch buttons on the root topic -->
-                    <VerticalStackLayout Spacing="8"
-                                         HorizontalOptions="Start"
-                                         VerticalOptions="Center"
-                                         Margin="12,0,0,0"
-                                         IsVisible="{Binding IsRootSelected}">
-                        <buttons:SfButton Text="+ Left" Clicked="OnAddLeftBranchClicked" SemanticProperties.Description="Add a branch on the left of the root" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="8"
-                                         HorizontalOptions="End"
-                                         VerticalOptions="Center"
-                                         Margin="0,0,12,0"
-                                         IsVisible="{Binding IsRootSelected}">
-                        <buttons:SfButton Text="+ Right" Clicked="OnAddRightBranchClicked" SemanticProperties.Description="Add a branch on the right of the root" />
-                    </VerticalStackLayout>
 
                     <listview:SfListView x:Name="OutlineList"
                                          IsVisible="{Binding IsTextView}"
                                          ItemsSource="{Binding Outline}"
+                                         ItemTemplate="{StaticResource OutlineTemplates}"
                                          SelectionMode="Single"
                                          SelectionChanged="OnOutlineSelectionChanged"
                                          SemanticProperties.Description="Mind map outline">
-                        <listview:SfListView.ItemTemplate>
-                            <DataTemplate>
-                                <Label Text="{Binding Title}"
-                                       Margin="{Binding Indent}"
-                                       Padding="8,10"
-                                       FontSize="15"
-                                       VerticalTextAlignment="Center" />
-                            </DataTemplate>
-                        </listview:SfListView.ItemTemplate>
                     </listview:SfListView>
                 </Grid>
             </Grid>
@@ -207,14 +231,6 @@
                         <Label Text="Properties" FontAttributes="Bold" FontSize="16" />
 
                         <VerticalStackLayout Spacing="8" IsVisible="{Binding HasSelection}">
-                            <core:SfTextInputLayout Hint="Topic title">
-                                <Entry x:Name="TitleEntry"
-                                       Text="{Binding SelectedTitle, Mode=OneWay}"
-                                       Completed="OnTitleCommitted"
-                                       Unfocused="OnTitleCommitted"
-                                       SemanticProperties.Description="Topic title" />
-                            </core:SfTextInputLayout>
-                            <Label Text="{Binding SelectionText}" TextColor="#5F6368" FontSize="12" />
                         </VerticalStackLayout>
 
                         <!-- Orientation styles -->
@@ -253,63 +269,48 @@
                                            SelectedItem="{Binding SelectedLevel, Mode=TwoWay}"
                                            SemanticProperties.Description="Hierarchy level to style" />
 
-                        <!-- Shape and fill -->
-                        <Label Text="Shape" />
-                        <inputs:SfComboBox ItemsSource="{Binding Shapes}"
-                                           DisplayMemberPath="Label"
-                                           SelectedItem="{Binding SelectedShape, Mode=TwoWay}"
-                                           SemanticProperties.Description="Topic shape" />
+                        <!-- Shape, fill, stroke, thickness and opacity -->
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="4">
+                            <Label Grid.Row="0" Grid.ColumnSpan="2" Text="Shape" />
+                            <Label Grid.Row="0" Grid.Column="2" Text="Fill Color" />
+                            <inputs:SfComboBox Grid.Row="1" Grid.ColumnSpan="2"
+                                               ItemsSource="{Binding Shapes}"
+                                               DisplayMemberPath="Label"
+                                               SelectedItem="{Binding SelectedShape, Mode=TwoWay}"
+                                               SemanticProperties.Description="Topic shape" />
+                            <inputs:SfColorPicker Grid.Row="1" Grid.Column="2"
+                                                  SelectedColor="{Binding FillColorValue, Mode=OneWay}"
+                                                  ColorMode="Palette"
+                                                  ColorChanged="OnFillColorChanged"
+                                                  SemanticProperties.Description="Fill color" />
 
-                        <Label Text="Fill Color" />
-                        <CollectionView ItemsSource="{Binding ColorOptions}"
-                                        SelectionMode="Single"
-                                        SelectedItem="{Binding SelectedFill, Mode=TwoWay}"
-                                        ItemsLayout="HorizontalList"
-                                        HeightRequest="34"
-                                        SemanticProperties.Description="Fill color palette">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate>
-                                    <Border WidthRequest="26" HeightRequest="26" Margin="0,0,6,0"
-                                            StrokeShape="RoundRectangle 13"
-                                            StrokeThickness="1" Stroke="#9E9E9E"
-                                            BackgroundColor="{Binding Color}" />
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                            <Label Grid.Row="2" Grid.Column="0" Text="Type" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="Stroke" />
+                            <Label Grid.Row="2" Grid.Column="2" Text="Thickness" />
+                            <Picker Grid.Row="3" Grid.Column="0"
+                                    ItemsSource="{Binding StrokePatterns}"
+                                    SelectedItem="{Binding SelectedStrokePattern, Mode=TwoWay}"
+                                    SemanticProperties.Description="Stroke type" />
+                            <inputs:SfColorPicker Grid.Row="3" Grid.Column="1"
+                                                  SelectedColor="{Binding StrokeColorValue, Mode=OneWay}"
+                                                  ColorMode="Palette"
+                                                  ColorChanged="OnStrokeColorChanged"
+                                                  SemanticProperties.Description="Stroke color" />
+                            <inputs:SfNumericEntry Grid.Row="3" Grid.Column="2"
+                                                   Value="{Binding StrokeThickness, Mode=TwoWay}"
+                                                   Minimum="0.5"
+                                                   Maximum="10"
+                                                   SemanticProperties.Description="Stroke thickness" />
 
-                        <!-- Stroke -->
-                        <Label Text="Stroke" FontAttributes="Bold" />
-                        <Label Text="Color" />
-                        <CollectionView ItemsSource="{Binding ColorOptions}"
-                                        SelectionMode="Single"
-                                        SelectedItem="{Binding SelectedStrokeColor, Mode=TwoWay}"
-                                        ItemsLayout="HorizontalList"
-                                        HeightRequest="34"
-                                        SemanticProperties.Description="Stroke color palette">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate>
-                                    <Border WidthRequest="26" HeightRequest="26" Margin="0,0,6,0"
-                                            StrokeShape="RoundRectangle 13"
-                                            StrokeThickness="1" Stroke="#9E9E9E"
-                                            BackgroundColor="{Binding Color}" />
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                        <Label Text="Type" />
-                        <Picker ItemsSource="{Binding StrokePatterns}"
-                                SelectedItem="{Binding SelectedStrokePattern, Mode=TwoWay}"
-                                SemanticProperties.Description="Stroke type" />
-                        <Label Text="Thickness" />
-                        <inputs:SfNumericEntry Value="{Binding StrokeThickness, Mode=TwoWay}"
-                                               Minimum="0.5"
-                                               Maximum="10"
-                                               SemanticProperties.Description="Stroke thickness" />
-
-                        <!-- Opacity -->
-                        <Label Text="Opacity" FontAttributes="Bold" />
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                            <Slider Grid.Column="0" Minimum="0" Maximum="1" Value="{Binding NodeOpacity, Mode=TwoWay}" SemanticProperties.Description="Shape opacity" />
-                            <Label Grid.Column="1" Text="{Binding NodeOpacityText}" VerticalOptions="Center" />
+                            <Label Grid.Row="4" Grid.ColumnSpan="3" Text="Opacity" />
+                            <Grid Grid.Row="5" Grid.ColumnSpan="3" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Slider Grid.Column="0"
+                                        Minimum="0" Maximum="1"
+                                        MinimumTrackColor="#0869DC" MaximumTrackColor="#D0D0D0" ThumbColor="#0869DC"
+                                        Value="{Binding NodeOpacity, Mode=TwoWay}"
+                                        SemanticProperties.Description="Shape opacity" />
+                                <Label Grid.Column="1" Text="{Binding NodeOpacityText}" VerticalOptions="Center" WidthRequest="32" HorizontalTextAlignment="End" />
+                            </Grid>
                         </Grid>
 
                         <!-- Connector type -->
@@ -321,37 +322,35 @@
 
                         <!-- Text style -->
                         <Label Text="Text Style" FontAttributes="Bold" />
-                        <Label Text="Font" />
-                        <Picker ItemsSource="{Binding FontFamilies}"
-                                SelectedItem="{Binding FontFamily, Mode=TwoWay}"
-                                SemanticProperties.Description="Font family" />
-                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
-                            <Label Grid.Column="0" Text="Size" VerticalOptions="Center" />
-                            <inputs:SfNumericEntry Grid.Column="1" WidthRequest="110" Value="{Binding FontSize, Mode=TwoWay}" Minimum="6" Maximum="72" SemanticProperties.Description="Font size" />
-                            <buttons:SfButton Grid.Column="2" Text="B" IsCheckable="True" IsChecked="{Binding IsBold, Mode=OneWay}" Command="{Binding ToggleBoldCommand}" SemanticProperties.Description="Bold" />
-                            <buttons:SfButton Grid.Column="3" Text="I" IsCheckable="True" IsChecked="{Binding IsItalic, Mode=OneWay}" Command="{Binding ToggleItalicCommand}" SemanticProperties.Description="Italic" />
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="8">
+                            <Picker Grid.Column="0"
+                                    ItemsSource="{Binding FontFamilies}"
+                                    SelectedItem="{Binding FontFamily, Mode=TwoWay}"
+                                    SemanticProperties.Description="Font family" />
+                            <inputs:SfNumericEntry Grid.Column="1"
+                                                   Value="{Binding FontSize, Mode=TwoWay}"
+                                                   Minimum="6" Maximum="72"
+                                                   SemanticProperties.Description="Font size" />
                         </Grid>
-                        <buttons:SfButton Text="U (underline)" IsCheckable="True" IsChecked="{Binding IsUnderline, Mode=OneWay}" Command="{Binding ToggleUnderlineCommand}" SemanticProperties.Description="Underline" />
-                        <Label Text="Text Color" />
-                        <CollectionView ItemsSource="{Binding ColorOptions}"
-                                        SelectionMode="Single"
-                                        SelectedItem="{Binding SelectedTextColor, Mode=TwoWay}"
-                                        ItemsLayout="HorizontalList"
-                                        HeightRequest="34"
-                                        SemanticProperties.Description="Text color palette">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate>
-                                    <Border WidthRequest="26" HeightRequest="26" Margin="0,0,6,0"
-                                            StrokeShape="RoundRectangle 13"
-                                            StrokeThickness="1" Stroke="#9E9E9E"
-                                            BackgroundColor="{Binding Color}" />
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                        <Label Text="Text Opacity" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Border Grid.Column="0" BackgroundColor="#EEEEEE" StrokeThickness="0" StrokeShape="RoundRectangle 4" Padding="4">
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                                    <buttons:SfButton Text="B" WidthRequest="48" IsCheckable="True" IsChecked="{Binding IsBold, Mode=OneWay}" Command="{Binding ToggleBoldCommand}" SemanticProperties.Description="Bold" />
+                                    <buttons:SfButton Text="I" WidthRequest="48" IsCheckable="True" IsChecked="{Binding IsItalic, Mode=OneWay}" Command="{Binding ToggleItalicCommand}" SemanticProperties.Description="Italic" />
+                                    <buttons:SfButton Text="U" WidthRequest="48" IsCheckable="True" IsChecked="{Binding IsUnderline, Mode=OneWay}" Command="{Binding ToggleUnderlineCommand}" SemanticProperties.Description="Underline" />
+                                </HorizontalStackLayout>
+                            </Border>
+                            <inputs:SfColorPicker Grid.Column="1"
+                                                  WidthRequest="80"
+                                                  SelectedColor="{Binding TextColorValue, Mode=OneWay}"
+                                                  ColorMode="Palette"
+                                                  ColorChanged="OnTextColorChanged"
+                                                  SemanticProperties.Description="Text color" />
+                        </Grid>
+                        <Label Text="Opacity" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <Slider Grid.Column="0" Minimum="0" Maximum="1" Value="{Binding TextOpacity, Mode=TwoWay}" SemanticProperties.Description="Text opacity" />
-                            <Label Grid.Column="1" Text="{Binding TextOpacityText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding TextOpacityText}" VerticalOptions="Center" WidthRequest="32" HorizontalTextAlignment="End" />
                         </Grid>
 
                         <!-- Orientation and spacing -->
@@ -369,35 +368,6 @@
                         <CheckBox IsChecked="{Binding IsExpandable, Mode=TwoWay}" SemanticProperties.Description="Show expand and collapse indicators" />
                         <Label Text="Expandable" VerticalOptions="Center" />
 
-                        <!-- Maps and search, kept from the earlier layout -->
-                        <BoxView HeightRequest="1" Color="#D0D0D0" />
-                        <Label Text="Maps in this session" FontAttributes="Bold" />
-                        <listview:SfListView ItemsSource="{Binding SessionMaps}"
-                                             SelectedItem="{Binding Document, Mode=OneWay}"
-                                             DisplayMemberPath="Name"
-                                             HeightRequest="130"
-                                             SelectionMode="Single"
-                                             SelectionChanged="OnSessionMapSelectionChanged" />
-
-                        <Label Text="Search" FontAttributes="Bold" />
-                        <core:SfTextInputLayout Hint="Search topics">
-                            <Entry Text="{Binding SearchText, Mode=TwoWay}" SemanticProperties.Description="Search topics by title" />
-                        </core:SfTextInputLayout>
-                        <Label Text="No topics match your search."
-                               IsVisible="{Binding HasNoSearchResults}"
-                               TextColor="#5F6368" />
-                        <listview:SfListView x:Name="SearchResultsList"
-                                             IsVisible="{Binding HasSearchText}"
-                                             ItemsSource="{Binding SearchResults}"
-                                             HeightRequest="120"
-                                             SelectionMode="Single"
-                                             SelectionChanged="OnSearchResultSelectionChanged">
-                            <listview:SfListView.ItemTemplate>
-                                <DataTemplate>
-                                    <Label Text="{Binding Title}" Padding="8,8" />
-                                </DataTemplate>
-                            </listview:SfListView.ItemTemplate>
-                        </listview:SfListView>
                     </VerticalStackLayout>
                 </ScrollView>
             </Border>
@@ -682,15 +652,28 @@
 
         <popup:SfPopup x:Name="ConfirmPopup"
                        IsOpen="{Binding IsConfirmOpen, Mode=TwoWay}"
-                       HeaderTitle="Confirm"
-                       ShowHeader="True">
+                       ShowHeader="False"
+                       ShowFooter="False"
+                       ShowCloseButton="False"
+                       AutoSizeMode="Height"
+                       WidthRequest="340">
+            <popup:SfPopup.PopupStyle>
+                <popup:PopupStyle PopupBackground="White" CornerRadius="24" Stroke="Transparent" />
+            </popup:SfPopup.PopupStyle>
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate>
-                    <VerticalStackLayout Padding="16" Spacing="14" WidthRequest="300">
-                        <Label Text="{Binding ConfirmMessage}" />
-                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
-                            <buttons:SfButton Text="Cancel" Command="{Binding CancelConfirmCommand}" />
-                            <buttons:SfButton Text="Delete" Command="{Binding ConfirmActionCommand}" />
+                    <VerticalStackLayout Padding="28,26,28,22" Spacing="14">
+                        <Label Text="Delete?" FontSize="26" FontAttributes="Bold" TextColor="#0B3D91" />
+                        <Label Text="{Binding ConfirmMessage}" FontSize="16" TextColor="#1D1B20" LineBreakMode="WordWrap" />
+                        <HorizontalStackLayout Spacing="12" HorizontalOptions="End" Margin="0,10,0,0">
+                            <Border StrokeThickness="1" Stroke="#046AE5" StrokeShape="RoundRectangle 20" BackgroundColor="White">
+                                <buttons:SfButton Text="Cancel" Command="{Binding CancelConfirmCommand}"
+                                                  Background="White" TextColor="#046AE5" CornerRadius="20"
+                                                  FontSize="16" HeightRequest="44" WidthRequest="120" />
+                            </Border>
+                            <buttons:SfButton Text="Delete" Command="{Binding ConfirmActionCommand}"
+                                              Background="#046AE5" TextColor="White" CornerRadius="20"
+                                              FontSize="16" HeightRequest="44" WidthRequest="120" />
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </DataTemplate>
@@ -699,16 +682,28 @@
 
         <popup:SfPopup x:Name="ExportPopup"
                        IsOpen="{Binding IsExportOpen, Mode=TwoWay}"
-                       HeaderTitle="Export Diagram"
-                       ShowHeader="True"
-                       ShowCloseButton="True">
+                       ShowHeader="False"
+                       ShowFooter="False"
+                       ShowCloseButton="False"
+                       AutoSizeMode="Height"
+                       WidthRequest="340">
+            <popup:SfPopup.PopupStyle>
+                <popup:PopupStyle PopupBackground="White" CornerRadius="24" Stroke="Transparent" />
+            </popup:SfPopup.PopupStyle>
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate>
-                    <VerticalStackLayout Padding="16" Spacing="14" WidthRequest="280">
-                        <Label Text="Choose a format. The full diagram is exported." />
-                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
-                            <buttons:SfButton Text="Cancel" Command="{Binding CloseExportCommand}" />
-                            <buttons:SfButton Text="PNG" Command="{Binding ExportPngCommand}" />
+                    <VerticalStackLayout Padding="28,26,28,22" Spacing="14">
+                        <Label Text="Export Diagram" FontSize="26" FontAttributes="Bold" TextColor="#0B3D91" />
+                        <Label Text="Choose a format. The full diagram is exported." FontSize="16" TextColor="#1D1B20" LineBreakMode="WordWrap" />
+                        <HorizontalStackLayout Spacing="12" HorizontalOptions="End" Margin="0,10,0,0">
+                            <Border StrokeThickness="1" Stroke="#046AE5" StrokeShape="RoundRectangle 20" BackgroundColor="White">
+                                <buttons:SfButton Text="Cancel" Command="{Binding CloseExportCommand}"
+                                                  Background="White" TextColor="#046AE5" CornerRadius="20"
+                                                  FontSize="16" HeightRequest="44" WidthRequest="120" />
+                            </Border>
+                            <buttons:SfButton Text="PNG" Command="{Binding ExportPngCommand}"
+                                              Background="#046AE5" TextColor="White" CornerRadius="20"
+                                              FontSize="16" HeightRequest="44" WidthRequest="120" />
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </DataTemplate>

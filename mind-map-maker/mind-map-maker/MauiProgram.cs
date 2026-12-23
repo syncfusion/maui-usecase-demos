@@ -24,6 +24,7 @@ namespace mind_map_maker
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("MauiMaterialAssets.ttf", "MauiMaterialAssets");
                 });
 
             builder.Services.AddSingleton<MindMapSessionService>();

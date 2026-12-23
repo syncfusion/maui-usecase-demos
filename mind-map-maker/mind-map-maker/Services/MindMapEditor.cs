@@ -13,6 +13,8 @@ public static class MindMapEditor
         return Undoable(document, "Add topic", () =>
         {
             var resolved = side ?? PreferredSide(document);
+            // A new main topic must be visible, so the central topic is expanded to show it.
+            document.Root.IsExpanded = true;
             return document.AddTopic(document.RootId, title, resolved);
         });
     }
