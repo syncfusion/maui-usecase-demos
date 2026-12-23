@@ -168,15 +168,14 @@ public partial class MainPage : ContentPage
 		taskPopup.IsVisible = true;
 	}
 
-	private void PopupStartDateChip_Tapped(object? sender, TappedEventArgs e) => OpenTaskDatePopup(PopupStartDateChip, _taskStartDate, isStart: true);
+	private void PopupStartDateChip_Tapped(object? sender, TappedEventArgs e) => OpenTaskDatePopup(_taskStartDate, isStart: true);
 
-	private void PopupEndDateChip_Tapped(object? sender, TappedEventArgs e) => OpenTaskDatePopup(PopupEndDateChip, _taskEndDate, isStart: false);
+	private void PopupEndDateChip_Tapped(object? sender, TappedEventArgs e) => OpenTaskDatePopup(_taskEndDate, isStart: false);
 
-	private void OpenTaskDatePopup(View chip, DateTime? current, bool isStart)
+	private void OpenTaskDatePopup(DateTime? current, bool isStart)
 	{
 		_editingStartDate = isStart;
 		_viewModel.PendingTaskDate = current ?? DateTime.Today;
-		taskDatePopup.ShowRelativeToView(chip, PopupRelativePosition.AlignBottomLeft, 0, PopupGap);
 		taskDatePopup.IsOpen = true;
 	}
 
