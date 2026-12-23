@@ -56,8 +56,8 @@ public partial class MainPage : ContentPage
 
 	private const double PopupMargin = 16;
 	private const double PopupGap = 8;
-	private const double MaxPopupWidth = 640;
-	private const double MaxPopupHeight = 460;
+	private const double MaxPopupWidth = 330;
+	private const double MaxPopupHeight = 380;
 
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
@@ -69,7 +69,7 @@ public partial class MainPage : ContentPage
 	}
 
 	/// <summary>
-	/// Sizes the popup to the space left below the date chip and anchors it under the chip,
+	/// Sizes the popup to the space left below the date chip and aligns its right edge with the chip,
 	/// shifted sideways so it stays inside the window.
 	/// </summary>
 	private void ShowDateRangePopup()
@@ -79,7 +79,8 @@ public partial class MainPage : ContentPage
 		var chipOrigin = PointOnPage(DateRangeChip);
 		var width = Math.Min(MaxPopupWidth, Width - 2 * PopupMargin);
 		var height = Math.Min(MaxPopupHeight, Height - chipOrigin.Y - DateRangeChip.Height - PopupGap - PopupMargin);
-		var left = Math.Clamp(chipOrigin.X, PopupMargin, Math.Max(PopupMargin, Width - PopupMargin - width));
+		var rightAlignedLeft = chipOrigin.X + DateRangeChip.Width - width;
+		var left = Math.Clamp(rightAlignedLeft, PopupMargin, Math.Max(PopupMargin, Width - PopupMargin - width));
 
 		dateRangePopup.WidthRequest = width;
 		dateRangePopup.HeightRequest = Math.Max(0, height);

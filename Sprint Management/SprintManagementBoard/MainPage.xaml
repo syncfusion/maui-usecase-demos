@@ -684,7 +684,7 @@
                                                  Background="Transparent"
                                                  SelectionChanged="OnCalendarSelectionChanged">
                                 <calendar:SfCalendar.HeaderView>
-                                    <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="36" ShowNavigationArrows="True" />
+                                    <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="30" ShowNavigationArrows="True" />
                                 </calendar:SfCalendar.HeaderView>
                                 <calendar:SfCalendar.MonthView>
                                     <calendar:CalendarMonthView>
