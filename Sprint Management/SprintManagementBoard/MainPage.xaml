@@ -492,21 +492,21 @@
                         </Grid>
 
                         <!-- DATAGRID -->
-                        <Grid x:Name="dataGridView" IsVisible="False">
+                        <Grid x:Name="dataGridView" ColumnDefinitions="*" IsVisible="False">
                             <datagrid:SfDataGrid ItemsSource="{Binding GridUsers}"
-                                                 VerticalScrollBarVisibility="Never"
                                                  AllowGroupExpandCollapse="True"
+                                                 VerticalScrollBarVisibility="Never"
                                                  AutoGenerateColumnsMode="None"
                                                  ColumnWidthMode="Fill"
                                                  HeaderRowHeight="44"
                                                  RowHeight="{OnIdiom Phone=48, Default=62}">
                                 <datagrid:SfDataGrid.Columns>
-                                    <datagrid:DataGridTextColumn HeaderText="Title" MappingName="Title" Width="140" />
+                                    <datagrid:DataGridTextColumn HeaderText="Title" MappingName="Title" />
                                     <datagrid:DataGridTextColumn HeaderText="Description" MappingName="Description" Width="220" />
-                                    <datagrid:DataGridTextColumn HeaderText="Project" MappingName="ProjectId" Width="95" />
-                                    <datagrid:DataGridTextColumn HeaderText="Status" MappingName="Status" Width="130" />
-                                    <datagrid:DataGridDateColumn HeaderText="Start" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="StartDate" Format="dd MMM yy" Width="130" />
-                                    <datagrid:DataGridDateColumn HeaderText="End" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="EndDate" Format="dd MMM yy" Width="100" />
+                                    <datagrid:DataGridTextColumn HeaderText="Project" MappingName="ProjectId" />
+                                    <datagrid:DataGridTextColumn HeaderText="Status" MappingName="Status"  />
+                                    <datagrid:DataGridDateColumn HeaderText="Start" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="StartDate" Format="dd MMM yy"  />
+                                    <datagrid:DataGridDateColumn HeaderText="End" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="EndDate" Format="dd MMM yy"  />
                                     <datagrid:DataGridTemplateColumn HeaderText="Progress" Width="160" HeaderTextAlignment="Start" CellTextAlignment="Center">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -528,11 +528,10 @@
                                     <datagrid:DataGridTemplateColumn HeaderText="Priority" Width="100">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
-                                                <Border Padding="10,3"
+                                                <Border Padding="10,5,10,6"
                                                         StrokeThickness="0"
                                                         HorizontalOptions="Start"
                                                         VerticalOptions="Center"
-                                                        Margin="10,0"
                                                         BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}">
                                                     <Border.StrokeShape>
                                                         <RoundRectangle CornerRadius="10" />
