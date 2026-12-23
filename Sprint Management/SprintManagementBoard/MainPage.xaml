@@ -182,7 +182,7 @@
 
                 <!-- FILTER BAR -->
                 <Border Style="{StaticResource CardBorder}"
-                        Padding="{OnIdiom Phone=12, Default=14}">
+                        Padding="{OnIdiom Phone=12, Default=10}">
                     <Grid ColumnDefinitions="Auto,*,Auto"
                           RowDefinitions="Auto,Auto"
                           ColumnSpacing="12"
@@ -198,6 +198,7 @@
                                                        OutlineCornerRadius="6"
                                                        InputViewPadding="18,0,0, 12"
                                                        ShowHint="False"
+                                                       HeightRequest="65"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
                                                        VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
