@@ -385,7 +385,8 @@ public class TasksViewModel : INotifyPropertyChanged
                     Title = t.Title,
                     Description = t.Description ?? string.Empty,
                     Category = t.Status,
-                    Tags = t.Tags.ToList()
+                    Tags = t.Tags.ToList(),
+                    ImageURL = AssigneeAvatars.GetValueOrDefault(t.AssigneeId ?? string.Empty, "avatar1.png")
                 };
                 // Avoid adding duplicates if the same task is already present
                 kanbanData.Add(km);
