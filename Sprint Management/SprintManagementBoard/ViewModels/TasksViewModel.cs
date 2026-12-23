@@ -135,6 +135,16 @@ public class TasksViewModel : INotifyPropertyChanged
     /// </summary>
     public ObservableCollection<string> VisibleAvatars { get; } = new();
 
+    private static readonly Dictionary<string, string> AssigneeAvatars = new()
+    {
+        ["U1"] = "avatar1.png",
+        ["U2"] = "avatar2.png",
+        ["U3"] = "avatar3.png",
+        ["U4"] = "avatar4.png",
+        ["U5"] = "avatar5.png",
+        ["U6"] = "avatar6.png",
+    };
+
     /// <summary>
     /// Gets the text indicating the count of remaining avatars not shown in the VisibleAvatars collection.
     /// </summary>
@@ -353,14 +363,13 @@ public class TasksViewModel : INotifyPropertyChanged
 
             // update avatar preview: show up to 3 avatars (from first tasks) and a remaining count based on total tasks
             VisibleAvatars.Clear();
-            var assigneesInOrder = filteredList.Select(t => t.AssigneeId).Where(id => !string.IsNullOrEmpty(id)).ToList();
+            var assigneesInOrder = filteredList.Select(t => t.AssigneeId).Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
             var avatarsToShow = assigneesInOrder.Take(3).ToList();
             foreach (var a in avatarsToShow)
             {
-                // Sample uses a shared avatar image.
-                VisibleAvatars.Add("user.png");
+                VisibleAvatars.Add(AssigneeAvatars.GetValueOrDefault(a!, "avatar1.png"));
             }
-            var remaining = Math.Max(0, filteredList.Count - avatarsToShow.Count);
+            var remaining = Math.Max(0, assigneesInOrder.Count - avatarsToShow.Count);
             RemainingAvatarsText = remaining > 0 ? $"+{remaining}" : string.Empty;
             OnPropertyChanged(nameof(RemainingAvatarsText));
             OnPropertyChanged(nameof(HasRemainingAvatars));
