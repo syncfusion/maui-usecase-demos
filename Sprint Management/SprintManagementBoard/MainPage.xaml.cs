@@ -23,6 +23,11 @@ public partial class MainPage : ContentPage
 		_viewModel = SprintManagementBoard.App.Services?.GetService(typeof(TasksViewModel)) as TasksViewModel ?? new TasksViewModel(_taskService);
 		BindingContext = _viewModel;
         UpdateDateRangeLabel();
+		_viewModel.PropertyChanged += (_, e) =>
+		{
+			if (e.PropertyName is nameof(TasksViewModel.StartDateFilter) or nameof(TasksViewModel.EndDateFilter))
+				UpdateDateRangeLabel();
+		};
         SizeChanged += (_, _) =>
 		{
 			if (dateRangePopup.IsOpen) ShowDateRangePopup();

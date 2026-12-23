@@ -324,6 +324,14 @@ public class TasksViewModel : INotifyPropertyChanged
             {
                 SelectedProject = Projects.First();
             }
+
+            if (StartDateFilter is null && EndDateFilter is null
+                && Tasks.Any(t => t.StartDate.HasValue) && Tasks.Any(t => t.EndDate.HasValue))
+            {
+                StartDateFilter = Tasks.Where(t => t.StartDate.HasValue).Min(t => t.StartDate!.Value.Date);
+                EndDateFilter = Tasks.Where(t => t.EndDate.HasValue).Max(t => t.EndDate!.Value.Date);
+                await ApplyFilters();
+            }
         }
         finally
         {
