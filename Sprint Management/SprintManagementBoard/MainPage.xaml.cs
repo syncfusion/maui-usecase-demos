@@ -214,6 +214,7 @@ public partial class MainPage : ContentPage
 		var task = new TaskModel
 		{
 			Title = PopupTitleEntry.Text.Trim(),
+			Name = selectedUser?.Name ?? string.Empty,
 			Description = PopupDescriptionEditor.Text,
 			AssigneeId = selectedUser?.Id,
 			ProjectId = selectedUser?.ProjectId ?? _viewModel.SelectedProject?.Id ?? "Project1",
