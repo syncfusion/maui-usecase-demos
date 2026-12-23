@@ -528,11 +528,10 @@
                                     <datagrid:DataGridTemplateColumn HeaderText="Priority" Width="100">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
-                                                <Border Padding="10,10"
+                                                <Border Padding="10,5,10,6"
                                                         StrokeThickness="0"
                                                         HorizontalOptions="Start"
                                                         VerticalOptions="Center"
-                                                        Margin="10,0,0,10"
                                                         BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}">
                                                     <Border.StrokeShape>
                                                         <RoundRectangle CornerRadius="10" />
