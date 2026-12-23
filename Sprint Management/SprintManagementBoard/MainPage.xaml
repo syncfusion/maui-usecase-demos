@@ -188,25 +188,26 @@
                           ColumnSpacing="12"
                           RowSpacing="{OnIdiom Phone=12, Default=0}">
 
-                        <inputLayout:SfTextInputLayout Grid.Row="0"
-                                                       Grid.Column="0"
-                                                       Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
+                        <Grid Grid.Row="0" Padding="0,25,0,0"  Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}">
+                            <inputLayout:SfTextInputLayout 
                                                        ContainerType="Outlined"
                                                        ContainerBackground="{AppThemeBinding Light=White, Dark=#252525}"
                                                        Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
                                                        UnfocusedStrokeThickness="1"
                                                        FocusedStrokeThickness="1"
                                                        OutlineCornerRadius="6"
+                                                       InputViewPadding="18,0,0, 12"
                                                        ShowHint="False"
-                                                       OutlinedPadding="0"
+                                                       HeightRequest="65"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
                                                        HeightRequest="44"
                                                        VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
                                                 ShowBorder="False"
-                                                Placeholder="Select project"
+                                                HeightRequest="45"
                                                 ItemsSource="{Binding Projects}"
                                                 DisplayMemberPath="Name"
+                                                Placeholder="Select Project"
                                                 SelectedItem="{Binding SelectedProject, Mode=TwoWay}"
                                                 IsClearButtonVisible="False"
                                                 Background="Transparent"
@@ -214,7 +215,8 @@
                                                 SelectedDropDownItemBackground="{AppThemeBinding Light=#F2F2F2, Dark=#383838}"
                                                 TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
                                                 DropDownItemTextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
-                        </inputLayout:SfTextInputLayout>
+                            </inputLayout:SfTextInputLayout>
+                        </Grid>
 
                         <!-- Assignee avatars -->
                         <HorizontalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}"
@@ -474,18 +476,20 @@
                                            RowHeight="{OnIdiom Phone=48, Default=52}"
                                            AutoCalculateDateScheduling="False"
                                            VerticalOptions="Fill">
+                                <gantt:SfGantt.LabelSettings>
+                                    <gantt:GanttLabelSettings LeftLabel="Name" TaskLabel="Progress" >
+                                    <gantt:GanttLabelSettings.LeftLabelTextStyle>
+                                        <gantt:GanttTextStyle TextColor="#1C1B1F" FontSize="12" />
+                                    </gantt:GanttLabelSettings.LeftLabelTextStyle>
+                                    </gantt:GanttLabelSettings>
+                                </gantt:SfGantt.LabelSettings>
                                 <gantt:SfGantt.Columns>
                                     <gantt:GanttColumn MappingName="Name" HeaderText="Subject" MinimumWidth="200" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="StartDate" HeaderText="Start Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" MinimumWidth="90" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                 </gantt:SfGantt.Columns>
-                                <gantt:SfGantt.ParentNodeSettings>
-                                    <gantt:GanttParentNodeSettings TaskbarBackground="#C9D1DE" ProgressBackground="#7B8699" />
-                                </gantt:SfGantt.ParentNodeSettings>
-                                <gantt:SfGantt.ChildNodeSettings>
-                                    <gantt:GanttChildNodeSettings TaskbarBackground="#C4B5FD" ProgressBackground="#7C3AED" />
-                                </gantt:SfGantt.ChildNodeSettings>
+                               
                                 <gantt:SfGantt.TimelineSettings>
                                     <gantt:GanttTimelineSettings>
                                         <gantt:GanttTimelineSettings.TopTier>
@@ -542,12 +546,12 @@
                                             </DataTemplate>
                                         </datagrid:DataGridTemplateColumn.CellTemplate>
                                     </datagrid:DataGridTemplateColumn>
-                                    <datagrid:DataGridTemplateColumn HeaderText="Priority" Width="100">
+                                    <datagrid:DataGridTemplateColumn HeaderText="Priority" HeaderTextAlignment="Center" CellTextAlignment="Center" Width="100">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border Padding="10,5,10,6"
                                                         StrokeThickness="0"
-                                                        HorizontalOptions="Start"
+                                                        HorizontalOptions="Center"
                                                         VerticalOptions="Center"
                                                         BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}">
                                                     <Border.StrokeShape>
