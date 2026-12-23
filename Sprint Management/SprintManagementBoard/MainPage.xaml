@@ -198,7 +198,6 @@
                                                        OutlineCornerRadius="6"
                                                        InputViewPadding="18,0,0, 12"
                                                        ShowHint="False"
-                                                       HeightRequest="65"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
                                                        VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
