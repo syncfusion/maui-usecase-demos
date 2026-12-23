@@ -187,22 +187,31 @@
                           ColumnSpacing="12"
                           RowSpacing="{OnIdiom Phone=12, Default=0}">
 
-                        <editors:SfComboBox x:Name="ProjectComboBox"
-                                            Grid.Row="0"
-                                            Grid.Column="0"
-                                            Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
-                                            WidthRequest="{OnIdiom Phone=-1, Default=240}"
-                                            HeightRequest="44"
-                                            ItemsSource="{Binding Projects}"
-                                            DisplayMemberPath="Name"
-                                            SelectedItem="{Binding SelectedProject, Mode=TwoWay}"
-                                            Placeholder="Select project"
-                                            IsClearButtonVisible="False"
-                                            Background="Transparent"
-                                            DropDownBackground="{AppThemeBinding Light=#FFFFFF, Dark=#252525}"
-                                            SelectedDropDownItemBackground="{AppThemeBinding Light=#F2F2F2, Dark=#383838}"
-                                            TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" 
-                                            DropDownItemTextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                        <Border Grid.Row="0"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
+                                WidthRequest="{OnIdiom Phone=-1, Default=240}"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark=#252525}"
+                                Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                Padding="8,0"
+                                HeightRequest="44"
+                                VerticalOptions="Center">
+                            <editors:SfComboBox x:Name="ProjectComboBox"
+                                                HeightRequest="44"
+                                                ShowBorder="False"
+                                                ItemsSource="{Binding Projects}"
+                                                DisplayMemberPath="Name"
+                                                SelectedItem="{Binding SelectedProject, Mode=TwoWay}"
+                                                Placeholder="Select project"
+                                                IsClearButtonVisible="False"
+                                                Background="Transparent"
+                                                DropDownBackground="{AppThemeBinding Light=#FFFFFF, Dark=#252525}"
+                                                SelectedDropDownItemBackground="{AppThemeBinding Light=#F2F2F2, Dark=#383838}"
+                                                TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                                                DropDownItemTextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                        </Border>
 
                         <!-- Assignee avatars -->
                         <HorizontalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}"
@@ -814,20 +823,56 @@
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                             <VerticalStackLayout Spacing="6">
                                     <Label Text="Start date" Style="{StaticResource MutedLabel}" />
-                                    <Border x:Name="PopupStartDateChip" Style="{StaticResource FieldBorder}" Padding="12,0" HeightRequest="44">
+                                    <Border x:Name="PopupStartDateChip"
+                                            BackgroundColor="{AppThemeBinding Light=White, Dark=#252525}"
+                                            Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 6"
+                                            Padding="12,8"
+                                            HeightRequest="44"
+                                            SemanticProperties.Description="Select start date">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Tapped="PopupStartDateChip_Tapped" />
                                         </Border.GestureRecognizers>
-                                        <Label x:Name="PopupStartDateText" Text="Select date" VerticalOptions="Center" />
+                                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                            <Path Data="M4,6 H20 V20 H4 Z M4,10 H20 M8,3 V7 M16,3 V7"
+                                                  Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                                  StrokeThickness="1.8"
+                                                  StrokeLineJoin="Round"
+                                                  StrokeLineCap="Round"
+                                                  Aspect="Uniform"
+                                                  HeightRequest="16"
+                                                  WidthRequest="16"
+                                                  VerticalOptions="Center" />
+                                            <Label x:Name="PopupStartDateText" Text="Select date" FontSize="13" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
                                     </Border>
                                 </VerticalStackLayout>
                             <VerticalStackLayout Grid.Column="1" Spacing="6">
                                     <Label Text="End date" Style="{StaticResource MutedLabel}" />
-                                    <Border x:Name="PopupEndDateChip" Style="{StaticResource FieldBorder}" Padding="12,0" HeightRequest="44">
+                                    <Border x:Name="PopupEndDateChip"
+                                            BackgroundColor="{AppThemeBinding Light=White, Dark=#252525}"
+                                            Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 6"
+                                            Padding="12,8"
+                                            HeightRequest="44"
+                                            SemanticProperties.Description="Select end date">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Tapped="PopupEndDateChip_Tapped" />
                                         </Border.GestureRecognizers>
-                                        <Label x:Name="PopupEndDateText" Text="Select date" VerticalOptions="Center" />
+                                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                            <Path Data="M4,6 H20 V20 H4 Z M4,10 H20 M8,3 V7 M16,3 V7"
+                                                  Stroke="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                                  StrokeThickness="1.8"
+                                                  StrokeLineJoin="Round"
+                                                  StrokeLineCap="Round"
+                                                  Aspect="Uniform"
+                                                  HeightRequest="16"
+                                                  WidthRequest="16"
+                                                  VerticalOptions="Center" />
+                                            <Label x:Name="PopupEndDateText" Text="Select date" FontSize="13" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
                                     </Border>
                                 </VerticalStackLayout>
                         </Grid>
