@@ -76,6 +76,20 @@ public sealed class EventTypeToIconConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
 }
 
+/// <summary>A template's SOP type to its gallery icon.</summary>
+public sealed class SopTypeToIconConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+    {
+        "Healthcare" => Icons.MedicalServices,
+        "Laboratory" => Icons.Science,
+        "Manufacturing" => Icons.Factory,
+        _ => Icons.Description
+    };
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
 public sealed class InverseBoolConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value is not true;

@@ -41,6 +41,8 @@ public static class MauiProgram
             FileSystem.OpenAppPackageFileAsync,
             sp.GetRequiredService<ILogger<LocalDataService>>()));
         builder.Services.AddSingleton<SOPService>();
+        builder.Services.AddSingleton<DocumentConversionService>();
+        builder.Services.AddSingleton(FilePicker.Default);
         builder.Services.AddSingleton<NavigationService>();
         builder.Services.AddSingleton<LayoutState>();
 

@@ -15,6 +15,7 @@
             <converters:ChangeToColorConverter x:Key="ChangeColor" />
             <converters:EventTypeToColorConverter x:Key="EventColor" />
             <converters:EventTypeToIconConverter x:Key="EventIcon" />
+            <converters:SopTypeToIconConverter x:Key="SopTypeIcon" />
             <converters:InverseBoolConverter x:Key="InverseBool" />
             <converters:HasValueConverter x:Key="HasValue" />
         </ResourceDictionary>
