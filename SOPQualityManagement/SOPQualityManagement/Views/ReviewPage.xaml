@@ -3,13 +3,235 @@
                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                 xmlns:views="clr-namespace:SOPQualityManagement.Views"
                 xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+                xmlns:models="clr-namespace:SOPQualityManagement.Models"
+                xmlns:services="clr-namespace:SOPQualityManagement.Services"
                 xmlns:controls="clr-namespace:SOPQualityManagement.Controls"
+                xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                xmlns:tabs="clr-namespace:Syncfusion.Maui.TabView;assembly=Syncfusion.Maui.TabView"
+                xmlns:list="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+                xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
                 x:Class="SOPQualityManagement.Views.ReviewPage"
                 x:DataType="vm:ReviewViewModel"
                 Title="Review &amp; Approval">
-    <Grid RowDefinitions="Auto,Auto,*">
-        <controls:TopBar IsCompact="{Binding IsCompact}" BackCommand="{Binding GoBackCommand}" />
-        <controls:WorkflowStepper Grid.Row="1" ActiveStep="2" IsCompact="{Binding IsCompact}" Margin="16,12,16,0" />
-        <Label Grid.Row="2" Text="Review &amp; Approval" Style="{StaticResource DisplayText}" Margin="24" />
+    <views:BasePage.Resources>
+        <!-- One section of a revision: heading, change badge and body -->
+        <DataTemplate x:Key="SectionTemplate" x:DataType="services:ComparisonSection">
+            <Border Padding="10" StrokeThickness="0" StrokeShape="RoundRectangle 6" Margin="0,0,0,8"
+                    BackgroundColor="{Binding Change, Converter={StaticResource ChangeColor}, ConverterParameter=Back}">
+                <VerticalStackLayout Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label Text="{Binding Heading}" FontFamily="{StaticResource FontSemiBold}" LineBreakMode="WordWrap" />
+                        <Label Grid.Column="1" Text="{Binding ChangeLabel}" IsVisible="{Binding HasBadge}" Style="{StaticResource CaptionText}"
+                               FontFamily="{StaticResource FontSemiBold}"
+                               TextColor="{Binding Change, Converter={StaticResource ChangeColor}, ConverterParameter=Text}" />
+                    </Grid>
+                    <Label Text="{Binding BodyHtml}" TextType="Html" FontSize="{StaticResource FontSizeBody}" TextColor="{StaticResource TextPrimary}" />
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="CommentTemplate" x:DataType="models:ReviewCommentModel">
+            <Border Padding="10" Margin="0,0,0,8" BackgroundColor="{StaticResource SurfaceMuted}" Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 6">
+                <VerticalStackLayout Spacing="2">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding Reviewer}" FontFamily="{StaticResource FontSemiBold}" />
+                        <Label Grid.Column="1" Text="{Binding KindLabel}" Style="{StaticResource CaptionText}" />
+                    </Grid>
+                    <Label Text="{Binding Text}" LineBreakMode="WordWrap" />
+                    <Label Text="{Binding DateLabel, StringFormat='{0}'}" Style="{StaticResource CaptionText}" />
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+    </views:BasePage.Resources>
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*">
+            <controls:TopBar IsCompact="{Binding IsCompact}" BackCommand="{Binding GoBackCommand}" />
+            <controls:WorkflowStepper Grid.Row="1" ActiveStep="2" IsCompact="{Binding IsCompact}" Margin="16,12,16,0" />
+
+            <!-- No SOP in review selected -->
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="24" VerticalOptions="Start" MaximumWidthRequest="520"
+                    IsVisible="{Binding HasNoSop}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Select an SOP to review" Style="{StaticResource HeadlineText}" />
+                    <Label Text="Only SOPs that are In Review can be reviewed." Style="{StaticResource SecondaryText}" />
+                    <inputs:SfComboBox ItemsSource="{Binding PickerSops}" DisplayMemberPath="DisplayName"
+                                       SelectedItem="{Binding SelectedPickerSop, Mode=TwoWay}" Placeholder="Choose an SOP in review"
+                                       HeightRequest="44" IsEditable="False" IsClearButtonVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ScrollView Grid.Row="2" IsVisible="{Binding HasSop}">
+                <Grid x:Name="Body" Padding="24,16" RowSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <!-- Header -->
+                    <Border Style="{StaticResource Card}" Padding="16,12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Title}" Style="{StaticResource HeadlineText}" LineBreakMode="WordWrap" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border Style="{StaticResource MonoChip}"><Label Text="{Binding VersionLabel}" Style="{StaticResource MonoText}" /></Border>
+                                    <controls:StatusChip Status="{Binding Status}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="End" IsVisible="{Binding IsDesktop}">
+                                <Label Text="{Binding SopId}" Style="{StaticResource MonoText}" HorizontalTextAlignment="End" />
+                                <Label Text="{Binding Department}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <controls:MessageBanner Grid.Row="1" Message="{Binding ErrorMessage}" IsError="True" DismissCommand="{Binding DismissMessageCommand}" />
+                    <controls:MessageBanner Grid.Row="2" Message="{Binding InfoMessage}" DismissCommand="{Binding DismissMessageCommand}" />
+
+                    <Grid Grid.Row="3" x:Name="Workspace" ColumnSpacing="16" RowSpacing="12" ColumnDefinitions="*,*,320" RowDefinitions="Auto,Auto">
+                        <!-- Desktop: baseline and current side by side -->
+                        <Border x:Name="BaselineCard" Style="{StaticResource Card}" VerticalOptions="Start" IsVisible="{Binding IsDesktop}">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout>
+                                        <Label Text="BASELINE" Style="{StaticResource OverlineText}" />
+                                        <Label Text="{Binding BaselineLabel}" Style="{StaticResource TitleText}" IsVisible="{Binding HasPrevious}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Label Text="First submission — no previous revision to compare." Style="{StaticResource SecondaryText}"
+                                       IsVisible="{Binding NoPrevious}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding PreviousSections}"
+                                                     BindableLayout.ItemTemplate="{StaticResource SectionTemplate}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border x:Name="CurrentCard" Grid.Column="1" Style="{StaticResource Card}" VerticalOptions="Start" IsVisible="{Binding IsDesktop}"
+                                Stroke="{StaticResource Primary}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="CURRENT" Style="{StaticResource OverlineText}" />
+                                <Label Text="{Binding CurrentLabel}" Style="{StaticResource TitleText}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding CurrentSections}"
+                                                     BindableLayout.ItemTemplate="{StaticResource SectionTemplate}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Compact: previous and current as tabs -->
+                        <tabs:SfTabView x:Name="RevisionTabs" Grid.ColumnSpan="3" HeightRequest="460" IsVisible="{Binding IsCompact}"
+                                        IndicatorBackground="{StaticResource Primary}">
+                            <tabs:SfTabItem Header="Previous">
+                                <tabs:SfTabItem.Content>
+                                    <ScrollView Padding="0,8">
+                                        <VerticalStackLayout>
+                                            <Label Text="First submission — no previous revision to compare." Style="{StaticResource SecondaryText}"
+                                                   IsVisible="{Binding NoPrevious}" />
+                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding PreviousSections}"
+                                                                 BindableLayout.ItemTemplate="{StaticResource SectionTemplate}" />
+                                        </VerticalStackLayout>
+                                    </ScrollView>
+                                </tabs:SfTabItem.Content>
+                            </tabs:SfTabItem>
+                            <tabs:SfTabItem Header="Current">
+                                <tabs:SfTabItem.Content>
+                                    <ScrollView Padding="0,8">
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding CurrentSections}"
+                                                             BindableLayout.ItemTemplate="{StaticResource SectionTemplate}" />
+                                    </ScrollView>
+                                </tabs:SfTabItem.Content>
+                            </tabs:SfTabItem>
+                        </tabs:SfTabView>
+
+                        <!-- Review panel -->
+                        <Border x:Name="ReviewPanel" Grid.Column="2" Style="{StaticResource Card}" VerticalOptions="Start">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="Review Panel" Style="{StaticResource TitleText}" />
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Reviewer" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding Reviewer}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Assigned" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding AssignedLabel}" Style="{StaticResource MonoText}" /></Grid>
+                                <VerticalStackLayout>
+                                    <Label Text="Approval status" Style="{StaticResource CaptionText}" />
+                                    <Label Text="{Binding ApprovalStatus}" TextColor="{StaticResource Link}" FontFamily="{StaticResource FontSemiBold}" LineBreakMode="WordWrap" />
+                                </VerticalStackLayout>
+
+                                <tabs:SfTabView HeightRequest="260" IndicatorBackground="{StaticResource Primary}">
+                                    <tabs:SfTabItem Header="Comments">
+                                        <tabs:SfTabItem.Content>
+                                            <Grid>
+                                                <list:SfListView ItemsSource="{Binding Comments}" ItemTemplate="{StaticResource CommentTemplate}"
+                                                                 AutoFitMode="DynamicHeight" SelectionMode="None" Padding="0,8" />
+                                                <Label Text="No review comments yet." Style="{StaticResource SecondaryText}" Margin="0,12"
+                                                       IsVisible="{Binding Comments.Count, Converter={StaticResource IsZero}}" />
+                                            </Grid>
+                                        </tabs:SfTabItem.Content>
+                                    </tabs:SfTabItem>
+                                    <tabs:SfTabItem Header="Decision History">
+                                        <tabs:SfTabItem.Content>
+                                            <Grid>
+                                                <list:SfListView ItemsSource="{Binding Decisions}" ItemTemplate="{StaticResource CommentTemplate}"
+                                                                 AutoFitMode="DynamicHeight" SelectionMode="None" Padding="0,8" />
+                                                <Label Text="No decisions recorded yet." Style="{StaticResource SecondaryText}" Margin="0,12"
+                                                       IsVisible="{Binding Decisions.Count, Converter={StaticResource IsZero}}" />
+                                            </Grid>
+                                        </tabs:SfTabItem.Content>
+                                    </tabs:SfTabItem>
+                                </tabs:SfTabView>
+
+                                <Label Text="{Binding DecisionDisabledReason}" Style="{StaticResource ErrorText}" IsVisible="{Binding HasDecisionDisabledReason}" />
+                                <Button Text="Add Review Comment" Style="{StaticResource SecondaryButton}" Command="{Binding OpenCommentCommand}"
+                                        IsEnabled="{Binding CanDecide}" AutomationId="AddReviewComment" />
+                                <Button Text="Request Changes" Style="{StaticResource SecondaryButton}" Command="{Binding OpenChangesCommand}"
+                                        IsEnabled="{Binding CanDecide}" AutomationId="RequestChanges" />
+                                <Button Text="Approve SOP" Style="{StaticResource PrimaryButton}" Command="{Binding OpenApproveCommand}"
+                                        IsEnabled="{Binding CanDecide}" AutomationId="ApproveSop" />
+                                <Button Text="Sign &amp; Publish" Style="{StaticResource PrimaryButton}" Command="{Binding SignAndPublishCommand}"
+                                        IsVisible="{Binding CanSign}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </ScrollView>
+        </Grid>
+
+        <!-- Popups: comment, request changes, approve confirmation -->
+        <popup:SfPopup x:Name="CommentPopup" IsOpen="{Binding IsCommentOpen, Mode=TwoWay}" HeaderTitle="Add Review Comment"
+                       ShowFooter="False" ShowCloseButton="True" WidthRequest="420" AutoSizeMode="Height" StaysOpen="True">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:ReviewViewModel">
+                    <VerticalStackLayout Padding="16" Spacing="10">
+                        <Editor Text="{Binding PopupText, Mode=TwoWay}" Placeholder="Write your review comment…" HeightRequest="120" AutoSize="Disabled" />
+                        <Label Text="{Binding PopupError}" Style="{StaticResource ErrorText}" IsVisible="{Binding PopupError, Converter={StaticResource HasValue}}" />
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                            <Button Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding ClosePopupsCommand}" />
+                            <Button Text="Save Comment" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommentCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
+        <popup:SfPopup x:Name="ChangesPopup" IsOpen="{Binding IsChangesOpen, Mode=TwoWay}" HeaderTitle="Request Changes"
+                       ShowFooter="False" ShowCloseButton="True" WidthRequest="420" AutoSizeMode="Height" StaysOpen="True">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:ReviewViewModel">
+                    <VerticalStackLayout Padding="16" Spacing="10">
+                        <Label Text="Describe the changes the author must make. A comment is required." Style="{StaticResource SecondaryText}" />
+                        <Editor Text="{Binding PopupText, Mode=TwoWay}" Placeholder="Required changes…" HeightRequest="120" AutoSize="Disabled" />
+                        <Label Text="{Binding PopupError}" Style="{StaticResource ErrorText}" IsVisible="{Binding PopupError, Converter={StaticResource HasValue}}" />
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                            <Button Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding ClosePopupsCommand}" />
+                            <Button Text="Request Changes" Style="{StaticResource PrimaryButton}" Command="{Binding ConfirmRequestChangesCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
+        <popup:SfPopup x:Name="ApprovePopup" IsOpen="{Binding IsApproveOpen, Mode=TwoWay}" HeaderTitle="Approve SOP"
+                       ShowFooter="False" ShowCloseButton="True" WidthRequest="420" AutoSizeMode="Height" StaysOpen="True">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:ReviewViewModel">
+                    <VerticalStackLayout Padding="16" Spacing="12">
+                        <Label Text="Approve this SOP for signature and publication? Its content becomes read-only until it is published." LineBreakMode="WordWrap" />
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                            <Button Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding ClosePopupsCommand}" />
+                            <Button Text="Approve" Style="{StaticResource PrimaryButton}" Command="{Binding ConfirmApproveCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
     </Grid>
 </views:BasePage>

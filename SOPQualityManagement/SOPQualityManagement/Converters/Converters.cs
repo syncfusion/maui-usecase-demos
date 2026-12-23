@@ -97,6 +97,14 @@ public sealed class InverseBoolConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => value is not true;
 }
 
+/// <summary>True when the integer value is zero (used for empty-list messages).</summary>
+public sealed class IsZeroConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value is 0;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
 /// <summary>True when the value is a non-empty string or a non-null object.</summary>
 public sealed class HasValueConverter : IValueConverter
 {
