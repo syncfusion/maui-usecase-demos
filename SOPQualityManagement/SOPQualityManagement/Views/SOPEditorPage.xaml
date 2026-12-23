@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:views="clr-namespace:SOPQualityManagement.Views"
+                xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+                xmlns:controls="clr-namespace:SOPQualityManagement.Controls"
+                x:Class="SOPQualityManagement.Views.SOPEditorPage"
+                x:DataType="vm:SOPEditorViewModel"
+                Title="SOP Editor">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <controls:TopBar IsCompact="{Binding IsCompact}" BackCommand="{Binding GoBackCommand}" />
+        <controls:WorkflowStepper Grid.Row="1" ActiveStep="1" IsCompact="{Binding IsCompact}" Margin="16,12,16,0" />
+        <Label Grid.Row="2" Text="SOP Editor" Style="{StaticResource DisplayText}" Margin="24" />
+    </Grid>
+</views:BasePage>

@@ -4,9 +4,12 @@ namespace SOPQualityManagement;
 
 public partial class App : Application
 {
-    public App(ILogger<App> logger)
+    private readonly IServiceProvider _services;
+
+    public App(IServiceProvider services, ILogger<App> logger)
     {
         InitializeComponent();
+        _services = services;
 
         // Record exceptions that escape the UI (async void handlers) or are never observed,
         // so a sudden close leaves a log entry with the exception and its stack.
@@ -19,6 +22,11 @@ public partial class App : Application
         };
     }
 
-    protected override Window CreateWindow(IActivationState? activationState) =>
-        new(new ContentPage { Content = new Label { Text = "SOP and Quality Management Center" } });
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        var shell = _services.GetRequiredService<AppShell>();
+        var window = new Window(shell) { Title = "SOP and Quality Management Center", MinimumWidth = 360 };
+        window.SizeChanged += (_, _) => shell.OnWindowSizeChanged(window.Width);
+        return window;
+    }
 }

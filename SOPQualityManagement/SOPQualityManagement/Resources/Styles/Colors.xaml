@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- Palette taken from the Stitch screens -->
+    <Color x:Key="Primary">#0A3D91</Color>
+    <Color x:Key="PrimaryDark">#072C6B</Color>
+    <Color x:Key="PrimaryLight">#E8EEFB</Color>
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+
+    <Color x:Key="PageBackground">#F4F6FA</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceMuted">#F8F9FC</Color>
+    <Color x:Key="SurfaceAccent">#F3F0FF</Color>
+    <Color x:Key="Border">#E2E5EC</Color>
+    <Color x:Key="BorderStrong">#C9CFDB</Color>
+
+    <Color x:Key="TextPrimary">#1A1F36</Color>
+    <Color x:Key="TextSecondary">#5B6478</Color>
+    <Color x:Key="TextMuted">#8A93A6</Color>
+    <Color x:Key="Link">#1E4FD8</Color>
+
+    <Color x:Key="Error">#C62828</Color>
+    <Color x:Key="ErrorBackground">#FDECEC</Color>
+    <Color x:Key="Success">#0F6B4F</Color>
+    <Color x:Key="SuccessBackground">#DDF6EE</Color>
+    <Color x:Key="Warning">#B45309</Color>
+    <Color x:Key="WarningBackground">#FFF4E5</Color>
+    <Color x:Key="InfoBackground">#EAF1FF</Color>
+
+    <!-- Status chips: the same colors on every screen -->
+    <Color x:Key="StatusDraftBack">#EEF0F3</Color>
+    <Color x:Key="StatusDraftText">#4B5563</Color>
+    <Color x:Key="StatusInReviewBack">#E3ECFF</Color>
+    <Color x:Key="StatusInReviewText">#1E4FD8</Color>
+    <Color x:Key="StatusChangesRequestedBack">#FFEBD9</Color>
+    <Color x:Key="StatusChangesRequestedText">#C2570C</Color>
+    <Color x:Key="StatusApprovedBack">#DFF5E6</Color>
+    <Color x:Key="StatusApprovedText">#1E7F45</Color>
+    <Color x:Key="StatusPublishedBack">#D9F3F0</Color>
+    <Color x:Key="StatusPublishedText">#0F766E</Color>
+
+    <!-- Section comparison badges -->
+    <Color x:Key="ChangeModifiedBack">#EAF1FF</Color>
+    <Color x:Key="ChangeModifiedText">#1E4FD8</Color>
+    <Color x:Key="ChangeAddedBack">#DFF5E6</Color>
+    <Color x:Key="ChangeAddedText">#1E7F45</Color>
+    <Color x:Key="ChangeRemovedBack">#FDECEC</Color>
+    <Color x:Key="ChangeRemovedText">#C62828</Color>
+    <Color x:Key="ChangePreviousBack">#FFF4E5</Color>
+    <Color x:Key="ChangePreviousText">#B45309</Color>
+
+    <!-- Audit timeline event colors -->
+    <Color x:Key="EventSopUploaded">#4B5563</Color>
+    <Color x:Key="EventDocumentEdited">#6D28D9</Color>
+    <Color x:Key="EventRevisionCreated">#BE185D</Color>
+    <Color x:Key="EventReviewerAssigned">#1E4FD8</Color>
+    <Color x:Key="EventReviewCommentAdded">#0369A1</Color>
+    <Color x:Key="EventChangesRequested">#C2570C</Color>
+    <Color x:Key="EventReviewApproved">#1E7F45</Color>
+    <Color x:Key="EventSignatureCaptured">#0F766E</Color>
+    <Color x:Key="EventDocumentPublished">#0A3D91</Color>
+</ResourceDictionary>

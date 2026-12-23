@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SOPQualityManagement.Views"
+       xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+       x:Class="SOPQualityManagement.AppShell"
+       x:DataType="vm:ShellViewModel"
+       Shell.NavBarIsVisible="False"
+       Shell.TabBarIsVisible="False"
+       FlyoutBehavior="Locked"
+       FlyoutWidth="232"
+       FlyoutBackgroundColor="{StaticResource Surface}"
+       BackgroundColor="{StaticResource PageBackground}">
+
+    <Shell.FlyoutContent>
+        <Grid RowDefinitions="Auto,*" Padding="12,16,12,0">
+            <Label Grid.Row="0" Text="WORKSPACE" Style="{StaticResource OverlineText}" Margin="8,0,0,8" />
+            <VerticalStackLayout Grid.Row="1" Spacing="2" BindableLayout.ItemsSource="{Binding Items}"
+                                 SemanticProperties.Description="Main navigation">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NavItem">
+                        <Border x:Name="ItemBorder" StrokeThickness="0" StrokeShape="RoundRectangle 6" Padding="10,9"
+                                BackgroundColor="Transparent"
+                                SemanticProperties.Description="{Binding Title}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsActive}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource PrimaryLight}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding NavigateCommand, Source={RelativeSource AncestorType={x:Type vm:ShellViewModel}}, x:DataType=vm:ShellViewModel}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="{Binding Icon}" Style="{StaticResource IconText}" TextColor="{StaticResource TextSecondary}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsActive}" Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label Text="{Binding Title}" FontFamily="{StaticResource FontMedium}" VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsActive}" Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                            <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutContent>
+
+    <Shell.FlyoutFooter>
+        <Border StrokeThickness="0" Padding="20,12,12,20" BackgroundColor="{StaticResource Surface}">
+            <VerticalStackLayout Spacing="2">
+                <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="0,0,0,10" />
+                <Label Text="Compliance Standard" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeCaption}" />
+                <Label Text="ISO 9001 · 21 CFR 11" Style="{StaticResource MonoText}" TextColor="{StaticResource TextPrimary}" />
+            </VerticalStackLayout>
+        </Border>
+    </Shell.FlyoutFooter>
+
+    <ShellContent Route="dashboard" Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
+    <ShellContent Route="upload" Title="Upload SOP" ContentTemplate="{DataTemplate views:UploadSOPPage}" />
+    <ShellContent Route="editor" Title="SOP Editor" ContentTemplate="{DataTemplate views:SOPEditorPage}" />
+    <ShellContent Route="review" Title="Review &amp; Approval" ContentTemplate="{DataTemplate views:ReviewPage}" />
+    <ShellContent Route="publish" Title="Sign &amp; Publish" ContentTemplate="{DataTemplate views:PublishPage}" />
+    <ShellContent Route="timeline" Title="Audit Timeline" ContentTemplate="{DataTemplate views:AuditTimelinePage}" />
+</Shell>

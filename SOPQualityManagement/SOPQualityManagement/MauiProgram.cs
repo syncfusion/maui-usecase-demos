@@ -2,6 +2,8 @@ using Microsoft.Extensions.Logging;
 using Syncfusion.Licensing;
 using Syncfusion.Maui.Core.Hosting;
 using SOPQualityManagement.Services;
+using SOPQualityManagement.ViewModels;
+using SOPQualityManagement.Views;
 
 namespace SOPQualityManagement;
 
@@ -39,6 +41,25 @@ public static class MauiProgram
             FileSystem.OpenAppPackageFileAsync,
             sp.GetRequiredService<ILogger<LocalDataService>>()));
         builder.Services.AddSingleton<SOPService>();
+        builder.Services.AddSingleton<NavigationService>();
+        builder.Services.AddSingleton<LayoutState>();
+
+        // ViewModels are singletons so a page keeps its state (for example unsaved upload input) while the app runs.
+        builder.Services.AddSingleton<ShellViewModel>();
+        builder.Services.AddSingleton<DashboardViewModel>();
+        builder.Services.AddSingleton<UploadSOPViewModel>();
+        builder.Services.AddSingleton<SOPEditorViewModel>();
+        builder.Services.AddSingleton<ReviewViewModel>();
+        builder.Services.AddSingleton<PublishViewModel>();
+        builder.Services.AddSingleton<AuditTimelineViewModel>();
+
+        builder.Services.AddSingleton<AppShell>();
+        builder.Services.AddTransient<DashboardPage>();
+        builder.Services.AddTransient<UploadSOPPage>();
+        builder.Services.AddTransient<SOPEditorPage>();
+        builder.Services.AddTransient<ReviewPage>();
+        builder.Services.AddTransient<PublishPage>();
+        builder.Services.AddTransient<AuditTimelinePage>();
 
         return builder.Build();
     }
