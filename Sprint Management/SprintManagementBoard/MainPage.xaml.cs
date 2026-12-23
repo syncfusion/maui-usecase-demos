@@ -23,6 +23,11 @@ public partial class MainPage : ContentPage
 		_viewModel = SprintManagementBoard.App.Services?.GetService(typeof(TasksViewModel)) as TasksViewModel ?? new TasksViewModel(_taskService);
 		BindingContext = _viewModel;
         UpdateDateRangeLabel();
+		_viewModel.PropertyChanged += (_, e) =>
+		{
+			if (e.PropertyName is nameof(TasksViewModel.StartDateFilter) or nameof(TasksViewModel.EndDateFilter))
+				UpdateDateRangeLabel();
+		};
         SizeChanged += (_, _) =>
 		{
 			if (dateRangePopup.IsOpen) ShowDateRangePopup();
@@ -66,10 +71,11 @@ public partial class MainPage : ContentPage
 
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
-		var start = _viewModel.StartDateFilter ?? DateTime.Today;
-		var end = _viewModel.EndDateFilter ?? start.AddDays(7);
-		_viewModel.PendingDateRange = new CalendarDateRange(start, end);
-		_viewModel.PendingDisplayDate = new DateTime(start.Year, start.Month, 1);
+		var start = _viewModel.StartDateFilter;
+		var end = _viewModel.EndDateFilter;
+		_viewModel.PendingDateRange = start is DateTime from ? new CalendarDateRange(from, end ?? from) : null;
+		var shown = start ?? DateTime.Today;
+		_viewModel.PendingDisplayDate = new DateTime(shown.Year, shown.Month, 1);
 		ShowDateRangePopup();
 	}
 
