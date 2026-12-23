@@ -341,7 +341,7 @@
                                                             <Border.StrokeShape>
                                                                 <RoundRectangle CornerRadius="14" />
                                                             </Border.StrokeShape>
-                                                            <Image Source="user.png" Aspect="AspectFill" />
+                                                            <Image Source="{Binding ImageURL}" Aspect="AspectFill" />
                                                         </Border>
                                                     </Grid>
                                                 </Grid>
