@@ -62,6 +62,26 @@ public sealed partial class DocumentConversionService(ILogger<DocumentConversion
         }
     }
 
+    /// <summary>Builds a PDF of a published SOP: a Word document from its HTML, rendered by DocIORenderer.</summary>
+    public byte[] HtmlToPdf(string sopId, string title, string version, DateTime? effectiveDate, string contentHtml)
+    {
+        using var document = new WordDocument();
+        var section = document.AddSection();
+        var header = section.AddParagraph();
+        header.AppendText($"{sopId}  ·  v{version}" + (effectiveDate is { } d ? $"  ·  Effective {d:yyyy-MM-dd}" : string.Empty));
+        header.ApplyStyle(BuiltinStyle.Heading4);
+        var heading = section.AddParagraph();
+        heading.AppendText(title);
+        heading.ApplyStyle(BuiltinStyle.Heading1);
+        section.Body.InsertXHTML(contentHtml);
+
+        using var renderer = new Syncfusion.DocIORenderer.DocIORenderer();
+        using var pdf = renderer.ConvertToPDF(document);
+        using var output = new MemoryStream();
+        pdf.Save(output);
+        return output.ToArray();
+    }
+
     private static string ExtractBody(string page)
     {
         var match = BodyRegex().Match(page);
