@@ -201,6 +201,7 @@
                             <editors:SfComboBox x:Name="ProjectComboBox"
                                                 HeightRequest="44"
                                                 ShowBorder="False"
+                                                DropDownWidth="{OnIdiom Default=240}"
                                                 ItemsSource="{Binding Projects}"
                                                 DisplayMemberPath="Name"
                                                 SelectedItem="{Binding SelectedProject, Mode=TwoWay}"
