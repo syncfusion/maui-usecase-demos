@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Syncfusion.Licensing;
 using Syncfusion.Maui.Core.Hosting;
+using SOPQualityManagement.Services;
 
 namespace SOPQualityManagement;
 
@@ -31,6 +32,13 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+
+        builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton(sp => new LocalDataService(
+            Path.Combine(FileSystem.AppDataDirectory, "sop-data"),
+            FileSystem.OpenAppPackageFileAsync,
+            sp.GetRequiredService<ILogger<LocalDataService>>()));
+        builder.Services.AddSingleton<SOPService>();
 
         return builder.Build();
     }

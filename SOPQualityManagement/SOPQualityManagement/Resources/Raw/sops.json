@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "sops": [
+    {
+      "id": "SOP-MFG-042",
+      "title": "CNC Spindle Calibration & Lockout Procedure",
+      "department": "Manufacturing",
+      "sopType": "Manufacturing",
+      "owner": "Marcus Chen",
+      "version": "2.4",
+      "status": "Draft",
+      "templateId": "MFG-TPL",
+      "createdOn": "2026-03-10T09:14:00Z",
+      "lastUpdated": "2026-12-21T10:18:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Establish a repeatable, auditable calibration and zero-energy lockout sequence for 5-axis CNC machining spindles to maintain dimensional tolerance within ±0.005 mm across production batches.</p><h2>2. Scope</h2><p>Applies to all Machining Cell A–D operators, maintenance technicians, and Quality Control metrology inspectors performing scheduled 500-hour spindle runout verification.</p><h2>3. Responsibilities</h2><ul><li><strong>CNC Maintenance Lead:</strong> Executes lockout/tagout (LOTO) and records dial-indicator runout readings.</li><li><strong>Quality Control Inspector:</strong> Verifies NIST-traceable gauge calibration certificates prior to sign-off.</li></ul><h2>4. Procedure</h2><ol><li>Engage main electrical disconnect and apply personal LOTO padlock to breaker panel MC-04.</li><li>Clean spindle taper with lint-free isopropyl wipe and mount certified 300 mm test arbor.</li><li>Measure radial runout at nose and 300 mm extension; record values in the tolerance table below.</li></ol><table><tr><th>Checkpoint</th><th>Max Runout</th><th>Instrument</th></tr><tr><td>Spindle Taper Nose</td><td>± 0.003 mm</td><td>Mitutoyo 0.001 mm Dial Indicator</td></tr><tr><td>Test Arbor @ 300 mm</td><td>± 0.008 mm</td><td>Mitutoyo 0.001 mm Dial Indicator</td></tr></table><h2>5. Safety Precautions</h2><p>ANSI Z87.1 safety glasses and cut-resistant gloves are mandatory. Never rotate spindle under power while dial indicator magnetic base is mounted.</p><h2>6. References</h2><p>ISO 9001:2015 §7.1.5 · OSHA 29 CFR 1910.147 (Control of Hazardous Energy)</p>",
+      "revisions": [
+        {
+          "version": "2.3",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-10-02T14:05:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Establish a repeatable calibration and lockout sequence for 5-axis CNC machining spindles to maintain dimensional tolerance within ±0.005 mm.</p><h2>2. Scope</h2><p>Applies to Machining Cell A–D operators and maintenance technicians performing scheduled 500-hour spindle runout verification.</p><h2>3. Responsibilities</h2><ul><li><strong>CNC Maintenance Lead:</strong> Executes lockout/tagout (LOTO) and records dial-indicator runout readings.</li></ul><h2>4. Procedure</h2><ol><li>Engage main electrical disconnect and apply personal LOTO padlock to breaker panel MC-04.</li><li>Mount certified 300 mm test arbor.</li><li>Measure radial runout at nose and 300 mm extension.</li></ol><h2>5. Safety Precautions</h2><p>ANSI Z87.1 safety glasses are mandatory.</p><h2>6. References</h2><p>ISO 9001:2015 §7.1.5 · OSHA 29 CFR 1910.147</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-LAB-019",
+      "title": "HPLC Mobile Phase Preparation & Degassing",
+      "department": "Laboratory",
+      "sopType": "Laboratory",
+      "owner": "Priya Nair",
+      "version": "3.1",
+      "status": "InReview",
+      "templateId": "LAB-TPL",
+      "reviewer": "Dr. Samuel Okafor",
+      "reviewAssignedOn": "2026-12-20T08:30:00Z",
+      "createdOn": "2025-11-04T10:00:00Z",
+      "lastUpdated": "2026-12-20T08:30:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Standardize aqueous-organic mobile phase preparation, 0.45 µm vacuum filtration, and ultrasonic degassing for Agilent 1260 Infinity II HPLC systems.</p><h2>2. Scope</h2><p>Applies to all analysts preparing mobile phases for release and stability testing in the QC Chemistry laboratory.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Prepares, labels and degasses mobile phase.</li><li><strong>Laboratory Supervisor:</strong> Reviews preparation logs weekly.</li></ul><h2>4. Procedure</h2><ol><li>Sonicate filtered mobile phase reservoirs for <strong>15 minutes</strong> at 40 kHz prior to column equilibration per USP &lt;621&gt;.</li><li>Affix solvent-resistant label stating composition ratio, lot numbers, preparer initials, and 7-day expiration timestamp.</li></ol><h2>5. Safety Precautions</h2><p>All acetonitrile and methanol transfers exceeding 250 mL must occur in fume hood FH-03 with sash height below 45 cm.</p><h2>6. References</h2><p>USP &lt;621&gt; Chromatography · Agilent 1260 Infinity II User Manual</p>",
+      "revisions": [
+        {
+          "version": "3.0",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-06-12T11:00:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Standardize aqueous-organic mobile phase preparation, 0.45 µm vacuum filtration, and ultrasonic degassing for Agilent 1260 Infinity II HPLC systems.</p><h2>2. Scope</h2><p>Applies to all analysts preparing mobile phases for release and stability testing in the QC Chemistry laboratory.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Prepares, labels and degasses mobile phase.</li><li><strong>Laboratory Supervisor:</strong> Reviews preparation logs weekly.</li></ul><h2>4. Procedure</h2><ol><li>Sonicate filtered mobile phase reservoirs for <strong>10 minutes</strong> at 40 kHz prior to column equilibration.</li><li>Affix solvent-resistant label stating composition ratio, lot numbers, preparer initials, and 7-day expiration timestamp.</li></ol><h2>5. Safety Precautions</h2><p>Perform acetonitrile and methanol transfers in a certified chemical fume hood.</p><h2>6. References</h2><p>USP &lt;621&gt; Chromatography</p>"
+        },
+        {
+          "version": "3.1",
+          "status": "InReview",
+          "author": "Priya Nair",
+          "createdOn": "2026-12-20T08:30:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Standardize aqueous-organic mobile phase preparation, 0.45 µm vacuum filtration, and ultrasonic degassing for Agilent 1260 Infinity II HPLC systems.</p><h2>2. Scope</h2><p>Applies to all analysts preparing mobile phases for release and stability testing in the QC Chemistry laboratory.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Prepares, labels and degasses mobile phase.</li><li><strong>Laboratory Supervisor:</strong> Reviews preparation logs weekly.</li></ul><h2>4. Procedure</h2><ol><li>Sonicate filtered mobile phase reservoirs for <strong>15 minutes</strong> at 40 kHz prior to column equilibration per USP &lt;621&gt;.</li><li>Affix solvent-resistant label stating composition ratio, lot numbers, preparer initials, and 7-day expiration timestamp.</li></ol><h2>5. Safety Precautions</h2><p>All acetonitrile and methanol transfers exceeding 250 mL must occur in fume hood FH-03 with sash height below 45 cm.</p><h2>6. References</h2><p>USP &lt;621&gt; Chromatography · Agilent 1260 Infinity II User Manual</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-HLT-108",
+      "title": "Sterile IV Compounding Cleanroom Pressure Monitoring",
+      "department": "Quality Control",
+      "sopType": "Healthcare",
+      "owner": "David Kowalski",
+      "version": "4.0",
+      "status": "Approved",
+      "templateId": "HLT-TPL",
+      "reviewer": "Rachel Torres",
+      "reviewAssignedOn": "2026-12-15T15:28:00Z",
+      "approvedBy": "Dr. Elena Vance",
+      "approvedOn": "2026-12-19T16:21:00Z",
+      "createdOn": "2026-12-10T09:14:00Z",
+      "lastUpdated": "2026-12-19T16:21:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Define continuous differential pressure monitoring thresholds, alarm escalation, and daily log verification across ISO Class 7 sterile compounding suites.</p><h2>2. Scope</h2><p>Applies to all hospital pharmacy sterile compounding staff, cleanroom engineering, and Quality Assurance personnel.</p><h2>3. Responsibilities</h2><ul><li><strong>Pharmacy Supervisor:</strong> Reviews the daily pressure log and signs it.</li><li><strong>Cleanroom Engineering:</strong> Maintains the pressure sensors and alarm panel.</li></ul><h2>4. Procedure</h2><ol><li>Maintain a positive pressure gradient of +15.0 Pa ± 2.5 Pa relative to adjacent ante-rooms.</li><li>Any excursion exceeding 5 minutes triggers automated QA deviation CAPA-2026-114.</li><li>Record the pressure reading at the start of each shift.</li></ol><h2>5. Safety Precautions</h2><p>Stop compounding immediately when the pressure alarm sounds and keep cleanroom doors closed.</p><h2>6. References</h2><p>USP &lt;797&gt; · ISO 14644-1 Cleanroom Classification</p>",
+      "revisions": [
+        {
+          "version": "4.0",
+          "status": "InReview",
+          "author": "David Kowalski",
+          "createdOn": "2026-12-15T15:28:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Define continuous differential pressure monitoring thresholds, alarm escalation, and daily log verification across ISO Class 7 sterile compounding suites.</p><h2>2. Scope</h2><p>Applies to all hospital pharmacy sterile compounding staff and cleanroom engineering.</p><h2>3. Responsibilities</h2><ul><li><strong>Pharmacy Supervisor:</strong> Reviews the daily pressure log and signs it.</li></ul><h2>4. Procedure</h2><ol><li>Maintain a positive pressure gradient of +15.0 Pa ± 2.5 Pa relative to adjacent ante-rooms.</li><li>Record the pressure reading at the start of each shift.</li></ol><h2>5. Safety Precautions</h2><p>Stop compounding when the pressure alarm sounds.</p><h2>6. References</h2><p>USP &lt;797&gt;</p>"
+        },
+        {
+          "version": "4.0",
+          "status": "Approved",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-12-19T16:21:00Z",
+          "note": "Approved for publication",
+          "contentHtml": "<h2>1. Purpose</h2><p>Define continuous differential pressure monitoring thresholds, alarm escalation, and daily log verification across ISO Class 7 sterile compounding suites.</p><h2>2. Scope</h2><p>Applies to all hospital pharmacy sterile compounding staff, cleanroom engineering, and Quality Assurance personnel.</p><h2>3. Responsibilities</h2><ul><li><strong>Pharmacy Supervisor:</strong> Reviews the daily pressure log and signs it.</li><li><strong>Cleanroom Engineering:</strong> Maintains the pressure sensors and alarm panel.</li></ul><h2>4. Procedure</h2><ol><li>Maintain a positive pressure gradient of +15.0 Pa ± 2.5 Pa relative to adjacent ante-rooms.</li><li>Any excursion exceeding 5 minutes triggers automated QA deviation CAPA-2026-114.</li><li>Record the pressure reading at the start of each shift.</li></ol><h2>5. Safety Precautions</h2><p>Stop compounding immediately when the pressure alarm sounds and keep cleanroom doors closed.</p><h2>6. References</h2><p>USP &lt;797&gt; · ISO 14644-1 Cleanroom Classification</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-MFG-017",
+      "title": "Autoclave Steam Sterilization Cycle Validation",
+      "department": "Manufacturing",
+      "sopType": "Manufacturing",
+      "owner": "Kevin Patel",
+      "version": "1.8",
+      "status": "ChangesRequested",
+      "templateId": "MFG-TPL",
+      "reviewer": "Hannah Lindqvist",
+      "reviewAssignedOn": "2026-12-14T09:00:00Z",
+      "createdOn": "2025-02-18T13:40:00Z",
+      "lastUpdated": "2026-12-18T11:05:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Validate saturated steam sterilization cycles for production autoclaves AC-01 and AC-02 to a sterility assurance level of 10⁻⁶.</p><h2>2. Scope</h2><p>Applies to autoclave operators and validation engineers on all production shifts.</p><h2>3. Responsibilities</h2><ul><li><strong>Validation Engineer:</strong> Places thermocouples and biological indicators.</li><li><strong>Autoclave Operator:</strong> Runs the cycle and records the chart.</li></ul><h2>4. Procedure</h2><ol><li>Load 12 calibrated thermocouples at the mapped cold spots.</li><li>Run three consecutive cycles at 121.1 °C for 15 minutes.</li><li>Incubate biological indicators for 48 hours and record growth results.</li></ol><h2>5. Safety Precautions</h2><p>Wear heat-resistant gloves and face shield when opening the chamber.</p><h2>6. References</h2><p>ISO 17665-1 · EN 285</p>",
+      "revisions": [
+        {
+          "version": "1.7",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-05-20T10:00:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Validate saturated steam sterilization cycles for production autoclaves AC-01 and AC-02.</p><h2>2. Scope</h2><p>Applies to autoclave operators and validation engineers.</p><h2>3. Responsibilities</h2><ul><li><strong>Validation Engineer:</strong> Places thermocouples and biological indicators.</li></ul><h2>4. Procedure</h2><ol><li>Load 10 calibrated thermocouples.</li><li>Run three consecutive cycles at 121.1 °C for 15 minutes.</li></ol><h2>5. Safety Precautions</h2><p>Wear heat-resistant gloves when opening the chamber.</p><h2>6. References</h2><p>ISO 17665-1</p>"
+        },
+        {
+          "version": "1.8",
+          "status": "InReview",
+          "author": "Kevin Patel",
+          "createdOn": "2026-12-14T09:00:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Validate saturated steam sterilization cycles for production autoclaves AC-01 and AC-02 to a sterility assurance level of 10⁻⁶.</p><h2>2. Scope</h2><p>Applies to autoclave operators and validation engineers on all production shifts.</p><h2>3. Responsibilities</h2><ul><li><strong>Validation Engineer:</strong> Places thermocouples and biological indicators.</li><li><strong>Autoclave Operator:</strong> Runs the cycle and records the chart.</li></ul><h2>4. Procedure</h2><ol><li>Load 12 calibrated thermocouples at the mapped cold spots.</li><li>Run three consecutive cycles at 121.1 °C for 15 minutes.</li><li>Incubate biological indicators for 48 hours and record growth results.</li></ol><h2>5. Safety Precautions</h2><p>Wear heat-resistant gloves and face shield when opening the chamber.</p><h2>6. References</h2><p>ISO 17665-1 · EN 285</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-LAB-006",
+      "title": "Bioburden Membrane Filtration Assay",
+      "department": "Laboratory",
+      "sopType": "Laboratory",
+      "owner": "Priya Nair",
+      "version": "5.2",
+      "status": "Published",
+      "templateId": "LAB-TPL",
+      "reviewer": "Dr. Samuel Okafor",
+      "reviewAssignedOn": "2026-12-08T10:00:00Z",
+      "approvedBy": "Dr. Elena Vance",
+      "approvedOn": "2026-12-12T14:30:00Z",
+      "publication": {
+        "approver": "Dr. Elena Vance",
+        "effectiveDate": "2026-12-15T00:00:00Z",
+        "publishedOn": "2026-12-13T09:10:00Z",
+        "signatureStrokes": ""
+      },
+      "createdOn": "2023-08-01T08:00:00Z",
+      "lastUpdated": "2026-12-13T09:10:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Determine the total aerobic microbial count of non-sterile drug components by membrane filtration.</p><h2>2. Scope</h2><p>Applies to the Microbiology laboratory for raw material and in-process bioburden testing.</p><h2>3. Responsibilities</h2><ul><li><strong>Microbiologist:</strong> Performs filtration, incubation and colony counts.</li><li><strong>Laboratory Supervisor:</strong> Reviews counts against alert and action limits.</li></ul><h2>4. Procedure</h2><ol><li>Filter 10 mL of sample through a 0.45 µm membrane under aseptic conditions.</li><li>Transfer the membrane to TSA and incubate at 30–35 °C for 5 days.</li><li>Count colonies and report CFU per gram.</li></ol><h2>5. Safety Precautions</h2><p>Work in a Class II biosafety cabinet and autoclave all waste before disposal.</p><h2>6. References</h2><p>USP &lt;61&gt; Microbial Enumeration Tests</p>",
+      "revisions": [
+        {
+          "version": "5.2",
+          "status": "Approved",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-12-12T14:30:00Z",
+          "note": "Approved for publication",
+          "contentHtml": "<h2>1. Purpose</h2><p>Determine the total aerobic microbial count of non-sterile drug components by membrane filtration.</p><h2>2. Scope</h2><p>Applies to the Microbiology laboratory for raw material and in-process bioburden testing.</p><h2>3. Responsibilities</h2><ul><li><strong>Microbiologist:</strong> Performs filtration, incubation and colony counts.</li><li><strong>Laboratory Supervisor:</strong> Reviews counts against alert and action limits.</li></ul><h2>4. Procedure</h2><ol><li>Filter 10 mL of sample through a 0.45 µm membrane under aseptic conditions.</li><li>Transfer the membrane to TSA and incubate at 30–35 °C for 5 days.</li><li>Count colonies and report CFU per gram.</li></ol><h2>5. Safety Precautions</h2><p>Work in a Class II biosafety cabinet and autoclave all waste before disposal.</p><h2>6. References</h2><p>USP &lt;61&gt; Microbial Enumeration Tests</p>"
+        },
+        {
+          "version": "5.2",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-12-13T09:10:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Determine the total aerobic microbial count of non-sterile drug components by membrane filtration.</p><h2>2. Scope</h2><p>Applies to the Microbiology laboratory for raw material and in-process bioburden testing.</p><h2>3. Responsibilities</h2><ul><li><strong>Microbiologist:</strong> Performs filtration, incubation and colony counts.</li><li><strong>Laboratory Supervisor:</strong> Reviews counts against alert and action limits.</li></ul><h2>4. Procedure</h2><ol><li>Filter 10 mL of sample through a 0.45 µm membrane under aseptic conditions.</li><li>Transfer the membrane to TSA and incubate at 30–35 °C for 5 days.</li><li>Count colonies and report CFU per gram.</li></ol><h2>5. Safety Precautions</h2><p>Work in a Class II biosafety cabinet and autoclave all waste before disposal.</p><h2>6. References</h2><p>USP &lt;61&gt; Microbial Enumeration Tests</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-HLT-092",
+      "title": "Cold-Chain Biologic Vaccine Storage & Excursion",
+      "department": "Quality Control",
+      "sopType": "Healthcare",
+      "owner": "Rachel Torres",
+      "version": "3.0",
+      "status": "Published",
+      "templateId": "HLT-TPL",
+      "reviewer": "Rachel Torres",
+      "reviewAssignedOn": "2026-12-05T13:00:00Z",
+      "approvedBy": "Dr. Elena Vance",
+      "approvedOn": "2026-12-09T10:45:00Z",
+      "publication": {
+        "approver": "Dr. Elena Vance",
+        "effectiveDate": "2027-01-01T00:00:00Z",
+        "publishedOn": "2026-12-10T15:20:00Z",
+        "signatureStrokes": ""
+      },
+      "createdOn": "2024-04-22T09:00:00Z",
+      "lastUpdated": "2026-12-10T15:20:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Keep biologic vaccines within 2–8 °C from receipt to administration and define the response to temperature excursions.</p><h2>2. Scope</h2><p>Applies to pharmacy receiving, storage refrigerators and clinic vaccine fridges.</p><h2>3. Responsibilities</h2><ul><li><strong>Pharmacy Technician:</strong> Checks and records fridge temperatures twice daily.</li><li><strong>QC Manager:</strong> Assesses excursions and decides product disposition.</li></ul><h2>4. Procedure</h2><ol><li>Verify data logger readings on receipt and reject shipments outside 2–8 °C.</li><li>Record fridge minimum and maximum temperatures at 08:00 and 16:00.</li><li>Quarantine product after any excursion and notify the QC Manager within 1 hour.</li></ol><h2>5. Safety Precautions</h2><p>Do not store food or specimens in vaccine refrigerators.</p><h2>6. References</h2><p>CDC Vaccine Storage and Handling Toolkit · WHO TRS 961 Annex 9</p>",
+      "revisions": [
+        {
+          "version": "3.0",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-12-10T15:20:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Keep biologic vaccines within 2–8 °C from receipt to administration and define the response to temperature excursions.</p><h2>2. Scope</h2><p>Applies to pharmacy receiving, storage refrigerators and clinic vaccine fridges.</p><h2>3. Responsibilities</h2><ul><li><strong>Pharmacy Technician:</strong> Checks and records fridge temperatures twice daily.</li><li><strong>QC Manager:</strong> Assesses excursions and decides product disposition.</li></ul><h2>4. Procedure</h2><ol><li>Verify data logger readings on receipt and reject shipments outside 2–8 °C.</li><li>Record fridge minimum and maximum temperatures at 08:00 and 16:00.</li><li>Quarantine product after any excursion and notify the QC Manager within 1 hour.</li></ol><h2>5. Safety Precautions</h2><p>Do not store food or specimens in vaccine refrigerators.</p><h2>6. References</h2><p>CDC Vaccine Storage and Handling Toolkit · WHO TRS 961 Annex 9</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-MFG-031",
+      "title": "Blister Foil Heat-Seal Integrity Verification",
+      "department": "Manufacturing",
+      "sopType": "Manufacturing",
+      "owner": "Kevin Patel",
+      "version": "1.3",
+      "status": "InReview",
+      "templateId": "MFG-TPL",
+      "reviewer": "Hannah Lindqvist",
+      "reviewAssignedOn": "2026-12-12T10:10:00Z",
+      "createdOn": "2026-01-15T08:20:00Z",
+      "lastUpdated": "2026-12-12T10:10:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Verify heat-seal integrity of PVC/aluminium blister packs to protect tablets from moisture ingress.</p><h2>2. Scope</h2><p>Applies to blister packaging lines BL-01 to BL-03.</p><h2>3. Responsibilities</h2><ul><li><strong>Packaging Operator:</strong> Pulls samples and runs the leak test.</li><li><strong>QC Inspector:</strong> Reviews results and releases the line.</li></ul><h2>4. Procedure</h2><ol><li>Pull 5 blister cards every 30 minutes.</li><li>Run a methylene blue vacuum leak test at -0.8 bar for 60 seconds.</li><li>Stop the line if any cavity shows dye ingress.</li></ol><h2>5. Safety Precautions</h2><p>Keep hands clear of the sealing station; the platen operates at 180 °C.</p><h2>6. References</h2><p>ASTM D3078 · USP &lt;671&gt;</p>",
+      "revisions": [
+        {
+          "version": "1.2",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-07-01T09:00:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Verify heat-seal integrity of PVC/aluminium blister packs.</p><h2>2. Scope</h2><p>Applies to blister packaging lines BL-01 to BL-03.</p><h2>3. Responsibilities</h2><ul><li><strong>Packaging Operator:</strong> Pulls samples and runs the leak test.</li></ul><h2>4. Procedure</h2><ol><li>Pull 5 blister cards every hour.</li><li>Run a methylene blue vacuum leak test at -0.8 bar for 60 seconds.</li></ol><h2>5. Safety Precautions</h2><p>Keep hands clear of the sealing station.</p><h2>6. References</h2><p>ASTM D3078</p>"
+        },
+        {
+          "version": "1.3",
+          "status": "InReview",
+          "author": "Kevin Patel",
+          "createdOn": "2026-12-12T10:10:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Verify heat-seal integrity of PVC/aluminium blister packs to protect tablets from moisture ingress.</p><h2>2. Scope</h2><p>Applies to blister packaging lines BL-01 to BL-03.</p><h2>3. Responsibilities</h2><ul><li><strong>Packaging Operator:</strong> Pulls samples and runs the leak test.</li><li><strong>QC Inspector:</strong> Reviews results and releases the line.</li></ul><h2>4. Procedure</h2><ol><li>Pull 5 blister cards every 30 minutes.</li><li>Run a methylene blue vacuum leak test at -0.8 bar for 60 seconds.</li><li>Stop the line if any cavity shows dye ingress.</li></ol><h2>5. Safety Precautions</h2><p>Keep hands clear of the sealing station; the platen operates at 180 °C.</p><h2>6. References</h2><p>ASTM D3078 · USP &lt;671&gt;</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-LAB-077",
+      "title": "Out-of-Specification (OOS) Laboratory Investigation",
+      "department": "Quality Control",
+      "sopType": "Laboratory",
+      "owner": "Dr. Elena Vance",
+      "version": "6.0",
+      "status": "Approved",
+      "templateId": "LAB-TPL",
+      "reviewer": "Rachel Torres",
+      "reviewAssignedOn": "2026-12-01T09:30:00Z",
+      "approvedBy": "Dr. Elena Vance",
+      "approvedOn": "2026-12-04T15:00:00Z",
+      "createdOn": "2022-09-12T08:00:00Z",
+      "lastUpdated": "2026-12-04T15:00:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Define a two-phase investigation for out-of-specification laboratory results in line with FDA guidance.</p><h2>2. Scope</h2><p>Applies to all release, stability and in-process test results generated by QC laboratories.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Reports the OOS result to the supervisor immediately.</li><li><strong>Laboratory Supervisor:</strong> Leads the Phase I laboratory investigation.</li><li><strong>QA Director:</strong> Approves the Phase II full-scale investigation and conclusion.</li></ul><h2>4. Procedure</h2><ol><li>Preserve all solutions, standards and instrument data from the original analysis.</li><li>Complete the Phase I checklist within 1 working day.</li><li>Escalate to Phase II when no assignable laboratory error is found.</li></ol><h2>5. Safety Precautions</h2><p>Retain hazardous solutions in labelled, closed containers until the investigation is closed.</p><h2>6. References</h2><p>FDA Guidance: Investigating OOS Test Results (2022) · 21 CFR 211.192</p>",
+      "revisions": [
+        {
+          "version": "6.0",
+          "status": "InReview",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-12-01T09:30:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Define a two-phase investigation for out-of-specification laboratory results in line with FDA guidance.</p><h2>2. Scope</h2><p>Applies to all release, stability and in-process test results generated by QC laboratories.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Reports the OOS result to the supervisor immediately.</li><li><strong>Laboratory Supervisor:</strong> Leads the Phase I laboratory investigation.</li><li><strong>QA Director:</strong> Approves the Phase II full-scale investigation and conclusion.</li></ul><h2>4. Procedure</h2><ol><li>Preserve all solutions, standards and instrument data from the original analysis.</li><li>Complete the Phase I checklist within 1 working day.</li><li>Escalate to Phase II when no assignable laboratory error is found.</li></ol><h2>5. Safety Precautions</h2><p>Retain hazardous solutions in labelled, closed containers until the investigation is closed.</p><h2>6. References</h2><p>FDA Guidance: Investigating OOS Test Results (2022) · 21 CFR 211.192</p>"
+        },
+        {
+          "version": "6.0",
+          "status": "Approved",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-12-04T15:00:00Z",
+          "note": "Approved for publication",
+          "contentHtml": "<h2>1. Purpose</h2><p>Define a two-phase investigation for out-of-specification laboratory results in line with FDA guidance.</p><h2>2. Scope</h2><p>Applies to all release, stability and in-process test results generated by QC laboratories.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Reports the OOS result to the supervisor immediately.</li><li><strong>Laboratory Supervisor:</strong> Leads the Phase I laboratory investigation.</li><li><strong>QA Director:</strong> Approves the Phase II full-scale investigation and conclusion.</li></ul><h2>4. Procedure</h2><ol><li>Preserve all solutions, standards and instrument data from the original analysis.</li><li>Complete the Phase I checklist within 1 working day.</li><li>Escalate to Phase II when no assignable laboratory error is found.</li></ol><h2>5. Safety Precautions</h2><p>Retain hazardous solutions in labelled, closed containers until the investigation is closed.</p><h2>6. References</h2><p>FDA Guidance: Investigating OOS Test Results (2022) · 21 CFR 211.192</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-HLT-115",
+      "title": "Hand Hygiene & Gowning for Aseptic Areas",
+      "department": "Quality Control",
+      "sopType": "Healthcare",
+      "owner": "David Kowalski",
+      "version": "1.0",
+      "status": "Draft",
+      "templateId": "HLT-TPL",
+      "createdOn": "2026-12-17T13:00:00Z",
+      "lastUpdated": "2026-12-18T09:40:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Prevent contamination of aseptic preparations through correct hand hygiene and gowning.</p><h2>2. Scope</h2><p>Applies to everyone entering ISO Class 5–7 aseptic areas, including visitors and contractors.</p><h2>3. Responsibilities</h2><ul><li><strong>Area Supervisor:</strong> Observes gowning and records qualification.</li><li><strong>Staff:</strong> Follow the gowning sequence on every entry.</li></ul><h2>4. Procedure</h2><ol><li>Remove all jewellery and cosmetics in the pre-gowning locker room.</li><li>Perform a 30-second surgical hand wash with 4% chlorhexidine gluconate.</li><li>Don shoe covers, hair cover, mask, gown and sterile gloves in that order.</li></ol><h2>5. Safety Precautions</h2><p>Report skin irritation from scrub solutions to Occupational Health.</p><h2>6. References</h2><p>USP &lt;797&gt; · WHO Guidelines on Hand Hygiene in Health Care</p>",
+      "revisions": []
+    },
+    {
+      "id": "SOP-LAB-024",
+      "title": "Analytical Balance Daily Verification",
+      "department": "Laboratory",
+      "sopType": "Laboratory",
+      "owner": "Priya Nair",
+      "version": "2.0",
+      "status": "InReview",
+      "templateId": "LAB-TPL",
+      "reviewer": "Dr. Samuel Okafor",
+      "reviewAssignedOn": "2026-12-22T08:15:00Z",
+      "createdOn": "2026-12-16T10:00:00Z",
+      "lastUpdated": "2026-12-22T08:15:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Confirm that analytical balances perform within USP &lt;41&gt; limits before each day of use.</p><h2>2. Scope</h2><p>Applies to all 4- and 5-place balances in the QC Chemistry and Microbiology laboratories.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Performs the daily check and records results in the balance log.</li><li><strong>Metrology:</strong> Maintains certified check weights.</li></ul><h2>4. Procedure</h2><ol><li>Level the balance and allow 30 minutes warm-up.</li><li>Weigh 10 mg and 100 g certified weights three times each.</li><li>Tag the balance out of service if repeatability exceeds 0.10%.</li></ol><h2>5. Safety Precautions</h2><p>Handle check weights only with tweezers and gloves.</p><h2>6. References</h2><p>USP &lt;41&gt; Balances · USP &lt;1251&gt; Weighing on an Analytical Balance</p>",
+      "revisions": [
+        {
+          "version": "2.0",
+          "status": "InReview",
+          "author": "Priya Nair",
+          "createdOn": "2026-12-22T08:15:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Confirm that analytical balances perform within USP &lt;41&gt; limits before each day of use.</p><h2>2. Scope</h2><p>Applies to all 4- and 5-place balances in the QC Chemistry and Microbiology laboratories.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Performs the daily check and records results in the balance log.</li><li><strong>Metrology:</strong> Maintains certified check weights.</li></ul><h2>4. Procedure</h2><ol><li>Level the balance and allow 30 minutes warm-up.</li><li>Weigh 10 mg and 100 g certified weights three times each.</li><li>Tag the balance out of service if repeatability exceeds 0.10%.</li></ol><h2>5. Safety Precautions</h2><p>Handle check weights only with tweezers and gloves.</p><h2>6. References</h2><p>USP &lt;41&gt; Balances · USP &lt;1251&gt; Weighing on an Analytical Balance</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-MFG-055",
+      "title": "Tablet Compression Line Clearance",
+      "department": "Manufacturing",
+      "sopType": "Manufacturing",
+      "owner": "Marcus Chen",
+      "version": "1.1",
+      "status": "ChangesRequested",
+      "templateId": "MFG-TPL",
+      "reviewer": "Hannah Lindqvist",
+      "reviewAssignedOn": "2026-12-16T11:00:00Z",
+      "createdOn": "2026-09-02T09:00:00Z",
+      "lastUpdated": "2026-12-19T14:30:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Ensure no materials, documents or product from a previous batch remain on a tablet compression line before the next batch starts.</p><h2>2. Scope</h2><p>Applies to compression suites CS-1 and CS-2.</p><h2>3. Responsibilities</h2><ul><li><strong>Line Operator:</strong> Performs the clearance checklist.</li><li><strong>QC Inspector:</strong> Verifies the clearance and signs the batch record.</li></ul><h2>4. Procedure</h2><ol><li>Remove all tablets, granules and labels of the previous batch.</li><li>Clean the hopper, feed frame and turret.</li><li>Complete the line clearance checklist.</li></ol><h2>5. Safety Precautions</h2><p>Apply LOTO before opening the turret guard.</p><h2>6. References</h2><p>EU GMP Annex 1 · 21 CFR 211.130</p>",
+      "revisions": [
+        {
+          "version": "1.0",
+          "status": "Published",
+          "author": "Dr. Elena Vance",
+          "createdOn": "2026-09-20T10:00:00Z",
+          "note": "Published as controlled SOP",
+          "contentHtml": "<h2>1. Purpose</h2><p>Ensure no materials from a previous batch remain on a tablet compression line.</p><h2>2. Scope</h2><p>Applies to compression suites CS-1 and CS-2.</p><h2>3. Responsibilities</h2><ul><li><strong>Line Operator:</strong> Performs the clearance checklist.</li></ul><h2>4. Procedure</h2><ol><li>Remove all tablets and labels of the previous batch.</li><li>Clean the hopper and turret.</li></ol><h2>5. Safety Precautions</h2><p>Apply LOTO before opening the turret guard.</p><h2>6. References</h2><p>21 CFR 211.130</p>"
+        },
+        {
+          "version": "1.1",
+          "status": "InReview",
+          "author": "Marcus Chen",
+          "createdOn": "2026-12-16T11:00:00Z",
+          "note": "Submitted for review",
+          "contentHtml": "<h2>1. Purpose</h2><p>Ensure no materials, documents or product from a previous batch remain on a tablet compression line before the next batch starts.</p><h2>2. Scope</h2><p>Applies to compression suites CS-1 and CS-2.</p><h2>3. Responsibilities</h2><ul><li><strong>Line Operator:</strong> Performs the clearance checklist.</li><li><strong>QC Inspector:</strong> Verifies the clearance and signs the batch record.</li></ul><h2>4. Procedure</h2><ol><li>Remove all tablets, granules and labels of the previous batch.</li><li>Clean the hopper, feed frame and turret.</li><li>Complete the line clearance checklist.</li></ol><h2>5. Safety Precautions</h2><p>Apply LOTO before opening the turret guard.</p><h2>6. References</h2><p>EU GMP Annex 1 · 21 CFR 211.130</p>"
+        }
+      ]
+    },
+    {
+      "id": "SOP-HLT-121",
+      "title": "Patient Medication Reconciliation at Admission",
+      "department": "Quality Control",
+      "sopType": "Healthcare",
+      "owner": "Rachel Torres",
+      "version": "1.0",
+      "status": "Draft",
+      "templateId": "HLT-TPL",
+      "createdOn": "2026-12-22T15:00:00Z",
+      "lastUpdated": "2026-12-22T15:00:00Z",
+      "contentHtml": "<h2>1. Purpose</h2><p>Reduce medication errors at hospital admission by comparing the patient's home medications with admission orders.</p><h2>2. Scope</h2><p>Applies to admitting pharmacists and nurses in all inpatient units.</p><h2>3. Responsibilities</h2><ul><li><strong>Admitting Pharmacist:</strong> Obtains the best possible medication history.</li><li><strong>Attending Physician:</strong> Resolves discrepancies.</li></ul><h2>4. Procedure</h2><ol><li>Verify patient identity with two identifiers.</li><li>Collect the medication history from the patient, family and pharmacy records.</li><li>Record discrepancies and notify the physician within 24 hours of admission.</li></ol><h2>5. Safety Precautions</h2><p>Protect patient health information in line with HIPAA.</p><h2>6. References</h2><p>Joint Commission NPSG.03.06.01 · WHO High 5s Medication Reconciliation</p>",
+      "revisions": []
+    }
+  ]
+}

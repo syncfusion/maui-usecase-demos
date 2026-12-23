@@ -1,0 +1,15 @@
+[
+  { "id": "RVW-0001", "sopId": "SOP-LAB-019", "version": "3.1", "reviewer": "Dr. Samuel Okafor", "kind": "Comment", "text": "15-minute sonication verified on Lot #26-884.", "createdOn": "2026-12-21T09:40:00Z" },
+  { "id": "RVW-0002", "sopId": "SOP-LAB-019", "version": "3.1", "reviewer": "Dr. Elena Vance", "kind": "Comment", "text": "Fume hood FH-03 sash limit matches the EHS assessment.", "createdOn": "2026-12-21T14:05:00Z" },
+  { "id": "RVW-0003", "sopId": "SOP-HLT-108", "version": "4.0", "reviewer": "Dr. Samuel Okafor", "kind": "ChangesRequested", "text": "Requested explicit CAPA reference number for excursions exceeding 5 minutes.", "createdOn": "2026-12-17T11:05:00Z" },
+  { "id": "RVW-0004", "sopId": "SOP-HLT-108", "version": "4.0", "reviewer": "Dr. Elena Vance", "kind": "Approved", "text": "QA and Cleanroom Engineering approved updated +15.0 Pa alarm escalation threshold.", "createdOn": "2026-12-19T16:21:00Z" },
+  { "id": "RVW-0005", "sopId": "SOP-MFG-017", "version": "1.8", "reviewer": "Hannah Lindqvist", "kind": "Comment", "text": "Thermocouple map attached to the validation protocol VP-AC-2026.", "createdOn": "2026-12-16T10:20:00Z" },
+  { "id": "RVW-0006", "sopId": "SOP-MFG-017", "version": "1.8", "reviewer": "Hannah Lindqvist", "kind": "ChangesRequested", "text": "Add the acceptance criterion for F0 value (≥ 15 minutes) and the bowie-dick test frequency.", "createdOn": "2026-12-18T11:05:00Z" },
+  { "id": "RVW-0007", "sopId": "SOP-LAB-006", "version": "5.2", "reviewer": "Dr. Samuel Okafor", "kind": "Comment", "text": "Incubation range aligned with USP <61> 2026 revision.", "createdOn": "2026-12-10T13:00:00Z" },
+  { "id": "RVW-0008", "sopId": "SOP-LAB-006", "version": "5.2", "reviewer": "Dr. Elena Vance", "kind": "Approved", "text": "Approved for publication.", "createdOn": "2026-12-12T14:30:00Z" },
+  { "id": "RVW-0009", "sopId": "SOP-HLT-092", "version": "3.0", "reviewer": "Dr. Elena Vance", "kind": "Approved", "text": "Excursion response time of 1 hour approved.", "createdOn": "2026-12-09T10:45:00Z" },
+  { "id": "RVW-0010", "sopId": "SOP-MFG-031", "version": "1.3", "reviewer": "Hannah Lindqvist", "kind": "Comment", "text": "Check that the 30-minute sampling interval fits the BL-03 line speed.", "createdOn": "2026-12-13T08:50:00Z" },
+  { "id": "RVW-0011", "sopId": "SOP-LAB-077", "version": "6.0", "reviewer": "Rachel Torres", "kind": "Comment", "text": "Phase I checklist reference updated to form QC-F-077-01.", "createdOn": "2026-12-02T16:00:00Z" },
+  { "id": "RVW-0012", "sopId": "SOP-LAB-077", "version": "6.0", "reviewer": "Dr. Elena Vance", "kind": "Approved", "text": "Approved; aligns with FDA 2022 OOS guidance.", "createdOn": "2026-12-04T15:00:00Z" },
+  { "id": "RVW-0013", "sopId": "SOP-MFG-055", "version": "1.1", "reviewer": "Hannah Lindqvist", "kind": "ChangesRequested", "text": "Add a second-person verification step and list the documents that must be removed.", "createdOn": "2026-12-19T14:30:00Z" }
+]
