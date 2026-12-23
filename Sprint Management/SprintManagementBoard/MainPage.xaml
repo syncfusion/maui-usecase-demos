@@ -198,6 +198,7 @@
                                                        FocusedStrokeThickness="1"
                                                        OutlineCornerRadius="6"
                                                        ShowHint="False"
+                                                       OutlinedPadding="0"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
                                                        HeightRequest="44"
                                                        VerticalOptions="Center">
