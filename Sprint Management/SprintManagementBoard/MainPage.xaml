@@ -6,6 +6,7 @@
              xmlns:kanban="clr-namespace:Syncfusion.Maui.Kanban;assembly=Syncfusion.Maui.Kanban"
              xmlns:buttons="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
              xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             xmlns:inputLayout="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
              xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
              xmlns:calendar="clr-namespace:Syncfusion.Maui.Calendar;assembly=Syncfusion.Maui.Calendar"
              xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
@@ -187,31 +188,30 @@
                           ColumnSpacing="12"
                           RowSpacing="{OnIdiom Phone=12, Default=0}">
 
-                        <Border Grid.Row="0"
-                                Grid.Column="0"
-                                Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
-                                WidthRequest="{OnIdiom Phone=-1, Default=240}"
-                                BackgroundColor="{AppThemeBinding Light=White, Dark=#252525}"
-                                Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
-                                StrokeThickness="1"
-                                StrokeShape="RoundRectangle 6"
-                                Padding="8,0"
-                                HeightRequest="44"
-                                VerticalOptions="Center">
+                        <inputLayout:SfTextInputLayout Grid.Row="0"
+                                                       Grid.Column="0"
+                                                       Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
+                                                       ContainerType="Outlined"
+                                                       ContainerBackground="{AppThemeBinding Light=White, Dark=#252525}"
+                                                       Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#444444}"
+                                                       UnfocusedStrokeThickness="1"
+                                                       FocusedStrokeThickness="1"
+                                                       OutlineCornerRadius="6"
+                                                       Hint="Project"
+                                                       WidthRequest="{OnIdiom Phone=-1, Default=240}"
+                                                       VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
-                                                HeightRequest="44"
                                                 ShowBorder="False"
                                                 ItemsSource="{Binding Projects}"
                                                 DisplayMemberPath="Name"
                                                 SelectedItem="{Binding SelectedProject, Mode=TwoWay}"
-                                                Placeholder="Select project"
                                                 IsClearButtonVisible="False"
                                                 Background="Transparent"
                                                 DropDownBackground="{AppThemeBinding Light=#FFFFFF, Dark=#252525}"
                                                 SelectedDropDownItemBackground="{AppThemeBinding Light=#F2F2F2, Dark=#383838}"
                                                 TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
                                                 DropDownItemTextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
-                        </Border>
+                        </inputLayout:SfTextInputLayout>
 
                         <!-- Assignee avatars -->
                         <HorizontalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}"
