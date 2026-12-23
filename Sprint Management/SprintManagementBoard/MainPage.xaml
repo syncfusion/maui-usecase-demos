@@ -492,21 +492,21 @@
                         </Grid>
 
                         <!-- DATAGRID -->
-                        <Grid x:Name="dataGridView" IsVisible="False">
+                        <Grid x:Name="dataGridView" ColumnDefinitions="*" IsVisible="False">
                             <datagrid:SfDataGrid ItemsSource="{Binding GridUsers}"
-                                                 VerticalScrollBarVisibility="Never"
                                                  AllowGroupExpandCollapse="True"
+                                                 VerticalScrollBarVisibility="Never"
                                                  AutoGenerateColumnsMode="None"
                                                  ColumnWidthMode="Fill"
                                                  HeaderRowHeight="44"
                                                  RowHeight="{OnIdiom Phone=48, Default=62}">
                                 <datagrid:SfDataGrid.Columns>
-                                    <datagrid:DataGridTextColumn HeaderText="Title" MappingName="Title" Width="140" />
+                                    <datagrid:DataGridTextColumn HeaderText="Title" MappingName="Title" />
                                     <datagrid:DataGridTextColumn HeaderText="Description" MappingName="Description" Width="220" />
-                                    <datagrid:DataGridTextColumn HeaderText="Project" MappingName="ProjectId" Width="95" />
-                                    <datagrid:DataGridTextColumn HeaderText="Status" MappingName="Status" Width="130" />
-                                    <datagrid:DataGridDateColumn HeaderText="Start" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="StartDate" Format="dd MMM yy" Width="130" />
-                                    <datagrid:DataGridDateColumn HeaderText="End" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="EndDate" Format="dd MMM yy" Width="100" />
+                                    <datagrid:DataGridTextColumn HeaderText="Project" MappingName="ProjectId" />
+                                    <datagrid:DataGridTextColumn HeaderText="Status" MappingName="Status"  />
+                                    <datagrid:DataGridDateColumn HeaderText="Start" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="StartDate" Format="dd MMM yy"  />
+                                    <datagrid:DataGridDateColumn HeaderText="End" HeaderTextAlignment="Start" CellTextAlignment="Start" MappingName="EndDate" Format="dd MMM yy"  />
                                     <datagrid:DataGridTemplateColumn HeaderText="Progress" Width="160" HeaderTextAlignment="Start" CellTextAlignment="Center">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -528,11 +528,11 @@
                                     <datagrid:DataGridTemplateColumn HeaderText="Priority" Width="100">
                                         <datagrid:DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
-                                                <Border Padding="10,3"
+                                                <Border Padding="10,10"
                                                         StrokeThickness="0"
                                                         HorizontalOptions="Start"
                                                         VerticalOptions="Center"
-                                                        Margin="10,0"
+                                                        Margin="10,0,0,10"
                                                         BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}">
                                                     <Border.StrokeShape>
                                                         <RoundRectangle CornerRadius="10" />
@@ -664,14 +664,14 @@
                        ShowHeader="False"
                        ShowFooter="False"
                        ShowCloseButton="False"
-                       WidthRequest="{OnIdiom Phone=340, Default=640}"
-                       HeightRequest="{OnIdiom Phone=460, Default=460}"
+                       WidthRequest="{OnIdiom Phone=320, Default=520}"
+                       HeightRequest="{OnIdiom Phone=460, Default=380}"
                        Grid.RowSpan="2"
                        Grid.ColumnSpan="2">
             <popup:SfPopup.ContentTemplate>
                 <DataTemplate>
-                    <Border Style="{StaticResource CardBorder}" Padding="20,16">
-                        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+                    <Border Style="{StaticResource CardBorder}" Padding="14,12">
+                        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
                             <Grid Grid.Row="0" ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
                                 <Label Text="{Binding PendingStartText}"
                                        Style="{StaticResource PageTitle}"
@@ -697,14 +697,14 @@
                                    Text="{Binding PendingDaysText}"
                                    Style="{StaticResource MutedLabel}"
                                    HorizontalOptions="Center" />
-                            <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
                                 <calendar:SfCalendar
                                                      SelectionMode="Range"
                                                      RangeSelectionDirection="Both"
                                                      View="Month"
                                                      MinimumDisplayMode="Month"
                                                      MaximumDisplayMode="Month"
-                                                     HeightRequest="280"
+                                                     HeightRequest="220"
                                                      SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
                                                      DisplayDate="{Binding PendingDisplayDate}"
                                                      SelectionBackground="#B4D6FA"
@@ -714,7 +714,7 @@
                                                      ViewChanged="OnCalendarViewChanged"
                                                      SelectionChanged="OnCalendarSelectionChanged">
                                     <calendar:SfCalendar.HeaderView>
-                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="36" ShowNavigationArrows="True" />
+                                        <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="30" ShowNavigationArrows="True" />
                                     </calendar:SfCalendar.HeaderView>
                                     <calendar:SfCalendar.MonthView>
                                         <calendar:CalendarMonthView>
@@ -731,7 +731,7 @@
                                                      View="Month"
                                                      MinimumDisplayMode="Month"
                                                      MaximumDisplayMode="Month"
-                                                     HeightRequest="280"
+                                                     HeightRequest="220"
                                                      SelectedDateRange="{Binding PendingDateRange, Mode=TwoWay}"
                                                      DisplayDate="{Binding PendingNextMonthDate}"
                                                      SelectionBackground="#B4D6FA"
