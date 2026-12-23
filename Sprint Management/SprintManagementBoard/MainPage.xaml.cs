@@ -60,6 +60,10 @@ public partial class MainPage : ContentPage
 	private const double MaxPopupWidth = 330;
 	private const double MaxPopupHeight = 380;
 
+	private DateTime? _taskStartDate;
+	private DateTime? _taskEndDate;
+	private bool _editingStartDate;
+
 	private void ShowDateRange_Clicked(object? sender, EventArgs e)
 	{
 		var start = _viewModel.StartDateFilter ?? DateTime.Today;
@@ -158,10 +162,39 @@ public partial class MainPage : ContentPage
 		PopupDescriptionEditor.Text = string.Empty;
 		if (PopupUserPicker.ItemsSource != null) PopupUserPicker.SelectedIndex = 0;
 		PopupStatusPicker.SelectedIndex = 0;
-		PopupStartDatePicker.SelectedDate = DateTime.Today;
-		PopupEndDatePicker.SelectedDate = DateTime.Today.AddDays(1);
+		SetTaskDate(PopupStartDateText, ref _taskStartDate, DateTime.Today);
+		SetTaskDate(PopupEndDateText, ref _taskEndDate, DateTime.Today.AddDays(1));
 		PopupProgressEntry.Text = "0";
 		taskPopup.IsVisible = true;
+	}
+
+	private void PopupStartDateChip_Tapped(object? sender, TappedEventArgs e) => OpenTaskDatePopup(PopupStartDateChip, _taskStartDate, isStart: true);
+
+	private void PopupEndDateChip_Tapped(object? sender, TappedEventArgs e) => OpenTaskDatePopup(PopupEndDateChip, _taskEndDate, isStart: false);
+
+	private void OpenTaskDatePopup(View chip, DateTime? current, bool isStart)
+	{
+		_editingStartDate = isStart;
+		_viewModel.PendingTaskDate = current ?? DateTime.Today;
+		taskDatePopup.ShowRelativeToView(chip, PopupRelativePosition.AlignBottomLeft, 0, PopupGap);
+		taskDatePopup.IsOpen = true;
+	}
+
+	private void ApplyTaskDate_Clicked(object? sender, EventArgs e)
+	{
+		if (_editingStartDate)
+			SetTaskDate(PopupStartDateText, ref _taskStartDate, _viewModel.PendingTaskDate);
+		else
+			SetTaskDate(PopupEndDateText, ref _taskEndDate, _viewModel.PendingTaskDate);
+		taskDatePopup.IsOpen = false;
+	}
+
+	private void CancelTaskDate_Clicked(object? sender, EventArgs e) => taskDatePopup.IsOpen = false;
+
+	private static void SetTaskDate(Label label, ref DateTime? field, DateTime value)
+	{
+		field = value;
+		label.Text = value.ToString("dd MM yyyy");
 	}
 
 	private async void SavePopup_Clicked(object? sender, EventArgs e)
@@ -180,8 +213,8 @@ public partial class MainPage : ContentPage
 			AssigneeId = selectedUser?.Id,
 			ProjectId = selectedUser?.ProjectId ?? _viewModel.SelectedProject?.Id ?? "Project1",
 			Status = PopupStatusPicker.SelectedItem?.ToString() ?? "Todo",
-			StartDate = PopupStartDatePicker.SelectedDate,
-			EndDate = PopupEndDatePicker.SelectedDate,
+			StartDate = _taskStartDate,
+			EndDate = _taskEndDate,
 			Progress = int.TryParse(PopupProgressEntry.Text, out var p) ? Math.Clamp(p, 0, 100) : 0
 		};
 
