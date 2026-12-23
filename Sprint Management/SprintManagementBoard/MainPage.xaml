@@ -200,7 +200,6 @@
                                                        ShowHint="False"
                                                        HeightRequest="65"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
-                                                       HeightRequest="44"
                                                        VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
                                                 ShowBorder="False"
