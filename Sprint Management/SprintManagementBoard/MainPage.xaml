@@ -462,6 +462,9 @@
                                            RowHeight="{OnIdiom Phone=48, Default=52}"
                                            AutoCalculateDateScheduling="False"
                                            VerticalOptions="Fill">
+                                <gantt:SfGantt.LabelSettings>
+                                    <gantt:GanttLabelSettings TaskLabel="Progress" />
+                                </gantt:SfGantt.LabelSettings>
                                 <gantt:SfGantt.Columns>
                                     <gantt:GanttColumn MappingName="Name" HeaderText="Subject" MinimumWidth="200" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
                                     <gantt:GanttColumn MappingName="StartDate" HeaderText="Start Date" MinimumWidth="110" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
