@@ -174,6 +174,22 @@ public class TasksViewModel : INotifyPropertyChanged
         }
     }
 
+    private DateTime _pendingTaskDate = DateTime.Today;
+
+    /// <summary>
+    /// The date chosen in the task form's date popup. It is copied to the chip when Apply is pressed.
+    /// </summary>
+    public DateTime PendingTaskDate
+    {
+        get => _pendingTaskDate;
+        set
+        {
+            if (_pendingTaskDate == value) return;
+            _pendingTaskDate = value;
+            OnPropertyChanged(nameof(PendingTaskDate));
+        }
+    }
+
     /// <summary>
     /// The month shown when the date popup opens.
     /// </summary>

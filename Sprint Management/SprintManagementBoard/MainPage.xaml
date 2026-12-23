@@ -708,6 +708,43 @@
             </popup:SfPopup.ContentTemplate>
         </popup:SfPopup>
 
+        <popup:SfPopup x:Name="taskDatePopup"
+                       AutoSizeMode="Both"
+                       ShowHeader="False"
+                       ShowFooter="False"
+                       ShowCloseButton="False"
+                       Grid.RowSpan="2"
+                       Grid.ColumnSpan="2">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}" Padding="12,10">
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="8">
+                            <calendar:SfCalendar Grid.Row="0"
+                                                 SelectionMode="Single"
+                                                 SelectedDate="{Binding PendingTaskDate, Mode=TwoWay}"
+                                                 DisplayDate="{Binding PendingTaskDate}"
+                                                 View="Month"
+                                                 MinimumDisplayMode="Month"
+                                                 MaximumDisplayMode="Month"
+                                                 ShowTrailingAndLeadingDates="False"
+                                                 SelectionBackground="#0F6CBD"
+                                                 Background="Transparent"
+                                                 WidthRequest="300"
+                                                 HeightRequest="300">
+                                <calendar:SfCalendar.HeaderView>
+                                    <calendar:CalendarHeaderView TextFormat="MMMM yyyy" Height="30" ShowNavigationArrows="True" />
+                                </calendar:SfCalendar.HeaderView>
+                            </calendar:SfCalendar>
+                            <HorizontalStackLayout Grid.Row="1" HorizontalOptions="End" Spacing="10">
+                                <Button Text="Cancel" Style="{StaticResource SecondaryAction}" Clicked="CancelTaskDate_Clicked" />
+                                <Button Text="Apply" Style="{StaticResource PrimaryAction}" Clicked="ApplyTaskDate_Clicked" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
         <!-- ================= POPUP : TASK DETAILS ================= -->
         <Grid x:Name="taskPopup"
               Grid.RowSpan="2"
@@ -777,19 +814,21 @@
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                             <VerticalStackLayout Spacing="6">
                                     <Label Text="Start date" Style="{StaticResource MutedLabel}" />
-                                    <picker:SfDatePicker x:Name="PopupStartDatePicker" WidthRequest="{OnIdiom Default=240, Phone=170}" HeightRequest="200" Background="Transparent">
-                                        <picker:SfDatePicker.SelectionView >
-                                            <picker:PickerSelectionView CornerRadius="10" Background="{StaticResource PrimaryBrush}" />
-                                        </picker:SfDatePicker.SelectionView>
-                                    </picker:SfDatePicker>
+                                    <Border x:Name="PopupStartDateChip" Style="{StaticResource FieldBorder}" Padding="12,0" HeightRequest="44">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="PopupStartDateChip_Tapped" />
+                                        </Border.GestureRecognizers>
+                                        <Label x:Name="PopupStartDateText" Text="Select date" VerticalOptions="Center" />
+                                    </Border>
                                 </VerticalStackLayout>
                             <VerticalStackLayout Grid.Column="1" Spacing="6">
                                     <Label Text="End date" Style="{StaticResource MutedLabel}" />
-                                    <picker:SfDatePicker x:Name="PopupEndDatePicker" WidthRequest="{OnIdiom Default=240, Phone=170}" HeightRequest="200" Background="Transparent">
-                                        <picker:SfDatePicker.SelectionView >
-                                            <picker:PickerSelectionView CornerRadius="10" Background="{StaticResource PrimaryBrush}" />
-                                        </picker:SfDatePicker.SelectionView>
-                                    </picker:SfDatePicker>
+                                    <Border x:Name="PopupEndDateChip" Style="{StaticResource FieldBorder}" Padding="12,0" HeightRequest="44">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="PopupEndDateChip_Tapped" />
+                                        </Border.GestureRecognizers>
+                                        <Label x:Name="PopupEndDateText" Text="Select date" VerticalOptions="Center" />
+                                    </Border>
                                 </VerticalStackLayout>
                         </Grid>
 
