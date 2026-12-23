@@ -197,7 +197,6 @@
                                                        UnfocusedStrokeThickness="1"
                                                        FocusedStrokeThickness="1"
                                                        OutlineCornerRadius="6"
-                                                       Hint="Project"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
                                                        VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
