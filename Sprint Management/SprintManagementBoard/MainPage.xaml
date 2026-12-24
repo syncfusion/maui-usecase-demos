@@ -196,7 +196,7 @@
                                                        UnfocusedStrokeThickness="1"
                                                        FocusedStrokeThickness="1"
                                                        OutlineCornerRadius="6"
-                                                       InputViewPadding="18,0,0, 12"
+                                                       InputViewPadding="{OnPlatform Android='18,10,0,0', Default='18,0,0,12'}"
                                                        ShowHint="False"
                                                        WidthRequest="{OnIdiom Phone=-1, Default=240}"
                                                        HeightRequest="44"
