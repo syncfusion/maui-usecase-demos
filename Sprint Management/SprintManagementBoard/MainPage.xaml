@@ -203,6 +203,7 @@
                                                        VerticalOptions="Center">
                             <editors:SfComboBox x:Name="ProjectComboBox"
                                                 ShowBorder="False"
+                                                VerticalTextAlignment="{OnPlatform Android=Center}"
                                                 HeightRequest="45"
                                                 ItemsSource="{Binding Projects}"
                                                 DisplayMemberPath="Name"

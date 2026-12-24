@@ -88,9 +88,17 @@ public partial class MainPage : ContentPage
         if (Width <= 0 || Height <= 0)
             return;
 
-        var chipOrigin = PointOnPage(DateRangeChip);
-
         var width = Math.Min(MaxPopupWidth, Width - 2 * PopupMargin);
+
+        if (DeviceInfo.Platform == DevicePlatform.Android)
+        {
+            dateRangePopup.WidthRequest = width;
+            dateRangePopup.HeightRequest = Math.Min(MaxPopupHeight, Height - 2 * PopupMargin);
+            dateRangePopup.IsOpen = true;
+            return;
+        }
+
+        var chipOrigin = PointOnPage(DateRangeChip);
 
         var availableHeight = Height - chipOrigin.Y
                               - DateRangeChip.Height
