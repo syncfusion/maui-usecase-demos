@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SOPQualityManagement.Controls"
+             x:Class="SOPQualityManagement.Controls.StatusChip"
+             x:Name="Root"
+             x:DataType="controls:StatusChip"
+             HorizontalOptions="Start"
+             VerticalOptions="Center">
+    <Border Style="{StaticResource Chip}"
+            BackgroundColor="{Binding Status, Source={x:Reference Root}, Converter={StaticResource StatusColor}}">
+        <Label Text="{Binding Text, Source={x:Reference Root}}"
+               FontFamily="{StaticResource FontSemiBold}"
+               FontSize="{StaticResource FontSizeCaption}"
+               TextColor="{Binding Status, Source={x:Reference Root}, Converter={StaticResource StatusColor}, ConverterParameter=Text}" />
+    </Border>
+</ContentView>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:views="clr-namespace:SOPQualityManagement.Views"
+                xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+                xmlns:models="clr-namespace:SOPQualityManagement.Models"
+                xmlns:controls="clr-namespace:SOPQualityManagement.Controls"
+                xmlns:rte="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+                xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                x:Class="SOPQualityManagement.Views.SOPEditorPage"
+                x:DataType="vm:SOPEditorViewModel"
+                Title="SOP Editor">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <controls:TopBar IsCompact="{Binding IsCompact}" BackCommand="{Binding GoBackCommand}" />
+        <controls:WorkflowStepper Grid.Row="1" ActiveStep="1" IsCompact="{Binding IsCompact}" Margin="16,12,16,0" />
+
+        <!-- No SOP selected -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="24" VerticalOptions="Start" MaximumWidthRequest="520"
+                IsVisible="{Binding HasNoSop}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Select an SOP to edit" Style="{StaticResource HeadlineText}" />
+                <Label Text="Draft and Changes Requested SOPs can be edited." Style="{StaticResource SecondaryText}" />
+                <inputs:SfComboBox x:Name="PickerCombo" ItemsSource="{Binding PickerSops}" DisplayMemberPath="DisplayName"
+                                   SelectedItem="{Binding SelectedPickerSop, Mode=TwoWay}" Placeholder="Choose an SOP"
+                                   HeightRequest="44" IsEditable="False" IsClearButtonVisible="False" />
+                <Button Text="+ Create New SOP" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+                        Command="{Binding CreateNewCommand}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="2" x:Name="Body" Padding="24,16" RowSpacing="12" RowDefinitions="Auto,Auto,Auto,*"
+              IsVisible="{Binding HasSop}">
+            <!-- Header: title, version, status and actions -->
+            <Border Style="{StaticResource Card}" Padding="16,12">
+                <Grid x:Name="HeaderGrid" ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="8">
+                    <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                        <Label Text="{Binding Title}" Style="{StaticResource HeadlineText}" LineBreakMode="WordWrap" />
+                        <HorizontalStackLayout Spacing="8">
+                            <Border Style="{StaticResource MonoChip}"><Label Text="{Binding VersionLabel}" Style="{StaticResource MonoText}" /></Border>
+                            <controls:StatusChip Status="{Binding Status}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <HorizontalStackLayout x:Name="HeaderActions" Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                        <Button Text="Save Draft" Style="{StaticResource SecondaryButton}" Command="{Binding SaveDraftCommand}"
+                                IsVisible="{Binding CanEdit}" AutomationId="SaveDraft" />
+                        <Button Text="{Binding SubmitText}" Style="{StaticResource PrimaryButton}" Command="{Binding SubmitCommand}"
+                                IsVisible="{Binding CanEdit}" AutomationId="SubmitForReview" />
+                        <Button Text="Create Revision" Style="{StaticResource PrimaryButton}" Command="{Binding CreateRevisionCommand}"
+                                IsVisible="{Binding IsPublished}" />
+                        <Button Text="Export PDF" Style="{StaticResource SecondaryButton}" Command="{Binding ExportCommand}"
+                                IsVisible="{Binding IsPublished}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <controls:MessageBanner Grid.Row="1" Message="{Binding ErrorMessage}" IsError="True" DismissCommand="{Binding DismissMessageCommand}" />
+            <controls:MessageBanner Grid.Row="2" Message="{Binding InfoMessage}" DismissCommand="{Binding DismissMessageCommand}" />
+
+            <Grid Grid.Row="3" x:Name="Workspace" ColumnSpacing="16" RowSpacing="8" ColumnDefinitions="*,300" RowDefinitions="Auto,*">
+                <!-- Compact only: Document / Details tabs -->
+                <Grid x:Name="TabStrip" ColumnDefinitions="*,*" IsVisible="False" ColumnSpacing="8">
+                    <Button x:Name="DocumentTab" Text="Document" Style="{StaticResource PrimaryButton}" Clicked="OnDocumentTabClicked" />
+                    <Button x:Name="DetailsTab" Grid.Column="1" Text="Details" Style="{StaticResource SecondaryButton}" Clicked="OnDetailsTabClicked" />
+                </Grid>
+
+                <Border x:Name="EditorCard" Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Label Text="{Binding ReadOnlyReason}" Style="{StaticResource CaptionText}" Margin="12,8"
+                               IsVisible="{Binding IsReadOnly}" />
+                        <rte:SfRichTextEditor x:Name="Editor" Grid.Row="1" TValue="HTML" ShowToolbar="True"
+                                              Placeholder="Write the SOP content…" AutomationId="SopEditor">
+                            <rte:SfRichTextEditor.ToolbarItems>
+                                <rte:RichTextToolbarItem Type="Undo" />
+                                <rte:RichTextToolbarItem Type="Redo" />
+                                <rte:RichTextToolbarItem Type="Separator" />
+                                <rte:RichTextToolbarItem Type="ParagraphFormat" />
+                                <rte:RichTextToolbarItem Type="Bold" />
+                                <rte:RichTextToolbarItem Type="Italic" />
+                                <rte:RichTextToolbarItem Type="Underline" />
+                                <rte:RichTextToolbarItem Type="Separator" />
+                                <rte:RichTextToolbarItem Type="Alignment" />
+                                <rte:RichTextToolbarItem Type="BulletList" />
+                                <rte:RichTextToolbarItem Type="NumberList" />
+                                <rte:RichTextToolbarItem Type="Table" />
+                            </rte:SfRichTextEditor.ToolbarItems>
+                        </rte:SfRichTextEditor>
+                    </Grid>
+                </Border>
+
+                <!-- Metadata panel -->
+                <ScrollView x:Name="MetaPanel" Grid.Column="1" Grid.Row="1">
+                    <VerticalStackLayout Spacing="12">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Document Metadata" Style="{StaticResource TitleText}" />
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="SOP ID" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding SopId}" Style="{StaticResource MonoText}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="SOP Type" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding SopType}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Department" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding Department}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Owner" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding Owner}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Version" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding VersionLabel}" Style="{StaticResource MonoText}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Status" Style="{StaticResource CaptionText}" /><controls:StatusChip Grid.Column="1" Status="{Binding Status}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Effective Target" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding TargetLabel}" Style="{StaticResource MonoText}" /></Grid>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" IsVisible="{Binding HasChangeRequests}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Requested changes" Style="{StaticResource TitleText}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ChangeRequests}" Spacing="8">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="models:ReviewCommentModel">
+                                            <Border BackgroundColor="{StaticResource WarningBackground}" StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 6" Padding="10">
+                                                <VerticalStackLayout Spacing="4">
+                                                    <Label Text="{Binding Text}" LineBreakMode="WordWrap" />
+                                                    <Label Text="{Binding Reviewer, StringFormat='{0}'}" Style="{StaticResource CaptionText}" />
+                                                    <Label Text="{Binding DateLabel}" Style="{StaticResource CaptionText}" />
+                                                </VerticalStackLayout>
+                                            </Border>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+        </Grid>
+    </Grid>
+</views:BasePage>

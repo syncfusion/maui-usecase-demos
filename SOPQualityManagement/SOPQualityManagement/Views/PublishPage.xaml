@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:views="clr-namespace:SOPQualityManagement.Views"
+                xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+                xmlns:controls="clr-namespace:SOPQualityManagement.Controls"
+                xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                xmlns:sign="clr-namespace:Syncfusion.Maui.SignaturePad;assembly=Syncfusion.Maui.SignaturePad"
+                xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+                xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
+                x:Class="SOPQualityManagement.Views.PublishPage"
+                x:DataType="vm:PublishViewModel"
+                Title="Sign &amp; Publish">
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*">
+            <controls:TopBar IsCompact="{Binding IsCompact}" BackCommand="{Binding GoBackCommand}" />
+            <controls:WorkflowStepper Grid.Row="1" ActiveStep="3" IsCompact="{Binding IsCompact}" Margin="16,12,16,0" />
+
+            <!-- No approved SOP selected -->
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="24" VerticalOptions="Start" MaximumWidthRequest="520"
+                    IsVisible="{Binding HasNoSop}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Select an approved SOP to publish" Style="{StaticResource HeadlineText}" />
+                    <Label Text="Only Approved SOPs can be signed and published." Style="{StaticResource SecondaryText}" />
+                    <inputs:SfComboBox ItemsSource="{Binding PickerSops}" DisplayMemberPath="DisplayName"
+                                       SelectedItem="{Binding SelectedPickerSop, Mode=TwoWay}" Placeholder="Choose an approved SOP"
+                                       HeightRequest="44" IsEditable="False" IsClearButtonVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ScrollView Grid.Row="2" IsVisible="{Binding HasSop}">
+                <Grid x:Name="Body" Padding="24,16" RowSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <Border Style="{StaticResource Card}" Padding="16,12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Title}" Style="{StaticResource HeadlineText}" LineBreakMode="WordWrap" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border Style="{StaticResource MonoChip}"><Label Text="{Binding VersionLabel}" Style="{StaticResource MonoText}" /></Border>
+                                    <controls:StatusChip Status="{Binding Status}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" IsVisible="{Binding IsDesktop}">
+                                <Label Text="{Binding SopId}" Style="{StaticResource MonoText}" HorizontalTextAlignment="End" />
+                                <Label Text="{Binding Department}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Publication confirmation banner -->
+                    <Border Grid.Row="1" IsVisible="{Binding IsBannerVisible}" BackgroundColor="{StaticResource SuccessBackground}"
+                            Stroke="{StaticResource Success}" StrokeShape="RoundRectangle 8" Padding="14,10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="{x:Static controls:Icons.CheckCircle}" Style="{StaticResource IconText}" TextColor="{StaticResource Success}" />
+                            <Label Grid.Column="1" Text="{Binding BannerText}" TextColor="{StaticResource Success}" LineBreakMode="WordWrap"
+                                   FontFamily="{StaticResource FontSemiBold}" VerticalOptions="Center" />
+                            <Button Grid.Column="2" Text="View Audit Timeline →" Style="{StaticResource LinkButton}" Command="{Binding ViewTimelineCommand}" />
+                        </Grid>
+                    </Border>
+                    <controls:MessageBanner Grid.Row="2" Message="{Binding ErrorMessage}" IsError="True" DismissCommand="{Binding DismissMessageCommand}" />
+
+                    <Grid Grid.Row="3" x:Name="Workspace" ColumnSpacing="16" RowSpacing="12" ColumnDefinitions="*,380" RowDefinitions="Auto,Auto">
+                        <!-- Approved document preview -->
+                        <Border x:Name="PreviewCard" Style="{StaticResource Card}" VerticalOptions="Start">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding SopId, StringFormat='{0} · EXECUTED RELEASE PREVIEW'}" Style="{StaticResource MonoLinkText}" />
+                                </Grid>
+                                <Label Text="{Binding Title}" Style="{StaticResource HeadlineText}" />
+                                <Label Text="{Binding ContentHtml}" TextType="Html" TextColor="{StaticResource TextPrimary}" />
+                                <Border BackgroundColor="{StaticResource SurfaceAccent}" Stroke="{StaticResource Border}" StrokeShape="RoundRectangle 6" Padding="12,8">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="Electronic Approval Block" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeCaption}" />
+                                        <Label Text="{Binding ApprovalSummary}" Style="{StaticResource CaptionText}" LineBreakMode="WordWrap" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Publication and signature -->
+                        <Border x:Name="PublishCard" Grid.Column="1" Style="{StaticResource Card}" VerticalOptions="Start">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="Publication &amp; Signature" Style="{StaticResource TitleText}" />
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Approver Name" Style="{StaticResource CaptionText}" /><Label Grid.Column="1" Text="{Binding ApproverName}" /></Grid>
+                                <Grid ColumnDefinitions="*,Auto"><Label Text="Approval Status" Style="{StaticResource CaptionText}" /><controls:StatusChip Grid.Column="1" Status="{Binding Status}" /></Grid>
+
+                                <VerticalStackLayout>
+                                    <Label Text="Effective Date" Style="{StaticResource FieldLabel}" />
+                                    <Border Style="{StaticResource InputBox}" Padding="12,0" HeightRequest="40">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding OpenDatePickerCommand}" />
+                                        </Border.GestureRecognizers>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding EffectiveLabel}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{x:Static controls:Icons.Calendar}" Style="{StaticResource IconText}" TextColor="{StaticResource TextSecondary}" />
+                                        </Grid>
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout>
+                                    <Label Text="Signature Capture (Syncfusion Signature Pad)" Style="{StaticResource FieldLabel}" />
+                                    <Border Style="{StaticResource InputBox}" Padding="0" HeightRequest="150">
+                                        <sign:SfSignaturePad x:Name="Signature" Background="White" StrokeColor="{StaticResource PrimaryDark}"
+                                                             MinimumStrokeThickness="1" MaximumStrokeThickness="3"
+                                                             IsEnabled="{Binding IsEditable}" AutomationId="SignaturePad" />
+                                    </Border>
+                                    <Label Text="Signature capture is for demonstration only and is not a legally binding digital signature."
+                                           Style="{StaticResource CaptionText}" Margin="0,4,0,0" LineBreakMode="WordWrap" />
+                                </VerticalStackLayout>
+
+                                <Label Text="{Binding FieldError}" Style="{StaticResource ErrorText}" IsVisible="{Binding FieldError, Converter={StaticResource HasValue}}" />
+                                <Label Text="{Binding NotApprovedReason}" Style="{StaticResource ErrorText}" IsVisible="{Binding NotApprovedReason, Converter={StaticResource HasValue}}" />
+
+                                <Grid x:Name="ButtonRow" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <Button Text="Clear Signature" Style="{StaticResource SecondaryButton}" Clicked="OnClearClicked" IsEnabled="{Binding IsEditable}" />
+                                    <Button Grid.Column="1" Text="Publish SOP" Style="{StaticResource PrimaryButton}" Command="{Binding RequestPublishCommand}"
+                                            IsEnabled="{Binding CanPublish}" AutomationId="PublishSop" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </ScrollView>
+        </Grid>
+
+        <picker:SfDatePicker x:Name="EffectiveDatePicker" Mode="Dialog" IsOpen="{Binding IsDatePickerOpen, Mode=TwoWay}"
+                             OkButtonClicked="OnDateOkClicked">
+            <picker:SfDatePicker.HeaderView>
+                <picker:PickerHeaderView Text="Effective Date" Height="40" />
+            </picker:SfDatePicker.HeaderView>
+            <picker:SfDatePicker.FooterView>
+                <picker:PickerFooterView ShowOkButton="True" Height="40" />
+            </picker:SfDatePicker.FooterView>
+        </picker:SfDatePicker>
+
+        <popup:SfPopup IsOpen="{Binding IsConfirmOpen, Mode=TwoWay}" HeaderTitle="Publish SOP" ShowFooter="False" ShowCloseButton="True"
+                       WidthRequest="420" AutoSizeMode="Height" StaysOpen="True">
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate x:DataType="vm:PublishViewModel">
+                    <VerticalStackLayout Padding="16" Spacing="12">
+                        <Label LineBreakMode="WordWrap"
+                               Text="{Binding EffectiveLabel, StringFormat='Publish this SOP with the captured signature, effective {0}? It becomes read-only.'}" />
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                            <Button Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding CancelConfirmCommand}" />
+                            <Button Text="Publish" Style="{StaticResource PrimaryButton}" Command="{Binding ConfirmPublishCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+    </Grid>
+</views:BasePage>

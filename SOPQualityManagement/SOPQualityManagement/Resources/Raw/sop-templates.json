@@ -1,0 +1,37 @@
+{
+  "departments": [ "Manufacturing", "Laboratory", "Quality Control" ],
+  "sopTypes": [ "Healthcare", "Laboratory", "Manufacturing" ],
+  "users": [
+    { "name": "Dr. Elena Vance", "title": "QA Director", "department": "Quality Control", "isDefaultReviewer": false },
+    { "name": "Rachel Torres", "title": "QC Manager", "department": "Quality Control", "isDefaultReviewer": true },
+    { "name": "David Kowalski", "title": "Quality Engineer", "department": "Quality Control", "isDefaultReviewer": false },
+    { "name": "Dr. Samuel Okafor", "title": "Laboratory QA Reviewer", "department": "Laboratory", "isDefaultReviewer": true },
+    { "name": "Priya Nair", "title": "Senior Lab Analyst", "department": "Laboratory", "isDefaultReviewer": false },
+    { "name": "Hannah Lindqvist", "title": "Manufacturing QA Lead", "department": "Manufacturing", "isDefaultReviewer": true },
+    { "name": "Marcus Chen", "title": "Manufacturing Lead", "department": "Manufacturing", "isDefaultReviewer": false },
+    { "name": "Kevin Patel", "title": "Process Engineer", "department": "Manufacturing", "isDefaultReviewer": false }
+  ],
+  "templates": [
+    {
+      "id": "HLT-TPL",
+      "name": "Healthcare SOP",
+      "description": "Clinical, compounding, and HIPAA-aligned patient safety structure.",
+      "sopType": "Healthcare",
+      "contentHtml": "<h2>1. Purpose</h2><p>Describe the patient-safety or clinical objective this procedure controls and the risk it reduces.</p><h2>2. Scope</h2><p>Name the care units, pharmacy areas, staff roles and patient populations this procedure applies to.</p><h2>3. Responsibilities</h2><ul><li><strong>Clinical Lead:</strong> Ensures staff are trained and the procedure is followed.</li><li><strong>Pharmacy / Compounding Staff:</strong> Perform the steps and record results.</li><li><strong>Quality Assurance:</strong> Reviews records and investigates deviations.</li></ul><h2>4. Procedure</h2><ol><li>Verify patient identity with two identifiers before any intervention.</li><li>Prepare the work area and confirm the required supplies and labels.</li><li>Perform the task as trained and document each step in the record.</li><li>Escalate any deviation to the Clinical Lead immediately.</li></ol><h2>5. Safety Precautions</h2><p>Follow hand hygiene and PPE requirements. Protect patient health information in line with HIPAA.</p><h2>6. References</h2><p>USP &lt;797&gt; Pharmaceutical Compounding – Sterile Preparations; HIPAA Privacy Rule 45 CFR 164.</p>"
+    },
+    {
+      "id": "LAB-TPL",
+      "name": "Laboratory SOP",
+      "description": "Analytical assay, USP <621> calibration, and OOS reporting blocks.",
+      "sopType": "Laboratory",
+      "contentHtml": "<h2>1. Purpose</h2><p>Define how the analytical method or laboratory operation is performed so that results are accurate, traceable and reproducible.</p><h2>2. Scope</h2><p>Name the instruments, methods, sample types and laboratory areas covered by this procedure.</p><h2>3. Responsibilities</h2><ul><li><strong>Analyst:</strong> Performs the method and records raw data.</li><li><strong>Second-Person Reviewer:</strong> Verifies calculations and data integrity.</li><li><strong>Laboratory Supervisor:</strong> Approves results and opens OOS investigations.</li></ul><h2>4. Procedure</h2><ol><li>Confirm the instrument is calibrated and the system suitability criteria are met.</li><li>Prepare standards and samples as described in the method.</li><li>Run the sequence and record results in the laboratory notebook.</li><li>Report any out-of-specification result within one working day.</li></ol><h2>5. Safety Precautions</h2><p>Wear a lab coat, safety glasses and nitrile gloves. Handle solvents in a fume hood.</p><h2>6. References</h2><p>USP &lt;621&gt; Chromatography; 21 CFR 211.194 Laboratory Records.</p>"
+    },
+    {
+      "id": "MFG-TPL",
+      "name": "Manufacturing SOP",
+      "description": "Equipment calibration, LOTO safety precautions, and batch tolerance tables.",
+      "sopType": "Manufacturing",
+      "contentHtml": "<h2>1. Purpose</h2><p>Establish a repeatable, auditable procedure for the manufacturing operation so that equipment and product stay within tolerance.</p><h2>2. Scope</h2><p>Name the production lines, equipment and shifts covered by this procedure.</p><h2>3. Responsibilities</h2><ul><li><strong>Line Operator:</strong> Performs the steps and records results in the batch record.</li><li><strong>Maintenance Technician:</strong> Applies lockout/tagout and performs adjustments.</li><li><strong>Quality Control Inspector:</strong> Verifies results and releases the equipment.</li></ul><h2>4. Procedure</h2><ol><li>Apply lockout/tagout (LOTO) to the equipment before any adjustment.</li><li>Clean and inspect the equipment as specified.</li><li>Measure the critical parameters and record them in the tolerance table below.</li><li>Remove LOTO and release the equipment after QC verification.</li></ol><table><tr><th>Checkpoint</th><th>Tolerance</th><th>Instrument</th></tr><tr><td>Critical parameter 1</td><td>± 0.005 mm</td><td>Calibrated gauge</td></tr></table><h2>5. Safety Precautions</h2><p>ANSI Z87.1 safety glasses and cut-resistant gloves are mandatory. Never operate equipment while LOTO is applied.</p><h2>6. References</h2><p>ISO 9001:2015 §7.1.5; OSHA 29 CFR 1910.147 (Control of Hazardous Energy).</p>"
+    }
+  ]
+}

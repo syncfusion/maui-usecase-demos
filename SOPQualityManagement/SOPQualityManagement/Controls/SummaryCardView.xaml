@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Border xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+        x:Class="SOPQualityManagement.Controls.SummaryCardView"
+        x:DataType="vm:SummaryCard"
+        Style="{StaticResource Card}" Padding="14,12">
+    <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+        <Label Text="{Binding Title}" Style="{StaticResource OverlineText}" LineBreakMode="TailTruncation" />
+        <Label Grid.Column="1" Style="{StaticResource IconText}" Text="{Binding Icon}" TextColor="{StaticResource Primary}" />
+        <Label Grid.Row="1" Text="{Binding Value}" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource FontSizeDisplay}" />
+        <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Caption}" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
+    </Grid>
+</Border>

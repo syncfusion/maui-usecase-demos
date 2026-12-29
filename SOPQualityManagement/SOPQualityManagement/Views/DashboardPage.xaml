@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:views="clr-namespace:SOPQualityManagement.Views"
+                xmlns:vm="clr-namespace:SOPQualityManagement.ViewModels"
+                xmlns:controls="clr-namespace:SOPQualityManagement.Controls"
+                xmlns:grid="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
+                xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                x:Class="SOPQualityManagement.Views.DashboardPage"
+                x:DataType="vm:DashboardViewModel"
+                Title="Dashboard">
+    <Grid RowDefinitions="Auto,*">
+        <controls:TopBar IsCompact="{Binding IsCompact}" ShowBack="False" />
+
+        <Grid Grid.Row="1" x:Name="Body" Padding="24,20" RowSpacing="16" RowDefinitions="Auto,Auto,Auto,*">
+            <!-- Title and primary action -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="SOP Dashboard" Style="{StaticResource DisplayText}" />
+                    <Label Text="Controlled Standard Operating Procedures across Manufacturing, Laboratory and Quality Control"
+                           Style="{StaticResource SecondaryText}" IsVisible="{Binding IsDesktop}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Text="+ Create New SOP" VerticalOptions="Center"
+                        Command="{Binding CreateNewCommand}" />
+            </Grid>
+
+            <controls:MessageBanner Grid.Row="1" Message="{Binding InfoMessage}" DismissCommand="{Binding DismissMessageCommand}" />
+
+            <!-- Summary cards: four in a row on desktop, two columns when compact (arranged in code-behind) -->
+            <Grid Grid.Row="2" x:Name="CardsGrid" ColumnSpacing="12" RowSpacing="12">
+                <controls:SummaryCardView BindingContext="{Binding TotalCard}" />
+                <controls:SummaryCardView BindingContext="{Binding DraftsCard}" />
+                <controls:SummaryCardView BindingContext="{Binding PendingCard}" />
+                <controls:SummaryCardView BindingContext="{Binding PublishedCard}" />
+            </Grid>
+
+            <!-- Grid with search and filters -->
+            <Border Grid.Row="3" Style="{StaticResource Card}" Padding="0">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!-- Desktop: one row. Compact: search on top, the two filters side by side (arranged in code-behind). -->
+                    <Grid x:Name="FilterBar" Padding="12" ColumnSpacing="16" RowSpacing="8">
+                        <Border x:Name="SearchBox" Style="{StaticResource InputBox}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                                <Label Style="{StaticResource IconText}" Text="{x:Static controls:Icons.Search}" TextColor="{StaticResource TextMuted}" />
+                                <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Search by SOP ID or document title…"
+                                       ClearButtonVisibility="WhileEditing" SemanticProperties.Description="Search SOPs by ID or title" />
+                            </Grid>
+                        </Border>
+                        <Grid x:Name="DepartmentFilter" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="Department" Style="{StaticResource FieldLabel}" VerticalOptions="Center" Margin="0" IsVisible="{Binding IsDesktop}" />
+                            <inputs:SfComboBox x:Name="DepartmentCombo" Grid.Column="1" ItemsSource="{Binding DepartmentOptions}"
+                                               SelectedItem="{Binding SelectedDepartment, Mode=TwoWay}"
+                                               HeightRequest="44" IsEditable="False" IsClearButtonVisible="False"
+                                               SemanticProperties.Description="Filter by department" />
+                        </Grid>
+                        <Grid x:Name="StatusFilter" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="Status" Style="{StaticResource FieldLabel}" VerticalOptions="Center" Margin="0" IsVisible="{Binding IsDesktop}" />
+                            <inputs:SfComboBox x:Name="StatusCombo" Grid.Column="1" ItemsSource="{Binding StatusOptions}"
+                                               SelectedItem="{Binding SelectedStatus, Mode=TwoWay}"
+                                               HeightRequest="44" IsEditable="False" IsClearButtonVisible="False"
+                                               SemanticProperties.Description="Filter by status" />
+                        </Grid>
+                    </Grid>
+
+                    <grid:SfDataGrid Grid.Row="1" x:Name="SopGrid" ItemsSource="{Binding Rows}"
+                                     AutoGenerateColumnsMode="None" SortingMode="Single" AllowTriStateSorting="True"
+                                     SelectionMode="None" ColumnWidthMode="None" HeaderRowHeight="48" RowHeight="52"
+                                     GridLinesVisibility="Horizontal" HeaderGridLinesVisibility="Horizontal"
+                                     CellTapped="OnCellTapped" SizeChanged="OnGridSizeChanged">
+                        <grid:SfDataGrid.DefaultStyle>
+                            <grid:DataGridStyle HeaderRowBackground="{StaticResource SurfaceMuted}"
+                                                HeaderRowTextColor="{StaticResource TextSecondary}"
+                                                HeaderRowFontFamily="InterSemiBold" HeaderRowFontSize="12"
+                                                RowFontFamily="InterRegular" RowFontSize="13"
+                                                RowTextColor="{StaticResource TextPrimary}"
+                                                GridLineColor="{StaticResource Border}"
+                                                HeaderGridLineColor="{StaticResource Border}"
+                                                RowHoveredBackground="{StaticResource SurfaceAccent}"
+                                                SortIconColor="{StaticResource Primary}" />
+                        </grid:SfDataGrid.DefaultStyle>
+                        <grid:SfDataGrid.EmptyView>
+                            <VerticalStackLayout Padding="24" Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Label Style="{StaticResource IconText}" Text="{x:Static controls:Icons.Search}" FontSize="28" TextColor="{StaticResource TextMuted}" />
+                                <Label Text="No SOPs match your filters" Style="{StaticResource TitleText}" HorizontalTextAlignment="Center" />
+                                <Label Text="Clear the search or choose another department or status." Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </grid:SfDataGrid.EmptyView>
+                        <grid:SfDataGrid.Columns>
+                            <!-- Compact only: one card-style cell per SOP, as in the mobile design. -->
+                            <grid:DataGridTemplateColumn x:Name="CompactColumn" MappingName="Sop" HeaderText="SOP Documents" AllowSorting="False" Visible="False">
+                                <grid:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:SopRow">
+                                        <Grid Padding="12,8" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="2" ColumnSpacing="8">
+                                            <Label Style="{StaticResource MonoLinkText}">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding Id}" />
+                                                        <Span Text=" · " />
+                                                        <Span Text="{Binding VersionLabel}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Title}" FontFamily="{StaticResource FontSemiBold}" LineBreakMode="TailTruncation" />
+                                            <Label Grid.Row="2" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" VerticalOptions="Center">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding Department}" />
+                                                        <Span Text=" · " />
+                                                        <Span Text="{Binding Owner}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <controls:StatusChip Grid.Row="2" Grid.Column="1" Status="{Binding Status}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </grid:DataGridTemplateColumn.CellTemplate>
+                            </grid:DataGridTemplateColumn>
+                            <!-- Fixed widths; code-behind gives Document Title the rest (the grid scrolls sideways below its minimum). -->
+                            <grid:DataGridTemplateColumn x:Name="IdColumn" MappingName="Id" HeaderText="SOP ID" Width="115" HeaderTextAlignment="Start">
+                                <grid:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:SopRow">
+                                        <Label Text="{Binding Id}" Style="{StaticResource MonoLinkText}" VerticalOptions="Center" Padding="8,0" />
+                                    </DataTemplate>
+                                </grid:DataGridTemplateColumn.CellTemplate>
+                            </grid:DataGridTemplateColumn>
+                            <grid:DataGridTextColumn x:Name="TitleColumn" MappingName="Title" HeaderText="Document Title" Width="260"
+                                                     LineBreakMode="TailTruncation" HeaderTextAlignment="Start" />
+                            <grid:DataGridTextColumn x:Name="DepartmentColumn" MappingName="Department" HeaderText="Department" Width="135" LineBreakMode="TailTruncation" HeaderTextAlignment="Start" />
+                            <grid:DataGridTextColumn x:Name="OwnerColumn" MappingName="Owner" HeaderText="Owner" Width="135" LineBreakMode="TailTruncation" HeaderTextAlignment="Start" />
+                            <grid:DataGridTextColumn x:Name="VersionColumn" MappingName="VersionLabel" HeaderText="Version" Width="85" HeaderTextAlignment="Start" />
+                            <grid:DataGridTemplateColumn x:Name="StatusColumn" MappingName="Status" HeaderText="Status" Width="150" HeaderTextAlignment="Start">
+                                <grid:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:SopRow">
+                                        <controls:StatusChip Status="{Binding Status}" Margin="8,0" VerticalOptions="Center" HorizontalOptions="Start" />
+                                    </DataTemplate>
+                                </grid:DataGridTemplateColumn.CellTemplate>
+                            </grid:DataGridTemplateColumn>
+                            <grid:DataGridTextColumn x:Name="UpdatedColumn" MappingName="LastUpdatedLabel" HeaderText="Last Updated" Width="105" HeaderTextAlignment="Start" />
+                            <grid:DataGridTemplateColumn x:Name="ActionsColumn" MappingName="Actions" HeaderText="Actions" Width="235" AllowSorting="False" HeaderTextAlignment="Start">
+                                <grid:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:SopRow">
+                                        <HorizontalStackLayout Spacing="2" VerticalOptions="Center" Padding="4,0">
+                                            <Button Style="{StaticResource LinkButton}" Text="Open" Clicked="OnOpenClicked" />
+                                            <Button Style="{StaticResource LinkButton}" Text="Edit" Clicked="OnEditClicked" IsEnabled="{Binding CanEdit}" />
+                                            <Button Style="{StaticResource LinkButton}" Text="Review" Clicked="OnReviewClicked" IsEnabled="{Binding CanReview}" />
+                                            <Button Style="{StaticResource LinkButton}" Text="Sign" Clicked="OnSignClicked" IsEnabled="{Binding CanSign}" />
+                                            <Button Style="{StaticResource LinkButton}" Text="Audit" Clicked="OnAuditClicked" />
+                                        </HorizontalStackLayout>
+                                    </DataTemplate>
+                                </grid:DataGridTemplateColumn.CellTemplate>
+                            </grid:DataGridTemplateColumn>
+                        </grid:SfDataGrid.Columns>
+                    </grid:SfDataGrid>
+
+                    <Label Grid.Row="2" Text="{Binding ResultSummary}" Style="{StaticResource CaptionText}" Padding="12,10" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</views:BasePage>
