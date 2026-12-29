@@ -6,6 +6,7 @@
              xmlns:core="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
              xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
+             xmlns:toolkit="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
              xmlns:listview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
              xmlns:vm="clr-namespace:mind_map_maker.ViewModels"
              xmlns:controls="clr-namespace:mind_map_maker.Controls"
@@ -90,10 +91,10 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="35,45,48,*,Auto">
+    <Grid x:Name="RootGrid" RowDefinitions="35,45,48,*,Auto">
 
         <!-- Row 1: diagram title -->
-        <Grid Grid.Row="0" BackgroundColor="#046AE5">
+        <Grid Grid.Row="0" BackgroundColor="#046AE5" IsVisible="{Binding IsDesktopLayout}">
             <Label Text="{Binding MapTitle}"
                    TextColor="White"
                    FontSize="14"
@@ -104,7 +105,7 @@
         </Grid>
 
         <!-- Row 2: menu bar on the left, Syncfusion branding on the right -->
-        <Grid Grid.Row="1" BackgroundColor="#046AE5" ColumnDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="1" BackgroundColor="#046AE5" ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding IsDesktopLayout}">
             <HorizontalStackLayout Grid.Column="0" Padding="24,0,0,0" Spacing="0">
                 <buttons:SfButton x:Name="FileMenuButton" Text="File" WidthRequest="56" HeightRequest="45"
                                   Background="#046AE5" TextColor="White" FontSize="17" CornerRadius="0"
@@ -137,8 +138,33 @@
             </HorizontalStackLayout>
         </Grid>
 
+        <!-- Mobile header: title, undo, redo and the options menu (replaces the desktop menu bar on phones) -->
+        <Grid Grid.Row="1" BackgroundColor="#046AE5" ColumnDefinitions="*,Auto,Auto,Auto" Padding="16,0,8,0" ColumnSpacing="2"
+              IsVisible="{Binding IsMobileLayout}">
+            <Label Grid.Column="0" Text="{Binding MapTitle}" TextColor="White" FontSize="16" FontAttributes="Bold"
+                   VerticalOptions="Center" LineBreakMode="TailTruncation" />
+            <Label Grid.Column="1" Text="&#x21B6;" TextColor="White" FontSize="22" VerticalOptions="Center" Padding="10,4"
+                   SemanticProperties.Description="Undo">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding UndoCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="2" Text="&#x21B7;" TextColor="White" FontSize="22" VerticalOptions="Center" Padding="10,4"
+                   SemanticProperties.Description="Redo">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding RedoCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="3" Text="&#x22EE;" TextColor="White" FontSize="24" FontAttributes="Bold" VerticalOptions="Center" Padding="10,4"
+                   SemanticProperties.Description="Diagram and text view options">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenMobileMenuCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
         <!-- Row 3: toolbar, tools, topic commands, arrangement, view mode, zoom, properties toggle -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E3E3E3" Padding="8,0" ColumnSpacing="8">
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" BackgroundColor="#E3E3E3" Padding="8,0" ColumnSpacing="8" IsVisible="{Binding IsDesktopLayout}">
             <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
                 <buttons:SfButton Text="↖" ToolTipProperties.Text="Selection tool"
                                   WidthRequest="36" HeightRequest="36" CornerRadius="6" Padding="0" FontSize="16"
@@ -196,7 +222,7 @@
         <!-- Body: canvas with rulers on the left, Properties panel on the right -->
         <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
 
-            <Grid Grid.Column="0" RowDefinitions="24,*" ColumnDefinitions="24,*" BackgroundColor="White">
+            <Grid x:Name="RulerGrid" Grid.Column="0" RowDefinitions="24,*" ColumnDefinitions="24,*" BackgroundColor="White">
                 <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#F2F2F2" StrokeThickness="0" />
                 <GraphicsView x:Name="HorizontalRuler" Grid.Row="0" Grid.Column="1" />
                 <GraphicsView x:Name="VerticalRuler" Grid.Row="1" Grid.Column="0" />
@@ -219,16 +245,26 @@
                 </Grid>
             </Grid>
 
-            <!-- Properties panel -->
-            <Border Grid.Column="1"
-                    IsVisible="{Binding IsPropertiesVisible}"
+            <!-- Properties panel: in the side column on desktop, moved into MobileSheet on phones -->
+            <ContentView x:Name="PropertiesHost" Grid.Column="1">
+            <Border x:Name="PropertiesPanel"
+                    IsVisible="{Binding IsPropertiesPanelVisible}"
                     WidthRequest="270"
                     BackgroundColor="#F2F2F2"
                     StrokeThickness="0">
                 <ScrollView>
                     <VerticalStackLayout Padding="14,12" Spacing="14">
 
-                        <Label Text="Properties" FontAttributes="Bold" FontSize="16" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Properties" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="&#x2715;" FontSize="18" TextColor="#424242" Padding="10,4"
+                                   VerticalOptions="Center" IsVisible="{Binding IsMobileLayout}"
+                                   SemanticProperties.Description="Close properties">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseStyleSheetCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
 
                         <VerticalStackLayout Spacing="8" IsVisible="{Binding HasSelection}">
                         </VerticalStackLayout>
@@ -240,25 +276,25 @@
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Balanced}" />
                                 </Border.GestureRecognizers>
-                                <GraphicsView x:Name="BalancedThumb" />
+                                <GraphicsView x:Name="BalancedThumb" InputTransparent="True" />
                             </Border>
                             <Border Grid.Column="1" HeightRequest="56" StrokeShape="RoundRectangle 6" Stroke="{Binding RightBorder}" StrokeThickness="2" BackgroundColor="White">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Right}" />
                                 </Border.GestureRecognizers>
-                                <GraphicsView x:Name="RightThumb" />
+                                <GraphicsView x:Name="RightThumb" InputTransparent="True" />
                             </Border>
                             <Border Grid.Column="2" HeightRequest="56" StrokeShape="RoundRectangle 6" Stroke="{Binding LeftBorder}" StrokeThickness="2" BackgroundColor="White">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Left}" />
                                 </Border.GestureRecognizers>
-                                <GraphicsView x:Name="LeftThumb" />
+                                <GraphicsView x:Name="LeftThumb" InputTransparent="True" />
                             </Border>
                             <Border Grid.Column="3" HeightRequest="56" StrokeShape="RoundRectangle 6" Stroke="{Binding CompactBorder}" StrokeThickness="2" BackgroundColor="White">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding SelectLayoutStyleCommand}" CommandParameter="{x:Static models:MapLayoutStyle.Compact}" />
                                 </Border.GestureRecognizers>
-                                <GraphicsView x:Name="CompactThumb" />
+                                <GraphicsView x:Name="CompactThumb" InputTransparent="True" />
                             </Border>
                         </Grid>
 
@@ -278,9 +314,10 @@
                                                DisplayMemberPath="Label"
                                                SelectedItem="{Binding SelectedShape, Mode=TwoWay}"
                                                SemanticProperties.Description="Topic shape" />
-                            <inputs:SfColorPicker Grid.Row="1" Grid.Column="2"
+                            <inputs:SfColorPicker x:Name="FillColorPicker"
+                                                  Grid.Row="1" Grid.Column="2"
                                                   SelectedColor="{Binding FillColorValue, Mode=OneWay}"
-                                                  ColorMode="Palette"
+                                                  ColorMode="Spectrum"
                                                   ColorChanged="OnFillColorChanged"
                                                   SemanticProperties.Description="Fill color" />
 
@@ -291,9 +328,10 @@
                                     ItemsSource="{Binding StrokePatterns}"
                                     SelectedItem="{Binding SelectedStrokePattern, Mode=TwoWay}"
                                     SemanticProperties.Description="Stroke type" />
-                            <inputs:SfColorPicker Grid.Row="3" Grid.Column="1"
+                            <inputs:SfColorPicker x:Name="StrokeColorPicker"
+                                                  Grid.Row="3" Grid.Column="1"
                                                   SelectedColor="{Binding StrokeColorValue, Mode=OneWay}"
-                                                  ColorMode="Palette"
+                                                  ColorMode="Spectrum"
                                                   ColorChanged="OnStrokeColorChanged"
                                                   SemanticProperties.Description="Stroke color" />
                             <inputs:SfNumericEntry Grid.Row="3" Grid.Column="2"
@@ -340,10 +378,11 @@
                                     <buttons:SfButton Text="U" WidthRequest="48" IsCheckable="True" IsChecked="{Binding IsUnderline, Mode=OneWay}" Command="{Binding ToggleUnderlineCommand}" SemanticProperties.Description="Underline" />
                                 </HorizontalStackLayout>
                             </Border>
-                            <inputs:SfColorPicker Grid.Column="1"
+                            <inputs:SfColorPicker x:Name="TextColorPicker"
+                                                  Grid.Column="1"
                                                   WidthRequest="80"
                                                   SelectedColor="{Binding TextColorValue, Mode=OneWay}"
-                                                  ColorMode="Palette"
+                                                  ColorMode="Spectrum"
                                                   ColorChanged="OnTextColorChanged"
                                                   SemanticProperties.Description="Text color" />
                         </Grid>
@@ -371,15 +410,179 @@
                     </VerticalStackLayout>
                 </ScrollView>
             </Border>
+            </ContentView>
+
+            <!-- Mobile zoom controls -->
+            <Border Grid.Column="0"
+                    IsVisible="{Binding IsMobileLayout}"
+                    VerticalOptions="End" HorizontalOptions="End" Margin="0,0,12,12"
+                    BackgroundColor="White" Stroke="#C8C8C8" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout>
+                    <Label Text="+" FontSize="22" TextColor="#424242" WidthRequest="48" HeightRequest="44"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+                           SemanticProperties.Description="Zoom in">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ZoomInCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <BoxView HeightRequest="1" Color="#E0E0E0" />
+                    <Label Text="&#x2212;" FontSize="22" TextColor="#424242" WidthRequest="48" HeightRequest="44"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+                           SemanticProperties.Description="Zoom out">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ZoomOutCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <BoxView HeightRequest="1" Color="#E0E0E0" />
+                    <Label Text="&#x26F6;" FontSize="18" TextColor="#424242" WidthRequest="48" HeightRequest="44"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+                           SemanticProperties.Description="Fit to screen">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding FitToScreenCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
         </Grid>
 
         <!-- Status bar -->
-        <Grid Grid.Row="4" ColumnDefinitions="Auto,Auto,*,Auto" Padding="16,6" BackgroundColor="#E7E7E7" ColumnSpacing="24">
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,Auto,*,Auto" Padding="16,6" BackgroundColor="#E7E7E7" ColumnSpacing="24"
+              IsVisible="{Binding IsDesktopLayout}">
             <Label Grid.Column="0" Text="{Binding ZoomText, StringFormat='Zoom {0}'}" />
             <Label Grid.Column="1" Text="{Binding TopicCountText}" />
             <Label Grid.Column="2" Text="{Binding StatusMessage}" TextColor="#5F6368" LineBreakMode="TailTruncation" />
             <Label Grid.Column="3" Text="{Binding SelectionText, StringFormat='Selected: {0}'}" />
         </Grid>
+
+        <!-- Mobile action bar -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,*,*,*,*" BackgroundColor="White" Padding="4,6"
+              IsVisible="{Binding IsMobileLayout}">
+            <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center" SemanticProperties.Description="Add topic">
+                <Label Text="+" FontSize="22" FontAttributes="Bold" TextColor="#046AE5" HorizontalOptions="Center" />
+                <Label Text="Add Topic" FontSize="12" TextColor="#424242" HorizontalOptions="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AddTopicCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center" SemanticProperties.Description="Add subtopic"
+                                 IsEnabled="{Binding HasSelection}" Opacity="{Binding HasSelection, Converter={StaticResource EnabledOpacity}}">
+                <Label Text="&#x2937;" FontSize="20" TextColor="#046AE5" HorizontalOptions="Center" />
+                <Label Text="Subtopic" FontSize="12" TextColor="#424242" HorizontalOptions="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AddSubtopicCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center" SemanticProperties.Description="Delete topic"
+                                 IsEnabled="{Binding HasNonCentralSelection}" Opacity="{Binding HasNonCentralSelection, Converter={StaticResource EnabledOpacity}}">
+                <Label Text="&#x2715;" FontSize="20" TextColor="#C62828" HorizontalOptions="Center" />
+                <Label Text="Delete" FontSize="12" TextColor="#424242" HorizontalOptions="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding DeleteSelectedCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="3" Spacing="2" HorizontalOptions="Center" SemanticProperties.Description="Topic style">
+                <Label Text="&#x270E;" FontSize="20" TextColor="#046AE5" HorizontalOptions="Center" />
+                <Label Text="Style" FontSize="12" TextColor="#424242" HorizontalOptions="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenStyleSheetCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="4" Spacing="2" HorizontalOptions="Center" SemanticProperties.Description="More options">
+                <Label Text="&#x22EF;" FontSize="22" FontAttributes="Bold" TextColor="#046AE5" HorizontalOptions="Center" />
+                <Label Text="More" FontSize="12" TextColor="#424242" HorizontalOptions="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenMobileMenuCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Mobile properties sheet. The properties panel is moved into it on phone-sized layouts. -->
+        <toolkit:SfBottomSheet x:Name="MobileSheet"
+                               Grid.Row="3" Grid.RowSpan="2"
+                               IsVisible="{Binding IsMobileLayout}"
+                               IsOpen="{Binding IsStyleSheetOpen, Mode=TwoWay}"
+                               ShowGrabber="True"
+                               HalfExpandedRatio="0.6"
+                               FullExpandedRatio="0.9"
+                               CollapseOnOverlayTap="True" />
+
+        <!-- Mobile topic menu, opened by long press on an outline row -->
+        <popup:SfPopup x:Name="OutlineRowMenuPopup"
+                       ShowHeader="False"
+                       ShowFooter="False"
+                       ShowCloseButton="False"
+                       AutoSizeMode="Height"
+                       WidthRequest="230">
+            <popup:SfPopup.PopupStyle>
+                <popup:PopupStyle PopupBackground="White" CornerRadius="16" Stroke="Transparent" />
+            </popup:SfPopup.PopupStyle>
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="8" Spacing="2">
+                        <Grid ColumnDefinitions="*" Padding="14,12">
+                            <Label Text="Add New Item" FontSize="16" TextColor="#212121" VerticalOptions="Center" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRowMenuItemTapped"
+                                                      Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.AddRowChildCommand}"
+                                                      CommandParameter="{Binding Source={x:Reference OutlineList}, Path=SelectedItem}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <Grid ColumnDefinitions="*" Padding="14,12">
+                            <Label Text="Rename Item" FontSize="16" TextColor="#212121" VerticalOptions="Center" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRowMenuItemTapped"
+                                                      Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.RenameRowCommand}"
+                                                      CommandParameter="{Binding Source={x:Reference OutlineList}, Path=SelectedItem}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <Grid ColumnDefinitions="*" Padding="14,12">
+                            <Label Text="Remove Item" FontSize="16" TextColor="#C62828" VerticalOptions="Center" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRowMenuItemTapped"
+                                                      Command="{Binding Source={x:Reference OutlineList}, Path=BindingContext.DeleteRowCommand}"
+                                                      CommandParameter="{Binding Source={x:Reference OutlineList}, Path=SelectedItem}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
+
+        <!-- Mobile diagram / tree view menu, opened by the three-dot button -->
+        <popup:SfPopup x:Name="MobileMenuPopup"
+                       IsOpen="{Binding IsMobileMenuOpen, Mode=TwoWay}"
+                       ShowHeader="False"
+                       ShowFooter="False"
+                       ShowCloseButton="False"
+                       AutoSizeMode="Height"
+                       WidthRequest="230">
+            <popup:SfPopup.PopupStyle>
+                <popup:PopupStyle PopupBackground="White" CornerRadius="16" Stroke="Transparent" />
+            </popup:SfPopup.PopupStyle>
+            <popup:SfPopup.ContentTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="8" Spacing="2">
+                        <Grid ColumnDefinitions="*,Auto" Padding="14,12">
+                            <Label Grid.Column="0" Text="Diagram View" FontSize="16" TextColor="#212121" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="&#x2713;" FontSize="16" TextColor="#046AE5" VerticalOptions="Center"
+                                   IsVisible="{Binding IsDiagramView}" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowDiagramViewCommand}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Padding="14,12">
+                            <Label Grid.Column="0" Text="Tree View" FontSize="16" TextColor="#212121" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="&#x2713;" FontSize="16" TextColor="#046AE5" VerticalOptions="Center"
+                                   IsVisible="{Binding IsTextView}" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowTextViewCommand}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </popup:SfPopup.ContentTemplate>
+        </popup:SfPopup>
 
         <!-- Dialogs -->
         <!-- Header dropdowns. Non-modal: the scrims close the open menu when the user taps outside it. -->

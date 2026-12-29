@@ -140,6 +140,27 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     private bool _isConfirmOpen;
 
     [ObservableProperty]
+    private bool _isMobileLayout;
+
+    [ObservableProperty]
+    private bool _isStyleSheetOpen;
+
+    [ObservableProperty]
+    private bool _isMobileMenuOpen;
+
+    public bool IsDesktopLayout => !IsMobileLayout;
+
+    public bool IsPropertiesPanelVisible => IsMobileLayout || IsPropertiesVisible;
+
+    partial void OnIsMobileLayoutChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsDesktopLayout));
+        OnPropertyChanged(nameof(IsPropertiesPanelVisible));
+    }
+
+    partial void OnIsPropertiesVisibleChanged(bool value) => OnPropertyChanged(nameof(IsPropertiesPanelVisible));
+
+    [ObservableProperty]
     private bool _isExporting;
 
     [ObservableProperty]
@@ -450,10 +471,18 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ShowDiagramView() => IsTextView = false;
+    private void ShowDiagramView()
+    {
+        IsTextView = false;
+        IsMobileMenuOpen = false;
+    }
 
     [RelayCommand]
-    private void ShowTextView() => IsTextView = true;
+    private void ShowTextView()
+    {
+        IsTextView = true;
+        IsMobileMenuOpen = false;
+    }
 
     /// <summary>Returns the window to its starting arrangement: Properties shown, diagram view, 100% zoom.</summary>
     [RelayCommand]
@@ -478,6 +507,15 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
 
     [RelayCommand]
     private void ToggleProperties() => IsPropertiesVisible = !IsPropertiesVisible;
+
+    [RelayCommand]
+    private void OpenStyleSheet() => IsStyleSheetOpen = true;
+
+    [RelayCommand]
+    private void CloseStyleSheet() => IsStyleSheetOpen = false;
+
+    [RelayCommand]
+    private void OpenMobileMenu() => IsMobileMenuOpen = true;
 
     [RelayCommand]
     private void SelectLayoutStyle(MapLayoutStyle style) => ChangeDocument(d => d.LayoutStyle = style);
@@ -863,9 +901,18 @@ public sealed partial class MindMapEditorViewModel : ObservableObject
     [RelayCommand]
     private void AddRowChild(OutlineRow? row)
     {
-        if (row is not null)
+        if (row is null)
         {
-            AddChild(row.TopicId);
+            return;
+        }
+
+        AddChild(row.TopicId);
+
+        // Ask for the new topic's name straight away.
+        var added = Outline.FirstOrDefault(r => r.TopicId == SelectedTopic?.Id);
+        if (added is not null)
+        {
+            RowRenameRequested?.Invoke(this, added);
         }
     }
 

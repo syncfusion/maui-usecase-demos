@@ -24,6 +24,7 @@ public partial class MainPage : ContentPage
     private const string HandlePrefix = "handle:";
     private const double HandleSize = 24;
     private const double HandleGap = 10;
+    private const double MobileBreakpoint = 700;
 
     private const string LeftArrow = "M11.924,6.202 L4.633,6.202 L4.633,9.266 L0,4.633 L4.632,0 L4.632,3.551 L11.923,3.551 L11.923,6.202Z";
     private const string RightArrow = "M0,3.063 L7.292,3.063 L7.292,0 L11.924,4.633 L7.292,9.266 L7.292,5.714 L0.001,5.714 L0.001,3.063Z";
@@ -47,6 +48,7 @@ public partial class MainPage : ContentPage
         InitializeComponent();
         _viewModel = viewModel;
         BindingContext = viewModel;
+        PropertiesPanel.BindingContext = viewModel;
 
         HorizontalRuler.Drawable = _horizontalRuler;
         VerticalRuler.Drawable = _verticalRuler;
@@ -80,6 +82,7 @@ public partial class MainPage : ContentPage
             _appliedZoom = 1;
         };
         viewModel.ExportRequested += OnExportRequested;
+        SizeChanged += OnPageSizeChanged;
     }
 
     protected override void OnAppearing()
@@ -88,6 +91,52 @@ public partial class MainPage : ContentPage
 
         // The view model opened the sample before this page subscribed, so draw the map once now.
         SyncDiagram();
+    }
+
+    private void OnPageSizeChanged(object? sender, EventArgs e)
+    {
+        var isMobile = Width > 0 && Width < MobileBreakpoint;
+        if (isMobile == _viewModel.IsMobileLayout)
+        {
+            return;
+        }
+
+        _viewModel.IsMobileLayout = isMobile;
+        ApplyLayoutMode(isMobile);
+    }
+
+    /// <summary>
+    /// Switches the page between the desktop and phone layouts. Rows that only exist on desktop collapse,
+    /// and the one properties panel moves between the side column and the bottom sheet.
+    /// </summary>
+    private void ApplyLayoutMode(bool isMobile)
+    {
+        RootGrid.RowDefinitions[0].Height = isMobile ? 0 : 35;
+        RootGrid.RowDefinitions[2].Height = isMobile ? 0 : 48;
+        RulerGrid.RowDefinitions[0].Height = isMobile ? 0 : 24;
+        RulerGrid.ColumnDefinitions[0].Width = isMobile ? 0 : 24;
+        PropertiesPanel.WidthRequest = isMobile ? -1 : 270;
+        OutlineList.SelectionGesture = isMobile
+            ? Syncfusion.Maui.ListView.TouchGesture.DoubleTap
+            : Syncfusion.Maui.ListView.TouchGesture.Tap;
+
+        if (isMobile)
+        {
+            PropertiesHost.Content = null;
+            MobileSheet.BottomSheetContent = PropertiesPanel;
+        }
+        else
+        {
+            MobileSheet.BottomSheetContent = null;
+            PropertiesHost.Content = PropertiesPanel;
+        }
+
+        // The canvas size changes with the layout, so fit the map again once it has been laid out.
+        Dispatcher.Dispatch(() =>
+        {
+            Diagram.FitToPage();
+            _appliedZoom = 1;
+        });
     }
 
     /// <summary>
@@ -359,17 +408,41 @@ public partial class MainPage : ContentPage
         await DisplayAlertAsync("Export Diagram", $"Saved to {path}", "OK");
     }
 
-    private void OnFillColorChanged(object? sender, ColorChangedEventArgs e) => _viewModel.FillColorValue = e.NewColor;
+    private void OnFillColorChanged(object? sender, ColorChangedEventArgs e)
+    {
+        if (e.NewColor is not null && e.NewColor != _viewModel.FillColorValue)
+        {
+            _viewModel.FillColorValue = e.NewColor;
+        }
+    }
 
-    private void OnStrokeColorChanged(object? sender, ColorChangedEventArgs e) => _viewModel.StrokeColorValue = e.NewColor;
+    private void OnStrokeColorChanged(object? sender, ColorChangedEventArgs e)
+    {
+        if (e.NewColor is not null && e.NewColor != _viewModel.StrokeColorValue)
+        {
+            _viewModel.StrokeColorValue = e.NewColor;
+        }
+    }
 
-    private void OnTextColorChanged(object? sender, ColorChangedEventArgs e) => _viewModel.TextColorValue = e.NewColor;
+    private void OnTextColorChanged(object? sender, ColorChangedEventArgs e)
+    {
+        if (e.NewColor is not null && e.NewColor != _viewModel.TextColorValue)
+        {
+            _viewModel.TextColorValue = e.NewColor;
+        }
+    }
 
     private void OnOutlineSelectionChanged(object? sender, Syncfusion.Maui.ListView.ItemSelectionChangedEventArgs e)
     {
         if (e.AddedItems.FirstOrDefault() is OutlineRow row)
         {
             _viewModel.ShowTopicCommand.Execute(row);
+
+            // On phones the list selects by double tap, so the selection opens the row menu.
+            if (_viewModel.IsMobileLayout)
+            {
+                OutlineRowMenuPopup.Show();
+            }
         }
     }
 
@@ -450,6 +523,10 @@ public partial class MainPage : ContentPage
     private void OnScrimTapped(object? sender, TappedEventArgs e) => CloseMenu();
 
     private void OnMenuItemTapped(object? sender, TappedEventArgs e) => CloseMenu();
+
+    // Closes the phone row menu once one of its items has been chosen.
+    private void OnRowMenuItemTapped(object? sender, Microsoft.Maui.Controls.TappedEventArgs e) =>
+        OutlineRowMenuPopup.IsOpen = false;
 
     private async void OnRowRenameRequested(object? sender, OutlineRow row)
     {
